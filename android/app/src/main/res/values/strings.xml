@@ -1040,6 +1040,10 @@
     <string name="recalculate_route">Recalculate</string>
     <!-- Should be similar to TTS strings for being off the route eg. data/sound-strings/en.json/localize.json -->
     <string name="off_route">You are off the route</string>
+    <!-- Transit Page -->
+    <string name="transit">Transit</string>
+    <string name="search_transit_stop">Search for transit stops</string>
+    <string name="error_search_transit_stop">Error searching for stops</string>
 
     <!-- Editor section title that shows recently used categories (types of objects) when adding a place on the map -->
     <string name="editor_add_select_category_recent_subtitle">Recently Used</string>

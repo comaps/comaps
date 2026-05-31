@@ -1,5 +1,7 @@
 package app.organicmaps.sdk.transit;
 
+import androidx.annotation.Nullable;
+
 import app.organicmaps.sdk.motis.api.GeocodeApi;
 import app.organicmaps.sdk.motis.api.TimetableApi;
 import app.organicmaps.sdk.motis.invoker.ApiCallback;
@@ -10,6 +12,7 @@ import app.organicmaps.sdk.motis.model.Match;
 import app.organicmaps.sdk.motis.model.Stoptimes200Response;
 import app.organicmaps.sdk.util.concurrency.AsyncResult;
 
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +31,44 @@ public class OnlineTransitService implements TransitService {
     this.geocodeApi = new GeocodeApi(client);
     this.timetableApi = new TimetableApi(client);
     this.executor = executor;
+  }
+
+  @Override
+  public AsyncResult<List<Match>> geocodeStops(String text, double placeBiasLat, double placeBiasLon, @Nullable LocationType type)
+  {
+    AsyncResult<List<Match>> result = new AsyncResult<>(executor);
+
+    try
+    {
+      geocodeApi.geocode(text)
+          .place(placeBiasLat + "," + placeBiasLon)
+          .placeBias(BigDecimal.valueOf(5))
+          .type(type)
+          .executeAsync(new ApiCallback<>()
+          {
+            @Override
+            public void onSuccess(List<Match> matches,
+                                  int statusCode,
+                                  Map<String, List<String>> headers) {
+              result.complete(matches);
+            }
+
+            @Override
+            public void onFailure(ApiException e,
+                                  int statusCode,
+                                  Map<String, List<String>> headers) {
+              result.fail(e);
+            }
+
+            @Override public void onUploadProgress(long b,long c,boolean d){}
+            @Override public void onDownloadProgress(long b,long c,boolean d){}
+          });
+    }
+    catch (ApiException e)
+    {
+      result.fail(e);
+    }
+    return result;
   }
 
   @Override

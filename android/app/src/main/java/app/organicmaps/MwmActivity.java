@@ -8,6 +8,7 @@ import static app.organicmaps.leftbutton.LeftButtonsHolder.BUTTON_ADD_PLACE_CODE
 import static app.organicmaps.leftbutton.LeftButtonsHolder.BUTTON_HELP_CODE;
 import static app.organicmaps.leftbutton.LeftButtonsHolder.BUTTON_RECORD_TRACK_CODE;
 import static app.organicmaps.leftbutton.LeftButtonsHolder.BUTTON_SETTINGS_CODE;
+import static app.organicmaps.leftbutton.LeftButtonsHolder.BUTTON_TRANSIT_PAGE_CODE;
 import static app.organicmaps.sdk.location.LocationState.FOLLOW;
 import static app.organicmaps.sdk.location.LocationState.FOLLOW_AND_ROTATE;
 import static app.organicmaps.sdk.location.LocationState.LOCATION_TAG;
@@ -120,6 +121,7 @@ import app.organicmaps.search.SearchActivity;
 import app.organicmaps.search.SearchFragment;
 import app.organicmaps.settings.RoutingOptionsActivity;
 import app.organicmaps.settings.SettingsActivity;
+import app.organicmaps.transit.ui.TransitPageFragment;
 import app.organicmaps.util.SharingUtils;
 import app.organicmaps.util.ThemeSwitcher;
 import app.organicmaps.util.ThemeUtils;
@@ -184,6 +186,10 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private MainMenu mMainMenu;
 
   private PanelAnimator mPanelAnimator;
+
+  @Nullable
+  private FullscreenFragmentAnimator mFullscreenFragmentAnimator;
+
   @Nullable
   private OnmapDownloader mOnmapDownloader;
   private boolean mIsTabletLayout;
@@ -369,6 +375,40 @@ public class MwmActivity extends BaseMwmFragmentActivity
     super.replaceFragment(fragmentClass, args, null);
   }
 
+  void replaceFullscreenFragmentInternal(@NonNull Class<? extends Fragment> fragmentClass, @Nullable Bundle args)
+  {
+    Fragment fragment = getSupportFragmentManager()
+        .getFragmentFactory()
+        .instantiate(getClassLoader(), fragmentClass.getName());
+
+    fragment.setArguments(args);
+
+    getSupportFragmentManager()
+        .beginTransaction()
+        .replace(R.id.fullscreen_fragment_container, fragment)
+        .addToBackStack(fragmentClass.getName())
+        .commit();
+  }
+
+  void clearFullscreenFragmentInternal()
+  {
+    Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.fullscreen_fragment_container);
+
+    if (fragment == null)
+      return;
+
+    getSupportFragmentManager()
+        .beginTransaction()
+        .remove(fragment)
+        .commitNow();
+  }
+
+  public void hideFullscreenFragment()
+  {
+    if (mFullscreenFragmentAnimator != null)
+      mFullscreenFragmentAnimator.hide(null);
+  }
+
   @Override
   public void replaceFragment(@NonNull Class<? extends Fragment> fragmentClass, @Nullable Bundle args,
                               @Nullable Runnable completionListener)
@@ -381,6 +421,42 @@ public class MwmActivity extends BaseMwmFragmentActivity
     }
 
     mPanelAnimator.show(fragmentClass, args, completionListener);
+  }
+
+  private void showFullscreenFragment(@NonNull Class<? extends Fragment> fragmentClass, @Nullable Bundle args)
+  {
+    final View container = findViewById(R.id.fullscreen_fragment_container);
+    UiUtils.show(container);
+
+    final Fragment fragment = getSupportFragmentManager()
+        .getFragmentFactory()
+        .instantiate(getClassLoader(), fragmentClass.getName());
+
+    fragment.setArguments(args);
+
+    getSupportFragmentManager()
+        .beginTransaction()
+//        .setCustomAnimations(
+//            R.anim.slide_in_right,
+//            R.anim.slide_out_right,
+//            R.anim.slide_in_right,
+//            R.anim.slide_out_right
+//        )
+        .replace(R.id.fullscreen_fragment_container, fragment)
+        .addToBackStack(fragmentClass.getName())
+        .commit();
+  }
+
+  private void showTransit()
+  {
+    if (mIsTabletLayout)
+    {
+      replaceFragment(TransitPageFragment.class, null, null);
+      return;
+    }
+
+    if (mFullscreenFragmentAnimator != null)
+      mFullscreenFragmentAnimator.show(TransitPageFragment.class, null, null);
   }
 
   private void showBookmarks()
@@ -629,6 +705,25 @@ public class MwmActivity extends BaseMwmFragmentActivity
     initMainMenu();
     initOnmapDownloader();
     initPositionChooser();
+    initFullscreenFragmentContainer();
+  }
+
+  private void initFullscreenFragmentContainer()
+  {
+    View container = findViewById(R.id.fullscreen_fragment_container);
+    if (container == null)
+      return;
+
+    mFullscreenFragmentAnimator = new FullscreenFragmentAnimator(this);
+
+    getSupportFragmentManager().addOnBackStackChangedListener(() ->
+    {
+      Fragment fragment = getSupportFragmentManager()
+          .findFragmentById(R.id.fullscreen_fragment_container);
+
+      if (fragment == null)
+        mFullscreenFragmentAnimator.hide(null);
+    });
   }
 
   private void initPositionChooser()
@@ -754,6 +849,33 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private void prepareNavigationButtons()
   {
     buttonsHolder = LeftButtonsHolder.getInstance(this);
+
+    buttonsHolder.registerButton(new LeftButton() {
+      @Override
+      public String getCode()
+      {
+        return BUTTON_TRANSIT_PAGE_CODE;
+      }
+
+      @Override
+      public String getPrefsName()
+      {
+        return getString(R.string.transit);
+      }
+
+      @Override
+      public void drawIcon(FloatingActionButton imageView)
+      {
+        imageView.setImageResource(app.organicmaps.sdk.R.drawable.ic_route_planning_train);
+      }
+
+      @Override
+      public void onClick(FloatingActionButton left)
+      {
+        showTransit();
+      }
+    });
+
     buttonsHolder.registerButton(new LeftButton() {
       @Override
       public String getCode()
@@ -1069,6 +1191,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
 
     if (mIsTabletLayout)
     {
+      mPanelAnimator = new PanelAnimator(this);
+    } else {
+
       mPanelAnimator = new PanelAnimator(this);
     }
   }

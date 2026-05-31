@@ -55,4 +55,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:name="app.organicmaps.widget.placepage.PlacePageController" />
+  <androidx.fragment.app.FragmentContainerView
+    android:id="@+id/fullscreen_fragment_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
