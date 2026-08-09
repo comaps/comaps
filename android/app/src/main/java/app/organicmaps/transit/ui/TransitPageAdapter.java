@@ -21,6 +21,9 @@ public class TransitPageAdapter extends RecyclerView.Adapter<TransitPageAdapter.
 {
   private final List<Match> items = new ArrayList<>();
 
+  @NonNull
+  private final Listener mListener;
+
   public TransitPageAdapter(@NonNull Listener listener) {this.mListener = listener;}
 
   @SuppressLint("NotifyDataSetChanged")
@@ -34,20 +37,22 @@ public class TransitPageAdapter extends RecyclerView.Adapter<TransitPageAdapter.
   public interface Listener
   {
     void onStopClicked(@NonNull Match stop);
-  }
 
-  @NonNull
-  private final Listener mListener;
+    void onRouteClicked(@NonNull Match stop);
+  }
 
   static class VH extends RecyclerView.ViewHolder
   {
     final MaterialTextView nameTextView;
     final MaterialTextView subtitleTextView;
+    final View routeButton;
+
     VH(@NonNull View itemView)
     {
       super(itemView);
       nameTextView = itemView.findViewById(R.id.tv__tp_name);
       subtitleTextView = itemView.findViewById(R.id.tv__tp_subtitle);
+      routeButton = itemView.findViewById(R.id.btn__tp_route);
     }
   }
 
@@ -78,6 +83,7 @@ public class TransitPageAdapter extends RecyclerView.Adapter<TransitPageAdapter.
     holder.subtitleTextView.setText(subtitle);
 
     holder.itemView.setOnClickListener(v -> mListener.onStopClicked(stop));
+    holder.routeButton.setOnClickListener(v -> mListener.onRouteClicked(stop));
   }
 
   @Override

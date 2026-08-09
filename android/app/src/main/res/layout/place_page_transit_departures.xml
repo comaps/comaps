@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/transit_departures_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    style="@style/PlacePageItemFrame"
+    android:visibility="gone">
+
+  <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/transit_departures_title"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="@string/transit_departures"
+      android:textAppearance="@style/MwmTextAppearance.Headline6" />
+
+  <com.google.android.material.textview.MaterialTextView
+      android:id="@+id/transit_departures_status"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:visibility="gone"
+      android:textAppearance="?attr/textAppearanceBody2" />
+
+  <LinearLayout
+      android:id="@+id/transit_departures_list"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical" />
+</LinearLayout>

@@ -1044,6 +1044,12 @@
     <string name="transit">Transit</string>
     <string name="search_transit_stop">Search for transit stops</string>
     <string name="error_search_transit_stop">Error searching for stops</string>
+    <string name="transit_stop_route">Navigate to stop</string>
+    <string name="transit_departures">Departures</string>
+    <string name="transit_departures_loading">Loading departures...</string>
+    <string name="transit_departures_error">Couldn\'t load departures</string>
+    <string name="now">now</string>
+    <string name="transit_departure_platform">Platform %s</string>
 
     <!-- Editor section title that shows recently used categories (types of objects) when adding a place on the map -->
     <string name="editor_add_select_category_recent_subtitle">Recently Used</string>

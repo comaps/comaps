@@ -121,7 +121,7 @@ import app.organicmaps.search.SearchActivity;
 import app.organicmaps.search.SearchFragment;
 import app.organicmaps.settings.RoutingOptionsActivity;
 import app.organicmaps.settings.SettingsActivity;
-import app.organicmaps.transit.ui.TransitPageFragment;
+import app.organicmaps.transit.ui.TransitSearchBottomSheetFragment;
 import app.organicmaps.util.SharingUtils;
 import app.organicmaps.util.ThemeSwitcher;
 import app.organicmaps.util.ThemeUtils;
@@ -421,42 +421,6 @@ public class MwmActivity extends BaseMwmFragmentActivity
     }
 
     mPanelAnimator.show(fragmentClass, args, completionListener);
-  }
-
-  private void showFullscreenFragment(@NonNull Class<? extends Fragment> fragmentClass, @Nullable Bundle args)
-  {
-    final View container = findViewById(R.id.fullscreen_fragment_container);
-    UiUtils.show(container);
-
-    final Fragment fragment = getSupportFragmentManager()
-        .getFragmentFactory()
-        .instantiate(getClassLoader(), fragmentClass.getName());
-
-    fragment.setArguments(args);
-
-    getSupportFragmentManager()
-        .beginTransaction()
-//        .setCustomAnimations(
-//            R.anim.slide_in_right,
-//            R.anim.slide_out_right,
-//            R.anim.slide_in_right,
-//            R.anim.slide_out_right
-//        )
-        .replace(R.id.fullscreen_fragment_container, fragment)
-        .addToBackStack(fragmentClass.getName())
-        .commit();
-  }
-
-  private void showTransit()
-  {
-    if (mIsTabletLayout)
-    {
-      replaceFragment(TransitPageFragment.class, null, null);
-      return;
-    }
-
-    if (mFullscreenFragmentAnimator != null)
-      mFullscreenFragmentAnimator.show(TransitPageFragment.class, null, null);
   }
 
   private void showBookmarks()
@@ -872,7 +836,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
       @Override
       public void onClick(FloatingActionButton left)
       {
-        showTransit();
+        showTransitSearchBottomSheet();
       }
     });
 
@@ -1056,6 +1020,11 @@ public class MwmActivity extends BaseMwmFragmentActivity
     MenuBottomSheetFragment.newInstance(id).show(getSupportFragmentManager(), id);
   }
 
+  private void showTransitSearchBottomSheet()
+  {
+    TransitSearchBottomSheetFragment.show(getSupportFragmentManager());
+  }
+
   private void toggleMapLayerBottomSheet()
   {
     if (!closeBottomSheet(LAYERS_MENU_ID))
@@ -1178,6 +1147,19 @@ public class MwmActivity extends BaseMwmFragmentActivity
 
     // TODO: check for tablet.
     closePlacePage();
+  }
+
+  public void showMapObject(@NonNull MapObject mapObject)
+  {
+    closeFloatingPanels();
+
+    if (isFullscreen())
+      setFullscreen(false);
+
+    Framework.nativeStopLocationFollow();
+    Framework.nativeZoomToPoint(mapObject.getLat(), mapObject.getLon(), 16, true);
+
+    mPlacePageViewModel.setMapObject(mapObject);
   }
 
   private void initMainMenu()

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/MwmWidget.Floating"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/transit_page_background"
+    android:clickable="true"
+    android:focusable="true"
+    tools:context=".transit.ui.TransitSearchBottomSheetFragment">
+
+  <include
+      android:id="@+id/transit_handle"
+      layout="@layout/bottom_sheet_handle"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content" />
+
+  <include
+      android:id="@+id/transit_toolbar"
+      layout="@layout/toolbar_with_search_no_elevation"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content" />
+
+  <FrameLayout
+      android:id="@+id/transit_content_frame"
+      android:layout_width="match_parent"
+      android:layout_height="@dimen/transit_bottom_sheet_results_height"
+      android:layout_weight="1"
+      android:clickable="true"
+      android:focusable="true">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv__tp_stops"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/margin_base"
+        android:paddingBottom="@dimen/margin_base"
+        android:nestedScrollingEnabled="true"
+        tools:listitem="@layout/item_transit_stop" />
+
+    <app.organicmaps.widget.PlaceholderView
+        android:id="@+id/phv__tp_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:paddingStart="@dimen/margin_double_and_half"
+        android:paddingEnd="@dimen/margin_double_and_half"
+        android:paddingTop="@dimen/placeholder_margin_top"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+  </FrameLayout>
+
+</LinearLayout>

@@ -185,4 +185,7 @@
 
   <dimen name="routing_toolbar_button">40dp</dimen>
   <dimen name="bookmark_category_margin_start">56dp</dimen>
+
+  <!-- Transit Bottom Sheet -->
+  <dimen name="transit_bottom_sheet_results_height">280dp</dimen>
 </resources>

@@ -11,7 +11,6 @@ public class TransitPageUiState
   public final List<Match> stops;
   public final String errorMessage;
 
-
   public TransitPageUiState(String query, boolean isLoading, List<Match> stops, String errorMessage) {
     this.query = query;
     this.isLoading = isLoading;

@@ -27,6 +27,7 @@ public class OnlineTransitService implements TransitService {
   public OnlineTransitService(String baseUrl, Executor executor) {
     ApiClient client = new ApiClient();
     client.setBasePath(baseUrl);
+    client.addDefaultHeader("User-Agent", "CoMaps Android debug transit prototype; Contact: https://codeberg.org/comaps/comaps");
 
     this.geocodeApi = new GeocodeApi(client);
     this.timetableApi = new TimetableApi(client);
