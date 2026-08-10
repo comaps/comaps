@@ -199,7 +199,6 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
       return;
 
     switch (event.getAction()) {
-      //case MotionEvent.ACTION_HOVER_MOVE:
       case MotionEvent.ACTION_HOVER_ENTER:
         setFreezeFrame(true);
         break;
@@ -213,5 +212,19 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
   {
     // Keep the map still while user is exploring by touch
     Map.setAccessibilityFreezeFrame(freeze);
+  }
+
+  public void dispatchCustomHoverEvent(@NonNull MotionEvent event) {
+    if (!mExplorationEnabled)
+      return;
+
+    switch (event.getAction()) {
+    case MotionEvent.ACTION_HOVER_MOVE:
+      break;
+    case MotionEvent.ACTION_HOVER_ENTER:
+      break;
+    case MotionEvent.ACTION_HOVER_EXIT:
+      break;
+    }
   }
 }

@@ -10,14 +10,15 @@ enum ExplorationType
 {
   // Ignore for accessibility.
   NOT_EXPLORABLE = 0,
-  // Only read the name when we are confident the user specifically wants to explore this location
-  ANNOUNCE_LABEL_ON_LONG_HOVER = 1,
   // Always read the label when the user goes nearby
-  ANNOUNCE_LABEL_ALWAYS = 2,
-  // Always tell the user there is something here e.g. with a chime or vibration
-  SIGNAL_PRESENCE_ALWAYS = 4,
+  ANNOUNCE_LABEL_ALWAYS = 1,
   // Play tone or vibration signal to help the user home to the location of this overlay
-  SIGNAL_HOMING = 8,
+  SIGNAL_HOMING_EXPLORATION = 2,
+  SIGNAL_HOMING_SEARCH = 4,
+  SIGNAL_HOMING_SELECTION = 6,
+  SIGNAL_HOMING_ROUTING = 8,
+  /* unused homing modes 10, 12, 14 */
+  // next general-purpose flag = 16
 };
 
 constexpr ExplorationType operator|(ExplorationType a, ExplorationType b)
@@ -26,7 +27,13 @@ constexpr ExplorationType operator|(ExplorationType a, ExplorationType b)
 }
 
 constexpr ExplorationType ExplorationType_MASK_FOCUSABLE =
-    ANNOUNCE_LABEL_ON_LONG_HOVER | ANNOUNCE_LABEL_ALWAYS | SIGNAL_PRESENCE_ALWAYS;
+    ANNOUNCE_LABEL_ALWAYS | SIGNAL_HOMING_EXPLORATION;
+
+constexpr ExplorationType ExplorationType_MASK_HOMING =
+    SIGNAL_HOMING_EXPLORATION |
+    SIGNAL_HOMING_SEARCH |
+    SIGNAL_HOMING_SELECTION |
+    SIGNAL_HOMING_ROUTING;
 
 /**
  * Do not subclass
