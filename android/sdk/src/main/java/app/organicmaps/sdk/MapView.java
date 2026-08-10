@@ -100,6 +100,7 @@ public class MapView extends SurfaceView
   @Override
   public boolean dispatchHoverEvent(MotionEvent event)
   {
+    mAccessibilityDelegate.dispatchCustomHoverEvent(event);
     return mAccessibilityDelegate.dispatchHoverEvent(event) || super.dispatchHoverEvent(event);
   }
 

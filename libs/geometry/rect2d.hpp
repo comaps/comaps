@@ -258,6 +258,17 @@ public:
     return true;
   }
 
+  m2::Point<T> ClosestBorderToExternalPoint(m2::Point<T> const & p)
+  {
+    ASSERT(!IsPointInside(p), ("Point is inside", DebugPrint(p), DebugPrint(this));
+    return m2::Point<T>(math::Clamp(p.x, m_minX, m_maxX), math::Clamp(p.y, m_minY, m_maxY));
+  }
+
+  T DistanceToExternalPoint(m2::Point<T> const & p)
+  {
+    return (p - ClosestBorderToExternalPoint(p)).Length();
+  }
+
   bool operator==(m2::Rect<T> const & r) const
   {
     return m_minX == r.m_minX && m_minY == r.m_minY && m_maxX == r.m_maxX && m_maxY == r.m_maxY;

@@ -7,6 +7,27 @@
 
 namespace dp
 {
+struct AccessibilityHomingInfo
+{
+  /**
+   * The point that the user is being guided to.
+   * This point may differ depending on the hover position.
+   */
+  m2::PointD nextTarget;
+  /**
+   * A score from 0 to 1 of how close to the next target the user is.
+   * Note that even when the user is not exactly at the target point, the value may be 0.
+   * The platform is responsible for indicating to the user when focus moves.
+   * This should usually be presented through volume or vibration amplitude.
+   */
+  double closenessScore;
+  /**
+   * A score from 0 to 1 representing how far through the homing process the user is.
+   * This should usually be presented through pitch or vibration frequency.
+   */
+  double progressionScore;
+}
+
 // only safe to use from the platform ui thread (Gui)
 class AccessibilityPresenter
 {
@@ -18,11 +39,14 @@ public:
   [[nodiscard]] TAccessibilityStableID GetNodeAtPoint(m2::PointD) const;
   void GetAllNodes(TAccessibilityStableIDContainer &) const;
   [[nodiscard]] std::optional<ref_ptr<AccessibilityNodeContext>> GetNode(TAccessibilityStableID) const;
+
+  std::optional<HomingInfo> GetHomingInfoForHover(m2::PointD) const;
+  void UpdateHomingInfoForFocus(TAccessibilityStableID);
+  // homing modes: routing, search, selection, discovery
+  // void SetHomingMode(); // TODO do we need this or can we choose automatically?
+
   /*
   void GetTextureInfoAtPoint(m2::PointD); // TODO
-
-  void GetHomingInfoForPoint(m2::PointD); // TODO
-  void SetHomingMode(); // TODO
 
   void SetPresentationMode(); // TODO eg read icons or just vibrate - currently that's hardcoded, should move to
   categories or sth
@@ -44,8 +68,12 @@ private:
   base::StableIDTable<std::pair<OverlayID, uint8_t>, s_tombstone, TAccessibilityStableID, 1> m_stableIDTable;
   // The values are dangling unless the old m_data is still kept alive.
   // If you can guarantee the old m_data is alive, you can cast this safely.
-  std::map<std::pair<OverlayID, uint8_t>, ref_ptr<void>> m_lastOverlays;
-  std::map<std::pair<OverlayID, uint8_t>, ref_ptr<AccessibilityNodeContext>> m_overlays;
+  std::unordered_map<std::pair<OverlayID, uint8_t>, ref_ptr<void>> m_lastOverlays;
+  std::unordered_map<std::pair<OverlayID, uint8_t>, ref_ptr<AccessibilityNodeContext>> m_overlays;
+
+  std::unordered_set<TAccessibilityStableID> m_homingPending;
+  std::unordered_map<HomingType, uint64_t> m_homingModeCounts;
+  HomingType m_homingMode;
 
   std::optional<TUpdateCallback> m_updateCallback;
 };
