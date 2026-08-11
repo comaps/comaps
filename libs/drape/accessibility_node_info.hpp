@@ -6,24 +6,45 @@
 
 namespace dp
 {
-enum ExplorationType
+enum ExplorationType : uint8_t
 {
   // Ignore for accessibility.
   NOT_EXPLORABLE = 0,
   // Always read the label when the user goes nearby
   ANNOUNCE_LABEL_ALWAYS = 1,
-  // Play tone or vibration signal to help the user home to the location of this overlay
+  /**
+   * Homing: play tone or vibration signal to help the user
+   * find the location of overlays on screen.
+   * There are multiple levels of homing, the numerical order matters.
+   * I have reserved 3 bits for homing but you can add more.
+   *
+   * The highest level that is visible onscreen (except ALWAYS)
+   * is selected as the global mode. Anything that has lower
+   * level than the global mode will not be homed.
+   */
   SIGNAL_HOMING_EXPLORATION = 2,
   SIGNAL_HOMING_SEARCH = 4,
   SIGNAL_HOMING_SELECTION = 6,
   SIGNAL_HOMING_ROUTING = 8,
-  /* unused homing modes 10, 12, 14 */
+  /* unused homing modes: 10, 12 */
+  SIGNAL_HOMING_ALWAYS = 14,
   // next general-purpose flag = 16
+  // max flag: 128 (but you can expand the size at the top)
 };
 
 constexpr ExplorationType operator|(ExplorationType a, ExplorationType b)
 {
-  return static_cast<ExplorationType>(static_cast<int>(a) | static_cast<int>(b));
+  return static_cast<ExplorationType>(static_cast<uint8_t>(a) | static_cast<uint8_t>(b));
+}
+
+constexpr ExplorationType operator&(ExplorationType a, ExplorationType b)
+{
+  return static_cast<ExplorationType>(static_cast<uint8_t>(a) & static_cast<uint8_t>(b));
+}
+
+constexpr bool operator>(ExplorationType a, ExplorationType b)
+{
+  return static_cast<uint8_t>(a) > static_cast<uint8_t>(b);
 }
 
 constexpr ExplorationType ExplorationType_MASK_FOCUSABLE =
@@ -34,6 +55,8 @@ constexpr ExplorationType ExplorationType_MASK_HOMING =
     SIGNAL_HOMING_SEARCH |
     SIGNAL_HOMING_SELECTION |
     SIGNAL_HOMING_ROUTING;
+
+typedef ExplorationType HomingType;
 
 /**
  * Do not subclass

@@ -21,6 +21,7 @@ struct OverlayIDNonMapIndex
     GuiHandleRulerLabel,
     GuiHandleChoosePositionMark,
     GuiHandleWatermark,
+    MyPosition,
 #ifdef RENDER_DEBUG_INFO_LABELS
     GuiHandleDebugLabel = 100
 #endif

@@ -258,9 +258,9 @@ public:
     return true;
   }
 
-  m2::Point<T> ClosestBorderToExternalPoint(m2::Point<T> const & p)
+  m2::Point<T> ClosestBorderToExternalPoint(m2::Point<T> const & p) const
   {
-    ASSERT(!IsPointInside(p), ("Point is inside", DebugPrint(p), DebugPrint(this));
+    ASSERT(!IsPointInside(p), ("Point is inside", DebugPrint(p), DebugPrint(*this)));
     return m2::Point<T>(math::Clamp(p.x, m_minX, m_maxX), math::Clamp(p.y, m_minY, m_maxY));
   }
 

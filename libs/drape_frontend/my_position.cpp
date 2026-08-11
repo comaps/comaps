@@ -4,6 +4,7 @@
 #include "drape_frontend/color_constants.hpp"
 #include "drape_frontend/frame_values.hpp"
 #include "drape_frontend/map_shape.hpp"
+#include "drape_frontend/overlay_id.hpp"
 #include "drape_frontend/render_state_extension.hpp"
 #include "drape_frontend/shape_view_params.hpp"
 #include "drape_frontend/tile_key.hpp"
@@ -167,6 +168,23 @@ void MyPosition::RenderMyPosition(ref_ptr<dp::GraphicsContext> context, ref_ptr<
     params.m_azimut = -(m_azimuth + static_cast<float>(screen.GetAngle()));
     RenderPart(context, mng, params, MyPositionPoint);
   }
+}
+
+drape_ptr<dp::OverlayHandle> MyPosition::CreateOverlayHandle(ScreenBase const & screen, int zoomLevel, FrameValues const & frameValues)
+{
+  dp::OverlayID overlayId((OverlayIDNonMapIndex::MyPosition));
+  TileKey const key = GetTileKeyByPoint(m2::PointD(m_position), ClipTileZoomByMaxDataZoom(zoomLevel));
+  auto const pos = MapShape::ConvertToLocal(m2::PointD(m_position), key.GetGlobalRect().Center(), kShapeCoordScalar);
+
+  // TODO map symbol name to localised string
+  dp::AccessibilityNodeInfo accessibilityInfo("you are here", dp::ExplorationType::ANNOUNCE_LABEL_ALWAYS |
+                                                                         dp::ExplorationType::SIGNAL_HOMING_ALWAYS);
+  drape_ptr<dp::OverlayHandle> handle = make_unique_dp<dp::SquareHandle>(
+      overlayId, 0, dp::Center, pos, m2::PointD(50.0, 50.0),
+      m2::PointD(0.0, 0.0), 0, false /* isBound */, 0,
+      true /* isBillboard */, std::move(accessibilityInfo));
+  handle->SetPivotZ(dp::depth::kMyPositionMarkDepth);
+  return handle;
 }
 
 void MyPosition::CacheAccuracySector(ref_ptr<dp::GraphicsContext> context, ref_ptr<dp::TextureManager> mng)

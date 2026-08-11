@@ -187,7 +187,7 @@ protected:
 
 private:
   void OnResize(ScreenBase const & screen);
-  void RenderScene(ScreenBase const & modelView, bool activeFrame);
+  void RenderScene(ScreenBase const & modelView, bool activeFrame, std::back_insert_iterator<std::vector<drape_ptr<dp::OverlayHandle>>> const & extraOverlaysForAccessibilityR);
   void PrepareBucket(dp::RenderState const & state, drape_ptr<dp::RenderBucket> & bucket);
   void RenderSingleGroup(ref_ptr<dp::GraphicsContext> context, ScreenBase const & modelView,
                          ref_ptr<BaseRenderGroup> group);

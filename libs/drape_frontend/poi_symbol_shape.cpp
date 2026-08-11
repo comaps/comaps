@@ -193,8 +193,8 @@ drape_ptr<dp::OverlayHandle> PoiSymbolShape::CreateOverlayHandle(m2::RectD const
 {
   dp::OverlayID overlayId(m_params.m_featureId, m_params.m_markId, m_tileCoords, m_textIndex);
   // TODO map symbol name to localised string
-  dp::AccessibilityNodeInfo accessibilityInfo(m_params.m_symbolName, dp::ExplorationType::ANNOUNCE_LABEL_ON_LONG_HOVER |
-                                                                         dp::ExplorationType::SIGNAL_PRESENCE_ALWAYS);
+  dp::AccessibilityNodeInfo accessibilityInfo(m_params.m_symbolName, dp::ExplorationType::ANNOUNCE_LABEL_ALWAYS |
+                                                                         dp::ExplorationType::SIGNAL_HOMING_EXPLORATION);
   drape_ptr<dp::OverlayHandle> handle = make_unique_dp<dp::SquareHandle>(
       overlayId, m_subID, m_params.m_anchor, m_pt, pixelRect.RightTop() - pixelRect.LeftBottom(),
       m2::PointD(m_params.m_offset), GetOverlayPriority(), true /* isBound */, m_params.m_minVisibleScale,

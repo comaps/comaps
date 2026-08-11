@@ -701,7 +701,8 @@ bool MyPositionController::UpdateViewportWithAutoZoom()
 }
 
 void MyPositionController::Render(ref_ptr<dp::GraphicsContext> context, ref_ptr<gpu::ProgramManager> mng,
-                                  ScreenBase const & screen, int zoomLevel, FrameValues const & frameValues)
+                                  ScreenBase const & screen, int zoomLevel, FrameValues const & frameValues,
+                                  std::back_insert_iterator<std::vector<drape_ptr<dp::OverlayHandle>>> extraHandlesForAccessibilityR)
 {
   CheckNotFollowRouting();
 
@@ -734,6 +735,7 @@ void MyPositionController::Render(ref_ptr<dp::GraphicsContext> context, ref_ptr<
     {
       m_shape->RenderAccuracy(context, mng, screen, zoomLevel, frameValues);
       m_shape->RenderMyPosition(context, mng, screen, zoomLevel, frameValues);
+      extraHandlesForAccessibilityR = m_shape->CreateOverlayHandle(screen, zoomLevel, frameValues);
     }
   }
 }

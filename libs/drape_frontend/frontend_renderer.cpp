@@ -1423,7 +1423,7 @@ void FrontendRenderer::EndUpdateOverlayTree()
   }
 }
 
-void FrontendRenderer::RenderScene(ScreenBase const & modelView, bool activeFrame)
+void FrontendRenderer::RenderScene(ScreenBase const & modelView, bool activeFrame, std::back_insert_iterator<std::vector<drape_ptr<dp::OverlayHandle>>> const & extraOverlaysForAccessibilityR)
 {
   TRACE_SECTION("[drape] RenderScene");
   CHECK(m_context != nullptr, ());
@@ -1537,7 +1537,7 @@ void FrontendRenderer::RenderScene(ScreenBase const & modelView, bool activeFram
     m_context->Clear(clearBits, dp::kClearBitsStoreAll);
 
     m_myPositionController->Render(m_context, make_ref(m_gpuProgramManager), modelView, GetCurrentZoom(),
-                                   m_frameValues);
+                                   m_frameValues, extraOverlaysForAccessibilityR);
   }
 
   if (m_guiRenderer && !m_screenshotMode)
@@ -1811,7 +1811,8 @@ void FrontendRenderer::RenderFrame()
   m_frameData.m_framesFast += static_cast<uint64_t>(!isActiveFrameForScene);
 #endif
 
-  RenderScene(modelView, isActiveFrameForScene);
+  std::vector<drape_ptr<dp::OverlayHandle>> extraOverlaysForAccessibility;
+  RenderScene(modelView, isActiveFrameForScene, std::back_inserter(extraOverlaysForAccessibility));
 
   if (m_renderInjectionHandler)
     m_renderInjectionHandler(m_context, m_texMng, make_ref(m_gpuProgramManager), false);
@@ -1841,6 +1842,10 @@ void FrontendRenderer::RenderFrame()
         { data->Add(h, modelView); });
       }
     }
+
+    for (auto const & h : extraOverlaysForAccessibility)
+       data->Add(make_ref(h), modelView);
+
     (*m_accessibilityDataHandler)(data);
   }
 
