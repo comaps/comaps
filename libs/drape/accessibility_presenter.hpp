@@ -3,7 +3,10 @@
 #include "base/stable_id_table.hpp"
 #include "drape/accessibility_data.hpp"
 #include "drape/accessibility_node_context.hpp"
+#include "drape/accessibility_node_info.hpp"
 #include "geometry/point2d.hpp"
+
+#include <unordered_set>
 
 namespace dp
 {
@@ -26,7 +29,7 @@ struct AccessibilityHomingInfo
    * This should usually be presented through pitch or vibration frequency.
    */
   double progressionScore;
-}
+};
 
 // only safe to use from the platform ui thread (Gui)
 class AccessibilityPresenter
@@ -40,7 +43,7 @@ public:
   void GetAllNodes(TAccessibilityStableIDContainer &) const;
   [[nodiscard]] std::optional<ref_ptr<AccessibilityNodeContext>> GetNode(TAccessibilityStableID) const;
 
-  std::optional<HomingInfo> GetHomingInfoForHover(m2::PointD) const;
+  std::optional<AccessibilityHomingInfo> GetHomingInfoForHover(m2::PointD) const;
   void UpdateHomingInfoForFocus(TAccessibilityStableID);
   // homing modes: routing, search, selection, discovery
   // void SetHomingMode(); // TODO do we need this or can we choose automatically?
@@ -71,8 +74,11 @@ private:
   std::unordered_map<std::pair<OverlayID, uint8_t>, ref_ptr<void>> m_lastOverlays;
   std::unordered_map<std::pair<OverlayID, uint8_t>, ref_ptr<AccessibilityNodeContext>> m_overlays;
 
-  std::unordered_set<TAccessibilityStableID> m_homingPending;
-  std::unordered_map<HomingType, uint64_t> m_homingModeCounts;
+  void updateHomingInfoForOverlayRemoved(std::pair<OverlayID, uint8_t> const & id, ref_ptr<AccessibilityNodeContext> const & node);
+  void updateHomingInfoForOverlayAdded(std::pair<OverlayID, uint8_t> const & id, ref_ptr<AccessibilityNodeContext> const & node);
+  void updateHomingInfoForFrame();
+  std::unordered_set<std::pair<OverlayID, uint8_t>> m_homingPending;
+  std::unordered_map<HomingType, uint64_t> m_homingTypeCounts;
   HomingType m_homingMode;
 
   std::optional<TUpdateCallback> m_updateCallback;

@@ -5,6 +5,7 @@
 #include "drape_frontend/drape_hints.hpp"
 #include "drape_frontend/my_position.hpp"
 
+#include "drape/overlay_handle.hpp"
 #include "drape/pointers.hpp"
 
 #include "shaders/program_manager.hpp"
@@ -160,7 +161,7 @@ public:
   void OnCompassUpdate(location::CompassInfo const & info, ScreenBase const & screen);
 
   void Render(ref_ptr<dp::GraphicsContext> context, ref_ptr<gpu::ProgramManager> mng, ScreenBase const & screen,
-              int zoomLevel, FrameValues const & frameValues);
+              int zoomLevel, FrameValues const & frameValues, std::back_insert_iterator<std::vector<drape_ptr<dp::OverlayHandle>>> extraHandlesForAccessibilityR);
 
   bool IsArrowRotationAvailable() const { return m_isArrowDirectionAssigned; }
   bool IsRouteRotationAvailable() const { return m_isRouteDirectionAssigned; }

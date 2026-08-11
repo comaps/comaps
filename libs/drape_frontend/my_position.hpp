@@ -5,6 +5,7 @@
 
 #include "shaders/program_manager.hpp"
 
+#include "drape/overlay_handle.hpp"
 #include "drape/pointers.hpp"
 #include "drape/texture_manager.hpp"
 #include "drape/vertex_array_buffer.hpp"
@@ -47,6 +48,8 @@ public:
 
   void RenderMyPosition(ref_ptr<dp::GraphicsContext> context, ref_ptr<gpu::ProgramManager> mng,
                         ScreenBase const & screen, int zoomLevel, FrameValues const & frameValues);
+
+  drape_ptr<dp::OverlayHandle> CreateOverlayHandle(ScreenBase const & screen, int zoomLevel, FrameValues const & frameValues);
 
 private:
   void CacheAccuracySector(ref_ptr<dp::GraphicsContext> context, ref_ptr<dp::TextureManager> mng);
