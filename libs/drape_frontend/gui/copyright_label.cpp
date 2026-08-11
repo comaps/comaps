@@ -89,7 +89,7 @@ drape_ptr<ShapeRenderer> CopyrightLabel::Draw(ref_ptr<dp::GraphicsContext> conte
   auto const indexCount = dp::Batcher::IndexPerQuad * vertexCount / dp::Batcher::VertexPerQuad;
 
   drape_ptr<dp::OverlayHandle> handle = make_unique_dp<CopyrightHandle>(
-      df::GuiHandleCopyright, tex, m_position.m_anchor, m_position.m_pixelPivot, std::move(glyphs),
+      df::OverlayIDNonMapIndex::GuiHandleCopyright, tex, m_position.m_anchor, m_position.m_pixelPivot, std::move(glyphs),
       dp::AccessibilityNodeInfo(COPYRIGHT_TEXT, dp::ExplorationType::ANNOUNCE_LABEL_ALWAYS));
 
   drape_ptr<ShapeRenderer> renderer = make_unique_dp<ShapeRenderer>();

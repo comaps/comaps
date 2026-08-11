@@ -149,7 +149,7 @@ drape_ptr<ShapeRenderer> Compass::Draw(ref_ptr<dp::GraphicsContext> context, ref
   provider.InitStream(0, info, make_ref(&vertexes));
 
   drape_ptr<dp::OverlayHandle> handle =
-      make_unique_dp<CompassHandle>(df::GuiHandleCompass, m_position.m_pixelPivot, region.GetPixelSize(), tapHandler);
+      make_unique_dp<CompassHandle>(df::OverlayIDNonMapIndex::GuiHandleCompass, m_position.m_pixelPivot, region.GetPixelSize(), tapHandler);
 
   drape_ptr<ShapeRenderer> renderer = make_unique_dp<ShapeRenderer>();
   dp::Batcher batcher(dp::Batcher::IndexPerQuad, dp::Batcher::VertexPerQuad);

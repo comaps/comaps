@@ -229,7 +229,7 @@ void Ruler::DrawRuler(ref_ptr<dp::GraphicsContext> context, ShapeControl & contr
     dp::SessionGuard guard(context, batcher, std::bind(&ShapeControl::AddShape, &control, _1, _2));
     batcher.InsertTriangleStrip(
         context, state, make_ref(&provider),
-        make_unique_dp<RulerHandle>(df::GuiHandleRuler, m_position.m_anchor, m_position.m_pixelPivot, isAppearing));
+        make_unique_dp<RulerHandle>(df::OverlayIDNonMapIndex::GuiHandleRuler, m_position.m_anchor, m_position.m_pixelPivot, isAppearing));
   }
 }
 
@@ -247,7 +247,7 @@ void Ruler::DrawText(ref_ptr<dp::GraphicsContext> context, ShapeControl & contro
   params.m_font = DrapeGui::GetGuiTextFont();
   params.m_pivot = m_position.m_pixelPivot + m2::PointF(0.0f, RulerHelper::GetVerticalTextOffset());
   params.m_handleCreator = [isAppearing, tex](dp::Anchor anchor, m2::PointF const & pivot)
-  { return make_unique_dp<RulerTextHandle>(df::GuiHandleRulerLabel, anchor, pivot, isAppearing, tex); };
+  { return make_unique_dp<RulerTextHandle>(df::OverlayIDNonMapIndex::GuiHandleRulerLabel, anchor, pivot, isAppearing, tex); };
 
   MutableLabelDrawer::Draw(context, params, tex, std::bind(&ShapeControl::AddShape, &control, _1, _2));
 }

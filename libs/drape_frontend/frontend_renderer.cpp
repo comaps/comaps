@@ -219,7 +219,7 @@ FrontendRenderer::FrontendRenderer(Params && params)
   m_gpsTrackRenderer = make_unique_dp<GpsTrackRenderer>([this](uint32_t pointsCount, uint8_t subID)
   {
     m_commutator->PostMessage(ThreadsCommutator::ResourceUploadThread,
-                              make_unique_dp<CacheCirclesPackMessage>(pointsCount, CirclesPackHandleGpsTrack, subID,
+                              make_unique_dp<CacheCirclesPackMessage>(pointsCount, OverlayIDNonMapIndex::CirclesPackHandleGpsTrack, subID,
                                                                       CacheCirclesPackMessage::GpsTrack),
                               MessagePriority::Normal);
   });
@@ -227,7 +227,7 @@ FrontendRenderer::FrontendRenderer(Params && params)
   m_routeRenderer = make_unique_dp<RouteRenderer>([this](uint32_t pointsCount, uint8_t subID)
   {
     m_commutator->PostMessage(ThreadsCommutator::ResourceUploadThread,
-                              make_unique_dp<CacheCirclesPackMessage>(pointsCount, CirclesPackHandleRoutePreview, subID,
+                              make_unique_dp<CacheCirclesPackMessage>(pointsCount, OverlayIDNonMapIndex::CirclesPackHandleRoutePreview, subID,
                                                                       CacheCirclesPackMessage::RoutePreview),
                               MessagePriority::Normal);
   });
