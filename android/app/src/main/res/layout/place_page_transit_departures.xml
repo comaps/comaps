@@ -1,19 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/transit_departures_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     style="@style/PlacePageItemFrame"
-    android:visibility="gone">
+    android:visibility="gone"
+    tools:visibility="visible">
 
-  <com.google.android.material.textview.MaterialTextView
-      android:id="@+id/transit_departures_title"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:text="@string/transit_departures"
-      android:textAppearance="@style/MwmTextAppearance.Headline6" />
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:layoutDirection="ltr"
+    android:orientation="horizontal"
+    android:paddingBottom="@dimen/margin_quarter">
+
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/transit_departures_title"
+        android:layoutDirection="locale"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/transit_departures"
+        android:layout_weight="1"
+        android:textAppearance="@style/MwmTextAppearance.Headline6" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/refresh_button"
+        style="@style/Widget.Material3.Button.UnelevatedButton"
+        android:layout_width="@dimen/place_page_top_button"
+        android:layout_height="@dimen/place_page_top_button"
+        android:background="?selectableItemBackgroundBorderless"
+        android:contentDescription="@string/refresh"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        app:icon="@drawable/ic_refresh"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="20dp"
+        app:iconTint="?iconTint"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Button.Round" />
+
+  </LinearLayout>
 
   <com.google.android.material.textview.MaterialTextView
       android:id="@+id/transit_departures_status"

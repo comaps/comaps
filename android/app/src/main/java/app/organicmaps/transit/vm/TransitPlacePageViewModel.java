@@ -16,9 +16,11 @@ import app.organicmaps.sdk.motis.model.Place;
 import app.organicmaps.sdk.motis.model.StopTime;
 import app.organicmaps.sdk.motis.model.Stoptimes200Response;
 import app.organicmaps.sdk.transit.OnlineTransitService;
+import app.organicmaps.sdk.transit.StopDepartures;
 import app.organicmaps.sdk.transit.TransitService;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -28,6 +30,7 @@ public class TransitPlacePageViewModel extends AndroidViewModel
 {
   private static final int DEPARTURES_LIMIT = 8;
   private final MutableLiveData<Match> mSelectedStop = new MutableLiveData<>();
+  private final MutableLiveData<MapObject> mSelectedTransitPoi = new MutableLiveData<>();
   private final MutableLiveData<DeparturesUiState> mDepartures = new MutableLiveData<>(DeparturesUiState.empty());
   TransitService mTransitService;
 
@@ -42,7 +45,7 @@ public class TransitPlacePageViewModel extends AndroidViewModel
   }
 
   @NonNull
-  private List<DeparturesUiState.DepartureItem> mapDepartures(@NonNull Stoptimes200Response response)
+  private List<DeparturesUiState.DepartureItem> mapDepartures(@NonNull Match stop, @NonNull Stoptimes200Response response)
   {
     List<StopTime> stopTimes = response.getStopTimes();
     if (stopTimes == null || stopTimes.isEmpty())
@@ -66,6 +69,8 @@ public class TransitPlacePageViewModel extends AndroidViewModel
           stopTime.getTripShortName()
       );
 
+      String mode = stopTime.getMode().toString();
+
       String direction = firstNoneEmpty(
           stopTime.getHeadsign(),
           stopTime.getRouteLongName()
@@ -76,13 +81,16 @@ public class TransitPlacePageViewModel extends AndroidViewModel
       String platform = place == null ? null : firstNullableNoneEmpty(place.getTrack(), place.getScheduledTrack());
 
       result.add(new DeparturesUiState.DepartureItem(
+          stop,
           line,
+          mode,
           direction,
           time,
           platform,
           stopTime.getRouteColor(),
           stopTime.getRouteTextColor(),
-          stopTime.getTripId()
+          stopTime.getTripId(),
+          stopTime.getBikesAllowed()
       ));
     }
 
@@ -148,7 +156,9 @@ public class TransitPlacePageViewModel extends AndroidViewModel
     if (departure == null)
       return "";
 
-    long minutes = java.time.Duration.between(OffsetDateTime.now(), departure).toMinutes();
+    OffsetDateTime localDeparture = departure.atZoneSameInstant(ZoneId.systemDefault()).toOffsetDateTime();
+
+    long minutes = java.time.Duration.between(OffsetDateTime.now(), localDeparture).toMinutes();
 
     if (minutes <= 0)
       return "now"; // R.string.now
@@ -156,13 +166,15 @@ public class TransitPlacePageViewModel extends AndroidViewModel
     if (minutes < 60)
       return String.format(Locale.US, "%d min", minutes); // R.string.minute
 
-    return String.format(Locale.US, "%02d:%02d", departure.getHour(), departure.getMinute());
+    return String.format(Locale.US, "%02d:%02d", localDeparture.getHour(), localDeparture.getMinute());
   }
 
   public void setSelectedStop(@NonNull Match stop)
   {
+    mSelectedTransitPoi.setValue(null);
     mSelectedStop.setValue(stop);
-    loadDepartures(stop);
+
+    loadDepartures(stop, true);
   }
 
   public void clearSelectedStop()
@@ -202,7 +214,32 @@ public class TransitPlacePageViewModel extends AndroidViewModel
     return mDepartures;
   }
 
-  private void loadDepartures(@NonNull Match stop)
+  private void loadDeparturesNearby(double lat, double lon, boolean showLoading)
+  {
+    if (showLoading)
+      mDepartures.setValue(DeparturesUiState.loading());
+
+    mTransitService.closestStopTimes(lat, lon, DEPARTURES_LIMIT)
+        .thenApply(this::mapNearbyDepartures)
+        .thenApply(DeparturesUiState::success)
+        .onSuccess(mDepartures::setValue)
+        .onFailure(error -> mDepartures.setValue(
+            (DeparturesUiState.error(error.getMessage() == null ? "" : error.getMessage())))
+        );
+  }
+
+  private List<DeparturesUiState.DepartureItem> mapNearbyDepartures(
+      @NonNull List<StopDepartures> stops)
+  {
+    List<DeparturesUiState.DepartureItem> result = new ArrayList<>();
+
+    for (StopDepartures stop : stops)
+      result.addAll(mapDepartures(stop.stop(), stop.departures()));
+
+    return result;
+  }
+
+  private void loadDepartures(@NonNull Match stop, boolean showLoading)
   {
     String stopId = stop.getId();
     if (TextUtils.isEmpty(stopId))
@@ -211,14 +248,37 @@ public class TransitPlacePageViewModel extends AndroidViewModel
       return;
     }
 
-    mDepartures.setValue(DeparturesUiState.loading());
+    if (showLoading)
+      mDepartures.setValue(DeparturesUiState.loading());
 
     mTransitService.stopTimes(stopId, DEPARTURES_LIMIT)
-            .thenApply(this::mapDepartures)
+            .thenApply(response -> mapDepartures(stop, response))
             .thenApply(DeparturesUiState::success)
             .onSuccess(mDepartures::setValue)
             .onFailure(error -> mDepartures.setValue(
                 (DeparturesUiState.error(error.getMessage() == null ? "" : error.getMessage())))
             );
+  }
+
+  public void reloadDepartures()
+  {
+    Match stop = mSelectedStop.getValue();
+    if (stop != null)
+    {
+      loadDepartures(stop, false);
+      return;
+    }
+
+    MapObject poi = mSelectedTransitPoi.getValue();
+    if (poi != null)
+      loadDeparturesNearby(poi.getLat(), poi.getLon(), false);
+  }
+
+  public void setSelectedTransitPoi(@NonNull MapObject mapObject)
+  {
+    mSelectedStop.setValue(null);
+    mSelectedTransitPoi.setValue(mapObject);
+
+    loadDeparturesNearby(mapObject.getLat(), mapObject.getLon(), true);
   }
 }

@@ -3,6 +3,8 @@ package app.organicmaps.transit.vm;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import app.organicmaps.sdk.motis.model.Match;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -58,7 +60,13 @@ public class DeparturesUiState
   public static class DepartureItem
   {
     @NonNull
+    public final Match stop;
+
+    @NonNull
     public final String line;
+
+    @NonNull
+    public final String mode;
 
     @NonNull
     public final String direction;
@@ -78,22 +86,31 @@ public class DeparturesUiState
     @Nullable
     public final String tripId;
 
-    public DepartureItem(@NonNull String line,
+    @Nullable
+    public final Boolean bikesAllowed;
+
+    public DepartureItem(@NonNull Match stop,
+                         @NonNull String line,
+                         @NonNull String mode,
                          @NonNull String direction,
                          @NonNull String time,
                          @NonNull String platform,
                          @Nullable String routeColor,
                          @Nullable String routeTextColor,
-                         @Nullable String tripId
+                         @Nullable String tripId,
+                         @Nullable Boolean bikesAllowed
     )
     {
+      this.stop = stop;
       this.line = line;
+      this.mode = mode;
       this.direction = direction;
       this.time = time;
       this.platform = platform;
       this.routeColor = routeColor;
       this.routeTextColor = routeTextColor;
       this.tripId = tripId;
+      this.bikesAllowed = bikesAllowed;
     }
   }
 

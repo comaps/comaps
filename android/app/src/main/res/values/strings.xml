@@ -1050,6 +1050,7 @@
     <string name="transit_departures_error">Couldn\'t load departures</string>
     <string name="now">now</string>
     <string name="transit_departure_platform">Platform %s</string>
+    <string name="refresh">Refresh</string>
 
     <!-- Editor section title that shows recently used categories (types of objects) when adding a place on the map -->
     <string name="editor_add_select_category_recent_subtitle">Recently Used</string>

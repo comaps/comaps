@@ -16,7 +16,6 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -44,20 +43,14 @@ import app.organicmaps.sdk.bookmarks.data.RoadWarningMarkType;
 import app.organicmaps.sdk.bookmarks.data.Track;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.settings.RoadType;
-import app.organicmaps.sdk.transit.OnlineTransitService;
-import app.organicmaps.sdk.transit.TransitService;
 import app.organicmaps.sdk.util.log.Logger;
 import app.organicmaps.util.ThemeUtils;
 import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.bottomsheet.MenuBottomSheetFragment;
 import app.organicmaps.util.bottomsheet.MenuBottomSheetItem;
-import com.google.android.material.bottomsheet.BottomSheetBehavior;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.shape.MaterialShapeDrawable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.Map;
 
 public class PlacePageController
@@ -736,47 +729,6 @@ public class PlacePageController
     mViewModel.setCurrentButtons(buttons);
   }
 
-  private void showAlert(String message)
-  {
-    if (isAdded() && getContext() != null)
-    {
-      requireActivity().runOnUiThread(() -> {
-        new MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Alert")
-            .setMessage(message)
-            .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
-            .show();
-      });
-    }
-  }
-
-  private void displayStoptimes(double lat, double lon)
-  {
-    TransitService transit =
-        new OnlineTransitService(
-            "https://api.transitous.org/",
-            ContextCompat.getMainExecutor(requireContext())
-        );
-
-    transit.closestStopWithTimes(lat, lon, 3)
-        .onSuccess(response -> {
-          String message =
-              response.getStopTimes().stream()
-                  .map(st ->
-                      st.getRouteShortName() + ": " +
-                          st.getTripTo().getName())
-                  .collect(Collectors.joining("\n\n"));
-
-          showAlert("Stoptimes for "
-              + response.getPlace().getName()
-              + "\n\n" + message);
-        })
-        .onFailure(err ->
-            showAlert("Failed: " + err.getMessage())
-        );
-
-  }
-
   @Override
   public void onChanged(@Nullable MapObject mapObject)
   {
@@ -788,10 +740,6 @@ public class PlacePageController
     mMapObject = mapObject;
     if (mapObject != null)
     {
-
-      if (mapObject.hasPublicTransport())
-        displayStoptimes(mapObject.getLat(), mapObject.getLon());
-
       setPlacePageInteractions(true);
       // Only collapse the place page if the data is different from the one already available
       mShouldCollapse = PlacePageUtils.isHiddenState(mPlacePageBehavior.getState())

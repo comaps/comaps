@@ -47,6 +47,7 @@ import app.organicmaps.sdk.bookmarks.data.BookmarkCategory;
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager;
 import app.organicmaps.sdk.bookmarks.data.BookmarkSharingResult;
 import app.organicmaps.sdk.bookmarks.data.DistanceAndAzimut;
+import app.organicmaps.sdk.bookmarks.data.FeatureId;
 import app.organicmaps.sdk.bookmarks.data.Icon;
 import app.organicmaps.sdk.bookmarks.data.KmlFileType;
 import app.organicmaps.sdk.bookmarks.data.MapObject;
@@ -61,7 +62,9 @@ import app.organicmaps.sdk.editor.OpeningHours;
 import app.organicmaps.sdk.editor.data.Timetable;
 import app.organicmaps.sdk.location.LocationListener;
 import app.organicmaps.sdk.location.SensorListener;
+import app.organicmaps.sdk.motis.model.Mode;
 import app.organicmaps.sdk.routing.RoutingController;
+import app.organicmaps.sdk.search.SearchEngine;
 import app.organicmaps.sdk.util.DateUtils;
 import app.organicmaps.sdk.util.StringUtils;
 import app.organicmaps.sdk.util.concurrency.UiThread;
@@ -84,7 +87,9 @@ import app.organicmaps.widget.placepage.sections.PlacePageTrackFragment;
 import app.organicmaps.widget.placepage.sections.PlacePageWikipediaFragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.imageview.ShapeableImageView;
+import com.google.android.material.shape.CornerFamily;
 import com.google.android.material.textview.MaterialTextView;
 import java.text.NumberFormat;
 import java.time.Instant;
@@ -217,6 +222,8 @@ public class PlacePageView extends Fragment
 
   private PlacePageViewModel mViewModel;
   private MapObject mMapObject;
+
+  private TransitPlacePageViewModel mTransitViewModel;
 
   private static void refreshMetadataOrHide(@Nullable String metadata, @NonNull View metaLayout,
                                             @NonNull MaterialTextView metaTv)
@@ -384,6 +391,9 @@ public class PlacePageView extends Fragment
     mTransitDeparturesContainer = mFrame.findViewById(R.id.transit_departures_container);
     mTransitDeparturesList = mFrame.findViewById(R.id.transit_departures_list);
     mTransitDeparturesStatus = mFrame.findViewById(R.id.transit_departures_status);
+    MaterialButton refreshButton = mFrame.findViewById(R.id.refresh_button);
+    refreshButton.setOnClickListener(this::refreshClickListener);
+
     initTransitDepartures();
   }
 
@@ -436,6 +446,9 @@ public class PlacePageView extends Fragment
     }
 
     // Transit section
+    if (mMapObject != null && mMapObject.hasPublicTransport())
+      mTransitViewModel.setSelectedTransitPoi(mMapObject);
+
     TransitPlacePageViewModel transitPlacePageViewModel =
         new ViewModelProvider(requireActivity()).get(TransitPlacePageViewModel.class);
 
@@ -1081,6 +1094,12 @@ public class PlacePageView extends Fragment
     UiUtils.setTextAndHideIfEmpty(mTvOpenState, openStateString);
   }
 
+  private void refreshClickListener(View v)
+  {
+    if (mTransitViewModel != null)
+      mTransitViewModel.reloadDepartures();
+  }
+
   private void initTransitDepartures()
   {
     if (!(getContext() instanceof MwmActivity))
@@ -1090,10 +1109,10 @@ public class PlacePageView extends Fragment
     if (activity == null)
       return;
 
-    TransitPlacePageViewModel viewModel = new ViewModelProvider(activity)
+    mTransitViewModel = new ViewModelProvider(activity)
         .get(TransitPlacePageViewModel.class);
 
-    viewModel.getDepartures().observe(getViewLifecycleOwner(), this::renderTransitDepartures);
+    mTransitViewModel.getDepartures().observe(getViewLifecycleOwner(), this::renderTransitDepartures);
   }
 
   private void renderTransitDepartures(@NonNull DeparturesUiState departuresUiState)
@@ -1138,12 +1157,32 @@ public class PlacePageView extends Fragment
     {
       View item = inflater.inflate(R.layout.item_transit_departure, mTransitDeparturesList, false);
 
+      LinearLayout lineContainer = item.findViewById(R.id.transit_departure_line_container);
+      ShapeableImageView lineType = item.findViewById(R.id.transit_departure_line_type);
       MaterialTextView line = item.findViewById(R.id.transit_departure_line);
       MaterialTextView direction = item.findViewById(R.id.transit_departure_direction);
       MaterialTextView platform = item.findViewById(R.id.transit_departure_platform);
       MaterialTextView time = item.findViewById(R.id.transit_departure_time);
+      MaterialTextView infoAC = item.findViewById(R.id.transit_departure_info_ac);
+      ShapeableImageView infoBikesAllowed = item.findViewById(R.id.transit_departure_info_bikes_allowed);
 
-      line.setText(departure.line);
+      // TODO: Consider other modes.
+      if (departure.mode.equals(Mode.BUS.toString()))
+        lineType.setImageResource(R.drawable.ic_bus);
+      else
+        lineType.setImageResource(R.drawable.ic_train);
+
+      // TODO(@NoelClick): Remove debug print.
+      if (!departure.stop.getName().equals(mMapObject.getTitle()))
+      {
+        line.setText(departure.line + " (" + departure.stop.getName() + ")");
+        line.setOnClickListener(v -> onTransitDepartureLocationClicked(departure));
+      }
+      else
+      {
+        line.setText(departure.line);
+      }
+
       direction.setText(departure.direction);
       time.setText(departure.time);
 
@@ -1154,11 +1193,31 @@ public class PlacePageView extends Fragment
       else
       {
         platform.setVisibility(VISIBLE);
-        platform.setText(departure.platform);
+        platform.setText(platform.getContext().getString(R.string.transit_departure_platform, departure.platform));
         platform.setContentDescription(platform.getContext().getString(R.string.transit_departure_platform, departure.platform));
       }
 
-      applyLineBadgeColors(line, departure);
+      applyLineBadgeColors(lineContainer, departure);
+
+//    TODO: if has A/C (available via MOTIS?)
+//      infoAC.setVisibility(VISIBLE);
+//      infoAC.setText("A/C");
+//      infoAC.setTextColor(Color.rgb(88,92,127));
+//      applyBadgeColors(infoAC, Color.rgb(185,221,246));
+
+      if (Boolean.TRUE.equals(departure.bikesAllowed))
+      {
+        infoBikesAllowed.setVisibility(VISIBLE);
+
+        float radius = getResources().getDimension(R.dimen.margin_half);
+        infoBikesAllowed.setShapeAppearanceModel(infoBikesAllowed.getShapeAppearanceModel()
+            .toBuilder()
+            .setAllCorners(CornerFamily.ROUNDED, radius)
+            .build());
+
+        infoBikesAllowed.setImageResource(R.drawable.ic_transit_bike);
+        applyBadgeColors(infoBikesAllowed, Color.rgb(178, 182, 226));
+      }
 
       item.setOnClickListener(v -> onTransitDepartureClicked(departure));
 
@@ -1166,10 +1225,20 @@ public class PlacePageView extends Fragment
     }
   }
 
-  private void applyLineBadgeColors(@NonNull MaterialTextView line,
+  private void applyBadgeColors(@NonNull View view, int backgroundColor)
+  {
+    Context context = view.getContext();
+    GradientDrawable background = new GradientDrawable();
+    background.setColor(backgroundColor);
+    background.setCornerRadius(context.getResources().getDimension(R.dimen.margin_half));
+
+    view.setBackground(background);
+  }
+
+  private void applyLineBadgeColors(@NonNull LinearLayout lineContainer,
                                     @NonNull DeparturesUiState.DepartureItem departure)
   {
-    Context context = line.getContext();
+    Context context = lineContainer.getContext();
     int fallbackBackgroundColor = resolveThemeColor(context, androidx.appcompat.R.attr.colorAccent, Color.GRAY);
     int backgroundColor = parseTransitColorOrDefault(departure.routeColor, fallbackBackgroundColor);
     int textColor = parseTransitColorOrDefault(departure.routeTextColor, getReadableTextColor(backgroundColor));
@@ -1178,7 +1247,9 @@ public class PlacePageView extends Fragment
     background.setColor(backgroundColor);
     background.setCornerRadius(context.getResources().getDimension(R.dimen.margin_half));
 
-    line.setBackground(background);
+    lineContainer.setBackground(background);
+
+    MaterialTextView line = lineContainer.findViewById(R.id.transit_departure_line);
     line.setTextColor(textColor);
   }
 
@@ -1220,10 +1291,62 @@ public class PlacePageView extends Fragment
     return luminance > 160 ? Color.BLACK : Color.WHITE;
   }
 
+  private void onTransitDepartureLocationClicked(@NonNull DeparturesUiState.DepartureItem departure)
+  {
+    SearchEngine.INSTANCE.cancelInteractiveSearch();
+
+    MwmActivity activity = (MwmActivity) requireActivity();
+
+    new ViewModelProvider(activity)
+        .get(TransitPlacePageViewModel.class)
+        .setSelectedStop(departure.stop);
+
+    double lat = departure.stop.getLat().doubleValue();
+    double lon = departure.stop.getLon().doubleValue();
+
+    String name = departure.stop.getName();
+    if (TextUtils.isEmpty(name))
+      name = getString(R.string.search_transit_stop);
+
+    String subtitle = String.format(
+        Locale.US,
+        "%s • %.5f, %.5f",
+        departure.stop.getType(),
+        lat,
+        lon
+    );
+
+    MapObject stopMapObject = MapObject.createMapObject(
+        FeatureId.EMPTY,
+        MapObject.SEARCH,
+        name,
+        subtitle,
+        lat,
+        lon
+    );
+
+    activity.showMapObject(stopMapObject);
+  }
+
   private void onTransitDepartureClicked(@NonNull DeparturesUiState.DepartureItem departure)
   {
     // TODO(@NoelClick): Open transit trip details page.
+    showAlert(departure.line);
   }
+
+    private void showAlert(String message)
+    {
+      if (isAdded() && getContext() != null)
+      {
+        requireActivity().runOnUiThread(() -> {
+          new MaterialAlertDialogBuilder(requireContext())
+              .setTitle("Alert")
+              .setMessage(message)
+              .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+              .show();
+        });
+      }
+    }
 
   private void addPlace()
   {

@@ -2,7 +2,12 @@ package app.organicmaps.sdk.util.concurrency;
 
 import androidx.core.util.Function;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class AsyncResult<T> {
 
@@ -91,6 +96,46 @@ public class AsyncResult<T> {
 
     onFailure(next::fail);
     return next;
+  }
+
+  public static <T> AsyncResult<List<T>> all(
+      Executor executor,
+      List<AsyncResult<T>> resultList
+  )
+  {
+    AsyncResult<List<T>> combined = new AsyncResult<>(executor);
+
+    if (resultList.isEmpty())
+    {
+      combined.complete(Collections.emptyList());
+      return combined;
+    }
+
+    List<T> values = new ArrayList<>(Collections.nCopies(resultList.size(), null));
+    AtomicInteger remaining = new AtomicInteger(resultList.size());
+    AtomicBoolean failed = new AtomicBoolean(false);
+
+    for (int i = 0; i < resultList.size(); i++)
+    {
+      int index = i;
+
+      resultList.get(i)
+          .onSuccess(value -> {
+            if (failed.get())
+              return;
+
+            values.set(index, value);
+
+            if (remaining.decrementAndGet() == 0)
+              combined.complete(values);
+          })
+          .onFailure(error -> {
+            if (failed.compareAndSet(false, true))
+              combined.fail(error);
+          });
+    }
+
+    return combined;
   }
 }
 

@@ -7,6 +7,7 @@ import app.organicmaps.sdk.motis.api.TimetableApi;
 import app.organicmaps.sdk.motis.invoker.ApiCallback;
 import app.organicmaps.sdk.motis.invoker.ApiClient;
 import app.organicmaps.sdk.motis.invoker.ApiException;
+import app.organicmaps.sdk.motis.model.Itinerary;
 import app.organicmaps.sdk.motis.model.LocationType;
 import app.organicmaps.sdk.motis.model.Match;
 import app.organicmaps.sdk.motis.model.Stoptimes200Response;
@@ -14,6 +15,7 @@ import app.organicmaps.sdk.util.concurrency.AsyncResult;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
@@ -41,10 +43,14 @@ public class OnlineTransitService implements TransitService {
 
     try
     {
+      List<LocationType> typeList = null;
+      if (type != null)
+        typeList = List.of(type);
+
       geocodeApi.geocode(text)
           .place(placeBiasLat + "," + placeBiasLon)
           .placeBias(BigDecimal.valueOf(5))
-          .type(type)
+          .type(typeList)
           .executeAsync(new ApiCallback<>()
           {
             @Override
@@ -80,7 +86,7 @@ public class OnlineTransitService implements TransitService {
     try
     {
       geocodeApi.reverseGeocode(lat + ", " + lon)
-          .type(LocationType.STOP)
+          .type(List.of(LocationType.STOP))
           .executeAsync(new ApiCallback<>() {
             @Override
             public void onSuccess(List<Match> matches,
@@ -112,7 +118,9 @@ public class OnlineTransitService implements TransitService {
     AsyncResult<Stoptimes200Response> result = new AsyncResult<>(executor);
 
     try {
-      timetableApi.stoptimes(stopId, limit)
+      timetableApi.stoptimes()
+          .stopId(stopId)
+          .n(limit)
           .time(OffsetDateTime.now())
           .executeAsync(new ApiCallback<>() {
 
@@ -140,6 +148,27 @@ public class OnlineTransitService implements TransitService {
     return result;
   }
 
+  @Override
+  public AsyncResult<List<StopDepartures>> closestStopTimes(double lat, double lon, int limit)
+  {
+    return reverseGeocodeStops(lat, lon)
+      .thenCompose(matches -> {
+        if (matches.isEmpty())
+          throw new RuntimeException("No stops found.");
+
+        List<AsyncResult<StopDepartures>> requests = new ArrayList<>();
+
+        int perStopLimit = Math.max(2, limit / matches.size());
+
+        for (Match stop : matches)
+        {
+          requests.add(stopTimes(stop.getId(), perStopLimit)
+              .thenApply(response -> new StopDepartures(stop, response)));
+        }
+
+        return AsyncResult.all(executor, requests);
+      });
+  }
 
   @Override
   public AsyncResult<Stoptimes200Response> closestStopWithTimes(
@@ -153,6 +182,36 @@ public class OnlineTransitService implements TransitService {
           return matches.get(0).getId();
         })
         .thenCompose(stopId -> stopTimes(stopId, limit));
+  }
+
+  @Override
+  public AsyncResult<Itinerary> tripById(String tripId)
+  {
+    AsyncResult<Itinerary> result = new AsyncResult<>(executor);
+
+    try {
+      timetableApi.trip(tripId)
+          .executeAsync(new ApiCallback<>() {
+            @Override
+            public void onFailure(ApiException e, int statusCode, Map<String, List<String>> responseHeaders)
+            {
+              result.fail(e);
+            }
+
+            @Override
+            public void onSuccess(Itinerary response, int statusCode, Map<String, List<String>> responseHeaders)
+            {
+              result.complete(response);
+            }
+
+            @Override public void onUploadProgress(long bytesWritten, long contentLength, boolean done) {}
+            @Override public void onDownloadProgress(long bytesRead, long contentLength, boolean done) {}
+          });
+    } catch (ApiException e) {
+      result.fail(e);
+    }
+
+    return result;
   }
 }
 
