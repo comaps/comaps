@@ -252,7 +252,7 @@ public class TransitSearchBottomSheetFragment extends BottomSheetDialogFragment
       name = getString(R.string.search_transit_stop);
 
     String subtitle = String.format(
-        Locale.US,
+        Locale.getDefault(),
         "%s • %.5f, %.5f",
         stop.getType(),
         lat,

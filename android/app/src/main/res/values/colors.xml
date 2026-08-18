@@ -154,5 +154,10 @@
   <color name="tourism">#9C6136</color>
   <color name="transport">#2F6499</color>
   <color name="water">#54A3B6</color>
+
+  <!-- Transit -->
+  <color name="status_on_time">#2E7D32</color>
+  <color name="status_late">#C62828</color>
+  <color name="line_border">#33000000</color>
 </resources>
 

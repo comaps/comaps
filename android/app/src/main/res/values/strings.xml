@@ -1046,6 +1046,7 @@
     <string name="error_search_transit_stop">Error searching for stops</string>
     <string name="transit_stop_route">Navigate to stop</string>
     <string name="transit_departures">Departures</string>
+    <string name="transit_departures_title_nearby">Departures Nearby</string>
     <string name="transit_departures_loading">Loading departures...</string>
     <string name="transit_departures_error">Couldn\'t load departures</string>
     <string name="now">now</string>

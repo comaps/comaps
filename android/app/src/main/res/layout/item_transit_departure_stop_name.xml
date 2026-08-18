@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/transit_departure_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margin_quarter"
+    android:paddingTop="@dimen/margin_quarter"
+    android:paddingEnd="@dimen/margin_quarter"
+    android:paddingBottom="@dimen/margin_quarter">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/transit_departure_stop_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layoutDirection="locale"
+        android:layout_weight="1"
+        android:textAppearance="@style/MwmTextAppearance.Headline6"
+        android:textSize="16sp"
+        tools:text="Carrefour Albert Legris" />
+
+</LinearLayout>

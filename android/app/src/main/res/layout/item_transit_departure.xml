@@ -10,40 +10,29 @@
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:minHeight="@dimen/height_item_multiline"
     android:paddingStart="@dimen/margin_quarter"
     android:paddingTop="@dimen/margin_half"
     android:paddingEnd="@dimen/margin_quarter"
-    android:paddingBottom="@dimen/margin_half">
+    android:paddingBottom="@dimen/margin_half"
+    tools:minHeight="70dp">
 
   <LinearLayout
-    android:id="@+id/transit_departure_line_container"
-    android:layout_width="54dp"
-    android:layout_height="wrap_content"
+    android:id="@+id/transit_departure_mode_container"
+    android:layout_width="@dimen/transit_mode_container_width"
+    android:layout_height="match_parent"
     android:paddingStart="@dimen/margin_half"
     android:paddingEnd="@dimen/margin_half"
     android:paddingTop="@dimen/margin_quarter"
     android:paddingBottom="@dimen/margin_quarter"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    tools:background="@color/base_red">
 
     <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/transit_departure_line_type"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minWidth="@dimen/margin_double_plus"
+        android:id="@+id/transit_departure_mode_image"
+        android:layout_width="@dimen/transit_mode_icon_width"
+        android:layout_height="match_parent"
         android:gravity="center"
-        android:layout_marginTop="@dimen/margin_quarter" />
-
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/transit_departure_line"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textAlignment="center"
-        android:layout_marginTop="@dimen/margin_quarter"
-        android:textAppearance="?attr/textAppearanceBody2"
-        android:textStyle="bold"
-        tools:text="S3" />
+        tools:src="@drawable/ic_bus"/>
 
   </LinearLayout>
 
@@ -51,70 +40,91 @@
       android:layout_width="0dp"
       android:layout_height="wrap_content"
       android:layout_weight="1"
-      android:layout_marginStart="@dimen/margin_base"
       android:orientation="vertical">
 
     <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/transit_departure_direction"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_half"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textAppearance="?attr/textAppearanceBody1"
-        tools:text="Erkner" />
-
-    <LinearLayout
+        android:id="@+id/transit_departure_line"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:minWidth="@dimen/transit_departure_line_badge_min_width"
+        android:paddingStart="@dimen/margin_quarter"
+        android:paddingTop="@dimen/margin_quarter"
+        android:paddingEnd="@dimen/margin_half"
+        android:paddingBottom="@dimen/margin_quarter"
+        android:layout_marginEnd="@dimen/margin_quarter"
+        android:textAppearance="?attr/textAppearanceBody2"
+        android:textStyle="bold"
+        tools:text="S3544 (1234)"
+        tools:background="@color/base_red"
+        tools:textColor="@color/white_primary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_half"
+        android:orientation="vertical">
 
       <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/transit_departure_platform"
-          android:layout_width="0dp"
-          android:layout_weight="1"
+          android:id="@+id/transit_departure_direction"
+          android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:layout_marginTop="@dimen/margin_quarter"
+          android:layout_marginBottom="@dimen/margin_quarter"
           android:ellipsize="end"
           android:maxLines="1"
-          android:paddingEnd="@dimen/margin_half"
-          android:paddingTop="@dimen/margin_quarter"
-          android:paddingBottom="@dimen/margin_quarter"
-          android:textAppearance="?attr/textAppearanceCaption"
-          tools:text="Platform 1" />
+          android:textAppearance="?attr/textAppearanceBody1"
+          tools:text="to Erkner" />
 
-      <com.google.android.material.imageview.ShapeableImageView
-          android:id="@+id/transit_departure_info_bikes_allowed"
+      <LinearLayout
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:minWidth="@dimen/margin_double_plus"
-          android:gravity="center"
-          android:layout_marginTop="@dimen/margin_quarter"
-          app:contentPaddingStart="@dimen/margin_half"
-          app:contentPaddingEnd="@dimen/margin_half"
-          app:contentPaddingTop="@dimen/margin_quarter"
-          app:contentPaddingBottom="@dimen/margin_quarter"
+          android:orientation="horizontal">
 
-          android:visibility="gone"
-          tools:visibility="visible"
-          tools:src="@drawable/ic_transit_bike" />
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/transit_departure_platform"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingEnd="@dimen/margin_half"
+            android:paddingTop="@dimen/margin_quarter"
+            android:paddingBottom="@dimen/margin_quarter"
+            android:textAppearance="?attr/textAppearanceCaption"
+            tools:text="Platform 1" />
 
-      <com.google.android.material.textview.MaterialTextView
-          android:id="@+id/transit_departure_info_ac"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:minWidth="@dimen/margin_double_plus"
-          android:layout_marginTop="@dimen/margin_quarter"
-          android:gravity="center"
-          android:paddingStart="@dimen/margin_half"
-          android:paddingEnd="@dimen/margin_half"
-          android:paddingTop="@dimen/margin_quarter"
-          android:paddingBottom="@dimen/margin_quarter"
-          android:textAppearance="?attr/textAppearanceCaption"
-          android:textStyle="bold"
-          tools:text="A/C"
-          android:visibility="gone"
-          tools:visibility="visible" />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/transit_departure_info_bikes_allowed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="@dimen/margin_double_plus"
+            android:gravity="center"
+            app:contentPaddingStart="@dimen/margin_half"
+            app:contentPaddingEnd="@dimen/margin_half"
+            app:contentPaddingTop="@dimen/margin_quarter"
+            app:contentPaddingBottom="@dimen/margin_quarter"
+
+            android:visibility="gone"
+            tools:visibility="visible"
+            tools:src="@drawable/ic_transit_bike" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/transit_departure_info_ac"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="@dimen/margin_double_plus"
+            android:gravity="center"
+            android:paddingStart="@dimen/margin_half"
+            android:paddingEnd="@dimen/margin_half"
+            android:paddingTop="@dimen/margin_quarter"
+            android:paddingBottom="@dimen/margin_quarter"
+            android:textAppearance="?attr/textAppearanceCaption"
+            android:textStyle="bold"
+            tools:text="A/C"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+      </LinearLayout>
 
     </LinearLayout>
 
@@ -127,14 +137,35 @@
       android:gravity="end"
       android:orientation="vertical">
 
+    <ImageView
+        android:id="@+id/transit_departure_realtime_indicator"
+        android:layout_width="@dimen/transit_realtime_indicator_size"
+        android:layout_height="@dimen/transit_realtime_indicator_size"
+        android:src="@drawable/ic_realtime"
+        android:visibility="gone"
+        app:tint="@color/status_on_time"
+        tools:visibility="visible" />
+
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/transit_departure_time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/margin_half"
         android:gravity="end"
         android:textAppearance="?attr/textAppearanceBody1"
         android:textStyle="bold"
-        tools:text="2 min" />
+        tools:text="2 mins" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/transit_departure_time_realtime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/margin_half"
+        android:gravity="end"
+        android:textAppearance="?attr/textAppearanceBody1"
+        android:textStyle="normal"
+        tools:text="7 mins"
+        tools:textColor="@color/status_late"/>
 
   </LinearLayout>
 

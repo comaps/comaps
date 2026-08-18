@@ -4,7 +4,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.organicmaps.sdk.motis.model.Match;
+import app.organicmaps.transit.model.StopDepartureGroup;
 
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -17,11 +19,11 @@ public class DeparturesUiState
   public final String errorMessage;
 
   @NonNull
-  public final List<DepartureItem> departures;
+  public final List<StopDepartureGroup> departures;
 
   private DeparturesUiState(boolean isLoading,
                             @Nullable String errorMessage,
-                            @NonNull List<DepartureItem> departures)
+                            @NonNull List<StopDepartureGroup> departures)
   {
     this.isLoading = isLoading;
     this.errorMessage = errorMessage;
@@ -47,7 +49,7 @@ public class DeparturesUiState
   }
 
   @NonNull
-  public static DeparturesUiState success(@NonNull List<DepartureItem> departures)
+  public static DeparturesUiState success(@NonNull List<StopDepartureGroup> departures)
   {
     return new DeparturesUiState(false, null, new ArrayList<>(departures));
   }
@@ -72,10 +74,13 @@ public class DeparturesUiState
     public final String direction;
 
     @NonNull
-    public final String time;
-
-    @NonNull
     public final String platform;
+
+    @Nullable
+    public final OffsetDateTime scheduledDeparture;
+
+    @Nullable
+    public final OffsetDateTime departure;
 
     @Nullable
     public final String routeColor;
@@ -93,8 +98,9 @@ public class DeparturesUiState
                          @NonNull String line,
                          @NonNull String mode,
                          @NonNull String direction,
-                         @NonNull String time,
                          @NonNull String platform,
+                         @Nullable OffsetDateTime scheduledDeparture,
+                         @Nullable OffsetDateTime departure,
                          @Nullable String routeColor,
                          @Nullable String routeTextColor,
                          @Nullable String tripId,
@@ -105,8 +111,9 @@ public class DeparturesUiState
       this.line = line;
       this.mode = mode;
       this.direction = direction;
-      this.time = time;
       this.platform = platform;
+      this.scheduledDeparture = scheduledDeparture;
+      this.departure = departure;
       this.routeColor = routeColor;
       this.routeTextColor = routeTextColor;
       this.tripId = tripId;

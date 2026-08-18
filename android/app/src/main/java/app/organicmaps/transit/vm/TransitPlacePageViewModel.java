@@ -18,13 +18,11 @@ import app.organicmaps.sdk.motis.model.Stoptimes200Response;
 import app.organicmaps.sdk.transit.OnlineTransitService;
 import app.organicmaps.sdk.transit.StopDepartures;
 import app.organicmaps.sdk.transit.TransitService;
+import app.organicmaps.transit.model.StopDepartureGroup;
 
-import java.time.OffsetDateTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 public class TransitPlacePageViewModel extends AndroidViewModel
 {
@@ -76,8 +74,6 @@ public class TransitPlacePageViewModel extends AndroidViewModel
           stopTime.getRouteLongName()
       );
 
-      String time = formatDepartureTime(place);
-
       String platform = place == null ? null : firstNullableNoneEmpty(place.getTrack(), place.getScheduledTrack());
 
       result.add(new DeparturesUiState.DepartureItem(
@@ -85,8 +81,9 @@ public class TransitPlacePageViewModel extends AndroidViewModel
           line,
           mode,
           direction,
-          time,
           platform,
+          place.getScheduledDeparture(),
+          place.getDeparture(),
           stopTime.getRouteColor(),
           stopTime.getRouteTextColor(),
           stopTime.getTripId(),
@@ -140,33 +137,6 @@ public class TransitPlacePageViewModel extends AndroidViewModel
     }
 
     return null;
-  }
-
-  @NonNull
-  private static String formatDepartureTime(@Nullable Place place)
-  {
-    if (place == null)
-      return "";
-
-    OffsetDateTime departure = firstNonNull(
-        place.getDeparture(),
-        place.getScheduledDeparture()
-    );
-
-    if (departure == null)
-      return "";
-
-    OffsetDateTime localDeparture = departure.atZoneSameInstant(ZoneId.systemDefault()).toOffsetDateTime();
-
-    long minutes = java.time.Duration.between(OffsetDateTime.now(), localDeparture).toMinutes();
-
-    if (minutes <= 0)
-      return "now"; // R.string.now
-
-    if (minutes < 60)
-      return String.format(Locale.US, "%d min", minutes); // R.string.minute
-
-    return String.format(Locale.US, "%02d:%02d", localDeparture.getHour(), localDeparture.getMinute());
   }
 
   public void setSelectedStop(@NonNull Match stop)
@@ -228,13 +198,13 @@ public class TransitPlacePageViewModel extends AndroidViewModel
         );
   }
 
-  private List<DeparturesUiState.DepartureItem> mapNearbyDepartures(
+  private List<StopDepartureGroup> mapNearbyDepartures(
       @NonNull List<StopDepartures> stops)
   {
-    List<DeparturesUiState.DepartureItem> result = new ArrayList<>();
+    List<StopDepartureGroup> result = new ArrayList<>();
 
     for (StopDepartures stop : stops)
-      result.addAll(mapDepartures(stop.stop(), stop.departures()));
+      result.add(new StopDepartureGroup(stop.stop(), mapDepartures(stop.stop(), stop.departures())));
 
     return result;
   }
@@ -252,7 +222,7 @@ public class TransitPlacePageViewModel extends AndroidViewModel
       mDepartures.setValue(DeparturesUiState.loading());
 
     mTransitService.stopTimes(stopId, DEPARTURES_LIMIT)
-            .thenApply(response -> mapDepartures(stop, response))
+            .thenApply(response -> List.of(new StopDepartureGroup(stop, mapDepartures(stop, response))))
             .thenApply(DeparturesUiState::success)
             .onSuccess(mDepartures::setValue)
             .onFailure(error -> mDepartures.setValue(

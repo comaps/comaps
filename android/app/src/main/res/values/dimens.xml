@@ -188,4 +188,9 @@
 
   <!-- Transit Bottom Sheet -->
   <dimen name="transit_bottom_sheet_results_height">280dp</dimen>
+  <dimen name="transit_mode_icon_width">24dp</dimen>
+  <dimen name="transit_mode_container_width">40dp</dimen>
+  <dimen name="transit_departure_line_badge_min_width">30dp</dimen>
+  <dimen name="transit_realtime_indicator_size">10dp</dimen>
+  <dimen name="border_thin">1dp</dimen>
 </resources>

@@ -21,6 +21,7 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import androidx.activity.result.ActivityResultLauncher;
@@ -62,6 +63,7 @@ import app.organicmaps.sdk.editor.OpeningHours;
 import app.organicmaps.sdk.editor.data.Timetable;
 import app.organicmaps.sdk.location.LocationListener;
 import app.organicmaps.sdk.location.SensorListener;
+import app.organicmaps.sdk.motis.model.Match;
 import app.organicmaps.sdk.motis.model.Mode;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.search.SearchEngine;
@@ -69,6 +71,7 @@ import app.organicmaps.sdk.util.DateUtils;
 import app.organicmaps.sdk.util.StringUtils;
 import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.sdk.widget.placepage.CoordinatesFormat;
+import app.organicmaps.transit.model.StopDepartureGroup;
 import app.organicmaps.transit.vm.DeparturesUiState;
 import app.organicmaps.transit.vm.TransitPlacePageViewModel;
 import app.organicmaps.util.Graphics;
@@ -93,6 +96,7 @@ import com.google.android.material.shape.CornerFamily;
 import com.google.android.material.textview.MaterialTextView;
 import java.text.NumberFormat;
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.TextStyle;
@@ -100,6 +104,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 public class PlacePageView extends Fragment
     implements View.OnClickListener, View.OnLongClickListener, LocationListener, SensorListener, Observer<MapObject>,
@@ -1153,76 +1158,131 @@ public class PlacePageView extends Fragment
 
     LayoutInflater inflater = LayoutInflater.from(mTransitDeparturesList.getContext());
 
-    for (DeparturesUiState.DepartureItem departure : departuresUiState.departures)
+    // Show "Departures Nearby" when multiple stops are displayed.
+    if (departuresUiState.departures.size() > 1)
     {
-      View item = inflater.inflate(R.layout.item_transit_departure, mTransitDeparturesList, false);
-
-      LinearLayout lineContainer = item.findViewById(R.id.transit_departure_line_container);
-      ShapeableImageView lineType = item.findViewById(R.id.transit_departure_line_type);
-      MaterialTextView line = item.findViewById(R.id.transit_departure_line);
-      MaterialTextView direction = item.findViewById(R.id.transit_departure_direction);
-      MaterialTextView platform = item.findViewById(R.id.transit_departure_platform);
-      MaterialTextView time = item.findViewById(R.id.transit_departure_time);
-      MaterialTextView infoAC = item.findViewById(R.id.transit_departure_info_ac);
-      ShapeableImageView infoBikesAllowed = item.findViewById(R.id.transit_departure_info_bikes_allowed);
-
-      // TODO: Consider other modes.
-      if (departure.mode.equals(Mode.BUS.toString()))
-        lineType.setImageResource(R.drawable.ic_bus);
-      else
-        lineType.setImageResource(R.drawable.ic_train);
-
-      // TODO(@NoelClick): Remove debug print.
-      if (!departure.stop.getName().equals(mMapObject.getTitle()))
-      {
-        line.setText(departure.line + " (" + departure.stop.getName() + ")");
-        line.setOnClickListener(v -> onTransitDepartureLocationClicked(departure));
-      }
-      else
-      {
-        line.setText(departure.line);
-      }
-
-      direction.setText(departure.direction);
-      time.setText(departure.time);
-
-      if (TextUtils.isEmpty(departure.platform))
-      {
-        platform.setVisibility(GONE);
-      }
-      else
-      {
-        platform.setVisibility(VISIBLE);
-        platform.setText(platform.getContext().getString(R.string.transit_departure_platform, departure.platform));
-        platform.setContentDescription(platform.getContext().getString(R.string.transit_departure_platform, departure.platform));
-      }
-
-      applyLineBadgeColors(lineContainer, departure);
-
-//    TODO: if has A/C (available via MOTIS?)
-//      infoAC.setVisibility(VISIBLE);
-//      infoAC.setText("A/C");
-//      infoAC.setTextColor(Color.rgb(88,92,127));
-//      applyBadgeColors(infoAC, Color.rgb(185,221,246));
-
-      if (Boolean.TRUE.equals(departure.bikesAllowed))
-      {
-        infoBikesAllowed.setVisibility(VISIBLE);
-
-        float radius = getResources().getDimension(R.dimen.margin_half);
-        infoBikesAllowed.setShapeAppearanceModel(infoBikesAllowed.getShapeAppearanceModel()
-            .toBuilder()
-            .setAllCorners(CornerFamily.ROUNDED, radius)
-            .build());
-
-        infoBikesAllowed.setImageResource(R.drawable.ic_transit_bike);
-        applyBadgeColors(infoBikesAllowed, Color.rgb(178, 182, 226));
-      }
-
-      item.setOnClickListener(v -> onTransitDepartureClicked(departure));
-
-      mTransitDeparturesList.addView(item);
+      MaterialTextView departuresTitle = mTransitDeparturesContainer.findViewById(R.id.transit_departures_title);
+      departuresTitle.setText(R.string.transit_departures_title_nearby);
     }
+
+    for (StopDepartureGroup stopDepartureGroup : departuresUiState.departures)
+    {
+      if (stopDepartureGroup.departures().isEmpty())
+        continue;
+
+      if (departuresUiState.departures.size() != 1 ||
+          !stopDepartureGroup.stop().getName().equals(mMapObject.getName()))
+      {
+        View stopNameItem = inflater.inflate(R.layout.item_transit_departure_stop_name, mTransitDeparturesList, false);
+        MaterialTextView name = stopNameItem.findViewById(R.id.transit_departure_stop_name);
+        name.setText(stopDepartureGroup.stop().getName());
+        mTransitDeparturesList.addView(stopNameItem);
+        name.setOnClickListener(v -> onTransitStopNameClicked(stopDepartureGroup.stop()));
+      }
+
+      for (DeparturesUiState.DepartureItem departure : stopDepartureGroup.departures())
+      {
+        View item = inflater.inflate(R.layout.item_transit_departure, mTransitDeparturesList, false);
+
+        LinearLayout modeContainer = item.findViewById(R.id.transit_departure_mode_container);
+        ShapeableImageView lineMode = item.findViewById(R.id.transit_departure_mode_image);
+        MaterialTextView line = item.findViewById(R.id.transit_departure_line);
+        MaterialTextView direction = item.findViewById(R.id.transit_departure_direction);
+        MaterialTextView platform = item.findViewById(R.id.transit_departure_platform);
+        MaterialTextView scheduledDepartureTime = item.findViewById(R.id.transit_departure_time);
+        MaterialTextView departureTime = item.findViewById(R.id.transit_departure_time_realtime);
+        ImageView realtimeIndicator = item.findViewById(R.id.transit_departure_realtime_indicator);
+        MaterialTextView infoAC = item.findViewById(R.id.transit_departure_info_ac);
+        ShapeableImageView infoBikesAllowed = item.findViewById(R.id.transit_departure_info_bikes_allowed);
+
+        // TODO: Consider other modes.
+        if (departure.mode.equals(Mode.BUS.toString()))
+          lineMode.setImageResource(R.drawable.ic_bus);
+        else
+          lineMode.setImageResource(R.drawable.ic_train);
+
+        line.setText(departure.line);
+        direction.setText(departure.direction);
+
+        // Departure time
+        if (departure.scheduledDeparture != null)
+          scheduledDepartureTime.setText(formatTransitDepartureTime(departure.scheduledDeparture));
+
+        if (departure.departure != null)
+        {
+          realtimeIndicator.setVisibility(VISIBLE);
+          departureTime.setText(formatTransitDepartureTime(departure.departure));
+
+          // Show scheduled time and mark real time red if more than three minutes late.
+          if (departure.scheduledDeparture != null && departure.departure.isAfter(departure.scheduledDeparture.plusMinutes(3)))
+          {
+            departureTime.setTextColor(ContextCompat.getColor(Objects.requireNonNull(getContext()), R.color.status_late));
+          }
+          else
+          {
+            scheduledDepartureTime.setVisibility(GONE);
+            departureTime.setTextColor(ContextCompat.getColor(Objects.requireNonNull(getContext()), R.color.status_on_time));
+          }
+        }
+
+        // Platform
+        if (TextUtils.isEmpty(departure.platform))
+        {
+          platform.setVisibility(GONE);
+        }
+        else
+        {
+          platform.setVisibility(VISIBLE);
+          platform.setText(platform.getContext().getString(R.string.transit_departure_platform, departure.platform));
+          platform.setContentDescription(platform.getContext().getString(R.string.transit_departure_platform, departure.platform));
+        }
+
+        // Badges
+        applyLineBadgeColors(modeContainer, line, departure);
+
+        //    TODO: if has A/C (available via MOTIS?)
+        //      infoAC.setVisibility(VISIBLE);
+        //      infoAC.setText("A/C");
+        //      infoAC.setTextColor(Color.rgb(88,92,127));
+        //      applyBadgeColors(infoAC, Color.rgb(185,221,246));
+
+        if (Boolean.TRUE.equals(departure.bikesAllowed))
+        {
+          infoBikesAllowed.setVisibility(VISIBLE);
+
+          float radius = getResources().getDimension(R.dimen.margin_half);
+          infoBikesAllowed.setShapeAppearanceModel(infoBikesAllowed.getShapeAppearanceModel()
+              .toBuilder()
+              .setAllCorners(CornerFamily.ROUNDED, radius)
+              .build());
+
+          infoBikesAllowed.setImageResource(R.drawable.ic_transit_bike);
+          applyBadgeColors(infoBikesAllowed, Color.rgb(178, 182, 226));
+        }
+
+        item.setOnClickListener(v -> onTransitDepartureClicked(departure));
+
+        mTransitDeparturesList.addView(item);
+      }
+    }
+  }
+
+  private String formatTransitDepartureTime(@Nullable OffsetDateTime departure)
+  {
+    if (departure == null)
+      return null;
+
+    OffsetDateTime localDeparture = departure.atZoneSameInstant(ZoneId.systemDefault()).toOffsetDateTime();
+    long minutes = java.time.Duration.between(OffsetDateTime.now(), localDeparture).toMinutes();
+
+    if (minutes <= 0)
+      return getString(R.string.now);
+
+    if (minutes < 60)
+      return String.format(Locale.getDefault(), getResources().getQuantityString(
+          R.plurals.minutes_short, (int) minutes), minutes);
+
+    return String.format(Locale.getDefault(), "%02d:%02d", localDeparture.getHour(), localDeparture.getMinute());
   }
 
   private void applyBadgeColors(@NonNull View view, int backgroundColor)
@@ -1235,21 +1295,47 @@ public class PlacePageView extends Fragment
     view.setBackground(background);
   }
 
-  private void applyLineBadgeColors(@NonNull LinearLayout lineContainer,
+  private void applyLineBadgeColors(@NonNull LinearLayout modeContainer,
+                                    @NonNull MaterialTextView line,
                                     @NonNull DeparturesUiState.DepartureItem departure)
   {
-    Context context = lineContainer.getContext();
+    Context context = modeContainer.getContext();
     int fallbackBackgroundColor = resolveThemeColor(context, androidx.appcompat.R.attr.colorAccent, Color.GRAY);
     int backgroundColor = parseTransitColorOrDefault(departure.routeColor, fallbackBackgroundColor);
     int textColor = parseTransitColorOrDefault(departure.routeTextColor, getReadableTextColor(backgroundColor));
 
-    GradientDrawable background = new GradientDrawable();
-    background.setColor(backgroundColor);
-    background.setCornerRadius(context.getResources().getDimension(R.dimen.margin_half));
+    float radius = context.getResources().getDimension(R.dimen.margin_half);
+    // TODO(@NoelClick): Find solution to add a stroke w/o splitting the badge.
+    int strokeWidth = (int) context.getResources().getDimension(R.dimen.border_thin);
+    int borderColor = ContextCompat.getColor(context, R.color.line_border);
+    // Set container radius.
 
-    lineContainer.setBackground(background);
+    GradientDrawable containerBackground = new GradientDrawable();
+    containerBackground.setCornerRadii(new float[] {
+      radius, radius, // top-left
+      0f, 0f,         // top-right
+      radius, radius, // bottom-right
+      radius, radius  // bottom-left
+    });
+    containerBackground.setColor(backgroundColor);
+//    containerBackground.setStroke(strokeWidth, borderColor);
 
-    MaterialTextView line = lineContainer.findViewById(R.id.transit_departure_line);
+    modeContainer.setBackground(containerBackground);
+    ShapeableImageView modeImage = modeContainer.findViewById(R.id.transit_departure_mode_image);
+    modeImage.setImageTintList(ColorStateList.valueOf(textColor));
+
+    // Set line badge radius.
+    GradientDrawable lineBackground = new GradientDrawable();
+    lineBackground.setCornerRadii(new float[] {
+        0f, 0f,         // top-left
+        radius, radius, // top-right
+        radius, radius, // bottom-right
+        0f, 0f          // bottom-left
+    });
+    lineBackground.setColor(backgroundColor);
+//    lineBackground.setStroke(strokeWidth, borderColor);
+
+    line.setBackground(lineBackground);
     line.setTextColor(textColor);
   }
 
@@ -1291,7 +1377,7 @@ public class PlacePageView extends Fragment
     return luminance > 160 ? Color.BLACK : Color.WHITE;
   }
 
-  private void onTransitDepartureLocationClicked(@NonNull DeparturesUiState.DepartureItem departure)
+  private void onTransitStopNameClicked(@NonNull Match stop)
   {
     SearchEngine.INSTANCE.cancelInteractiveSearch();
 
@@ -1299,19 +1385,19 @@ public class PlacePageView extends Fragment
 
     new ViewModelProvider(activity)
         .get(TransitPlacePageViewModel.class)
-        .setSelectedStop(departure.stop);
+        .setSelectedStop(stop);
 
-    double lat = departure.stop.getLat().doubleValue();
-    double lon = departure.stop.getLon().doubleValue();
+    double lat = stop.getLat().doubleValue();
+    double lon = stop.getLon().doubleValue();
 
-    String name = departure.stop.getName();
+    String name = stop.getName();
     if (TextUtils.isEmpty(name))
       name = getString(R.string.search_transit_stop);
 
     String subtitle = String.format(
-        Locale.US,
+        Locale.getDefault(),
         "%s • %.5f, %.5f",
-        departure.stop.getType(),
+        stop.getType(),
         lat,
         lon
     );
@@ -1331,7 +1417,10 @@ public class PlacePageView extends Fragment
   private void onTransitDepartureClicked(@NonNull DeparturesUiState.DepartureItem departure)
   {
     // TODO(@NoelClick): Open transit trip details page.
-    showAlert(departure.line);
+    showAlert(
+      departure.line + "\n" +
+      departure.direction
+    );
   }
 
     private void showAlert(String message)

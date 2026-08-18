@@ -63,4 +63,8 @@
   <color name="tourism">#6E4426</color>
   <color name="transport">#2F6499</color>
   <color name="water">#0A6074</color>
+
+  <!-- Transit -->
+  <color name="status_on_time">#66BB6A</color>
+  <color name="status_late">#EF5350</color>
 </resources>
