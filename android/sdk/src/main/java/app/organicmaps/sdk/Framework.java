@@ -72,6 +72,17 @@ public class Framework
     public int explorationType;
   }
 
+  @Keep
+  public static class AccessibilityHoverInfo
+  {
+    // PointD
+    public double nextTargetX;
+    public double nextTargetY;
+
+    public double closenessScore;
+    public double progressionScore;
+  }
+
   // this class is just bridge between Java and C++ worlds, we must not create it
   private Framework() {}
 

@@ -25,6 +25,7 @@ private:
 
 #define DECLARE_THREAD_CHECKER(threadCheckerName)    ThreadChecker threadCheckerName
 #define CHECK_THREAD_CHECKER(threadCheckerName, msg) CHECK(threadCheckerName.CalledOnOriginalThread(), msg)
+#define ASSERT_THREAD_CHECKER(threadCheckerName, msg) ASSERT(threadCheckerName.CalledOnOriginalThread(), msg)
 #define DECLARE_AND_CHECK_THREAD_CHECKER(msg)             \
   {                                                       \
     static const ThreadChecker threadChecker;             \

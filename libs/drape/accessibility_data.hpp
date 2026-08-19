@@ -19,7 +19,7 @@ using AccessibilityTree = m4::Tree<ref_ptr<AccessibilityNodeContext>, Accessibil
 class AccessibilityData
 {
 public:
-  AccessibilityData();
+  AccessibilityData(ScreenBase const & screen);
 
   explicit AccessibilityData(
       AccessibilityTree && tree,
@@ -30,11 +30,13 @@ public:
   // TODO texture regions etc may come later
 
   [[nodiscard]] AccessibilityTree const & GetTree() const { return m_tree; }
+  [[nodiscard]] double GetDiagonal() const { return m_diagonal; }
 
   void Add(ref_ptr<OverlayHandle> overlays, ScreenBase const & screen);
 
 private:
   AccessibilityTree m_tree;
   buffer_vector<drape_ptr<AccessibilityNodeContext>, DRAPE_TYPICAL_A11Y_NODE_COUNT> m_nodeContexts;
+  double m_diagonal;
 };
 }  // namespace dp

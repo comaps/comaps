@@ -348,14 +348,24 @@ public final class Map
     return nativeGetAccessibilityNodeAtPoint(x, y);
   }
 
-  public static void getAccessibilityNode(int id, Framework.AccessibilityNodeContext recycle)
+  public static boolean getAccessibilityNode(int id, Framework.AccessibilityNodeContext recycle)
   {
-    nativeGetAccessibilityNode(id, recycle);
+    return nativeGetAccessibilityNode(id, recycle);
   }
 
   public static int[] getAllAccessibilityNodes()
   {
     return nativeGetAllAccessibilityNodes();
+  }
+
+  public static boolean getAccessibilityHomingInfoForHover(float x, float y, Framework.AccessibilityHoverInfo recycle)
+  {
+    return nativeGetAccessibilityHomingInfoForHover(x, y, recycle);
+  }
+
+  public static boolean updateAccessibilityHomingInfoForFocus(int id)
+  {
+    return nativeUpdateAccessibilityHomingInfoForFocus(id);
   }
 
   public static void setAccessibilityFreezeFrame(boolean freeze)
@@ -472,7 +482,11 @@ public final class Map
 
   private static native int[] nativeGetAllAccessibilityNodes();
 
-  private static native void nativeGetAccessibilityNode(int id, Framework.AccessibilityNodeContext recycle);
+  private static native boolean nativeGetAccessibilityNode(int id, Framework.AccessibilityNodeContext recycle);
+
+  private static native boolean nativeGetAccessibilityHomingInfoForHover(double hoverX, double hoverY, Framework.AccessibilityHoverInfo recycle);
+
+  private static native boolean nativeUpdateAccessibilityHomingInfoForFocus(int id);
 
   private static native boolean nativeSetAccessibilityUpdateCallback(AccessibilityUpdateCallback callback);
 

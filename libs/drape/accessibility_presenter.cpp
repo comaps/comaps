@@ -1,4 +1,5 @@
 #include "drape/accessibility_presenter.hpp"
+#include "base/logging.hpp"
 
 namespace dp
 {
@@ -7,6 +8,8 @@ std::pair<OverlayID, uint8_t> const AccessibilityPresenter::s_tombstone = std::m
 [[nodiscard]]
 TAccessibilityStableID AccessibilityPresenter::GetNodeAtPoint(m2::PointD point) const
 {
+  ASSERT_THREAD_CHECKER(m_threadChecker, ());
+
   TAccessibilityNodeContextContainer result;
 
   // empty rect will select only overlapping items
@@ -40,6 +43,8 @@ TAccessibilityStableID AccessibilityPresenter::GetNodeAtPoint(m2::PointD point) 
 void AccessibilityPresenter::GetAllNodes(TAccessibilityStableIDContainer & out) const
 {
   ASSERT(out.empty(), ());
+  ASSERT_THREAD_CHECKER(m_threadChecker, ());
+
   if (!m_data)
     return;
 
@@ -52,6 +57,8 @@ void AccessibilityPresenter::GetAllNodes(TAccessibilityStableIDContainer & out) 
 
 std::optional<ref_ptr<AccessibilityNodeContext>> AccessibilityPresenter::GetNode(TAccessibilityStableID const id) const
 {
+  ASSERT_THREAD_CHECKER(m_threadChecker, ());
+
   try
   {
     return m_overlays.at(m_stableIDTable.At(id));
@@ -64,6 +71,8 @@ std::optional<ref_ptr<AccessibilityNodeContext>> AccessibilityPresenter::GetNode
 
 std::optional<AccessibilityHomingInfo> AccessibilityPresenter::GetHomingInfoForHover(m2::PointD point) const
 {
+  ASSERT_THREAD_CHECKER(m_threadChecker, ());
+
   double closestDistSoFar = std::numeric_limits<double>::max();
   std::optional<ref_ptr<AccessibilityNodeContext>> closestNodeSoFar;
   std::optional<m2::PointD> closestPointSoFar;
@@ -99,7 +108,29 @@ std::optional<AccessibilityHomingInfo> AccessibilityPresenter::GetHomingInfoForH
   // TODO map distance based on screen diagonal
   if (!closestNodeSoFar.has_value())
     return {};
-  return AccessibilityHomingInfo(*closestPointSoFar, 0, 0);
+  double closenessScore = std::pow(closestDistSoFar / (*m_data)->GetDiagonal(), 0.5);
+  LOG(LINFO, (closestPointSoFar, closenessScore,(*m_data)->GetDiagonal()));
+  return AccessibilityHomingInfo{*closestPointSoFar, closenessScore, 0.5};
+}
+
+void AccessibilityPresenter::UpdateHomingInfoForFocus(TAccessibilityStableID const id)
+{
+  ASSERT_THREAD_CHECKER(m_threadChecker, ());
+
+  std::pair<OverlayID, uint8_t> overlayId;
+  ref_ptr<AccessibilityNodeContext> node;
+
+  try
+  {
+    overlayId = m_stableIDTable.At(id);
+    node = m_overlays.at(overlayId);
+  }
+  catch (std::out_of_range const &)
+  {
+    return;
+  }
+
+  updateHomingInfoForOverlayRemoved(overlayId, node);
 }
 
 void AccessibilityPresenter::updateHomingInfoForOverlayRemoved(std::pair<OverlayID, uint8_t> const & id, ref_ptr<AccessibilityNodeContext> const & node)
@@ -107,7 +138,8 @@ void AccessibilityPresenter::updateHomingInfoForOverlayRemoved(std::pair<Overlay
   const HomingType homingType = node->GetNodeInfo().m_explorationType & ExplorationType_MASK_HOMING;
   if (homingType)
   {
-    m_homingPending.erase(id);
+    if (!m_homingPending.erase(id))
+      return;
     --m_homingTypeCounts[homingType];
     ASSERT(m_homingTypeCounts[homingType] >= 0, (homingType));
   }
@@ -142,10 +174,12 @@ void AccessibilityPresenter::updateHomingInfoForFrame()
 
 void AccessibilityPresenter::Update(drape_ptr<AccessibilityData> && newData)
 {
+  ASSERT_THREAD_CHECKER(m_threadChecker, ());
+
   auto const tree = newData->GetTree();
 
   auto & lastOverlays =
-      reinterpret_cast<std::unordered_map<std::pair<OverlayID, uint8_t>, ref_ptr<AccessibilityNodeContext>> &>(m_lastOverlays);
+      reinterpret_cast<std::map<std::pair<OverlayID, uint8_t>, ref_ptr<AccessibilityNodeContext>> &>(m_lastOverlays);
   std::swap(m_overlays, lastOverlays);
   m_overlays.clear();
   std::vector<TAccessibilityStableID> removed, updated, added;
@@ -173,6 +207,8 @@ void AccessibilityPresenter::Update(drape_ptr<AccessibilityData> && newData)
   std::list<std::pair<OverlayID, uint8_t>> toRemove;
   auto lastOverlayIDs = std::views::keys(m_lastOverlays);
   auto overlayIDs = std::views::keys(m_overlays);
+  ASSERT(std::ranges::is_sorted(lastOverlayIDs), ());
+  ASSERT(std::ranges::is_sorted(overlayIDs), ());
   std::ranges::set_difference(lastOverlayIDs, overlayIDs, std::back_insert_iterator(toRemove));
   for (auto const & overlayID : toRemove)
   {

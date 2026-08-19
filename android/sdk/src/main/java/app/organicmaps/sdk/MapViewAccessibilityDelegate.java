@@ -3,22 +3,31 @@ package app.organicmaps.sdk;
 import android.annotation.SuppressLint;
 import android.graphics.Rect;
 import android.os.Bundle;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.MotionEvent;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
+import app.organicmaps.sdk.util.log.Logger;
+
+import app.organicmaps.sdk.sound.ToneGenerator;
+
 import java.util.List;
 
 // can't be an inner class due to JNI on frame ([I,[I,[I)V
 class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.AccessibilityUpdateCallback
 {
+  private static final String TAG = MapViewAccessibilityDelegate.class.getSimpleName();
+
   private final int MAP_ID = 0;
   private final MapView mHost;
   private final Map mMap;
   private final Framework.AccessibilityNodeContext mNodeCache = new Framework.AccessibilityNodeContext();
   private boolean mExplorationEnabled;
+  private ToneGenerator toneGenerator = new ToneGenerator();
+  private ToneGenerator.Tone tone;
 
   /**
    * Constructs a new helper that can expose a virtual view hierarchy for the
@@ -214,17 +223,39 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
     Map.setAccessibilityFreezeFrame(freeze);
   }
 
+  // Frustratingly, ExploreByTouchHelper does not allow hooking focus changes, so we have to do it from above
+  public void onParentAccessibilityEvent(@NonNull AccessibilityEvent event) {
+    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED)
+    {
+      Map.updateAccessibilityHomingInfoForFocus(getAccessibilityFocusedVirtualViewId());
+    }
+  }
+
   public void dispatchCustomHoverEvent(@NonNull MotionEvent event) {
     if (!mExplorationEnabled)
       return;
 
     switch (event.getAction()) {
-    case MotionEvent.ACTION_HOVER_MOVE:
-      break;
-    case MotionEvent.ACTION_HOVER_ENTER:
+    case MotionEvent.ACTION_HOVER_MOVE, MotionEvent.ACTION_HOVER_ENTER:
+      Framework.AccessibilityHoverInfo info = new Framework.AccessibilityHoverInfo();
+      if (!Map.getAccessibilityHomingInfoForHover(event.getX(), event.getY(), info))
+        return;
+      Logger.d(TAG, ""+info.progressionScore+" "+info.closenessScore);
+      startToneGenerator(info.progressionScore * 880 + 220, info.closenessScore);
       break;
     case MotionEvent.ACTION_HOVER_EXIT:
+      stopToneGenerator();
       break;
     }
+  }
+
+  private void startToneGenerator(double frequency, double volume)
+  {
+    toneGenerator.start((float)frequency, (float)volume);
+  }
+
+  private void stopToneGenerator()
+  {
+    toneGenerator.stop();
   }
 }

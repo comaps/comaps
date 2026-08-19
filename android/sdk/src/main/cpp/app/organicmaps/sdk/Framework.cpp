@@ -615,6 +615,35 @@ std::optional<ref_ptr<dp::AccessibilityNodeContext>> Framework::GetAccessibility
   return {};
 }
 
+std::optional<dp::AccessibilityHomingInfo> Framework::GetAccessibilityHomingInfoForHover(m2::PointD const & point)
+{
+  ref_ptr<df::DrapeEngine> engine = m_work.GetDrapeEngine();
+  if (engine)
+  {
+    auto presenter = engine->GetAccessibilityPresenter();
+    if (presenter)
+    {
+      auto info = (*presenter)->GetHomingInfoForHover(point);
+      if (info)
+        return info;
+    }
+  }
+  return {};
+}
+
+void Framework::UpdateAccessibilityHomingInfoForFocus(int id)
+{
+  ref_ptr<df::DrapeEngine> engine = m_work.GetDrapeEngine();
+  if (engine)
+  {
+    auto presenter = engine->GetAccessibilityPresenter();
+    if (presenter)
+    {
+      (*presenter)->UpdateHomingInfoForFocus(id);
+    }
+  }
+}
+
 bool Framework::SetAccessibilityUpdateCallback(std::optional<dp::AccessibilityPresenter::TUpdateCallback> const & cb)
 {
   ref_ptr<df::DrapeEngine> engine = m_work.GetDrapeEngine();

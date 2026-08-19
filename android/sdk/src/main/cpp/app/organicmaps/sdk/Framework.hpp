@@ -151,6 +151,9 @@ public:
   // Make a copy if you want to store it.
   std::optional<ref_ptr<dp::AccessibilityNodeContext>> GetAccessibilityNodeContext(dp::TAccessibilityStableID id);
 
+  std::optional<dp::AccessibilityHomingInfo> GetAccessibilityHomingInfoForHover(m2::PointD const & point);
+  void UpdateAccessibilityHomingInfoForFocus(int id);
+
   bool SetAccessibilityUpdateCallback(std::optional<dp::AccessibilityPresenter::TUpdateCallback> const & cb);
 
   void SetAccessibilityFreezeFrame(bool freeze);

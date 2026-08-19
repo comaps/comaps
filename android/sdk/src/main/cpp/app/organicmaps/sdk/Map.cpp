@@ -207,13 +207,33 @@ void fillAccessibilityNodeContext(JNIEnv * env, dp::AccessibilityNodeContext con
   env->SetDoubleField(result, rightField, info.GetBounds().maxX());
 
   static jfieldID const accessibilityLabelField =
-      env->GetFieldID(resultClass, "accessibilityLabel", "Ljava/lang/String;");
+          env->GetFieldID(resultClass, "accessibilityLabel", "Ljava/lang/String;");
   ASSERT(accessibilityLabelField, ());
   env->SetObjectField(result, accessibilityLabelField, accessibilityLabelString);
 
   static jfieldID const explorationTypeField = env->GetFieldID(resultClass, "explorationType", "I");
   ASSERT(explorationTypeField, ());
   env->SetIntField(result, explorationTypeField, info.GetNodeInfo().m_explorationType);
+}
+
+void fillAccessibilityHomingInfo(JNIEnv * env, dp::AccessibilityHomingInfo const & info, jclass const resultClass,
+                                  jobject const result)
+{
+  static jfieldID const xField = env->GetFieldID(resultClass, "nextTargetX", "D");
+  ASSERT(xField, ());
+  env->SetDoubleField(result, xField, info.nextTarget.x);
+
+  static jfieldID const yField = env->GetFieldID(resultClass, "nextTargetY", "D");
+  ASSERT(yField, ());
+  env->SetDoubleField(result, yField, info.nextTarget.y);
+
+  static jfieldID const closenessField = env->GetFieldID(resultClass, "closenessScore", "D");
+  ASSERT(closenessField, ());
+  env->SetDoubleField(result, closenessField, info.closenessScore);
+
+  static jfieldID const progressionField = env->GetFieldID(resultClass, "progressionScore", "D");
+  ASSERT(progressionField, ());
+  env->SetDoubleField(result, progressionField, info.progressionScore);
 }
 
 JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Map_nativeGetAccessibilityNode(JNIEnv * env, jclass, jint id,
@@ -254,6 +274,27 @@ JNIEXPORT jobject JNICALL Java_app_organicmaps_sdk_Map_nativeGetAllAccessibility
     env->SetIntArrayRegion(array, 0, ids.size(), ids.data());
 
   return array;
+}
+
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Map_nativeGetAccessibilityHomingInfoForHover(JNIEnv * env, jclass, jfloat x,
+                                                                                      jfloat y, jobject result)
+{
+  auto info = g_framework->GetAccessibilityHomingInfoForHover(m2::PointD(x, y));
+
+  if (!info)
+      return false;
+
+  static jclass const resultClass = env->GetObjectClass(result);
+  ASSERT(resultClass, ());
+
+  fillAccessibilityHomingInfo(env, *info, resultClass, result);
+
+  return true;
+}
+
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Map_nativeUpdateAccessibilityHomingInfoForFocus(JNIEnv * env, jclass, jint id)
+{
+  g_framework->UpdateAccessibilityHomingInfoForFocus(id);
 }
 
 JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Map_nativeSetAccessibilityUpdateCallback(JNIEnv * env, jclass,

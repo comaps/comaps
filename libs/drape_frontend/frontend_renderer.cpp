@@ -1832,7 +1832,7 @@ void FrontendRenderer::RenderFrame()
   {
     // add all rendered items to accessibility data and push it
     // everything is already sorted since we just rendered a frame
-    auto * data = new dp::AccessibilityData{};  // TODO recycle unused ones using a pool, if that's convenient in a
+    auto * data = new dp::AccessibilityData(modelView);  // TODO recycle unused ones using a pool, if that's convenient in a
                                                 // thread safe manner
     for (auto const & layer : m_layers)
     {

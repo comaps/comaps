@@ -1,6 +1,7 @@
 #pragma once
 
 #include "base/stable_id_table.hpp"
+#include "base/thread_checker.hpp"
 #include "drape/accessibility_data.hpp"
 #include "drape/accessibility_node_context.hpp"
 #include "drape/accessibility_node_info.hpp"
@@ -65,14 +66,16 @@ public:
   void SetUpdateCallback(std::optional<TUpdateCallback> const & cb) { m_updateCallback = cb; }
 
 private:
+  DECLARE_THREAD_CHECKER(m_threadChecker);
+
   static std::pair<OverlayID, uint8_t> const s_tombstone;
 
   std::optional<drape_ptr<AccessibilityData>> m_data;
   base::StableIDTable<std::pair<OverlayID, uint8_t>, s_tombstone, TAccessibilityStableID, 1> m_stableIDTable;
   // The values are dangling unless the old m_data is still kept alive.
   // If you can guarantee the old m_data is alive, you can cast this safely.
-  std::unordered_map<std::pair<OverlayID, uint8_t>, ref_ptr<void>> m_lastOverlays;
-  std::unordered_map<std::pair<OverlayID, uint8_t>, ref_ptr<AccessibilityNodeContext>> m_overlays;
+  std::map<std::pair<OverlayID, uint8_t>, ref_ptr<void>> m_lastOverlays;
+  std::map<std::pair<OverlayID, uint8_t>, ref_ptr<AccessibilityNodeContext>> m_overlays;
 
   void updateHomingInfoForOverlayRemoved(std::pair<OverlayID, uint8_t> const & id, ref_ptr<AccessibilityNodeContext> const & node);
   void updateHomingInfoForOverlayAdded(std::pair<OverlayID, uint8_t> const & id, ref_ptr<AccessibilityNodeContext> const & node);
