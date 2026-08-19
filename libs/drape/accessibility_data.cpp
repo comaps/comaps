@@ -3,7 +3,10 @@
 
 namespace dp
 {
-AccessibilityData::AccessibilityData() = default;
+AccessibilityData::AccessibilityData(ScreenBase const & screen)
+{
+  m_diagonal = std::hypot(screen.GetWidth(), screen.GetHeight());
+}
 
 void AccessibilityData::Add(ref_ptr<OverlayHandle> overlay, ScreenBase const & screen)
 {

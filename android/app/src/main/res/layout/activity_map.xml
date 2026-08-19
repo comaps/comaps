@@ -9,10 +9,14 @@
     android:id="@+id/map_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <app.organicmaps.sdk.MapView
-      android:id="@+id/map"
+    <app.organicmaps.sdk.MapParentAccessibilityInterceptor
       android:layout_width="match_parent"
-      android:layout_height="match_parent" />
+      android:layout_height="match_parent">
+      <app.organicmaps.sdk.MapView
+        android:id="@+id/map"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    </app.organicmaps.sdk.MapParentAccessibilityInterceptor>
     <include
       android:id="@+id/onmap_downloader"
       layout="@layout/onmap_downloader"

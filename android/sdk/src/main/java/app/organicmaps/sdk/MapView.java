@@ -9,6 +9,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.util.AttributeSet;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
@@ -92,9 +93,14 @@ public class MapView extends SurfaceView
     ViewCompat.setAccessibilityDelegate(this, mAccessibilityDelegate);
   }
 
-  public void dispatchWindowMotionEvent(MotionEvent event)
+  public void dispatchWindowMotionEvent(@NonNull MotionEvent event)
   {
     mAccessibilityDelegate.dispatchWindowMotionEvent(event);
+  }
+
+  public void onParentAccessibilityEvent(@NonNull AccessibilityEvent event)
+  {
+    mAccessibilityDelegate.onParentAccessibilityEvent(event);
   }
 
   @Override
