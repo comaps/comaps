@@ -44,9 +44,26 @@ public:
 
   virtual ~BaseApplyFeature() = default;
 
+  // We may need to ignore mapped layers in indoor mode, so floating station roofs don't overlap indoor rooms
+  void IgnoreLayer() { m_ignoreLayer = true; }
+
+  // Lift something like a transit platform out of the background so it looks like an indoor feature
+  void DrawAsIndoorFloor()
+  {
+    m_indoorFloor = true;
+    m_ignoreLayer = true;
+  }
+
+  // Move streets, sidewalk, landuse, etc. beneath indoor features so i.e. subway terminals are visible
+  void SinkBelowIndoor() { m_sinkBelowIndoor = true; }
+
 protected:
   void FillCommonParams(CommonOverlayViewParams & p) const;
   double PriorityToDepth(int priority, drule::TypeT ruleType, double areaDepth) const;
+
+  bool m_ignoreLayer = false;
+  bool m_indoorFloor = false;
+  bool m_sinkBelowIndoor = false;
 
   TInsertShapeFn m_insertShape;
   FeatureType & m_f;
@@ -83,12 +100,15 @@ class ApplyAreaFeature : public ApplyPointFeature
 
 public:
   ApplyAreaFeature(TileKey const & tileKey, TInsertShapeFn const & insertShape, FeatureType & f,
-                   double currentScaleGtoP, bool isBuilding, float minPosZ, float posZ,
+                   double currentScaleGtoP, bool isBuilding, bool generateOutline, float minPosZ, float posZ,
                    CaptionDescription const & captions);
 
   void operator()(m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3);
   bool HasGeometry() const { return !m_triangles.empty(); }
   void ProcessAreaRules(AreaRuleProto const * areaRule, AreaRuleProto const * hatchingRule);
+
+  // Returns true when |areaRule| is supposed to have a border
+  static bool NeedOutline(AreaRuleProto const * areaRule);
 
   struct Edge
   {
@@ -136,6 +156,7 @@ private:
 
   float const m_minPosZ;
   bool const m_isBuilding;
+  bool const m_generateOutline;
   double const m_currentScaleGtoP;
 };
 
