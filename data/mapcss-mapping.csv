@@ -806,7 +806,7 @@ indoor|wall;[indoor=wall];;;;673;
 indoor|door;[indoor=door];;ref;name;674;
 highway|track|grade4|permissive;[highway=track][tracktype=grade4][access=permissive];x;name;int_name;675;highway|track
 indoor|level;[indoor=level];;name;int_name;676;
-deprecated|deprecated;677;x
+highway|corridor;[highway=corridor];;name;int_name;677;
 indoor|corridor;[indoor=corridor];;name;int_name;678;
 indoor|room;[indoor=room];;name;int_name;679;
 deprecated|deprecated;680;x
