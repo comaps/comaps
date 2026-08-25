@@ -24,6 +24,7 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.WindowCompat;
@@ -32,6 +33,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import app.organicmaps.R;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 import java.util.Objects;
 
@@ -361,6 +363,21 @@ public final class UiUtils
   public static void startActivityForResult(ActivityResultLauncher<Intent> startForResult, @NonNull Intent intent)
   {
     startForResult.launch(intent);
+  }
+
+  @NonNull
+  public static AlertDialog createAndShowAlertDialog(@NonNull Context context, int messageResId)
+  {
+    AlertDialog dialog = new MaterialAlertDialogBuilder(context, R.style.MwmTheme_ProgressDialog)
+      .setView(R.layout.alert_dialog)
+      .setCancelable(false)
+      .show();
+
+    TextView messageTextView = dialog.findViewById(R.id.text_message);
+    if (messageTextView != null)
+      messageTextView.setText(messageResId);
+
+    return dialog;
   }
 
   // utility class

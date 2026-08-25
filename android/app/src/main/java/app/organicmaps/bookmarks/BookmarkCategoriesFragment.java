@@ -1,7 +1,6 @@
 package app.organicmaps.bookmarks;
 
 import android.app.Activity;
-import android.app.ProgressDialog;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -22,6 +21,7 @@ import androidx.annotation.CallSuper;
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 import app.organicmaps.MwmApplication;
 import app.organicmaps.MwmActivity;
@@ -61,7 +61,6 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
                OnItemMoreClickListener<BookmarkCategory>, OnItemLongClickListener<BookmarkCategory>,
                BookmarkManager.BookmarksSharingListener, BookmarkSearchListener,
                MenuBottomSheetFragment.MenuBottomSheetInterface
-
 {
   private static final String TAG = BookmarkCategoriesFragment.class.getSimpleName();
 
@@ -531,12 +530,8 @@ public class BookmarkCategoriesFragment extends BaseMwmRecyclerFragment<Bookmark
 
     final Context context = requireActivity();
     final Uri rootUri = data.getData();
-    final ProgressDialog dialog = new ProgressDialog(context, R.style.MwmTheme_ProgressDialog);
-    dialog.setMessage(getString(R.string.wait_several_minutes));
-    dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-    dialog.setIndeterminate(true);
-    dialog.setCancelable(false);
-    dialog.show();
+    final AlertDialog dialog = UiUtils.createAndShowAlertDialog(context,
+                                                                R.string.wait_several_minutes);
     Logger.d(TAG, "Importing bookmarks from " + rootUri);
     MwmApplication app = MwmApplication.from(context);
     final File tempDir = new File(StorageUtils.getTempPath(app));

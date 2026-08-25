@@ -2,7 +2,6 @@ package app.organicmaps.settings;
 import androidx.annotation.Keep;
 
 import android.app.Dialog;
-import android.app.ProgressDialog;
 import android.os.Bundle;
 import android.text.format.Formatter;
 import android.view.LayoutInflater;
@@ -20,6 +19,7 @@ import app.organicmaps.sdk.util.StorageUtils;
 import app.organicmaps.sdk.util.concurrency.ThreadPool;
 import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.util.SharingUtils;
+import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.Utils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textview.MaterialTextView;
@@ -108,24 +108,13 @@ public class StoragePathFragment extends BaseSettingsFragment
         .show();
   }
 
-  @SuppressWarnings("deprecation") // https://github.com/organicmaps/organicmaps/issues/3629
-  private Dialog showProgressDialog()
-  {
-    final ProgressDialog dialog = new ProgressDialog(requireActivity(), R.style.MwmTheme_ProgressDialog);
-    dialog.setMessage(getString(R.string.wait_several_minutes));
-    dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-    dialog.setIndeterminate(true);
-    dialog.setCancelable(false);
-    dialog.show();
-    return dialog;
-  }
-
   /**
    * Shows a progress dialog and runs a move files thread.
    */
   private void moveStorage(@NonNull final String newPath, @NonNull final String oldPath)
   {
-    final Dialog dialog = showProgressDialog();
+    final Dialog dialog = UiUtils.createAndShowAlertDialog(requireActivity(),
+                                                           R.string.wait_several_minutes);
     ThreadPool.getStorage().execute(() -> {
       final boolean result = StoragePathManager.moveStorage(newPath, oldPath);
 
