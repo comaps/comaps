@@ -5,10 +5,14 @@
 
 #include "geometry/mercator.hpp"
 
+#include "i18n/localisation.hpp"
+
 #include "base/logging.hpp"
 #include "base/string_utils.hpp"
 
 #include <iterator>
+#include <sstream>
+#include <vector>
 
 namespace stats
 {
@@ -134,7 +138,12 @@ public:
       { area += mercator::AreaOnEarth(p1, p2, p3); }, FeatureType::BEST_GEOMETRY);
     }
 
-    auto const hasName = f.GetNames().CountLangs() != 0;
+    auto const & names = f.GetNames();
+    auto const langsCount = names.CountLangs();
+    auto const hasName = langsCount != 0;
+
+    ++m_info.m_byNamesCount[static_cast<uint32_t>(langsCount)];
+    names.ForEach([this](int8_t langIndex, std::string_view) { ++m_info.m_byLang[langIndex]; });
 
     m_info.m_byGeomType[f.GetGeomType()].Add(allSize, len, area, hasName);
 
@@ -305,6 +314,33 @@ void PrintOuterGeometryStats(std::ostream & os, MapInfo & info)
   os << "\nOuter AREA geometry\n";
   PrintGeometryInfo(os, "trg", info.m_geomMinDiff, info.m_geomMinFactor, info.m_byAreaGeom, info.m_byAreaGeomComparedS,
                     info.m_byAreaGeomComparedD, info.m_byAreaGeomDup);
+  os << "\n";
+}
+
+void PrintNamesCountStats(std::ostream & os, MapInfo & info)
+{
+  os << "Features by number of names\n";
+  size_t i = 0;
+  for (auto const & [namesCount, featuresCount] : info.m_byNamesCount)
+  {
+    std::ostringstream label;
+    label << i++ << ". Features with " << namesCount << " name(s)";
+    os << std::left << std::setw(30) << label.str() << std::right << std::setw(10) << featuresCount << "\n";
+  }
+  os << "\n";
+}
+
+void PrintLanguagesStats(std::ostream & os, MapInfo & info)
+{
+  os << "Most used languages\n";
+  std::vector<std::pair<int8_t, uint64_t>> vec(info.m_byLang.begin(), info.m_byLang.end());
+  std::sort(vec.begin(), vec.end(), [](auto const & l, auto const & r) { return l.second > r.second; });
+  for (size_t i = 0; i < vec.size(); ++i)
+  {
+    std::ostringstream label;
+    label << i << ". " << localisation::ConvertLanguageIndexToLanguageCode(vec[i].first) << ":";
+    os << std::left << std::setw(20) << label.str() << std::right << std::setw(10) << vec[i].second << "\n";
+  }
   os << "\n";
 }
 }  // namespace stats

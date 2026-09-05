@@ -571,6 +571,8 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
       LOG(LINFO, ("Writing general statistics"));
       stats::PrintFileContainerStats(file, dataFile);
       stats::PrintStats(file, info);
+      stats::PrintNamesCountStats(file, info);
+      stats::PrintLanguagesStats(file, info);
     }
     if (FLAGS_stats_geometry)
     {
