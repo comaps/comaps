@@ -22,7 +22,7 @@ import androidx.annotation.NonNull;
  */
 public class ToneGenerator {
   public static final int SAMPLE_RATE = 44100;
-  public static final int MIN_FREQUENCY = 1;
+  public static final int MIN_FREQUENCY = SAMPLE_RATE / 360;
   public static final int MAX_FREQUENCY = SAMPLE_RATE / 3;
 
   public static final WaveFunction SAWTOOTH = x -> 2*x-1;
@@ -141,19 +141,21 @@ public class ToneGenerator {
           int count;
           short[] waveBuffer;
 
-          period = Math.round(SAMPLE_RATE / frequency);
+          period = Math.round((float) SAMPLE_RATE / MIN_FREQUENCY);
           count = (minSampleCount + period) / period;
           waveBuffer = new short[period * count];
           for (int i = 0; i < period; i++) {
-            waveBuffer[i] = (short) (clamp(Short.MAX_VALUE * Math.round(waveForm.apply(i / (period - 1f))), Short.MIN_VALUE, Short.MAX_VALUE));
+            waveBuffer[i] = (short) (clamp(Math.round(Short.MAX_VALUE * waveForm.apply(i / (period - 1f))), Short.MIN_VALUE, Short.MAX_VALUE));
           }
           for (int i = 0; i < count; i++) {
             System.arraycopy(waveBuffer, 0, waveBuffer, i * period, period);
           }
 
-          audioTrack= new AudioTrack(AUDIO_ATTRIBUTES,
+          audioTrack = new AudioTrack(AUDIO_ATTRIBUTES,
               AUDIO_FORMAT, 2 * period * count,
               AudioTrack.MODE_STATIC, sessionID);
+
+          audioTrack.setPlaybackRate(Math.round(frequency * (float)SAMPLE_RATE / MIN_FREQUENCY));
 
           audioTrack.write(waveBuffer, 0, count * period);
           audioTrack.setLoopPoints(0, period * count, -1);
@@ -181,6 +183,7 @@ public class ToneGenerator {
                 audioTrack.play();
                 if (!endRequested)
                   Tone.this.wait();
+
                 shaper.apply(VolumeShaper.Operation.REVERSE);
               }
             }

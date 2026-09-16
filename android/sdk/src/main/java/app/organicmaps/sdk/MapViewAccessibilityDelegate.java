@@ -10,6 +10,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
+
+import app.organicmaps.sdk.sound.ToneGenerator2;
 import app.organicmaps.sdk.util.log.Logger;
 
 import app.organicmaps.sdk.sound.ToneGenerator;
@@ -26,8 +28,7 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
   private final Map mMap;
   private final Framework.AccessibilityNodeContext mNodeCache = new Framework.AccessibilityNodeContext();
   private boolean mExplorationEnabled;
-  private ToneGenerator toneGenerator = new ToneGenerator();
-  private ToneGenerator.Tone tone;
+  private ToneGenerator2 toneGenerator = new ToneGenerator2(0.1f, 1f, 0.1f);
 
   /**
    * Constructs a new helper that can expose a virtual view hierarchy for the
@@ -241,7 +242,7 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
       if (!Map.getAccessibilityHomingInfoForHover(event.getX(), event.getY(), info))
         return;
       Logger.d(TAG, ""+info.progressionScore+" "+info.closenessScore);
-      startToneGenerator(info.progressionScore * 880 + 220, info.closenessScore);
+      startToneGenerator(info.closenessScore * 8800 + 220, 1);
       break;
     case MotionEvent.ACTION_HOVER_EXIT:
       stopToneGenerator();
@@ -251,11 +252,17 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
 
   private void startToneGenerator(double frequency, double volume)
   {
-    toneGenerator.start((float)frequency, (float)volume);
+    toneGenerator.play((int)frequency);
   }
 
   private void stopToneGenerator()
   {
     toneGenerator.stop();
+  }
+
+  @Override
+  protected void finalize()
+  {
+    toneGenerator.close();
   }
 }

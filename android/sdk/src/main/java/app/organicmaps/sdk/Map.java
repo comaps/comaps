@@ -358,9 +358,9 @@ public final class Map
     return nativeGetAllAccessibilityNodes();
   }
 
-  public static boolean getAccessibilityHomingInfoForHover(float x, float y, Framework.AccessibilityHoverInfo recycle)
+  public static boolean getAccessibilityHomingInfoForHover(double x, double y, Framework.AccessibilityHoverInfo recycle)
   {
-    return nativeGetAccessibilityHomingInfoForHover(x, y, recycle);
+      return nativeGetAccessibilityHomingInfoForHover(x, y, recycle);
   }
 
   public static boolean updateAccessibilityHomingInfoForFocus(int id)

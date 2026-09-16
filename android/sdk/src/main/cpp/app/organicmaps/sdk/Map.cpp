@@ -276,8 +276,8 @@ JNIEXPORT jobject JNICALL Java_app_organicmaps_sdk_Map_nativeGetAllAccessibility
   return array;
 }
 
-JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Map_nativeGetAccessibilityHomingInfoForHover(JNIEnv * env, jclass, jfloat x,
-                                                                                      jfloat y, jobject result)
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_Map_nativeGetAccessibilityHomingInfoForHover(JNIEnv * env, jclass, jdouble x,
+                                                                                      jdouble y, jobject result)
 {
   auto info = g_framework->GetAccessibilityHomingInfoForHover(m2::PointD(x, y));
 

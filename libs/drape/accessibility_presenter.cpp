@@ -71,6 +71,7 @@ std::optional<ref_ptr<AccessibilityNodeContext>> AccessibilityPresenter::GetNode
 
 std::optional<AccessibilityHomingInfo> AccessibilityPresenter::GetHomingInfoForHover(m2::PointD point) const
 {
+  LOG(LINFO, (point));
   ASSERT_THREAD_CHECKER(m_threadChecker, ());
 
   double closestDistSoFar = std::numeric_limits<double>::max();
@@ -109,7 +110,7 @@ std::optional<AccessibilityHomingInfo> AccessibilityPresenter::GetHomingInfoForH
   if (!closestNodeSoFar.has_value())
     return {};
   double closenessScore = std::pow(closestDistSoFar / (*m_data)->GetDiagonal(), 0.5);
-  LOG(LINFO, (closestPointSoFar, closenessScore,(*m_data)->GetDiagonal()));
+  LOG(LINFO, (closestPointSoFar, closenessScore, closestDistSoFar, point, closestNodeSoFar, (*m_data)->GetDiagonal()));
   return AccessibilityHomingInfo{*closestPointSoFar, closenessScore, 0.5};
 }
 
