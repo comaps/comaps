@@ -3,6 +3,7 @@ package app.organicmaps.sdk;
 import android.annotation.SuppressLint;
 import android.graphics.Rect;
 import android.os.Bundle;
+import android.os.Build;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.MotionEvent;
@@ -28,7 +29,9 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
   private final Map mMap;
   private final Framework.AccessibilityNodeContext mNodeCache = new Framework.AccessibilityNodeContext();
   private boolean mExplorationEnabled;
-  private ToneGenerator2 toneGenerator = new ToneGenerator2(0.1f, 1f, 0.1f);
+  private ToneGenerator2 toneGenerator = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+      ? new ToneGenerator2(0.1f, 1f, 0.1f)
+      : null;
 
   /**
    * Constructs a new helper that can expose a virtual view hierarchy for the
@@ -252,12 +255,14 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
 
   private void startToneGenerator(double frequency, double volume)
   {
-    toneGenerator.play((int)frequency);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+      toneGenerator.play((int)frequency);
   }
 
   private void stopToneGenerator()
   {
-    toneGenerator.stop();
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+      toneGenerator.stop();
   }
 
   @Override
