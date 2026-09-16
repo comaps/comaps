@@ -4,6 +4,8 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import android.os.Build
+import androidx.annotation.RequiresApi
 import app.organicmaps.sdk.BuildConfig
 import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread
@@ -13,6 +15,8 @@ import kotlin.math.sin
 /**
  * Thread safe as long as external synchronization is used.
  */
+// Crashes without https://android.googlesource.com/platform/frameworks/av/+/48e98cf8dbd9fa212a0e129822929dc40e6c3898
+@RequiresApi(Build.VERSION_CODES.R)
 class ToneGenerator2 : AutoCloseable {
     private enum class State {
         New,
@@ -61,7 +65,7 @@ class ToneGenerator2 : AutoCloseable {
         .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
         .build()
 
-    private val track: AudioTrack = AudioTrack(AUDIO_ATTRIBUTES, AUDIO_FORMAT, 0, AudioTrack.MODE_STREAM, AudioManager.AUDIO_SESSION_ID_GENERATE)
+    private val track: AudioTrack = AudioTrack(AUDIO_ATTRIBUTES, AUDIO_FORMAT, 2, AudioTrack.MODE_STREAM, AudioManager.AUDIO_SESSION_ID_GENERATE)
 
     /**
      * Request that the tone generator starts playing a tone
@@ -95,7 +99,10 @@ class ToneGenerator2 : AutoCloseable {
     private fun refill() {
         outer@do {
             when (state) {
-                State.New -> waitParamsChanged()
+                State.New -> {
+                    waitParamsChanged()
+                    track.play()
+                }
                 State.Attack, State.Release -> {
                     val nextTransition = if (state == State.Attack) attackFrames else releaseFrames
                     val nextState = if (state == State.Attack) State.Sustain else State.Stopped
@@ -117,8 +124,11 @@ class ToneGenerator2 : AutoCloseable {
                     }
                 }
                 State.Stopped -> {
-                    if (awaitingShutdown)
+                    track.pause()
+                    if (awaitingShutdown) {
+                        track.stop()
                         return
+                    }
                     waitParamsChanged()
                 }
             }
