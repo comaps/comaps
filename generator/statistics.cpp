@@ -143,7 +143,12 @@ public:
     auto const hasName = langsCount != 0;
 
     ++m_info.m_byNamesCount[static_cast<uint32_t>(langsCount)];
-    names.ForEach([this](int8_t langIndex, std::string_view) { ++m_info.m_byLang[langIndex]; });
+    names.ForEach([this](int8_t langIndex, std::string_view name)
+    {
+      ++m_info.m_byLang[langIndex];
+      m_info.m_namesTotalBytes += name.size();
+      ++m_info.m_namesTotalCount;
+    });
 
     m_info.m_byGeomType[f.GetGeomType()].Add(allSize, len, area, hasName);
 
@@ -333,7 +338,7 @@ void PrintNamesCountStats(std::ostream & os, MapInfo & info)
 void PrintLanguagesStats(std::ostream & os, MapInfo & info)
 {
   os << "Most used languages\n";
-  std::vector<std::pair<int8_t, uint64_t>> vec(info.m_byLang.begin(), info.m_byLang.end());
+  std::vector<std::pair<localisation::LanguageIndex, uint64_t>> vec(info.m_byLang.begin(), info.m_byLang.end());
   std::sort(vec.begin(), vec.end(), [](auto const & l, auto const & r) { return l.second > r.second; });
   for (size_t i = 0; i < vec.size(); ++i)
   {
@@ -341,6 +346,18 @@ void PrintLanguagesStats(std::ostream & os, MapInfo & info)
     label << i << ". " << localisation::ConvertLanguageIndexToLanguageCode(vec[i].first) << ":";
     os << std::left << std::setw(20) << label.str() << std::right << std::setw(10) << vec[i].second << "\n";
   }
+  os << "\n";
+}
+
+void PrintNamesSizeStats(std::ostream & os, MapInfo & info)
+{
+  os << "Names size stats\n";
+  os << std::left << std::setw(30) << "Total bytes taken by names" << std::right << std::setw(10)
+     << info.m_namesTotalBytes << "\n";
+  double const avgBytesPerName =
+      info.m_namesTotalCount != 0 ? info.m_namesTotalBytes / static_cast<double>(info.m_namesTotalCount) : 0.0;
+  os << std::left << std::setw(30) << "Avg bytes per name" << std::right << std::setw(10) << avgBytesPerName
+     << "\n";
   os << "\n";
 }
 }  // namespace stats

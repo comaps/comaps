@@ -573,6 +573,7 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
       stats::PrintStats(file, info);
       stats::PrintNamesCountStats(file, info);
       stats::PrintLanguagesStats(file, info);
+      stats::PrintNamesSizeStats(file, info);
     }
     if (FLAGS_stats_geometry)
     {
