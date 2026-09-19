@@ -512,15 +512,19 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     // results are no longer needed.
     SearchEngine.INSTANCE.cancel();
 
+    String query = getQuery();
+    if ("?jcrash".equals(query))
+      throw new RuntimeException("User requested jcrash");
+
     mLastQueryTimestamp = System.nanoTime();
     if (isTabletSearch())
     {
-      SearchEngine.INSTANCE.searchInteractive(requireContext(), getQuery(), isCategory(), mLastQueryTimestamp,
+      SearchEngine.INSTANCE.searchInteractive(requireContext(), query, isCategory(), mLastQueryTimestamp,
                                               true /* isMapAndTable */);
     }
     else
     {
-      if (!SearchEngine.INSTANCE.search(requireContext(), getQuery(), isCategory(), mLastQueryTimestamp,
+      if (!SearchEngine.INSTANCE.search(requireContext(), query, isCategory(), mLastQueryTimestamp,
                                         mLastPosition.valid, mLastPosition.lat, mLastPosition.lon))
       {
         return;
