@@ -349,16 +349,21 @@ std::string GetBackgroundSymbolName(std::string const & symbolName)
 }
 
 drape_ptr<dp::OverlayHandle> CreateSymbolOverlayHandle(UserMarkRenderParams const & renderInfo, TileKey const & tileKey,
-                                                       m2::PointF const & symbolOffset, m2::RectD const & pixelRect)
+                                                       std::string const & symbolName, m2::PointF const & symbolOffset,
+                                                       m2::RectD const & pixelRect)
 {
+  // TODO some of these may now need handles for a11y
   if (!renderInfo.m_isSymbolSelectable || !renderInfo.m_isNonDisplaceable)
     return nullptr;
 
   dp::OverlayID overlayId(renderInfo.m_featureId, renderInfo.m_markId, tileKey.GetTileCoords(),
                           kStartUserMarkOverlayIndex + renderInfo.m_index);
   // TODO get bookmark data using shared logic from GenerateTextShapes
-  dp::AccessibilityNodeInfo accessibilityInfo(
-      "bookmark", dp::ExplorationType::ANNOUNCE_LABEL_ALWAYS | dp::ExplorationType::SIGNAL_HOMING_ALWAYS);
+  // TODO the exploration type is poc, need refactor
+  dp::ExplorationType explorationType = dp::ExplorationType::ANNOUNCE_LABEL_ALWAYS | dp::ExplorationType::SIGNAL_HOMING_EXPLORATION;
+  if (symbolName == "search-result")
+    explorationType = dp::ExplorationType::ANNOUNCE_LABEL_ALWAYS | dp::ExplorationType::SIGNAL_HOMING_SEARCH;
+  dp::AccessibilityNodeInfo accessibilityInfo(symbolName, explorationType);
   drape_ptr<dp::OverlayHandle> handle = make_unique_dp<dp::SquareHandle>(
       overlayId, 0 /* subID */, renderInfo.m_anchor, renderInfo.m_pivot, pixelRect.RightTop() - pixelRect.LeftBottom(),
       m2::PointD(symbolOffset), 0 /*priority*/, true /* isBound */, renderInfo.m_minZoom, true /* isBillboard */,
@@ -461,7 +466,7 @@ void CacheUserMarks(ref_ptr<dp::GraphicsContext> context, TileKey const & tileKe
         for (auto const & vertex : buffer)
           rect.Add(glsl::FromVec2(glsl::vec2(vertex.m_normalAndAnimateOrZ)));
 
-        drape_ptr<dp::OverlayHandle> overlayHandle = CreateSymbolOverlayHandle(renderInfo, tileKey, symbolOffset, rect);
+        drape_ptr<dp::OverlayHandle> overlayHandle = CreateSymbolOverlayHandle(renderInfo, tileKey, symbolName, symbolOffset, rect);
 
         gpu::Program program;
         gpu::Program program3d;

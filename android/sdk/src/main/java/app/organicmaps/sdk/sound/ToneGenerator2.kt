@@ -5,6 +5,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import app.organicmaps.sdk.BuildConfig
 import java.util.concurrent.LinkedBlockingQueue
@@ -27,7 +28,7 @@ class ToneGenerator2 : AutoCloseable {
     }
 
     private sealed interface Message {
-        data class StartWithPeriod(val newPeriod: Int) : Message
+        data class StartWithPeriodAndVolume(val newPeriod: Int, val newVolume: Double) : Message
         object StopPlayback : Message
         object Shutdown : Message
     }
@@ -37,6 +38,7 @@ class ToneGenerator2 : AutoCloseable {
     private var sustainLevel: Float
     private var periodFrames: Int? = null
     private val releaseFrames: Int
+    private var volume: Double? = null
 
     private var currentFrameInPeriod: Int = 0
     private var currentFrameInState: Int = 0
@@ -55,6 +57,7 @@ class ToneGenerator2 : AutoCloseable {
     private var shutdownRequested = false
 
     private val SAMPLE_RATE = 44100
+    private val TAG = "ToneGenerator2"
 
     private val AUDIO_ATTRIBUTES = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_GAME).build()
@@ -68,12 +71,18 @@ class ToneGenerator2 : AutoCloseable {
     private val track: AudioTrack = AudioTrack(AUDIO_ATTRIBUTES, AUDIO_FORMAT, 2, AudioTrack.MODE_STREAM, AudioManager.AUDIO_SESSION_ID_GENERATE)
 
     /**
-     * Request that the tone generator starts playing a tone
+     * Request that the tone generator starts playing a tone.
+     * If the generator was paused or stopped, an attack will be played to prevent clicking.
+     * Otherwise, there is no interpolation between tones and volumes.
+     * Clients should avoid drastic changes in frequency or volume.
      */
-    fun play(frequency: Int) {
+    fun play(frequency: Int, volume: Double) {
         check (!shutdownRequested) { "Cannot start playing after shutdown requested" }
-        messageQueue.put(Message.StartWithPeriod(SAMPLE_RATE / frequency))
+        check(frequency < SAMPLE_RATE / 3) { "Frequency $frequency is outside the playable range" }
+        check(0 <= volume && volume <= 1) { "Volume $volume is invalid" }
+        messageQueue.put(Message.StartWithPeriodAndVolume(SAMPLE_RATE / frequency, volume))
         if (!threadStarted) {
+            threadStarted = true
             thread {
                 refill()
             }
@@ -98,6 +107,7 @@ class ToneGenerator2 : AutoCloseable {
 
     private fun refill() {
         outer@do {
+            //Log.v(TAG, "state $state")
             when (state) {
                 State.New -> {
                     waitParamsChanged()
@@ -117,13 +127,19 @@ class ToneGenerator2 : AutoCloseable {
                     while (currentFrameInPeriod != 0) {
                         computeAndWrite(periodFrames - currentFrameInPeriod)
                     }
-                    pollParamsChanged()
+                    if (pollParamsChanged())
+                        continue@outer
                     computeAndWrite(periodFrames)
                     while (currentFrameInPeriod == 0 && !pollParamsChanged()) {
                         write(buffer!!, 0, periodFrames)
                     }
                 }
                 State.Stopped -> {
+                    // Usually, the frameInPeriod and frameInState can be de-synched, but when stopped,
+                    // they are both meaningless. Since we can't call paramsChanged mid-wave,
+                    // frameInPeriod should be set to 0 to avoid a confusing special-case elsewhere.
+                    currentFrameInPeriod = 0
+                    // TODO: only pause once we reach buffer underrun, to ensure Release is completed
                     track.pause()
                     if (awaitingShutdown) {
                         track.stop()
@@ -143,7 +159,9 @@ class ToneGenerator2 : AutoCloseable {
             State.Sustain -> 1.toDouble()
             State.Release -> 1 - (frameInState.toDouble() / releaseFrames)
         }
-        return (y * shape).roundToInt().toShort()
+//        if (BuildConfig.DEBUG)
+          //Log.v(TAG, "get value $frameInPeriod:$frameInState=$y*$shape")
+        return (y * shape * volume!!).roundToInt().toShort()
     }
 
     private fun computeAndWrite(count: Int) {
@@ -180,7 +198,12 @@ class ToneGenerator2 : AutoCloseable {
         if (BuildConfig.DEBUG && currentFrameInPeriod != 0)
             throw AssertionError("Can't update params in the middle of a wave")
         when (message) {
-            is Message.StartWithPeriod -> {
+            is Message.StartWithPeriodAndVolume -> {
+                if (state == State.Stopped) {
+                  track.flush()
+                  track.play()
+                }
+
                 val (newState, newFrameInState) = when (state) {
                     State.New, State.Stopped -> Pair(State.Attack, 0)
                     State.Attack -> Pair(State.Attack, currentFrameInState)
@@ -195,6 +218,7 @@ class ToneGenerator2 : AutoCloseable {
                 state = newState
                 currentFrameInState = newFrameInState
                 periodFrames = message.newPeriod
+                volume = message.newVolume
             }
 
             Message.StopPlayback -> {
