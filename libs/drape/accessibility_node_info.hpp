@@ -6,7 +6,8 @@
 
 namespace dp
 {
-enum ExplorationType : uint8_t
+typedef uint8_t ExplorationTypeInt;
+enum ExplorationType : ExplorationTypeInt
 {
   // Ignore for accessibility.
   NOT_EXPLORABLE = 0,
@@ -18,9 +19,10 @@ enum ExplorationType : uint8_t
    * There are multiple levels of homing, the numerical order matters.
    * I have reserved 3 bits for homing but you can add more.
    *
-   * The highest level that is visible onscreen (except ALWAYS)
+   * The highest level that is visible onscreen, excluding ALWAYS,
    * is selected as the global mode. Anything that has lower
-   * level than the global mode will not be homed.
+   * level than the global mode will not be homed,
+   * except ALWAYS which is always homed.
    */
   SIGNAL_HOMING_EXPLORATION = 2,
   SIGNAL_HOMING_SEARCH = 4,
@@ -34,17 +36,22 @@ enum ExplorationType : uint8_t
 
 constexpr ExplorationType operator|(ExplorationType a, ExplorationType b)
 {
-  return static_cast<ExplorationType>(static_cast<uint8_t>(a) | static_cast<uint8_t>(b));
+  return static_cast<ExplorationType>(static_cast<ExplorationTypeInt>(a) | static_cast<ExplorationTypeInt>(b));
 }
 
 constexpr ExplorationType operator&(ExplorationType a, ExplorationType b)
 {
-  return static_cast<ExplorationType>(static_cast<uint8_t>(a) & static_cast<uint8_t>(b));
+  return static_cast<ExplorationType>(static_cast<ExplorationTypeInt>(a) & static_cast<ExplorationTypeInt>(b));
 }
 
 constexpr bool operator>(ExplorationType a, ExplorationType b)
 {
-  return static_cast<uint8_t>(a) > static_cast<uint8_t>(b);
+  return static_cast<ExplorationTypeInt>(a) > static_cast<ExplorationTypeInt>(b);
+}
+
+constexpr std::string DebugPrint(ExplorationType explorationType)
+{
+  return std::to_string(static_cast<ExplorationTypeInt>(explorationType));
 }
 
 constexpr ExplorationType ExplorationType_MASK_FOCUSABLE =
@@ -73,7 +80,7 @@ struct AccessibilityNodeInfo
 
   friend std::string DebugPrint(AccessibilityNodeInfo const & info)
   {
-    return "(\"" + info.m_accessibilityLabel + "\":" + strings::to_string(info.m_explorationType);
+    return "(\"" + info.m_accessibilityLabel + "\":" + DebugPrint(info.m_explorationType) + ")";
   }
 
   std::string m_accessibilityLabel;

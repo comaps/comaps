@@ -83,6 +83,8 @@ std::optional<AccessibilityHomingInfo> AccessibilityPresenter::GetHomingInfoForH
     if ((node->GetNodeInfo().m_explorationType & ExplorationType_MASK_HOMING) < m_homingMode)
       continue;
 
+    LOG(LDEBUG, ("including node for homing", node->GetNodeInfo(), "level", DebugPrint(m_homingMode)));
+
     for (const auto & rectF : node->GetShape())
     {
       const auto rect = m2::RectD(rectF);
@@ -109,8 +111,9 @@ std::optional<AccessibilityHomingInfo> AccessibilityPresenter::GetHomingInfoForH
   // TODO map distance based on screen diagonal
   if (!closestNodeSoFar.has_value())
     return {};
-  double closenessScore = std::pow(closestDistSoFar / (*m_data)->GetDiagonal(), 0.5);
-  LOG(LINFO, (closestPointSoFar, closenessScore, closestDistSoFar, point, closestNodeSoFar, (*m_data)->GetDiagonal()));
+//  double closenessScore = std::pow(closestDistSoFar / (*m_data)->GetDiagonal(), 0.5);
+  double closenessScore = std::pow(closestDistSoFar / (*m_data)->GetDiagonal(), 0.25);
+  LOG(LINFO, (closestPointSoFar, closenessScore, closestDistSoFar, point, *closestNodeSoFar, (*m_data)->GetDiagonal()));
   return AccessibilityHomingInfo{*closestPointSoFar, closenessScore, 0.5};
 }
 
@@ -216,6 +219,8 @@ void AccessibilityPresenter::Update(drape_ptr<AccessibilityData> && newData)
     updateHomingInfoForOverlayRemoved(overlayID, lastOverlays.at(overlayID));
     removed.push_back(m_stableIDTable.Remove(overlayID));
   }
+
+  updateHomingInfoForFrame();
 
   // Careful adding things after this point:
   // we mustn't reassign m_data until all references that point to m_data's members have been cleared
