@@ -29,7 +29,6 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
   private final Map mMap;
   private final Framework.AccessibilityNodeContext mNodeCache = new Framework.AccessibilityNodeContext();
   private boolean mExplorationEnabled;
-  private double mLastDirection;
   private ToneGenerator2 toneGenerator = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
       ? new ToneGenerator2(0.1f, 1f, 0.1f)
       : null;
@@ -245,16 +244,8 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
       Framework.AccessibilityHoverInfo info = new Framework.AccessibilityHoverInfo();
       if (!Map.getAccessibilityHomingInfoForHover(event.getX(), event.getY(), info))
         return;
-      double dx = info.nextTargetX - event.getX();
-      double dy = info.nextTargetY - event.getY();
-      double direction;
-      if (dy == 0 && dx == 0)
-        direction = mLastDirection;
-      else
-        direction = Math.atan2(dy, dx);
-      mLastDirection = direction;
-      Logger.d(TAG, ""+info.progressionScore+" "+info.closenessScore+" "+direction);
-      startToneGenerator(Math.abs(direction * 440 / Math.PI) + 200, info.closenessScore);
+      Logger.d(TAG, ""+info.progressionScore+" "+info.closenessScore);
+      startToneGenerator(info.closenessScore * 440 + 220, 1);
       break;
     case MotionEvent.ACTION_HOVER_EXIT:
       stopToneGenerator();
@@ -265,7 +256,7 @@ class MapViewAccessibilityDelegate extends ExploreByTouchHelper implements Map.A
   private void startToneGenerator(double frequency, double volume)
   {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-      toneGenerator.play((int)Math.round(frequency), volume);
+      toneGenerator.play(frequency, volume);
   }
 
   private void stopToneGenerator()

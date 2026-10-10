@@ -76,11 +76,11 @@ class ToneGenerator2 : AutoCloseable {
      * Otherwise, there is no interpolation between tones and volumes.
      * Clients should avoid drastic changes in frequency or volume.
      */
-    fun play(frequency: Int, volume: Double) {
+    fun play(frequency: Double, volume: Double) {
         check (!shutdownRequested) { "Cannot start playing after shutdown requested" }
         check(frequency < SAMPLE_RATE / 3) { "Frequency $frequency is outside the playable range" }
         check(0 <= volume && volume <= 1) { "Volume $volume is invalid" }
-        messageQueue.put(Message.StartWithPeriodAndVolume(SAMPLE_RATE / frequency, volume))
+        messageQueue.put(Message.StartWithPeriodAndVolume((SAMPLE_RATE.toDouble() / frequency).roundToInt(), volume))
         if (!threadStarted) {
             threadStarted = true
             thread {
