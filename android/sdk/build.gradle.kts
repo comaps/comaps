@@ -81,7 +81,7 @@ android {
             isJniDebuggable = true
             externalNativeBuild.cmake.arguments += "-DANDROID_STL=c++_shared"
             if (!project.hasProperty("disableHWAsan"))
-              externalNativeBuild.cmake.arguments += "-DENABLE_ASAN=ON"
+                externalNativeBuild.cmake.arguments += "-DENABLE_ASAN=ON"
         }
         register("beta") {
             matchingFallbacks += "release"
@@ -144,34 +144,28 @@ project.afterEvaluate {
             nativeTask.onlyIf { false }
         }
     }
+}
 
-    val taskNames = gradle.startParameter.taskNames
-    val keywords = listOf("assemble", "bundle", "compile", "install", "lint", "publish", "run")
-    val runSetup = taskNames.any { task ->
-        keywords.any { keyword ->
-            task.startsWith(keyword)
-        }
+tasks.register<Exec>(name = "executeConfigureScript") {
+    description = "Runs configure.sh"
+    workingDir = project.file("../..")
+    if (!gradle.startParameter.taskNames.toString().contains("Google")) {
+        environment("SKIP_MAP_DOWNLOAD", "1")
     }
-    if (runSetup) {
-        val isWindows = DefaultNativePlatform.getCurrentOperatingSystem().isWindows
-        providers.exec {
-            workingDir = File("../..")
-
-            if (!taskNames.toString().contains("Google")) {
-                environment("SKIP_MAP_DOWNLOAD", "1")
-            }
-
-            if (isWindows) {
-                environment("PYTHONUTF8", "1")
-            }
-
-            commandLine = mutableListOf(
-                if (isWindows) "C:/Program Files/Git/bin/bash.exe" else "bash",
-                "./configure.sh",
-            )
-        }
+    if (DefaultNativePlatform.getCurrentOperatingSystem().isWindows) {
+        environment("PYTHONUTF8", "1")
+        commandLine = listOf("C:/Program Files/Git/bin/bash.exe", "./configure.sh")
+    } else {
+        commandLine = listOf("bash", "./configure.sh")
     }
 }
+
+val tasksNeedingConfigScript = listOf("assemble", "bundle", "compile", "install", "lint", "publish", "run")
+tasks.matching {
+    tasksNeedingConfigScript.any { keyword ->
+        it.name.startsWith(keyword)
+    }
+}.all { dependsOn("executeConfigureScript") }
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))

@@ -110,10 +110,17 @@ android {
         targetSdk = providers.gradleProperty("propTargetSdkVersion").get().toInt()
         base.archivesName = "${appName.replace(" ", "")}-${defaultConfig.versionCode!!}"
         ndk.debugSymbolLevel = "full"
+
+        val authorityValue = "${appId}.provider"
         buildConfigField("String", "REVIEW_URL", "\"\"")
         buildConfigField("String", "SUPPORT_MAIL", "\"android@comaps.app\"") // Customized in flavors.
         // Non-release variants append this git identifier to the About page version.
         buildConfigField("String", "GIT_HASH", "\"\"")
+
+        buildConfigField("String", "FILE_PROVIDER_AUTHORITY", "\"$authorityValue\"")
+        manifestPlaceholders["FILE_PROVIDER_PLACEHOLDER"] = authorityValue
+        resValue("string", "app_id", appId)
+
         println("Version: ${versionName!!}")
         println("VersionCode: ${versionCode!!}")
     }
@@ -361,11 +368,6 @@ androidComponents {
     }
 
     onVariants { variant ->
-        val applicatedId = variant.applicationId.get()
-        val authorityValue = "${variant.applicationId}.provider"
-        variant.buildConfigFields?.put("FILE_PROVIDER_AUTHORITY", BuildConfigField("String", "\"$authorityValue\"", ""))
-        variant.manifestPlaceholders.put("FILE_PROVIDER_PLACEHOLDER", authorityValue)
-        variant.resValues.put(variant.makeResValueKey("string", "app_id"), ResValue(applicatedId, "Application ID"))
         gradle.projectsEvaluated {
             val taskName = variant.name.replaceFirstChar(transform = Char::uppercase)
             tasks.register<Exec>(name = "run$taskName") {
@@ -377,7 +379,7 @@ androidComponents {
                     "am",
                     "start",
                     "-n",
-                    "$applicatedId/app.organicmaps.DownloadResourcesActivity",
+                    "${variant.applicationId.get()}/app.organicmaps.DownloadResourcesActivity",
                     "-a",
                     "android.intent.action.MAIN",
                     "-c",
