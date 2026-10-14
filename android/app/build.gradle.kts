@@ -1,8 +1,10 @@
 import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.ResValue
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
+import com.android.build.gradle.internal.tasks.factory.dependsOn
 import com.github.triplet.gradle.androidpublisher.ReleaseStatus
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
 import ru.cian.huawei.publish.BuildFormat
 import ru.cian.huawei.publish.DeployType
 import ru.cian.huawei.publish.ReleaseNote
@@ -110,17 +112,6 @@ android {
         targetSdk = providers.gradleProperty("propTargetSdkVersion").get().toInt()
         base.archivesName = "${appName.replace(" ", "")}-${defaultConfig.versionCode!!}"
         ndk.debugSymbolLevel = "full"
-
-        val authorityValue = "${appId}.provider"
-        buildConfigField("String", "REVIEW_URL", "\"\"")
-        buildConfigField("String", "SUPPORT_MAIL", "\"android@comaps.app\"") // Customized in flavors.
-        // Non-release variants append this git identifier to the About page version.
-        buildConfigField("String", "GIT_HASH", "\"\"")
-
-        buildConfigField("String", "FILE_PROVIDER_AUTHORITY", "\"$authorityValue\"")
-        manifestPlaceholders["FILE_PROVIDER_PLACEHOLDER"] = authorityValue
-        resValue("string", "app_id", appId)
-
         println("Version: ${versionName!!}")
         println("VersionCode: ${versionCode!!}")
     }
@@ -368,6 +359,11 @@ androidComponents {
     }
 
     onVariants { variant ->
+        val applicationId = variant.applicationId.get()
+        val authorityValue = "$applicationId.provider"
+        variant.buildConfigFields?.put("FILE_PROVIDER_AUTHORITY", BuildConfigField("String", "\"$authorityValue\"", ""))
+        variant.manifestPlaceholders.put("FILE_PROVIDER_PLACEHOLDER", authorityValue)
+        variant.resValues.put(variant.makeResValueKey("string", "app_id"), ResValue(applicationId, "Application ID"))
         gradle.projectsEvaluated {
             val taskName = variant.name.replaceFirstChar(transform = Char::uppercase)
             tasks.register<Exec>(name = "run$taskName") {
@@ -485,3 +481,19 @@ huaweiPublish {
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))
 }
+
+tasks.register<Exec>(name = "executeConfigureScript") {
+    description = "Runs configure.sh"
+    workingDir = project.file("../..")
+    if (!gradle.startParameter.taskNames.toString().contains("Google")) {
+        environment("SKIP_MAP_DOWNLOAD", "1")
+    }
+    if (DefaultNativePlatform.getCurrentOperatingSystem().isWindows) {
+        environment("PYTHONUTF8", "1")
+        commandLine = listOf("C:/Program Files/Git/bin/bash.exe", "./configure.sh")
+    } else {
+        commandLine = listOf("bash", "./configure.sh")
+    }
+}
+
+tasks.named("preBuild").dependsOn("executeConfigureScript")

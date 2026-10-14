@@ -1,4 +1,4 @@
-import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
+import com.android.build.gradle.internal.tasks.factory.dependsOn
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Locale
 
@@ -146,26 +146,7 @@ project.afterEvaluate {
     }
 }
 
-tasks.register<Exec>(name = "executeConfigureScript") {
-    description = "Runs configure.sh"
-    workingDir = project.file("../..")
-    if (!gradle.startParameter.taskNames.toString().contains("Google")) {
-        environment("SKIP_MAP_DOWNLOAD", "1")
-    }
-    if (DefaultNativePlatform.getCurrentOperatingSystem().isWindows) {
-        environment("PYTHONUTF8", "1")
-        commandLine = listOf("C:/Program Files/Git/bin/bash.exe", "./configure.sh")
-    } else {
-        commandLine = listOf("bash", "./configure.sh")
-    }
-}
-
-val tasksNeedingConfigScript = listOf("assemble", "bundle", "compile", "install", "lint", "publish", "run")
-tasks.matching {
-    tasksNeedingConfigScript.any { keyword ->
-        it.name.startsWith(keyword)
-    }
-}.all { dependsOn("executeConfigureScript") }
+tasks.named("preBuild").dependsOn(":app:executeConfigureScript")
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))
