@@ -1,5 +1,19 @@
 project(platform)
 
+set(LOCALIZED_TYPES_MAP_CPP "${CMAKE_CURRENT_SOURCE_DIR}/localized_types_map.cpp")
+set(GENERATOR "${CMAKE_SOURCE_DIR}/tools/python/generate_desktop_ui_strings.py")
+
+add_custom_command(
+  OUTPUT "${LOCALIZED_TYPES_MAP_CPP}"
+  COMMAND python3 "${GENERATOR}"
+  DEPENDS
+    "${GENERATOR}"
+    "${CMAKE_SOURCE_DIR}/iphone/Maps/LocalizedStrings/en.lproj/LocalizableTypes.strings"
+  WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+  COMMENT "Generating ${LOCALIZED_TYPES_MAP_CPP}"
+  VERBATIM
+)
+
 set(SRC
   ../../private.h  # To properly detect its changes with CMake.
   battery_tracker.cpp
@@ -37,7 +51,7 @@ set(SRC
   locale.hpp
   localization.cpp
   localization.hpp
-  localized_types_map.cpp
+  ${LOCALIZED_TYPES_MAP_CPP}
   location.hpp
   measurement_utils.cpp
   measurement_utils.hpp
