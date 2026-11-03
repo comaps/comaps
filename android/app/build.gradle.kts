@@ -77,6 +77,8 @@ if (secureTestPropertiesFileExists) {
 }
 
 android {
+    testBuildType = "beta"
+
     namespace = "app.organicmaps"
 
     // required for stripWebReleaseDebugSymbols
@@ -112,6 +114,10 @@ android {
         targetSdk = providers.gradleProperty("propTargetSdkVersion").get().toInt()
         base.archivesName = "${appName.replace(" ", "")}-${defaultConfig.versionCode!!}"
         ndk.debugSymbolLevel = "full"
+        buildConfigField("String", "REVIEW_URL", "\"\"")
+        buildConfigField("String", "SUPPORT_MAIL", "\"android@comaps.app\"") // Customized in flavors.
+        // Non-release variants append this git identifier to the About page version.
+        buildConfigField("String", "GIT_HASH", "\"\"")
         println("Version: ${versionName!!}")
         println("VersionCode: ${versionCode!!}")
     }
