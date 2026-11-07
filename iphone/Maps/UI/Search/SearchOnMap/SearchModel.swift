@@ -17,6 +17,7 @@ final class SearchModel {
   private(set) var text = ""
   private(set) var history: [String] = []
   private(set) var categories: [String] = []
+  var isSheetOnScreen = false
 
   var isCollapsed: Bool { isOpen && coordinator.placement == .sheet && step == .compact }
 
@@ -25,7 +26,10 @@ final class SearchModel {
   }
 
   var isSheetPresented: Bool {
-    get { coordinator.canPresentSheet && isOpen && step != .hidden && step != .compact }
+    get {
+      coordinator.canPresentSheet && isOpen && step != .hidden && step != .compact
+        && !PlacePageModel.shared.isSheetOnScreen
+    }
     set {
       if !newValue && isSheetPresented {
         if text.isEmpty {
