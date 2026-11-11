@@ -113,6 +113,14 @@ public:
     m_currentTimeGetter = std::forward<T>(getter);
   }
 
+  /**
+   * @brief Returns current routing options.
+   *
+   * In this class, the routing options are the ones set in the GUI. Subclasses may override this
+   * method to provide different routing options.
+   */
+  virtual RoutingOptions GetRoutingOptions() const;
+
 private:
   RouterResultCode CalculateSubrouteJointsMode(IndexGraphStarter & starter, RouterDelegate const & delegate,
                                                std::shared_ptr<AStarProgress> const & progress,
