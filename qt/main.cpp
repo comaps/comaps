@@ -112,7 +112,17 @@ int main(int argc, char * argv[])
   // For example, https://github.com/google/double-conversion can be used.
   // See http://dbaron.org/log/20121222-locale for more details.
   (void)::setenv("LC_NUMERIC", "C", 1);
-
+  std::string initialGeoUri;
+#if defined(OMIM_OS_LINUX)
+  for (std::string_view arg : std::span(argv, static_cast<size_t>(argc)) | std::views::drop(1))
+  {
+    if (arg.starts_with("geo:"))
+    {
+      initialGeoUri = arg;
+      break;
+    }
+  }
+#endif
   Platform & platform = GetPlatform();
 
   LOG(LINFO, ("CoMaps", platform.Version(), "built with QT:", QT_VERSION_STR, "runtime QT:", qVersion(),
@@ -245,6 +255,12 @@ int main(int argc, char * argv[])
                      mapcssFilePath
 #endif  // BUILD_DESIGNER
     );
+    if (!initialGeoUri.empty())
+    {
+      url_scheme::ParsedMapApi api;
+      if (api.SetUrlAndParse(initialGeoUri) != url_scheme::ParsedMapApi::UrlType::Incorrect)
+        api.ExecuteMapApiRequest(framework);
+    }
     w.show();
     returnCode = QApplication::exec();
 
