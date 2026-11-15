@@ -1,0 +1,8 @@
+/* Add halos on all labels for increased readability, avoids blending in with the background */
+
+*
+{text-halo-radius: 1;text-halo-opacity: 1;text-halo-color: @label_halo_light;}
+*::int_name
+{text-halo-radius: 1;text-halo-opacity: 1;text-halo-color: @label_halo_light;}
+*::flats
+{text-halo-radius: 1;text-halo-opacity: 1;text-halo-color: @label_halo_light;}

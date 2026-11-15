@@ -1,0 +1,5 @@
+/* Paths and track must be drawn opaque to not blend in with the background */
+
+line|z15-[highway=track],
+line|z15-[highway=path],
+{opacity: 1;}

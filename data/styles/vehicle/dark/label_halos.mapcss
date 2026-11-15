@@ -1,0 +1,7 @@
+@import("../../default/dark/label_halos.mapcss");
+
+/* Vehicle hides tram stop names (text-opacity: 0 in Icons.mapcss), so keep their halo hidden too. */
+node|z17-[railway=tram_stop],
+{text-halo-opacity: 0;}
+node|z17-[railway=tram_stop]::int_name,
+{text-halo-opacity: 0;}

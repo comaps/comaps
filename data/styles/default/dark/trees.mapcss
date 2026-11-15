@@ -1,0 +1,4 @@
+/* Use same color as single tree icons */
+
+line|z15-[natural=tree_row],
+{color: #4E5C1D;}
