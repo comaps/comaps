@@ -154,6 +154,7 @@ DEFINE_string(us_postcodes_dataset, "", "Path to dataset with US postcodes.");
 
 // Printing stuff.
 DEFINE_bool(stats_general, false, "Print file and feature stats.");
+DEFINE_bool(stats_names, false, "Print feature names stats: per-name-count, per-language and names size.");
 DEFINE_bool(stats_geometry, false, "Print outer geometry stats.");
 DEFINE_uint64(stats_geom_min_diff, 5,
               "Consider feature's geometry scale "
@@ -558,7 +559,7 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
 
   string const dataFile = base::JoinPath(path, FLAGS_output + DATA_FILE_EXTENSION);
 
-  if (FLAGS_stats_general || FLAGS_stats_geometry || FLAGS_stats_types)
+  if (FLAGS_stats_general || FLAGS_stats_names || FLAGS_stats_geometry || FLAGS_stats_types)
   {
     LOG(LINFO, ("Calculating statistics for", dataFile));
     auto file = OfstreamWithExceptions(genInfo.GetIntermediateFileName(FLAGS_output, STATS_EXTENSION));
@@ -571,6 +572,10 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
       LOG(LINFO, ("Writing general statistics"));
       stats::PrintFileContainerStats(file, dataFile);
       stats::PrintStats(file, info);
+    }
+    if (FLAGS_stats_names)
+    {
+      LOG(LINFO, ("Writing names statistics"));
       stats::PrintNamesCountStats(file, info);
       stats::PrintLanguagesStats(file, info);
       stats::PrintNamesSizeStats(file, info);

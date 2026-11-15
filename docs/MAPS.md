@@ -94,7 +94,7 @@ python3 -m mwm dump_mwm  --format json --need_features  --path pathname-of-mwm-f
 
 Another tool only gives statistics (like how often a feature-type is used)
 ```
-../omim-build-release/generator_tool --stats_general --stats_geometry --stats_types --dump_types --data_path=data/YYMMDD/ --output="Andorra" 
+../omim-build-release/generator_tool --stats_general --stats_names --stats_geometry --stats_types --dump_types --data_path=data/YYMMDD/ --output="Andorra" 
 ```
 
 ## Rendering ##
