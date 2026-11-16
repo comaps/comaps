@@ -782,6 +782,9 @@
     "leisure-swimming_pool-private": {
         "defaultMessage": "DoNotMatchThisType_OneLanguageDefinitionIsEnoughHere"
     },
+    "leisure-ice_rink": {
+        "defaultMessage": "ice rink|ice arena|ice skating"
+    },
     "sport-american_football": {
         "defaultMessage": "American Football|8gridiron football"
     },
