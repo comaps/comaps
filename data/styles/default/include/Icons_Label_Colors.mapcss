@@ -172,6 +172,7 @@ node[office=diplomatic],
 node[office=security],
 node[shop=money_lender],
 node[tourism=information][information=office],
+node[landuse=industrial][industrial=scrap_yard],
 {text-color: @neutral_label;text-halo-radius: 0.1;text-halo-opacity: 0.7;text-halo-color: @label_halo_light;}
 
 area[amenity=hospital],

@@ -811,7 +811,7 @@ deprecated|deprecated;678;x
 deprecated|deprecated;679;x
 deprecated|deprecated;680;x
 deprecated|deprecated;681;x
-landuse|industrial|scrap_yard;[landuse=industrial][industrial=scrap_yard];;;;682;
+landuse|industrial|scrap_yard;[landuse=industrial][industrial=scrap_yard],[industrial=auto_wrecker];;;;682;
 deprecated|deprecated;683;x
 deprecated|deprecated;684;x
 deprecated|deprecated;685;x
