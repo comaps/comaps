@@ -1016,6 +1016,7 @@ node|z15-[amenity=hospital],
 node|z15-[landuse=landfill],
 node|z15-[landuse=quarry],
 node|z15-[landuse=industrial][industrial=mine],
+node|z15-[landuse=industrial][industrial=scrap_yard],
 node|z14-[barrier=border_control],
 node|z16-[amenity=veterinary],
 node|z16-[amenity=fountain],
@@ -1597,6 +1598,8 @@ node|z15-[landuse=landfill],
 node|z15-[landuse=quarry],
 node|z15-[landuse=industrial][industrial=mine],
 {icon-image: mine-m.svg;text-offset: 1;font-size: 10;}
+node|z15-[landuse=industrial][industrial=scrap_yard],
+{icon-image: scrap_yard-m.svg;text-offset: 1;font-size: 10;}
 
 node|z16-[leisure=water_park],
 {icon-image: swimming-centre-m.svg;icon-min-distance: 30;}

@@ -16,6 +16,7 @@ node[amenity=studio],
 node[amenity=vehicle_inspection],
 node[craft],
 node[landuse=industrial][industrial=mine],
+node[landuse=industrial][industrial=scrap_yard],
 node[landuse=quarry],
 node[man_made=works],
 node[office],
@@ -84,7 +85,7 @@ node[historic=castle][castle_type=fortress],
 node[historic=castle][castle_type=hillfort],
 node[historic=castle][castle_type=kremlin],
 node[historic=castle][castle_type=shiro],
-/* TODO AFTER Kothic migration : rework  
+/* TODO AFTER Kothic migration : rework
 node[historic=fortress],
 */
 node[historic=ship],

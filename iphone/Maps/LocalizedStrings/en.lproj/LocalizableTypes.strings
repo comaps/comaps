@@ -739,6 +739,7 @@
 "type.landuse.greenfield" = "Greenfield";
 "type.landuse.greenhouse_horticulture" = "Greenhouse";
 "type.landuse.industrial" = "Industrial Area";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";
 "type.landuse.landfill" = "Landfill";
 "type.landuse.meadow" = "Meadow";
 "type.landuse.military" = "Military Area";

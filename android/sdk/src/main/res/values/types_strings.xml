@@ -747,6 +747,7 @@
     <string name="type.landuse.greenfield">Greenfield</string>
     <string name="type.landuse.greenhouse_horticulture">Greenhouse</string>
     <string name="type.landuse.industrial">Industrial Area</string>
+    <string name="type.landuse.industrial.scrap_yard">Scrap Yard</string>
     <string name="type.landuse.landfill">Landfill</string>
     <string name="type.landuse.meadow">Meadow</string>
     <string name="type.landuse.military">Military Area</string>

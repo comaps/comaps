@@ -2020,5 +2020,8 @@
     },
     "amenity-shelter|amenity-shelter-basic_hut|amenity-shelter-lean_to|@category_shelter": {
         "defaultMessage": ""
+    },
+    "landuse-industrial-scrap_yard": {
+        "defaultMessage": "5Scrap Yard|scrapyard|junkyard|wrecking yard"
     }
 }
