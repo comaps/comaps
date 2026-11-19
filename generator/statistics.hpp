@@ -87,6 +87,7 @@ struct MapInfo
       m_byAreaGeomComparedD, m_byLineGeomDup, m_byAreaGeomDup;
 
   GeneralInfo m_innerPoints, m_innerFirstPoints, m_innerStrips, m_innerSize;
+  GeneralInfo m_namedHeaders;
 };
 
 void PrintFileContainerStats(std::ostream & os, std::string const & fPath);

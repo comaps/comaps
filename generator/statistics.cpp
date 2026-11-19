@@ -63,6 +63,12 @@ public:
     m_info.m_innerStrips.Add(innerStats.m_strips);
     m_info.m_innerSize.Add(innerStats.m_size);
 
+    auto const & names = f.GetNames();
+    auto const langsCount = names.CountLangs();
+    auto const hasName = langsCount != 0;
+    if (hasName)
+      m_info.m_namedHeaders.Add(innerStats.m_size, 0, 0, true);
+
     // Get size stats and load the best geometry.
     FeatureType::GeomStat const geom = f.GetOuterGeometryStats();
     FeatureType::GeomStat const trg = f.GetOuterTrianglesStats();
@@ -137,10 +143,6 @@ public:
       f.ForEachTriangle([&area](m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3)
       { area += mercator::AreaOnEarth(p1, p2, p3); }, FeatureType::BEST_GEOMETRY);
     }
-
-    auto const & names = f.GetNames();
-    auto const langsCount = names.CountLangs();
-    auto const hasName = langsCount != 0;
 
     ++m_info.m_byNamesCount[static_cast<uint32_t>(langsCount)];
     names.ForEach([this](int8_t langIndex, std::string_view name)
@@ -246,6 +248,7 @@ struct greater_count
 void PrintStats(std::ostream & os, MapInfo & info)
 {
   PrintInfo(os, "Feature headers", info.m_innerSize, 30);
+  PrintInfo(os, "incl. named", info.m_namedHeaders, 30);
   PrintInfo(os, "incl. inner points", info.m_innerPoints, 30);
   PrintInfo(os, "incl. first/base outer points", info.m_innerFirstPoints, 30);
   PrintInfo(os, "incl. inner triangles (strips)", info.m_innerStrips, 30);
