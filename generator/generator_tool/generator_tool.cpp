@@ -193,7 +193,7 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
 
   Platform & pl = GetPlatform();
 
-  gflags::SetUsageMessage("Takes OSM XML data from stdin and creates data and index files in several passes.");
+  gflags::SetUsageMessage("Takes OSM data (XML or O5M, see --osm_file_type) from --osm_file_name or stdin and creates data and index files in several passes.");
   gflags::SetVersionString(pl.Version());
   gflags::ParseCommandLineFlags(&argc, &argv, true);
 
@@ -576,9 +576,9 @@ MAIN_WITH_ERROR_HANDLING([](int argc, char ** argv)
     if (FLAGS_stats_names)
     {
       LOG(LINFO, ("Writing names statistics"));
+      stats::PrintNamesSizeStats(file, info);
       stats::PrintNamesCountStats(file, info);
       stats::PrintLanguagesStats(file, info);
-      stats::PrintNamesSizeStats(file, info);
     }
     if (FLAGS_stats_geometry)
     {
