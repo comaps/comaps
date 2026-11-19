@@ -327,19 +327,28 @@ void PrintOuterGeometryStats(std::ostream & os, MapInfo & info)
 
 void PrintNamesCountStats(std::ostream & os, MapInfo & info)
 {
+  double const namedTotal = info.m_namedHeaders.m_count;
+
   os << "Features by number of names\n";
   size_t i = 0;
   for (auto const & [namesCount, featuresCount] : info.m_byNamesCount)
   {
-    std::ostringstream label;
-    label << i++ << ". Features with " << namesCount << " name(s)";
-    os << std::left << std::setw(30) << label.str() << std::right << std::setw(10) << featuresCount << "\n";
+    if (namesCount > 0)
+    {
+      std::ostringstream label;
+      label << i++ << ". " << namesCount << ": ";
+      os << std::left << std::setw(30) << label.str() << std::right << std::setw(10) << featuresCount;
+      os << " (" << 100.0 * featuresCount / namedTotal << "%)";
+      os << "\n";
+    }
   }
   os << "\n";
 }
 
 void PrintLanguagesStats(std::ostream & os, MapInfo & info)
 {
+  double const namedTotal = info.m_namedHeaders.m_count;
+
   os << "Most used languages\n";
   std::vector<std::pair<localisation::LanguageIndex, uint64_t>> vec(info.m_byLang.begin(), info.m_byLang.end());
   std::sort(vec.begin(), vec.end(), [](auto const & l, auto const & r) { return l.second > r.second; });
@@ -347,7 +356,8 @@ void PrintLanguagesStats(std::ostream & os, MapInfo & info)
   {
     std::ostringstream label;
     label << i << ". " << localisation::ConvertLanguageIndexToLanguageCode(vec[i].first) << ":";
-    os << std::left << std::setw(20) << label.str() << std::right << std::setw(10) << vec[i].second << "\n";
+    os << std::left << std::setw(20) << label.str() << std::right << std::setw(10) << vec[i].second << " ("
+       << 100.0 * vec[i].second / namedTotal << "%)\n";
   }
   os << "\n";
 }
