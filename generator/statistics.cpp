@@ -148,7 +148,8 @@ public:
     names.ForEach([this](int8_t langIndex, std::string_view name)
     {
       ++m_info.m_byLang[langIndex];
-      m_info.m_namesTotalBytes += name.size();
+      // +1 for the language code byte stored before each name.
+      m_info.m_namesTotalBytes += name.size() + 1;
       ++m_info.m_namesTotalCount;
     });
 
