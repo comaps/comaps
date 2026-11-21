@@ -27,12 +27,13 @@ namespace routing::turns::sound
  * - All other variants default to `zh-Hans` (Simplified Chinese).
  *
  */
-std::array<std::pair<std::string_view, std::string_view>, 44> constexpr kLanguageList = {{
+std::array<std::pair<std::string_view, std::string_view>, 45> constexpr kLanguageList = {{
     {"en", "English"},
     {"id", "Bahasa Indonesia"},
     {"ca", "Català"},
     {"da", "Dansk"},
     {"de", "Deutsch"},
+    {"eo", "Esperanto"},
 #ifdef OMIM_OS_ANDROID
     {"es-ES:es", "Español"},
     {"es-MX:es-MX", "Español (México)"},
