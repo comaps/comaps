@@ -12,51 +12,26 @@
 #include <iomanip>
 #include <string>
 
-#include <fast_double_parser.h>
+#include "fast_float/fast_float.h"
 
 namespace strings
 {
 namespace
 {
-template <typename T>
-T RealConverter(char const * start, char ** stop);
-
-template <>
-float RealConverter<float>(char const * start, char ** stop)
+template <std::floating_point T>
+bool ToReal(std::string_view s, T & result)
 {
-  // . or , parsing depends on locale!
-  return std::strtof(start, stop);
-}
-
-template <>
-double RealConverter<double>(char const * start, char ** stop)
-{
-  // . or , parsing depends on locale!
-  return std::strtod(start, stop);
-}
-
-template <typename T>
-bool ToReal(char const * start, T & result)
-{
-  // Try faster implementation first.
-  double d;
-  // TODO(AB): replace with more robust dependency that doesn't use std::is_finite in the implementation.
-  char const * endptr = fast_double_parser::parse_number(start, &d);
-  if (endptr == nullptr)
-  {
-    // Fallback to our implementation, it supports numbers like "1."
-    char * stop;
-    result = RealConverter<T>(start, &stop);
-    if (*stop == 0 && start != stop && math::is_finite(result))
-      return true;
-  }
-  else if (*endptr == 0 && math::is_finite(d))
-  {
-    result = static_cast<T>(d);
-    return true;
-  }
-  // Do not parse strings that contain additional non-number characters.
-  return false;
+  T d;
+  char const * start = s.data();
+  char const * end = start + s.size();
+  auto answer = fast_float::from_chars(start, end, d,
+                                       fast_float::chars_format::general | fast_float::chars_format::no_infnan |
+                                           fast_float::chars_format::allow_leading_plus);
+  // Error or fast_float didn't parse the whole string (trailing junk).
+  if (answer.ec != std::errc() || answer.ptr != end)
+    return false;
+  result = d;
+  return true;
 }
 
 }  // namespace
@@ -105,14 +80,14 @@ bool to_size_t(char const * start, size_t & i, int base)
   return true;
 }
 
-bool to_float(char const * start, float & f)
+bool to_float(std::string_view s, float & f)
 {
-  return ToReal(start, f);
+  return ToReal(s, f);
 }
 
-bool to_double(char const * start, double & d)
+bool to_double(std::string_view s, double & d)
 {
-  return ToReal(start, d);
+  return ToReal(s, d);
 }
 
 UniString MakeLowerCase(UniString s)

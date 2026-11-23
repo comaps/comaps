@@ -542,9 +542,9 @@ bool ToInteger(char const * start, T & result, int base = 10)
 }
 
 [[nodiscard]] bool to_size_t(char const * s, size_t & i, int base = 10);
-// Both functions return false for INF, NAN, numbers like "1." and "0.4 ".
-[[nodiscard]] bool to_float(char const * s, float & f);
-[[nodiscard]] bool to_double(char const * s, double & d);
+// Both functions return false for INF, NAN and numbers with a leading whitespace.
+[[nodiscard]] bool to_float(std::string_view s, float & f);
+[[nodiscard]] bool to_double(std::string_view s, double & d);
 [[nodiscard]] bool is_finite(double d);
 
 [[nodiscard]] inline bool to_int(std::string const & s, int & i, int base = 10)
@@ -578,14 +578,6 @@ bool ToInteger(char const * start, T & result, int base = 10)
 {
   return to_size_t(s.c_str(), i);
 }
-[[nodiscard]] inline bool to_float(std::string const & s, float & f)
-{
-  return to_float(s.c_str(), f);
-}
-[[nodiscard]] inline bool to_double(std::string const & s, double & d)
-{
-  return to_double(s.c_str(), d);
-}
 
 namespace impl
 {
@@ -603,12 +595,6 @@ inline bool to_uint(std::string_view sv, T & i, int base = 10)
 {
   static_assert(std::is_unsigned<T>::value, "");
   return impl::from_sv(sv, i, base);
-}
-
-inline bool to_double(std::string_view sv, double & d)
-{
-  /// @todo std::from_chars still not implemented?
-  return to_double(std::string(sv), d);
 }
 //@}
 
