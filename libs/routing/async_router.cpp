@@ -84,6 +84,13 @@ bool AsyncRouter::FindClosestProjectionToRoad(m2::PointD const & point, m2::Poin
   return m_router->FindClosestProjectionToRoad(point, direction, radius, proj);
 }
 
+AbsentRegionsFinder::RegionsSetT AsyncRouter::GetAllRegions()
+{
+  if (!m_absentRegionsFinder)
+    return {};
+  return m_absentRegionsFinder->GetAllRegions();
+}
+
 void AsyncRouter::RouterDelegateProxy::OnProgress(float progress)
 {
   ProgressCallback onProgress = nullptr;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "routing/absent_regions_finder.hpp"
 #include "routing/checkpoints.hpp"
 #include "routing/router.hpp"
 #include "routing/router_delegate.hpp"
@@ -20,8 +21,6 @@
 
 namespace routing
 {
-class AbsentRegionsFinder;
-
 /**
  * @brief The AsyncRouter class is a wrapper class to run routing routines in a different thread.
  *
@@ -61,6 +60,15 @@ public:
 
   bool FindClosestProjectionToRoad(m2::PointD const & point, m2::PointD const & direction, double radius,
                                    EdgeProj & proj);
+
+  /**
+   * @brief Retrieves the MWMs needed to build the route.
+   *
+   * Waits for the routing thread to finish and returns the list of MWM names from it.
+   *
+   * @return the list of MWM names.
+   */
+  AbsentRegionsFinder::RegionsSetT GetAllRegions();
 
 private:
   /// Worker thread function

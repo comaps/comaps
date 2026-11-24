@@ -519,6 +519,13 @@ double RoutingSession::GetCompletionPercent() const
   return percent;
 }
 
+AbsentRegionsFinder::RegionsSetT RoutingSession::GetAllRegions()
+{
+  if (!m_router)
+    return {};
+  return m_router->GetAllRegions();
+}
+
 std::vector<double> RoutingSession::GetIntermediateStopsProgress() const
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());

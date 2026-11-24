@@ -1,5 +1,6 @@
 #pragma once
 
+#include "routing/absent_regions_finder.hpp"
 #include "routing/async_router.hpp"
 #include "routing/checkpoints.hpp"
 #include "routing/position_accumulator.hpp"
@@ -264,6 +265,15 @@ public:
 
   double GetCompletionPercent() const;
   std::vector<double> GetIntermediateStopsProgress() const;
+
+  /**
+   * @brief Retrieves the MWMs needed to build the route.
+   *
+   * Waits for the `RegionsRouter` thread to finish and returns the list of MWM names from it.
+   *
+   * @return the list of MWM names.
+   */
+  AbsentRegionsFinder::RegionsSetT GetAllRegions();
 
 private:
   struct DoReadyCallback
