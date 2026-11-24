@@ -159,6 +159,13 @@ UNIT_TEST(to_double)
   TEST(strings::to_double(s, d), ());
   TEST_ALMOST_EQUAL_ULPS(-2.0, d, ());
 
+  s = "+45.01";
+  TEST(strings::to_double(s, d), ());
+  TEST_ALMOST_EQUAL_ULPS(45.01, d, ());
+
+  s = " 1.5";
+  TEST(!strings::to_double(s, d), ());
+
   s = "labuda";
   TEST(!strings::to_double(s, d), ());
 
@@ -198,6 +205,13 @@ UNIT_TEST(to_float)
   s = "-2";
   TEST(strings::to_float(s, f), ());
   TEST_ALMOST_EQUAL_ABS(-2.0f, f, kEps, ());
+
+  s = "+45.01";
+  TEST(strings::to_float(s, f), ());
+  TEST_ALMOST_EQUAL_ABS(45.01f, f, kEps, ());
+
+  s = " 1.5";
+  TEST(!strings::to_float(s, f), ());
 
   s = "labuda";
   TEST(!strings::to_float(s, f), ());
