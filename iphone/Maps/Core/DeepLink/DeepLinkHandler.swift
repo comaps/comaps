@@ -148,11 +148,8 @@
       // Not supported on iOS.
       return false;
     case .oAuth2:
-      var components = url.absoluteString.components(separatedBy: "cm://oauth2/osm/callback?code=")
-      components.removeAll { component in
-        component.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      }
-      if let code = components.first {
+      let code = DeepLinkParser.parsedOAuth2Code()
+      if !code.isEmpty {
         Task(priority: .userInitiated) {
           await Profile.saveAuthorizationToken(from: code)
           DispatchQueue.main.sync {
