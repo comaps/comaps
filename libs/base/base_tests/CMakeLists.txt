@@ -31,7 +31,6 @@ set(SRC
   range_iterator_test.cpp
   ref_counted_tests.cpp
   regexp_test.cpp
-  rolling_hash_test.cpp
   scope_guard_test.cpp
   stable_id_table_tests.cpp
   stl_helpers_tests.cpp

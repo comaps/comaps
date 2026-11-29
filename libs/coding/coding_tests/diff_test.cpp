@@ -5,8 +5,6 @@
 #include "coding/diff.hpp"
 #include "coding/reader.hpp"
 
-#include "base/rolling_hash.hpp"
-
 #include <cstddef>
 #include <cstdint>
 #include <sstream>
@@ -211,68 +209,4 @@ UNIT_TEST(DiffSimpleReplaceAllEqual)
   differ.Diff(srcV.begin(), srcV.end(), dstV.begin(), dstV.end(), patchCoder);
   patchCoder.Finalize();
   TEST_EQUAL(patchWriter.Str(), "12.", ());
-}
-
-UNIT_TEST(DiffWithRollingHashEqualStrings)
-{
-  char const src[] = "abcdefklmno";
-  char const dst[] = "abcdefklmno";
-  MemReader srcReader(src, ARRAY_SIZE(src) - 1);
-  MemReader dstReader(dst, ARRAY_SIZE(dst) - 1);
-  DDVector<char, MemReader> srcV(srcReader);  // since sizeof(char) == 1
-  DDVector<char, MemReader> dstV(dstReader);  // since sizeof(char) == 1
-
-  diff::RollingHashDiffer<diff::SimpleReplaceDiffer, RollingHasher64> differ(3);
-
-  TestPatchCoder testPatchCoder;
-  differ.Diff(srcV.begin(), srcV.end(), dstV.begin(), dstV.end(), testPatchCoder);
-  TEST_EQUAL(testPatchCoder.Str(), "=3.=3.=3.=2.", ());
-}
-
-UNIT_TEST(DiffWithRollingHashCompletelyDifferentStrings)
-{
-  char const src[] = "pqrstuvw";
-  char const dst[] = "abcdefgh";
-  MemReader srcReader(src, ARRAY_SIZE(src) - 1);
-  MemReader dstReader(dst, ARRAY_SIZE(dst) - 1);
-  DDVector<char, MemReader> srcV(srcReader);  // since sizeof(char) == 1
-  DDVector<char, MemReader> dstV(dstReader);  // since sizeof(char) == 1
-
-  diff::RollingHashDiffer<diff::SimpleReplaceDiffer, RollingHasher64> differ(3);
-
-  TestPatchCoder testPatchCoder;
-  differ.Diff(srcV.begin(), srcV.end(), dstV.begin(), dstV.end(), testPatchCoder);
-  TEST_EQUAL(testPatchCoder.Str(), "-8.+abcdefgh.", ());
-}
-
-UNIT_TEST(DiffWithRollingHash1)
-{
-  char const src[] = "abcdefghijklmnop";
-  char const dst[] = "abcdfeghikkklmnop";
-  MemReader srcReader(src, ARRAY_SIZE(src) - 1);
-  MemReader dstReader(dst, ARRAY_SIZE(dst) - 1);
-  DDVector<char, MemReader> srcV(srcReader);  // since sizeof(char) == 1
-  DDVector<char, MemReader> dstV(dstReader);  // since sizeof(char) == 1
-
-  diff::RollingHashDiffer<diff::SimpleReplaceDiffer, RollingHasher64> differ(3);
-
-  TestPatchCoder testPatchCoder;
-  differ.Diff(srcV.begin(), srcV.end(), dstV.begin(), dstV.end(), testPatchCoder);
-  TEST_EQUAL(testPatchCoder.Str(), "=3.=1.-2.+fe.=3.-1.+kk.=2.=3.=1.", ());
-}
-
-UNIT_TEST(DiffWithRollingHash2)
-{
-  char const src[] = "abcdefghijklmnop";
-  char const dst[] = "abxdeflmnop";
-  MemReader srcReader(src, ARRAY_SIZE(src) - 1);
-  MemReader dstReader(dst, ARRAY_SIZE(dst) - 1);
-  DDVector<char, MemReader> srcV(srcReader);  // since sizeof(char) == 1
-  DDVector<char, MemReader> dstV(dstReader);  // since sizeof(char) == 1
-
-  diff::RollingHashDiffer<diff::SimpleReplaceDiffer, RollingHasher64> differ(3);
-
-  TestPatchCoder testPatchCoder;
-  differ.Diff(srcV.begin(), srcV.end(), dstV.begin(), dstV.end(), testPatchCoder);
-  TEST_EQUAL(testPatchCoder.Str(), "=2.-1.+x.=3.-5.=1.=3.=1.", ());
 }

@@ -60,7 +60,6 @@ set(SRC
   random.hpp
   range_iterator.hpp
   ref_counted.hpp
-  rolling_hash.hpp
   scope_guard.hpp
   scoped_timer.cpp
   scoped_timer.hpp
