@@ -1,4 +1,5 @@
 import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Locale
 
 plugins {
@@ -10,6 +11,13 @@ plugins {
 private fun Project.getPropertyValueForCMake(propertyName: String): String {
     val propertyValue = (project.findProperty(propertyName) as? String)?.uppercase() ?: "OFF"
     return if (propertyValue == "ON" || propertyValue == "OFF") propertyValue else "OFF"
+}
+
+kotlin {
+    compilerOptions {
+        // TODO: Remove after upgrading to Gradle 9.0 or higher.
+        jvmTarget = JvmTarget.fromTarget("17")
+    }
 }
 
 android {
@@ -106,10 +114,6 @@ android {
     }
     androidResources {
         ignoreAssetsPatterns += "!design"
-    }
-    kotlinOptions {
-        // TODO: Remove after upgrading to Gradle 9.0 or higher.
-        jvmTarget = "17"
     }
 }
 
