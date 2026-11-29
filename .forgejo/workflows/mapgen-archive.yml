@@ -54,12 +54,23 @@ jobs:
           DSTROOT="/mnt/16tbdata/maps"
           CDNROOT="/var/www/html/maps"
           LOGDST="$SRCROOT/logs_archive"
+          # A file that lives on the real backup drive, created once with
+          # touch /mnt/16tbdata/.backup-drive on the mounted drive
+          BACKUP_MARKER="/mnt/16tbdata/.backup-drive"
 
           log() { echo "<$(date +%T)> $*"; }
 
+          # A failed mount may still accept writes especially in Docker,
+          # so test this is the real backup drive first
+          backup_drive_ready() {
+            [[ -f "$BACKUP_MARKER" ]] &&
+            [[ "$(stat -c %d /mnt/16tbdata)" != "$(stat -c %d /)" ]] &&
+            [[ "$(stat -c %d /mnt/16tbdata)" != "$(stat -c %d "$SRCROOT")" ]]
+          }
+
           if [[ "$MODE" == "archive" ]]; then
-            if ! mountpoint -q /mnt/16tbdata; then
-              log "ERROR: /mnt/16tbdata is not mounted"
+            if ! backup_drive_ready; then
+              log "ERROR: the 16TB backup drive is not mounted at /mnt/16tbdata (missing $BACKUP_MARKER or shares a filesystem with / or the source), refusing to archive"
               exit 1
             fi
             mkdir -p "$DSTROOT"
@@ -139,6 +150,13 @@ jobs:
               continue
             fi
 
+            need=$(du -sb "$src" | cut -f1)
+            avail=$(df -B1 --output=avail "$DSTROOT" | tail -1 | tr -d ' ')
+            if (( avail < need )); then
+              log "ERROR: $DSTROOT has $avail bytes free but $src needs $need"
+              exit 1
+            fi
+
             log "Copying $src to $dst"
             rclone copy "$src" "$dst"
 
@@ -156,6 +174,11 @@ jobs:
               ln -sfn "$newtarget" "$link"
             done
 
+            # Re-prove the drive is still mounted so a mid-run unmount cannot cause a delete into nothing
+            if ! backup_drive_ready; then
+              log "ERROR: the backup drive is no longer mounted, keeping $src"
+              exit 1
+            fi
             log "Removing the verified original $src"
             rm -rf "$src"
 
