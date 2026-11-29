@@ -170,8 +170,14 @@ std::vector<glsl::vec2> GenerateJoinNormals(dp::LineJoin joinType, glsl::vec2 co
   }
   else
   {
+    auto dot = glsl::dot(normal1, normal2);
+    if (fabs(dot + 1.0f) < eps)
+    {
+      ASSERT(false, ("two consecutive segments point in opposite directions (normal1 == -normal2); this is usually an error in route or map data"));
+      return normals;
+    }
     double const segmentAngle = math::pi / 8.0;
-    double const fullAngle = acos(glsl::dot(normal1, normal2));
+    double const fullAngle = acos(dot);
     int segmentsCount = static_cast<int>(fullAngle / segmentAngle);
     if (segmentsCount == 0)
       segmentsCount = 1;
