@@ -2,213 +2,213 @@
   "colors": {
     "default": {
       "clear": "231F20",
-      "night": "474747",
+      "night": "7C7778",
       "text": "231F20",
-      "text_night": "474747"
+      "text_night": "CFCFCF"
     },
     "gray": {
       "clear": "A4A4A6",
-      "night": "656566",
+      "night": "A4A4A6",
       "text": "231F20",
-      "text_night": "656566"
+      "text_night": "CFCFCF"
     },
     "brown_dark": {
       "clear": "664433",
-      "night": "33221A",
+      "night": "95705D",
       "text": "3E2723",
-      "text_night": "5A4E48"    
+      "text_night": "CFCFCF"    
     },
     "brown": {
       "clear": "9C491F",
-      "night": "4D210B",
+      "night": "B56038",
       "text": "3E2723",
-      "text_night": "5A4E48"
+      "text_night": "CFCFCF"
     },
     "brown_light": {
       "clear": "B39B8F",
-      "night": "5A4E48",
+      "night": "B39B8F",
       "text": "3E2723",
-      "text_night": "5A4E48"
+      "text_night": "CFCFCF"
     },
     "red_dark": {
       "clear": "7A1212",
-      "night": "3E0A0A",
+      "night": "C0564D",
       "text": "7A1212",
-      "text_night": "733A3A"
+      "text_night": "CFCFCF"
     },
     "red": {
       "clear": "FA1E38",
-      "night": "800B19",
+      "night": "FA1E38",
       "text": "7A1212",
-      "text_night": "733A3A"
+      "text_night": "CFCFCF"
     },
     "red_light": {
       "clear": "E57373",
-      "night": "733A3A",
+      "night": "E57373",
       "text": "7A1212",
-      "text_night": "733A3A"
+      "text_night": "CFCFCF"
     },
     "orange": {
       "clear": "FF5722",
-      "night": "802C12",
+      "night": "FF5722",
       "text": "E65100",
-      "text_night": "804633"
+      "text_night": "CFCFCF"
     },
     "orange_light": {
       "clear": "FF8A65",
-      "night": "804633",
+      "night": "FF8A65",
       "text": "E65100",
-      "text_night": "804633"
+      "text_night": "CFCFCF"
     },
     "amber_dark": {
       "clear": "EF6C00",
-      "night": "703400",
+      "night": "EF6C00",
       "text": "FF6F00",
-      "text_night": "A98F67"
+      "text_night": "CFCFCF"
     },
     "amber": {
       "clear": "FF9800",
-      "night": "804D00",
+      "night": "FF9800",
       "text": "FF6F00",
-      "text_night": "A98F67"
+      "text_night": "CFCFCF"
     },
     "yellow_dark": {
       "clear": "CC953D",
-      "night": "664510",
+      "night": "CC953D",
       "text": "F57F17",
-      "text_night": "B4AE7E"
+      "text_night": "CFCFCF"
     },
     "yellow": {
       "clear": "FFCC09",
-      "night": "8F7F06",
+      "night": "FFCC09",
       "text": "F57F17",
-      "text_night": "B4AE7E"
+      "text_night": "CFCFCF"
     },
     "lime_dark": {
       "clear": "827717",
-      "night": "423C0C",
+      "night": "847A1B",
       "text": "827717",
-      "text_night": "5B6D36"
+      "text_night": "CFCFCF"
     },
     "lime": {
       "clear": "33C73B",
-      "night": "34691B",
+      "night": "33C73B",
       "text": "827717",
-      "text_night": "5B6D36"
+      "text_night": "CFCFCF"
     },
     "lime_light": {
       "clear": "B2D636",
-      "night": "4D661A",
+      "night": "B2D636",
       "text": "827717",
-      "text_night": "5B6D36"
+      "text_night": "CFCFCF"
     },
     "green_dark": {
       "clear": "1B5E20",
-      "night": "0E3011",
+      "night": "458646",
       "text": "1B5E20",
-      "text_night": "416443"
+      "text_night": "CFCFCF"
     },
     "green": {
       "clear": "009A2C",
-      "night": "004D1A",
+      "night": "009A2C",
       "text": "1B5E20",
-      "text_night": "416443"
+      "text_night": "CFCFCF"
     },
     "green_light": {
       "clear": "81C784",
-      "night": "416443",
+      "night": "81C784",
       "text": "1B5E20",
-      "text_night": "416443"
+      "text_night": "CFCFCF"
     },
     "teal_dark": {
       "clear": "00695C",
-      "night": "00352F",
+      "night": "2E8577",
       "text": "004D40",
-      "text_night": "34524F"
+      "text_night": "CFCFCF"
     },
     "teal": {
       "clear": "00BFA5",
-      "night": "005441",
+      "night": "00BFA5",
       "text": "004D40",
-      "text_night": "34524F"
+      "text_night": "CFCFCF"
     },
     "teal_light": {
       "clear": "80CBC4",
-      "night": "34524F",
+      "night": "80CBC4",
       "text": "004D40",
-      "text_night": "34524F"
+      "text_night": "CFCFCF"
     },
     "blue_dark": {
       "clear": "02729C",
-      "night": "023A4F",
+      "night": "1F80AA",
       "text": "01579B",
-      "text_night": "466178"
+      "text_night": "CFCFCF"
     },
     "blue": {
       "clear": "03A9F4",
-      "night": "02557B",
+      "night": "03A9F4",
       "text": "01579B",
-      "text_night": "466178"
+      "text_night": "CFCFCF"
     },
     "blue_light": {
       "clear": "B2D8F8",
-      "night": "466178",
+      "night": "B2D8F8",
       "text": "01579B",
-      "text_night": "466178"
+      "text_night": "CFCFCF"
     },
     "navy_dark": {
       "clear": "193380",
-      "night": "0F1B42",
+      "night": "5275C8",
       "text": "1A357D",
-      "text_night": "3D4866"
+      "text_night": "CFCFCF"
     },
     "navy": {
       "clear": "243BB3",
-      "night": "003557",
+      "night": "4B6EE9",
       "text": "1A357D",
-      "text_night": "3D4866"
+      "text_night": "CFCFCF"
     },
     "navy_light": {
       "clear": "7A96CC",
-      "night": "3D4866",
+      "night": "7A96CC",
       "text": "1A357D",
-      "text_night": "3D4866"
+      "text_night": "CFCFCF"
     },
     "purple_dark": {
       "clear": "52138B",
-      "night": "360E66",
+      "night": "905DD4",
       "text": "4A148C",
-      "text_night": "684A6D"
+      "text_night": "CFCFCF"
     },
     "purple": {
       "clear": "BF00AF",
-      "night": "600058",
+      "night": "CC21BB",
       "text": "4A148C",
-      "text_night": "684A6D"
+      "text_night": "CFCFCF"
     },
     "purple_light": {
       "clear": "CE93D8",
-      "night": "684A6D",
+      "night": "CE93D8",
       "text": "4A148C",
-      "text_night": "684A6D"
+      "text_night": "CFCFCF"
     },
     "pink_dark": {
       "clear": "880E4F",
-      "night": "660A3B",
+      "night": "C34C80",
       "text": "880E4F",
-      "text_night": "7B4859"
+      "text_night": "CFCFCF"
     },
     "pink": {
       "clear": "F50057",
-      "night": "7B002C",
+      "night": "F50057",
       "text": "880E4F",
-      "text_night": "7B4859"
+      "text_night": "CFCFCF"
     },
     "pink_light": {
       "clear": "F48FB1",
-      "night": "7B4859",
+      "night": "F48FB1",
       "text": "880E4F",
-      "text_night": "7B4859"
+      "text_night": "CFCFCF"
     }
   }
 }

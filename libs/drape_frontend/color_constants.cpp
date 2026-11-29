@@ -74,6 +74,7 @@ public:
         m_nightColors[df::GetTransitColorName(name)] = ParseColor(strValue);
         FromJSONObject(colorInfo, "text", strValue);
         m_clearColors[df::GetTransitTextColorName(name)] = ParseColor(strValue);
+        FromJSONObject(colorInfo, "text_night", strValue);
         m_nightColors[df::GetTransitTextColorName(name)] = ParseColor(strValue);
       }
     }
