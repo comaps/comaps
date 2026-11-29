@@ -38,6 +38,10 @@ function count {
   echo "$COUNT"
 }
 
+function git_hash {
+  echo "$GIT_HASH"
+}
+
 function  android_name {
   echo "$DATE-$COUNT"
 }
@@ -82,6 +86,7 @@ Where format is one of the following arguments (shows current values):
   qt_version     $(qt_version)
   qt_int_version $(qt_int_version)
   count          $(count)
+  git_hash       $(git_hash)
 EOF
 }
 

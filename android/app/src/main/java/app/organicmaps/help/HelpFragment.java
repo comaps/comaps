@@ -45,7 +45,10 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
     mDonateUrl = Utils.getDonateUrl(requireContext());
     View root = inflater.inflate(R.layout.about, container, false);
 
-    ((MaterialTextView) root.findViewById(R.id.version)).setText(BuildConfig.VERSION_NAME);
+    String version = BuildConfig.VERSION_NAME;
+    if (!BuildConfig.GIT_HASH.isEmpty())
+      version += " " + BuildConfig.GIT_HASH;
+    ((MaterialTextView) root.findViewById(R.id.version)).setText(version);
 
     final boolean isLandscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
 

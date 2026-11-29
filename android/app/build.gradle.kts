@@ -101,6 +101,8 @@ android {
         ndk.debugSymbolLevel = "full"
         buildConfigField("String", "REVIEW_URL", "\"\"")
         buildConfigField("String", "SUPPORT_MAIL", "\"android@comaps.app\"") // Customized in flavors.
+        // Non-release variants append this git identifier to the About page version.
+        buildConfigField("String", "GIT_HASH", "\"\"")
         println("Version: ${versionName!!}")
         println("VersionCode: ${versionCode!!}")
     }
@@ -233,6 +235,7 @@ android {
             versionNameSuffix = "-debug"
             signingConfig = signingConfigs["debug"]
             resValue("string", "app_name", "$appName Debug")
+            buildConfigField("String", "GIT_HASH", "\"${rootProject.ext["gitHash"]}\"")
         }
         release {
             if (taskName.contains("release")) {
@@ -270,6 +273,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             matchingFallbacks += "release" // Use dependencies of "release" build type.
             resValue("string", "app_name", "$appName Test")
+            buildConfigField("String", "GIT_HASH", "\"${rootProject.ext["gitHash"]}\"")
         }
     }
 

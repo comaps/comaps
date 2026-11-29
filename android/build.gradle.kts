@@ -12,3 +12,4 @@ val isWindows = DefaultNativePlatform.getCurrentOperatingSystem().isWindows
 val bash = if (isWindows) "C:\\Program Files\\Git\\bin\\bash.exe" else "bash"
 rootProject.ext["versionCode"] = Integer.parseInt(run(listOf(bash, "../tools/unix/version.sh", "android_code")))
 rootProject.ext["versionName"] = run(listOf(bash, "../tools/unix/version.sh", "android_name"))
+rootProject.ext["gitHash"] = run(listOf(bash, "../tools/unix/version.sh", "git_hash"))
