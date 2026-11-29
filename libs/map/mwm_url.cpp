@@ -200,8 +200,11 @@ ParsedMapApi::UrlType ParsedMapApi::SetUrlAndParse(std::string const & raw)
       });
 
       // reject invalid OAuth flows (prevent CSRF)
-      if (code.empty() || !osm::IsPendingOAuth2State(state))
+      if (code.empty() || !osm::PendingOAuth2StateMatches(state))
+      {
+        osm::ClearPendingOAuth2State();
         return m_requestType = UrlType::Incorrect;
+      }
 
       m_oauth2code = code;
       return m_requestType = UrlType::OAuth2;

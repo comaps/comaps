@@ -564,7 +564,7 @@ UNIT_TEST(AppNameTest)
 
 UNIT_TEST(OAuth2Test)
 {
-  // Start an OAuth2 flow so there is a valid in-flight state to return.
+  // Create an OAuth flow to get a valid state that will return a UrlType::OAuth2
   std::string const authUrl = osm::OsmOAuth("client", "read_prefs write_api", "cm://oauth2/osm/callback", "https://example.invalid", "https://example.invalid").BuildOAuth2Url();
   auto statePos = authUrl.find("state=");
   TEST_NOT_EQUAL(statePos, std::string::npos, ());
@@ -650,7 +650,7 @@ UNIT_TEST(StressTestRandomTest)
 
 UNIT_TEST(OAuth2CallbackStateCheck)
 {
-  // Start an OAuth2 flow so a random state is stored, then read it back from the URL.
+  // Create an OAuth flow to get a valid state that will return a UrlType::OAuth2
   std::string const authUrl = osm::OsmOAuth("client", "read_prefs write_api", "cm://oauth2/osm/callback", "https://example.invalid", "https://example.invalid").BuildOAuth2Url();
   auto statePos = authUrl.find("state=");
   TEST_NOT_EQUAL(statePos, std::string::npos, ("auth url must have a state", authUrl));
@@ -661,15 +661,15 @@ UNIT_TEST(OAuth2CallbackStateCheck)
 
   ParsedMapApi test;
 
-  // A callback with the in-flight state is accepted.
+  // A callback with a valid state is accepted.
   TEST_EQUAL(test.SetUrlAndParse("cm://oauth2/osm/callback?code=legitcode&state=" + state), UrlType::OAuth2,
-             ("Solicited callback with matching state must be accepted"));
+             ("A valid OAuth callback and state should be accepted"));
 
-  // An unsolicited or injected callback (wrong or missing state) is rejected, so the code is never redeemed.
+  // An unsolicited or injected callback (wrong or missing state) is rejected
   TEST_EQUAL(test.SetUrlAndParse("cm://oauth2/osm/callback?code=attackercode&state=" + state + "x"),
-             UrlType::Incorrect, ("Callback with mismatching state must be rejected"));
+             UrlType::Incorrect, ("An OAuth callback with invalid state must be rejected"));
   TEST_EQUAL(test.SetUrlAndParse("cm://oauth2/osm/callback?code=attackercode"), UrlType::Incorrect,
-             ("Callback with no state must be rejected"));
+             ("An OAuth callback with no state must be rejected"));
 }
 
 }  // namespace mwm_url_tests

@@ -126,15 +126,15 @@ UNIT_TEST(OAuth_PkceChallengeS256_RfcVector)
 
 UNIT_TEST(OAuth_ConsentPost_CarriesChallengeAndState)
 {
-  // The consent POST must bind the issued code to this flow or the later token exchange fails
-  std::string const verifier = osm::GeneratePkceCodeVerifier();
+  // The consent POST must send the PKCE and state tokens.
+  std::string const verifier = osm::GenerateSecureURLSafeToken();
   std::string const body =
       osm::BuildConsentPostRequest("tok", "cid", "uri", "scope", verifier, "flowstate123");
   TEST(body.find("code_challenge=" + osm::PkceChallengeS256(verifier)) != std::string::npos, (body));
   TEST(body.find("code_challenge_method=S256") != std::string::npos, (body));
   TEST(body.find("state=flowstate123") != std::string::npos, (body));
 
-  // A plain grant with no in-flight flow carries neither the challenge nor state
+  // The POST shouldn't include code_challenge or state when no verifier or state are provided
   std::string const plain = osm::BuildConsentPostRequest("tok", "cid", "uri", "scope", "", "");
   TEST(plain.find("code_challenge") == std::string::npos, (plain));
   TEST(plain.find("state=") == std::string::npos, (plain));
@@ -142,8 +142,8 @@ UNIT_TEST(OAuth_ConsentPost_CarriesChallengeAndState)
 
 UNIT_TEST(OAuth_PkceCodeVerifier_Format)
 {
-  // RFC 7636 section 4.1 wants 43 to 128 chars from the unreserved set [A-Za-z0-9-._~]
-  std::string const v = osm::GeneratePkceCodeVerifier();
+  // RFC 7636 section 4.1 wants 43 to 128 chars consisting of [A-Za-z0-9-._~]
+  std::string const v = osm::GenerateSecureURLSafeToken();
   TEST_GREATER_OR_EQUAL(v.size(), 43, ());
   TEST_LESS_OR_EQUAL(v.size(), 128, ());
   for (char c : v)
@@ -153,7 +153,7 @@ UNIT_TEST(OAuth_PkceCodeVerifier_Format)
     TEST(ok, ("non-unreserved char in verifier", c));
   }
   // Two successive verifiers must differ (decent randomness, not a constant).
-  TEST_NOT_EQUAL(v, osm::GeneratePkceCodeVerifier(), ());
+  TEST_NOT_EQUAL(v, osm::GenerateSecureURLSafeToken(), ());
 }
 
 UNIT_TEST(OAuth_BuildUrl_CarriesPkceChallenge)
@@ -179,8 +179,8 @@ UNIT_TEST(OAuth_State_RejectsUnsolicited)
   TEST(!state.empty(), ("state must be non-empty", url));
 
   // Unsolicited or injected callbacks are rejected
-  TEST(osm::IsPendingOAuth2State(state), ("the started flow's own state must validate"));
-  TEST(!osm::IsPendingOAuth2State(state + "x"), ("a mismatching state must be rejected"));
-  TEST(!osm::IsPendingOAuth2State(""), ("an empty state must be rejected"));
+  TEST(osm::PendingOAuth2StateMatches(state), ("the started flow's own state must validate"));
+  TEST(!osm::PendingOAuth2StateMatches(state + "x"), ("a mismatching state must be rejected"));
+  TEST(!osm::PendingOAuth2StateMatches(""), ("an empty state must be rejected"));
 }
 }  // namespace osm_auth

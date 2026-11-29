@@ -148,8 +148,8 @@ std::string BuildPostRequest(std::initializer_list<std::pair<std::string, std::s
 
 /// @name OAuth2 PKCE (RFC 7636) helpers.
 //@{
-/// A code_verifier of 43-128 unreserved characters with decent randomness.
-std::string GeneratePkceCodeVerifier();
+/// A URL-safe token of 43 unreserved characters from a secure random source, empty when none is available.
+std::string GenerateSecureURLSafeToken();
 /// SHA-256 code challenge, base64url-encoded
 std::string PkceChallengeS256(std::string const & codeVerifier);
 /// Form body for the OAuth2 consent POST, returning the PKCE challenge and state when they are present
@@ -157,7 +157,9 @@ std::string BuildConsentPostRequest(std::string const & authenticityToken, std::
                                     std::string const & redirectUri, std::string const & scope,
                                     std::string const & codeVerifier, std::string const & state);
 /// True when an OAuth2 flow is pending and returnedState matches the stored random state
-bool IsPendingOAuth2State(std::string const & returnedState);
+bool PendingOAuth2StateMatches(std::string const & returnedState);
+/// Drop the stored OAuth2 state so a rejected callback cannot be retried
+void ClearPendingOAuth2State();
 //@}
 
 std::string DebugPrint(OsmOAuth::Response const & code);
