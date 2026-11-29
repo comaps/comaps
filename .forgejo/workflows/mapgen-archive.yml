@@ -1,0 +1,183 @@
+name: mapgen-archive
+on:
+  workflow_dispatch:
+    inputs:
+      versions:
+        description: 'Map version(s), i.e. "260617 260701"'
+        required: true
+        type: string
+      mode:
+        description: 'Archive for prod maps, remove for tests'
+        required: true
+        default: archive
+        type: choice
+        options:
+          - archive
+          - remove-test
+      dry_run:
+        description: 'Report without changing anything'
+        required: false
+        default: true
+        type: boolean
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  TZ: Etc/UTC
+  ZULIP_BOT_EMAIL: ${{ secrets.ZULIP_BOT_EMAIL }}
+  ZULIP_API_KEY: ${{ secrets.ZULIP_API_KEY }}
+  VERSIONS: ${{ inputs.versions }}
+  MODE: ${{ inputs.mode }}
+  DRY_RUN: ${{ inputs.dry_run }}
+
+jobs:
+  archive-maps:
+    name: Move old maps to the 16TB archive drive
+    runs-on: mapfilemaker
+    timeout-minutes: 300
+    container:
+      image: codeberg.org/comaps/maps_generator:f6d53d54f794
+      volumes:
+        - /mnt/4tbexternal/:/mnt/4tbexternal/
+        - /mnt/16tbdata/:/mnt/16tbdata/
+        - /var/www/html:/var/www/html
+    concurrency:
+      group: ${{ github.workflow }}
+      cancel-in-progress: false
+    steps:
+      - name: Move to the archive drive and update symlinks
+        shell: bash
+        run: |
+          set -e -u -o pipefail
+          shopt -s nullglob
+
+          SRCROOT="/mnt/4tbexternal/osm-maps"
+          DSTROOT="/mnt/16tbdata/maps"
+          CDNROOT="/var/www/html/maps"
+          LOGDST="$SRCROOT/logs_archive"
+
+          log() { echo "<$(date +%T)> $*"; }
+
+          if [[ "$MODE" == "archive" ]]; then
+            if ! mountpoint -q /mnt/16tbdata; then
+              log "ERROR: /mnt/16tbdata is not mounted"
+              exit 1
+            fi
+            mkdir -p "$DSTROOT"
+          fi
+
+          read -r -a versions <<< "$VERSIONS"
+          if (( ${#versions[@]} == 0 )); then
+            log "ERROR: no map version(s) provided"
+            exit 1
+          fi
+
+          for VERSION in "${versions[@]}"; do
+            log "=== $VERSION ==="
+            if ! [[ "$VERSION" =~ ^[0-9]{6}$ ]]; then
+              log "ERROR: $VERSION is not 6 digits"
+              exit 1
+            fi
+
+            # Remove (for test versions)
+            if [[ "$MODE" == "remove-test" ]]; then
+              mapdirs=( $(find "$SRCROOT/" -mindepth 2 -maxdepth 2 -type d -regex ".*/20[0-9_]+-test/$VERSION$" | sort -r) )
+              if (( ${#mapdirs[@]} == 0 )); then
+                log "No -test version found for $VERSION, skipping"
+                continue
+              fi
+              for md in "${mapdirs[@]}"; do
+                # We don't archive test logs/etc
+                gen="$(dirname "$md")"
+                deadlinks=()
+                while IFS= read -r link; do
+                  target="$(readlink -f "$link" || true)"
+                  if [[ "$target" == "$gen" || "$target" == "$gen/"* ]]; then
+                    deadlinks+=( "$link" )
+                  fi
+                done < <(find "$CDNROOT" -maxdepth 3 -type l 2>/dev/null)
+                if [[ "$DRY_RUN" == "true" ]]; then
+                  log "DRY RUN would delete test version $gen ($(du -sh "$gen" | cut -f1)) and ${#deadlinks[@]} symlink(s)"
+                  continue
+                fi
+                for link in "${deadlinks[@]}"; do
+                  log "Removing symlink $link for $gen"
+                  rm -f "$link"
+                done
+                log "Deleting test version $gen"
+                rm -rf "$gen"
+                log "Finished deleting $gen"
+              done
+              continue
+            fi
+
+            # Archive (for non-test versions)
+            srcdirs=( $(find "$SRCROOT/" -mindepth 2 -maxdepth 2 -type d -regex ".*/20[0-9_]+/$VERSION$" | sort -r) )
+            if (( ${#srcdirs[@]} != 1 )); then
+              log "ERROR: expected exactly one version for $VERSION (non-test), found: ${srcdirs[*]:-none}"
+              exit 1
+            fi
+            src="${srcdirs[0]}"
+            dst="$DSTROOT/$VERSION"
+
+            if [[ -e "$dst" ]]; then
+              log "ERROR: $dst already exists, refusing to overwrite"
+              exit 1
+            fi
+
+            relinks=()
+            while IFS= read -r link; do
+              target="$(readlink -f "$link" || true)"
+              if [[ "$target" == "$src" || "$target" == "$src/"* ]]; then
+                rel="${target#"$src"}"
+                relinks+=( "$link|$dst$rel" )
+                log "symlink $link points at $target and becomes $dst$rel"
+              fi
+            done < <(find "$CDNROOT" -maxdepth 3 -type l 2>/dev/null)
+
+            if [[ "$DRY_RUN" == "true" ]]; then
+              log "DRY RUN would move $src ($(du -sh "$src" | cut -f1)) to $dst and repoint ${#relinks[@]} symlink(s)"
+              continue
+            fi
+
+            log "Copying $src to $dst"
+            rclone copy "$src" "$dst"
+
+            log "Verifying the copy with checksum"
+            if ! rclone check --one-way "$src" "$dst"; then
+              log "ERROR: $dst differs from $src after the copy, leaving the source in place"
+              exit 1
+            fi
+            log "Checksum verified"
+
+            log "Updating ${#relinks[@]} CDN symlink(s) to the archive drive"
+            for pair in "${relinks[@]}"; do
+              link="${pair%%|*}"
+              newtarget="${pair#*|}"
+              ln -sfn "$newtarget" "$link"
+            done
+
+            log "Removing the verified original $src"
+            rm -rf "$src"
+
+            # Archive logs/etc
+            gen="$(dirname "$src")"
+            leftover=( $(find "$gen" -mindepth 1 -maxdepth 1 -type d -regex ".*/[0-9][0-9][0-9][0-9][0-9][0-9]$") )
+            if (( ${#leftover[@]} > 0 )); then
+              log "WARNING: $gen still has version ${leftover[*]}, not archiving logs/etc"
+            else
+              mkdir -p "$LOGDST"
+              log "Archiving logs/etc from $gen to $LOGDST/"
+              mv "$gen" "$LOGDST/"
+            fi
+            log "Finished archiving $VERSION to $dst"
+          done
+      - name: Notify Zulip
+        if: ${{ inputs.dry_run == false }}
+        continue-on-error: true
+        run: |
+          curl -X POST https://comaps.zulipchat.com/api/v1/messages \
+            -u $ZULIP_BOT_EMAIL:$ZULIP_API_KEY \
+            --data-urlencode type=stream \
+            --data-urlencode 'to="DevOps"' \
+            --data-urlencode topic=codeberg-bot \
+            --data-urlencode "content=mapgen-archive $MODE finished for version(s): $VERSIONS"
