@@ -92,6 +92,35 @@ jobs:
           cp tools/unix/maps/settings.sh.prod tools/unix/maps/settings.sh
           ./tools/unix/maps/generate_subways.sh
 
+      - name: Archive a good subways copy
+        shell: bash
+        run: |
+          set -e -u -o pipefail
+          CITIES="$HTML_DIR/cities.txt"
+          SUBWAY_DIR="$(dirname "$HTML_DIR")"
+          TRANSIT="$SUBWAY_DIR/subways.transit.json"
+
+          if [[ ! -f "$CITIES" || ! -f "$TRANSIT" ]]; then
+            echo "Missing $CITIES or $TRANSIT, not archiving"
+            exit 0
+          fi
+
+          # A bad city line ends in [bad], every other non-blank line is a good city
+          total=$(grep -cE '[^[:space:]]' "$CITIES" || true)
+          bad=$(grep -cE '\[bad\][[:space:]]*$' "$CITIES" || true)
+          good=$((total - bad))
+
+          # Keep a copy for future use only when over 99% of cities are good
+          if (( total > 0 && good * 100 > 99 * total )); then
+            dest="$SUBWAY_DIR/subways.transit-$(date +%y%m%d)-${good}of${total}.json"
+            echo "$good of $total subways good, archiving to $dest"
+            cp -p "$TRANSIT" "$dest"
+            # Keep only the five newest archived copies
+            ls -1 "$SUBWAY_DIR"/subways.transit-*of*.json 2>/dev/null | sort | head -n -5 | xargs -r rm -f
+          else
+            echo "$good of $total subways good, not over 99%, not archiving"
+          fi
+
       - name: Compare with VK validation
         continue-on-error: true
         shell: bash
