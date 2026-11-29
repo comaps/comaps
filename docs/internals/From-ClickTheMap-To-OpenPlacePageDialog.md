@@ -21,7 +21,7 @@ Android code is essentially java, with some parts of C++ . It can call `libs` co
 
 Some Java code describes JNI (Java Native Interface) stuff which makes the bridge between C++ and Java
 
-`libs/platform` contains an abstraction layer for the different platforms offering many services like
+`libs/platform` contains an abstraction layer for the different platforms offering many services like:
 
 - Get all the files in a directory
 - Ask a different Thread to execute a method in a class
@@ -72,7 +72,7 @@ MapView creates a `Map` object, which represents the map. (`android/sdk/src/main
 
 ### Components
 
-Framework has 2 sides: one for Android, one for Libs 
+Framework has 2 sides: one for Android, one for Libs. Pay attention to those different files having similar names: `Framework.cpp`, `framework.cpp`
 
 On Android side
 - android/sdk/src/main/cpp/app/organicmaps/sdk/Framework.cpp
@@ -118,8 +118,9 @@ flowchart TD
 
     MODEL -->|"11 onChanged(MapObject)"|CTRL
 
-    %% android events
-    MAP -->|1 Touch| AFW
+    %% android events  onTouch
+    MAPVIEW -->|1a onTouch| MAP
+    MAP -->|1b Touch| AFW
     IFW -->|"9 onPlacePageActivity (MapObject)"| MWM
 
 
@@ -143,6 +144,7 @@ flowchart TD
         subgraph android-events
             AFW["Framework (android)"]
             MAP[Map]
+            MAPVIEW[MapView]
         end
 
     end
@@ -206,7 +208,7 @@ The chain:
 FrontendRenderer::OnTap() does the transformation to a TapInfo structure
 - Compute Mercator lat/lon coordinates, using ScreenBase::PtoG
 - Define a search rectangle whose size is defined by `VisualParams::Instance().GetTouchRectRadius()`
-- **Find the underlying map object** ( defined by its featureId) , using `GetVisiblePOI(selectRect)`
+- **Find the underlying map object IF IT IS a POI/town** ( defined by its featureId) , using `GetVisiblePOI(selectRect)` **This works only for map objects like PointOfInterest or town**. "Ordinary" elements like landscape or highway will just return NULL data.
 
 
 # GUI UserInterface chain
@@ -221,18 +223,16 @@ The target task is analyzed. The final target will be identified to be `Framewor
 - GuiThread::ProcessTask( task )  `android/sdk/src/main/cpp/app/organicmaps/sdk/platform/GuiThread.cpp`
 - Framework::OnTapEvent(place_page::BuildInfo const & buildInfo)  `libs/map/framework.cpp`
 
-Inside Framework::OnTabEvent, a PlacePageInfo is built 
+Inside Framework::OnTapEvent, a PlacePageInfo is built 
 - `placePageInfo = Framework::BuildPlacePageInfo(buildInfo)`
 
 It contains all the information usefull for the PlacePage dialog
 - title, subtitle, wiki description ...
 - a full osm::MapObject , with the list of all the FeatureTypeID associated to the mapobject
 
-The chain for filling the mapobject contains calls to
-- Framework::FillFeatureInfo  `libs/map/framework.cpp`
-- Framework::FillInfoFromFeatureType
-- Info::SetFromFeatureType   `libs/map/place_page_info.cpp`
-- MapObject::SetFromFeatureType `libs/indexer/map_object.cpp`
+The way `Framework::BuildPlacePageInfo` finds out information is quite complex: see the  dedicated chapter for that
+
+
 
 ### Launch PlacePage dialog
 
@@ -253,6 +253,27 @@ At creation, its `onStart()`method asks to observe the  MutableLiveData object f
 When mMapObject changes inside PlacePageViewModel, PlacePageViewController is notified with a call to `PlacePageViewController::onChanged(MapObject mapObject)`
 
 Populating the PlacePage dialog is done by class `android/app/src/main/java/app/organicmaps/widget/placepage/PlacePageViewModel.java`
+
+### Inside BuildPlacePageInfo: discovering map object information
+
+First, some elements are privileged, and have a dedicated processing. They will be identified in priority.
+- existing user bookmarks
+- existing track
+- buildings
+
+
+If the location is an ordinary map element (landscape, highway...) this chain will do the work:
+- Framework::FillPointInfo()
+- Framework::GetFeatureAtPoint()
+- indexer::ForEachFeatureAtPoint() `libs/indexer/data_source_helpers.cpp`  // Sets the tolerance rectangle to search inside
+- DataSource::ForEachInRect()  `libs/indexer/data_source.cpp` 
+
+
+The chain for filling the mapobject contains calls to
+- Framework::FillFeatureInfo  `libs/map/framework.cpp`
+- Framework::FillInfoFromFeatureType
+- Info::SetFromFeatureType   `libs/map/place_page_info.cpp`
+- MapObject::SetFromFeatureType `libs/indexer/map_object.cpp`
 
 
 
