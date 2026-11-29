@@ -37,7 +37,9 @@
 #include <QStandardPaths>
 
 #include <cerrno>
+#include <chrono>
 #include <cstring>
+#include <format>
 #include <memory>
 #include <vector>
 
@@ -297,6 +299,11 @@ MainWindow::MainWindow(Framework & framework)
      * TBD: are there any other result codes than `NoError` where we would still get a route?
      */
     m_clearRouteAction->setEnabled(true);
+    if (m_framework.GetRoutingManager().IsRouteBuilt())
+    {
+      auto route = m_framework.GetRoutingManager().RoutingSession().GetRouteForTests();
+      CreateStatusWidget(route->GetTotalDistanceMeters(), route->GetTotalTimeSec());
+    }
   });
 
 #ifdef openlr_obsolete
@@ -384,6 +391,34 @@ void MainWindow::DestroyTrafficPanel()
   m_mapWidget->SetMode(MapWidget::Mode::Normal);
 }
 
+void MainWindow::CreateStatusWidget(double lengthM, double etaSec)
+{
+  /*
+   * The status widget is a dismissable notification implemented as a QDockWidget.
+   * It has no content, cannot be undocked or moved, and its title is the notification text.
+   */
+  if (!m_statusWidget)
+  {
+    m_statusWidget = new QDockWidget(tr("No route"), this);
+    m_statusWidget->setFeatures(QDockWidget::DockWidgetClosable);
+    //m_statusWidget->setMinimumHeight(64);
+    //m_statusWidget->setMaximumHeight(64);
+    addDockWidget(Qt::DockWidgetArea::BottomDockWidgetArea, m_statusWidget);
+  }
+
+  double lengthKm = lengthM / 1000.0;
+  auto etaDuration = std::chrono::duration<double>(etaSec);
+  auto etaHms = std::chrono::hh_mm_ss{std::chrono::round<std::chrono::milliseconds>(etaDuration)};
+
+  m_statusWidget->setWindowTitle(QString("Route length: %1 km, ETA: %2:%3:%4.%5")
+                                 .arg(lengthKm, 0, 'f', 3) // for variable width, float, 3 decimals
+                                 .arg(etaHms.hours().count(), 2, 10, QChar('0'))
+                                 .arg(etaHms.minutes().count(), 2, 10, QChar('0'))
+                                 .arg(etaHms.seconds().count(), 2, 10, QChar('0'))
+                                 .arg(etaHms.subseconds().count(), 3, 10, QChar('0')));
+  m_statusWidget->show();
+}
+
 void MainWindow::OnOpenTrafficSample()
 {
   TrafficModeInitDlg dlg;
@@ -460,6 +495,8 @@ void MainWindow::OnClearRoute()
 {
   m_mapWidget->ClearRoute();
   m_clearRouteAction->setEnabled(false);
+  m_statusWidget->setWindowTitle(tr("No route"));
+  m_statusWidget->close();
 }
 
 void MainWindow::OnCloseTrafficSample()

@@ -37,6 +37,7 @@ public:
 private:
   void CreateTrafficPanel(bool hasMessages);
   void DestroyTrafficPanel();
+  void CreateStatusWidget(double length, double eta);
 
   /**
    * Called when the user requests to open a sample file.
@@ -67,6 +68,7 @@ private:
   traffxml::TrafficModel * m_trafficModel = nullptr;
   QDockWidget * m_dockWidget = nullptr;
   TrafficPanel * m_trafficPanel = nullptr;
+  QDockWidget * m_statusWidget = nullptr;
 
 #ifdef openlr_obsolete
   QAction * m_goldifyMatchedPathAction = nullptr;
