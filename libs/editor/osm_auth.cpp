@@ -404,6 +404,19 @@ string OsmOAuth::FinishAuthorization(string const & oauth2code) const
   return FindAccessToken(request.ServerResponse());
 }
 
+string OsmOAuth::TryFinishAuthorization(string const & oauth2code) const noexcept
+{
+  try
+  {
+    return FinishAuthorization(oauth2code);
+  }
+  catch (std::exception const & e)
+  {
+    LOG(LWARNING, ("FinishAuthorization failed", e.what()));
+  }
+  return {};
+}
+
 // Given a web session id, fetches an OAuth access token.
 string OsmOAuth::FetchAccessToken(SessionID const & sid) const
 {

@@ -101,6 +101,8 @@ public:
   /// @name Methods for WebView-based authentication.
   //@{
   std::string FinishAuthorization(std::string const & oauth2code) const;
+  /// Wraps FinishAuthorization in a try-catch for Swift etc: an empty return means failure
+  std::string TryFinishAuthorization(std::string const & oauth2code) const noexcept;
   std::string GetRegistrationURL() const { return m_baseUrl + "/user/new"; }
   std::string GetResetPasswordURL() const { return m_baseUrl + "/user/forgot-password"; }
   std::string GetHistoryURL(std::string const & user) const { return m_baseUrl + "/user/" + user + "/history"; }
