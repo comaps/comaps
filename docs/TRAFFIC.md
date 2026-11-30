@@ -163,6 +163,8 @@ These should not be a concern unless you hit a rogue server or a rogue network. 
 
 ## Code structure
 
+### New source folders
+
 The `traffic` branch adds two folders to the overall code structure:
 
 * `libs/traffxml`: Everything needed to process data in TraFF format, and talk to a TraFF API:
@@ -172,6 +174,8 @@ The `traffic` branch adds two folders to the overall code structure:
   * `traff_decoder`: Provides TraFF location decoding functionality; this includes an abstract base class (allowing for multiple decoder implementations), an OpenLR-based implementation (experimental and currently commented out) and an implementation using the routing engine
   * `traff_storage`: Implements a persistent cache for TraFF data, including per-message MWM coloring
 * `tools/traff_assessment_tool`: a diagnostic tool for TraFF messages, see **TraFF Assessment Tool**
+
+### Changes to existing code
 
 It also introduces a number of modifications to existing code. Most of them concern the traffic manager (which has been mostly rewritten) and the router (re-enable traffic, add logic for conditional traffic information, also allow it to be used for location decoding):
 
@@ -238,6 +242,36 @@ It also introduces a number of modifications to existing code. Most of them conc
 Additionally, Doxygen comments were added and/or improved in many source files. Most of these have been submitted in advance as PR #5443, except for those that refer to newly introduced code or were difficult to separate from the `traffic` branch.
 
 In `data/test_data`, a `traff` folder has been added with various TraFF feeds for testing purposes.
+
+### Pull requests
+
+Changes to existing code are being submitted as individual PRs to keep them manageable. The following have been submitted so far:
+
+- #4200 (merged) **[generator] Introduce routable highway-construction types:** Adds additional `highway-construction-*` types which reflect the value of the construction tag, for all highway types which are currently routable for cars. It also allows `highway-construction`, as well as the newly introduced types, in the routing section of MWM files, so they become theoretically routable. This is needed by the traffic decoder in the traffic branch: if long-term roadworks take place, the respective ways often get retagged `highway=construction`, but at the same time we may be getting a traffic message about the closure. Since the decoder relies on the router in order to match traffic locations to ways, we need the router to be able to route along construction types under certain circumstances, see #2460 for a discussion of details. This also introduces `DecoderModel`, a new vehicle model used by the TraFF decoder.
+- #5593 (merged) **[drape] Add missing element to kAverageSegmentsCount:** Fixes a crash when rendering traffic at maximum zoom. (The rendering code is inherited from MapsWithMe, zoom level 20 was introduced after traffic had been disabled.)
+- #5654 (merged) **Allow specifying the log level for ScopedTimerWithLog:** Adds an extra, optional argument to the ScopedTimerWithLog constructor, allowing the caller to specify the log level at which the timer will log its output. This is needed to make the router (which runs once for each traffic message) less verbose when decoding TraFF locations.
+- #5656 (merged)(d) **Remove traffic generator:** Removes traffic generator code inherited from MapsWithMe. This code has not been used since OM was forked from MapsWithMe. It relied on a proprietary solution that is no longer available, making it dead code by all means. The `traffic` branch is implementing a different solution which no longer relies upon this functionality.
+- #5658 (merged)(d) **[drape] Regenerate Traffic:** Exposes the existing drape mechanisms for regenerating traffic information (reread and redraw) so that other parts of the framework can trigger a refresh by calling `DrapeEngine::SafeCall(&df::DrapeEngine::RegenerateTraffic)`. This is needed for traffic messages with a defined start time in the future: when the start time of a traffic message is reached, the traffic situation changes and the screen must be updated.
+- #5659 (merged) **[indexer] Map construction types to their highway classes:** Adds construction types to `GetHighwayClass()` so that the corresponding highway type will be returned. This is needed for the TraFF location decoder to match closure messages to segments which are tagged as `highway=construction` in OSM.
+- #5660 (merged) **[indexer] Add IsMotorVehicleAccessRestrictedChecker:** Adds a new `IsMotorVehicleAccessRestrictedChecker`, which checks for the presence of motor vehicle access restrictions. This is needed for the traffic branch, so the location decoder can determine whether a certain way is closed to motorized traffic: Long-term road closures are often mapped as access restrictions in OSM, at the same time we may get TraFF messages for these same segments. The `IsMotorVehicleAccessRestrictedChecker` lets us identify these segments, which the TraFF decoder can then use to decide which road a message refers to.
+- #5661 (merged)(d) **[routing] Make AbsentRegionsFinder thread-safe and cache regions, allowing multiple calls to GetAllRegions():** Allows `AbsentRegionsFinder::GetAllRegions()` to be called multiple times per router instance, and from multiple threads.
+- #5671 (merged) **[routing] Add roundabout info to RouteSegment:** Adds a new member, `m_onRoundabout`, to `RouteSegment` and ensures it gets set to true for any segment that is part of a roundabout, false otherwise. This means each segment of a route has a flag indicating whether the segment is part of a roundabout, needed for traffic.
+- #5672 **[routing] Add support for custom segment transition penalties:** Adds a new method, `GetTransitionPenalty()`, to `EdgeEstimator`. It can be used for penalizing the transition from one segment to another, based on `Segment` data. The penalty applies on top of all others. The default implementation returns a zero penalty, maintaining existing behavior. Subclasses can override this. The traffic branch relies on this functionality to penalize transitions where road attributes (highway type, ref etc.) change, thus preferring routes that stay on the same road.
+- #5673 **[routing] Refactor GetRoutingOptions() into a virtual member function:** Refactors the logic for getting routing options into a virtual member function, which subclasses of `IndexRouter` can override and implement their own logic. This functionality is needed for traffic. Existing functionality is unchanged.
+- #5674 **[routing_common] Decoder model constants:** Moves a few constants from `decoder_model.cpp` into `decoder_model.hpp` so other parts of the code can use them (needed for traffic). It also adds three new penalty constants (two attribute penalties and impassable penalty) for use by the TraFF decoder.
+- #5691 (merged) **[traffic] Add MergeSpeedGroups:** Introduces a new function, `MergeSpeedGroups()`, which takes two speed groups and returns the more restrictive one. Traffic uses it to merge two speed groups for the same segment. A use case for that would be when one message reports construction work with a temporary speed limit on a stretch of road, and another reports a closure (e.g. due to an accident).
+- #5705 (merged) **[traffic] Improve SpeedGroup documentation:** Documentation changes, no changes to code or functionality.
+- #5706 (merged) **[route] Additional documentation for RouteSegment members:** Documentation changes, no changes to code or functionality.
+- #5710 (merged) **[routing] Make EdgeEstimator::CalcOffroad virtual, so it can be overridden:** Makes `EdgeEstimator::CalcOffroad()` virtual, allowing subclasses to override it. Traffic relies on this to provide its own implementation of offroad cost.
+- #5712 (merged) **[routing] Document U turn penalty logic:** Documentation changes, no changes to code or functionality.
+- #5713 **[routing] Additional IndexRouter constructor:** Introduces an additional `IndexRouter` constructor for use by the TraFF decoder. It lacks a `TrafficCache` argument (decoding TraFF location is independent of the traffic situation) but allows the caller to supply its own `EdgeEstimator` (or subclass) instance. (The TraFF decoder defines its own `EdgeEstimator` subclass.)
+- #5714 **[routing] Override IsOneWay() in DecoderModel:** Overrides `IsOneWay()` in `DecoderModel`. The `DecoderModel` implementation always returns `false`, resulting in one-way restrictions being ignored. Needed in order for the decoder to selectively ignore `oneway` restrictions. This is necessary when decoding one-way closures which have already been added to the map as `oneway` restrictions.
+- #5715 **[routing_common] Support subtypes in VehicleModel::GetHighwayType():** Adds support for three-level highway types in `VehicleModel::GetHighwayType()`. The distinction between `highway-construction` and its subclasses is important for the TraFF decoder; these are the only three-level types that are supported for now. If no mapping exists for a three-level type, it is truncated to two levels and lookup is retried.
+- #5724 (merged)(d) **[routing] Pass weightToSegment to EdgeEstimator::CalcSegmentWeight():** Adds a new argument, `weightToSegment`, to `EdgeEstimator::CalcSegmentWeight()`, allowing CalcSegmentWeight to return different values, depending on when the segment is reached. Used for scheduled traffic disruptions starting in the future, e.g. a road closure scheduled for the night. This works similarly to conditional access restrictions.
+- #5726 **[routing] Introduce additional router parameters:** Adds a few parameters to the router to influence its behavior: decoder mode (default) vs. routing mode, ignore access restrictions (default: false), snap to segment endpoints when finding nearest point on segment (default: false).
+- #5740 (merged)(d) **[traffic] Remove or comment out obsolete MWM traffic code (The Great Erase),** depends on #5656: Removes obsolete traffic-related code which was inherited from MapsWithMe and is not going to be used any more.
+- #5768 **[traffic] Introduce conditional coloring,** depends on #5658, #5724, #5740: Extends the model for the traffic situation (known as Coloring) to support situations with a known start and/or end time.
+- #5784 **[routing] Expose GetAllRegions() through AsyncRouter and RoutingSession,** depends on #5661: Adds a new `GetAllRegions()` function to `RoutingSession` and `AsyncRouter`. These ultimately call to `AbsentRegionsFinder::GetAllRegions()`, which has been adapted in #5661 so it is thread-safe and can be called multiple times.
 
 ## TraFF Assessment Tool
 
