@@ -3,15 +3,21 @@ on:
   workflow_dispatch: # Manual trigger
     inputs:
       new_series_version:
-        description: 'Map series and version to upload, i.e. 2026.06.28/260714'
+        description: 'Series and version to upload'
         required: true
-      remove_3:
-        description: 'Series/version to remove from 3-version CDNs (fi1 ru1), i.e. 2026.06.28/260628, or none'
-        required: true
+        type: string
+        default: 2026.10.27/269999
       remove_6:
-        description: 'Series/version to remove from 6-version CDNs (us2 de1 fr1 it1), i.e. 2026.04.05/260617, or none'
+        description: 'Remove from 6-version CDNs'
         required: true
-
+        type: string
+        default: 2026.10.27/262222
+      remove_3:
+        description: 'Remove from 3-version CDNs'
+        required: true
+        type: string
+        default: 2026.10.27/265555
+      
 env:
   COUNTRIES_PUB_KEY: ${{ secrets.COUNTRIES_PUB_KEY }}
   # RCLONE_CONF is multi-line text containing keys and credentials for CDN nodes
