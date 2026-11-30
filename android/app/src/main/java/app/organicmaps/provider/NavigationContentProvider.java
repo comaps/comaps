@@ -4,15 +4,20 @@ import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.UriMatcher;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
+import android.os.Build;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.organicmaps.sdk.routing.RouteGeometry;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.routing.RoutingInfo;
+import app.organicmaps.sdk.util.Utils;
 import app.organicmaps.sdk.util.log.Logger;
 
 public class NavigationContentProvider extends ContentProvider
@@ -49,6 +54,25 @@ public class NavigationContentProvider extends ContentProvider
     context.getContentResolver().notifyChange(NavigationContract.ROUTE_GEOMETRY_URI, null);
   }
 
+  private void enforceCallerTargetSdk()
+  {
+    String callingPackage = getCallingPackage();
+    try
+    {
+      ApplicationInfo applicationInfo = Utils.getApplicationInfo(getContext().getPackageManager(), callingPackage, 0);
+      // we refuse to serve apps with an older target SDK, because they have "dangerous" permissions
+      // automatically granted to them by Android
+      if (applicationInfo.targetSdkVersion < Build.VERSION_CODES.M)
+        throw new SecurityException("Caller must target at least API 23");
+    }
+    catch (PackageManager.NameNotFoundException e)
+    {
+      // shouldn't be possible, but just in case
+      // https://developer.android.com/training/package-visibility/automatic
+      throw new SecurityException("Unable to determine target API version of calling package: " + callingPackage, e);
+    }
+  }
+
   @Override
   public String getType(@NonNull Uri uri) {
     return switch (URI_MATCHER.match(uri)) {
@@ -64,6 +88,8 @@ public class NavigationContentProvider extends ContentProvider
                       @Nullable String selection, @Nullable String[] selectionArgs,
                       @Nullable String sortOrder)
   {
+    enforceCallerTargetSdk();
+
     final int match = URI_MATCHER.match(uri);
     if (match == ROUTE_GEOMETRY_CODE)
       return queryRouteGeometry(projection);
