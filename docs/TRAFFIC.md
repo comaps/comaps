@@ -120,7 +120,7 @@ Processing logic was updated to deal with the new structure:
 * The renderer renders conditional coloring that is currently active, along with unconditional coloring. As elsewhere, conflicts are resolved in favor of the most restrictive speed group.
 * The routing engine evaluates conditional coloring based on the time at which we are expecting to reach the segment in question. This may mean avoiding traffic situations that are not yet visible on the map, or going through situations on the map (they show because they are currentley active, but are expected to end before we get there).
 
-## Privacy annd security concerns
+## Privacy and security concerns
 
 Both TraFF and the CoMaps implementation have been designed with privacy in mind, and avoid unnecessary data disclosure. Communication with the server is opt-in, the server can be configured freely, and requests are anonymous.
 
