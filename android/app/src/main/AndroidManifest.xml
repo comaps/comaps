@@ -547,6 +547,7 @@
     <provider
         android:name=".provider.NavigationContentProvider"
         android:authorities="${applicationId}.provider.navigation"
+        android:enabled="@bool/navigationProviderEnabled"
         android:exported="true"
         android:readPermission="${applicationId}.permission.READ_NAVIGATION_DATA">
     </provider>
