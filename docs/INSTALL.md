@@ -552,16 +552,20 @@ Ensure that you have at least 20GB of free space.
 
 Perform the steps in [getting all sources](#getting-sources), including configuring the repository
 
-Enroll in the [Apple Developer Program](https://developer.apple.com/programs/) (you can run CoMaps in Simulator without this step).
+To run in the Simulator, you can skip to [Building and running](#building-and-running)
 
-### Configuring Xcode
+To run on a physical device, enroll in the [Apple Developer Program](https://developer.apple.com/programs/) (you can run CoMaps in the Simulator without this step).
+
+### Configuring Xcode for Running on a Physical Device
 
 Set up your developer account and add certificates:
 
 - Open Xcode.
-- Click "Xcode" → "Preferences".
-- Open "Account" tab.
+- Click "Xcode" → "Settings".
+- Open "Apple Accounts" tab.
 - Enter account credentials from the previous step.
+- Click on your account
+- Click on Personal Team
 - Click "Manage Certificates".
 - Click "+" and choose "Apple Development".
 - You may also need to register your Mac in your Apple Developer account.
@@ -579,8 +583,7 @@ Reconfigure the project to use your developer signing keys:
 - Choose a unique bundle identifier based on the one you chose previously (e.g. app.comapsdev.debug.widgetextension) and your team.
 
 If you want to run CoMaps on a real device, you have to remove the CarPlay entitlement. Open `iphone/Maps/CoMaps-Debug.entitlements`
-and remove the `com.apple.developer.carplay-maps` entry. Now you can sign your app again in the "Signing & Capabilities" tab. Testing CarPlay
-on a real device requires [requesting entitlements from Apple](https://developer.apple.com/documentation/carplay/requesting_carplay_entitlements).
+and remove the `com.apple.developer.carplay-maps` entry. Now you can sign your app again in the "Signing & Capabilities" tab. Testing CarPlay on a real device requires [requesting entitlements from Apple](https://developer.apple.com/documentation/carplay/requesting_carplay_entitlements).
 
 ### Building and running
 
@@ -588,10 +591,12 @@ Open `xcode/CoMaps.xcworkspace` in Xcode.
 
 Select "CoMaps" product scheme.
 
-- Choose "Your Mac (Designed for iPad)" to run on Mac without using Simulator.
 - Choose either "iPhone _" or "iPad _" to run in the Simulator.
+- Choose "Your Mac (Designed for iPad)" to run on Mac without using the Simulator.
 
 Compile and run the project ("Product" → "Run").
+
+If prompted, install Metal.
 
 ### CarPlay ###
 
