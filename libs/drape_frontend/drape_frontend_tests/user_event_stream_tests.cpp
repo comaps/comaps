@@ -155,7 +155,7 @@ UNIT_TEST(SimpleDrag)
   test.AddExpectation(df::UserEventStream::BEGIN_TAP_DETECTOR);
   test.AddExpectation(df::UserEventStream::CANCEL_TAP_DETECTOR);
   test.AddExpectation(df::UserEventStream::BEGIN_DRAG);
-  for (size_t i = 0; i < moveEventCount - 2; ++i)
+  for (size_t i = 0; i < moveEventCount - 1; ++i)
     test.AddExpectation(df::UserEventStream::DRAG);
   test.AddExpectation(df::UserEventStream::END_DRAG);
 

@@ -861,7 +861,10 @@ bool UserEventStream::TouchMove(std::array<Touch, 2> const & touches)
   case STATE_TAP_DETECTION:
   case STATE_WAIT_DOUBLE_TAP:
     if (CheckDrag(touches, m_dragThreshold))
+    {
       CancelTapDetector();
+      if (touchCount == 1) BeginDrag(touches[0]); 
+    }
     else
       isMapTouch = false;
     break;
