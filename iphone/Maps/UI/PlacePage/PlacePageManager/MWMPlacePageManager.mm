@@ -3,6 +3,7 @@
 #import "MWMActivityViewController.h"
 #import "MWMLocationHelpers.h"
 #import "MWMLocationObserver.h"
+#import "MWMObjectsCategorySelectorController.h"
 #import "MWMRoutePoint+CPP.h"
 #import "MWMStorage+UI.h"
 #import "SwiftBridge.h"
@@ -176,7 +177,17 @@ using namespace storage;
 - (void)addPlace:(CLLocationCoordinate2D)coordinate
 {
   auto const position = location_helpers::ToMercator(coordinate);
-  [[MWMMapViewControlsManager manager] addPlace:NO position:&position];
+  if (!GetFramework().CanEditMapForPosition(position))
+  {
+    [self.ownerViewController.alertController presentIncorrectFeauturePositionAlert];
+    return;
+  }
+
+  // The selected point is the position, so skip choosing it on the map.
+  MWMObjectsCategorySelectorController * selector = [[UIStoryboard instance:MWMStoryboardMain]
+      instantiateViewControllerWithIdentifier:@"MWMObjectsCategorySelectorController"];
+  [selector setPosition:position];
+  [self.ownerViewController.navigationController pushViewController:selector animated:YES];
 }
 
 - (void)addBookmark:(PlacePageData *)data {
