@@ -338,6 +338,12 @@ extension PlacePageViewController: PlacePageViewProtocol {
       self.interactor?.updateTopBound(.zero)
       completion()
     }
+    // Off screen (e.g. under the editor) there is nothing to animate. Closing right away lets the next
+    // selection open a new place page instead of reusing this half-closed one.
+    guard view.window != nil else {
+      onCloseCompletion()
+      return
+    }
     alternativeSizeClass(iPhone: {
       self.scrollTo(CGPoint(x: 0, y: -self.scrollView.height + 1),
                     forced: true,
