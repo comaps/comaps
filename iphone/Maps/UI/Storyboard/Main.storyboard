@@ -594,7 +594,7 @@
         <!--Objects Category Selector Controller-->
         <scene sceneID="hWY-Fu-EcX">
             <objects>
-                <viewController id="QlF-CJ-cEG" customClass="MWMObjectsCategorySelectorController" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MWMObjectsCategorySelectorController" id="QlF-CJ-cEG" customClass="MWMObjectsCategorySelectorController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="MIY-NW-Joh">
                         <rect key="frame" x="0.0" y="0.0" width="1032" height="1376"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

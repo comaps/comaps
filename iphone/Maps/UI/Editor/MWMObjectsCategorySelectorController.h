@@ -1,5 +1,7 @@
 #import "MWMViewController.h"
 
+#include "geometry/point2d.hpp"
+
 #include <string>
 
 namespace osm
@@ -18,5 +20,7 @@ class EditableMapObject;
 @property (weak, nonatomic) id<MWMObjectsCategorySelectorDelegate> delegate;
 
 - (void)setSelectedCategory:(std::string const &)type;
+/// Where the new object is created. Defaults to the viewport center.
+- (void)setPosition:(m2::PointD const &)position;
 
 @end

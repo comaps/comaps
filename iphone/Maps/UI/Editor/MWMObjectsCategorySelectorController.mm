@@ -7,6 +7,8 @@
 
 #include <CoreApi/Framework.h>
 
+#include <optional>
+
 using namespace osm;
 
 namespace
@@ -17,6 +19,7 @@ NSString * const kToEditorSegue = @"CategorySelectorToEditorSegue";
 @interface MWMObjectsCategorySelectorController ()<UISearchBarDelegate, UITableViewDelegate,
                                                    UITableViewDataSource, MWMKeyboardObserver>
 {
+  std::optional<m2::PointD> m_position;
 }
 
 @property(weak, nonatomic) IBOutlet UITableView * tableView;
@@ -57,6 +60,11 @@ NSString * const kToEditorSegue = @"CategorySelectorToEditorSegue";
 - (void)setSelectedCategory:(std::string const &)type
 {
   self.selectedType = @(type.c_str());
+}
+
+- (void)setPosition:(m2::PointD const &)position
+{
+  m_position = position;
 }
 
 - (UIStatusBarStyle)preferredStatusBarStyle
@@ -172,7 +180,7 @@ NSString * const kToEditorSegue = @"CategorySelectorToEditorSegue";
   EditableMapObject emo;
   auto & f = GetFramework();
   auto const type = classif().GetTypeByReadableObjectName(self.selectedType.UTF8String);
-  if (!f.CreateMapObject(f.GetViewportCenter(), type, emo))
+  if (!f.CreateMapObject(m_position.value_or(f.GetViewportCenter()), type, emo))
     NSAssert(false, @"This call should never fail, because IsPointCoveredByDownloadedMaps is "
                     @"always called before!");
   return emo;

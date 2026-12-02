@@ -1207,6 +1207,7 @@ void registerCellsForTableView(std::vector<MWMEditorCellID> const & cells, UITab
                               @"are creating feature!");
     MWMObjectsCategorySelectorController * dvc = segue.destinationViewController;
     dvc.delegate = self;
+    [dvc setPosition:m_mapObject.GetMercator()];
     auto const type = *(m_mapObject.GetTypes().begin());
     auto const readableType = classif().GetReadableObjectName(type);
     [dvc setSelectedCategory:readableType];

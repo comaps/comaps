@@ -3,6 +3,7 @@
 #import "MWMActivityViewController.h"
 #import "MWMLocationHelpers.h"
 #import "MWMLocationObserver.h"
+#import "MWMObjectsCategorySelectorController.h"
 #import "MWMRoutePoint+CPP.h"
 #import "MWMStorage+UI.h"
 #import "SwiftBridge.h"
@@ -176,7 +177,28 @@ using namespace storage;
 - (void)addPlace:(CLLocationCoordinate2D)coordinate
 {
   auto const position = location_helpers::ToMercator(coordinate);
-  [[MWMMapViewControlsManager manager] addPlace:NO position:&position];
+
+  // A feature opened from the search or by its label has a computed center (e.g. the middle of a boundary line),
+  // not a point chosen by the user, so let the user choose it on the map.
+  auto const & info = GetFramework().GetCurrentPlacePageInfo();
+  auto const & buildInfo = info.GetBuildInfo();
+  if (buildInfo.m_featureId.IsValid() || info.GetMercator() != buildInfo.m_mercator)
+  {
+    [[MWMMapViewControlsManager manager] addPlace:NO position:&position];
+    return;
+  }
+
+  if (!GetFramework().CanEditMapForPosition(position))
+  {
+    [self.ownerViewController.alertController presentIncorrectFeauturePositionAlert];
+    return;
+  }
+
+  // The selected point is the position, so skip choosing it on the map.
+  MWMObjectsCategorySelectorController * selector = [[UIStoryboard instance:MWMStoryboardMain]
+      instantiateViewControllerWithIdentifier:@"MWMObjectsCategorySelectorController"];
+  [selector setPosition:position];
+  [self.ownerViewController.navigationController pushViewController:selector animated:YES];
 }
 
 - (void)addBookmark:(PlacePageData *)data {
