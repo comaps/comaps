@@ -86,6 +86,13 @@ bool AsyncRouter::FindClosestProjectionToRoad(m2::PointD const & point, m2::Poin
 
 AbsentRegionsFinder::RegionsSetT AsyncRouter::GetAllRegions()
 {
+  /*
+   * `m_absentRegionsFinder` may be null for some router types, e.g. `RulerRouter`, but should be set
+   * for `IndexRouter`, which is currently the only relevant use case for this function. Calling this
+   * function on an instance with a null `m_absentRegionsFinder` will return an empty result.
+   * Any additional uses of this function, or changes to the way `m_absentRegionsFinder` is assigned,
+   * should preserve these assumptions or ensure deviations are handled gracefully.
+   */
   if (!m_absentRegionsFinder)
     return {};
   return m_absentRegionsFinder->GetAllRegions();

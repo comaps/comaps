@@ -521,6 +521,7 @@ double RoutingSession::GetCompletionPercent() const
 
 AbsentRegionsFinder::RegionsSetT RoutingSession::GetAllRegions()
 {
+  ASSERT(m_router, ("m_router is null, this is most likely an error and will cause unexpected behavior"));
   if (!m_router)
     return {};
   return m_router->GetAllRegions();
