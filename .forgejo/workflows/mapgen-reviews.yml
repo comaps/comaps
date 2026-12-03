@@ -3,14 +3,14 @@ on:
   workflow_dispatch: # Manual trigger
     inputs:
       skip-planet-update:
-        description: 'Skip the O5M planet update? (only full rebuilds need it)'
+        description: 'Skip OSM planet update? (O5M format for reviews and mapgen)'
         required: true
-        default: true
+        default: false
         type: boolean
       reload-postgis:
-        description: 'Full postgis rebuild instead of diffs?'
+        description: 'Reload postgis with the current planet'
         type: boolean
-        default: false
+        default: true
 
 env:
   # software versions
@@ -73,10 +73,11 @@ jobs:
             --data-urlencode type=stream \
             --data-urlencode 'to="DevOps"' \
             --data-urlencode topic=codeberg-bot \
-            --data-urlencode 'content=O5M planet is updated for map generation and postgis rebuilds.'
+            --data-urlencode 'content=O5M planet is updated for Mangrove reviews processing.'
 
   import-planet:
-    name: Update postgis from planet.o5m or incremental diffs
+    if: inputs.reload-postgis
+    name: Import planet.o5m into postgis
     runs-on: mapfilemaker
     timeout-minutes: 360 # 6hrs
     services:
@@ -99,9 +100,6 @@ jobs:
         - /mnt/4tbexternal/osm-planet:/home/planet
     env:
       OSM2PGSQL_CONFIG_FILE: /mnt/4tbexternal/reviews/osm2pgsql-flex-config.lua
-      FLAT_NODES: /mnt/4tbexternal/reviews/flat-nodes
-      REPLICATION_SERVER: https://planet.openstreetmap.org/replication/day
-      RELOAD_POSTGIS: ${{ inputs.reload-postgis }}
     defaults:
       run:
         shell: sh
@@ -111,38 +109,19 @@ jobs:
           curl -L -s \
             -o ${OSM2PGSQL_CONFIG_FILE} \
             https://codeberg.org/mmakowski/mangrove-osm-coder/raw/tag/v${{ env.MOC_VERSION }}/run/osm2pgsql-flex-config.lua
-      - name: Import or update postgis
+      - name: Run osm2pgsql
         env:
           PGPASSWORD: ${{ env.POSTGRES_PASSWORD }}
         run: |
-          set -e
-          PGCONN="-d $POSTGRES_DB -U $POSTGRES_USER -H postgis -P 5432"
-
-          # A full rebuild runs on request or whenever replication state is missing
-          if [ "$RELOAD_POSTGIS" = "true" ] || ! osm2pgsql-replication status $PGCONN >/dev/null 2>&1; then
-            echo "Full rebuild of postgis from planet.o5m"
-            rm -f "$FLAT_NODES"
-            osm2pgsql \
-              $PGCONN \
-              -O flex \
-              -S ${OSM2PGSQL_CONFIG_FILE} \
-              --slim \
-              --flat-nodes "$FLAT_NODES" \
-              /home/planet/planet/planet.o5m
-            osm2pgsql-replication init \
-              $PGCONN \
-              --osm-file /home/planet/planet/planet.o5m \
-              --server "$REPLICATION_SERVER"
-          else
-            echo "Applying incremental diffs"
-            osm2pgsql-replication update \
-              $PGCONN \
-              -- \
-              -O flex \
-              -S ${OSM2PGSQL_CONFIG_FILE} \
-              --slim \
-              --flat-nodes "$FLAT_NODES"
-          fi
+          osm2pgsql \
+          -d $POSTGRES_DB \
+          -U $POSTGRES_USER \
+          -H postgis \
+          -P 5432 \
+          -O flex \
+          -S ${OSM2PGSQL_CONFIG_FILE} \
+          -F /tmp/flat-nodes \
+          /home/planet/planet/planet.o5m
 
   preprocess-mangrove:
     name: Download and preprocess Mangrove reviews
