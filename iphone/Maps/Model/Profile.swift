@@ -3,6 +3,13 @@ import OSMEditor
 
 /// The OpenStreetMap profile
 @objc class Profile: NSObject {
+    /// A single OAuth2 login attempt, so its PKCE verifier and state are generated once
+    struct AuthorizationRequest: Identifiable {
+        let url: URL
+        var id: URL { url }
+    }
+    
+    
     // MARK: Properties
     
     /// Key for storing the current authorization token in the user defaults
@@ -27,9 +34,14 @@ import OSMEditor
     }
     
     
-    /// The URL for letting an OpenStreetMap profile authorize this app
-    static var authorizationUrl: URL {
-        return URL(string: String(describing: osm.OsmOAuth.ServerAuth().BuildOAuth2Url()))!
+    /// Return OAuth2 authorization request for OpenStreetMap profile
+    static func makeAuthorizationRequest() -> AuthorizationRequest? {
+        let authorizationUrl = String(describing: osm.OsmOAuth.ServerAuth().BuildOAuth2Url())
+        guard !authorizationUrl.isEmpty, let url = URL(string: authorizationUrl) else {
+            LOG(.error, "Unable to build the OSM authorization URL")
+            return nil
+        }
+        return AuthorizationRequest(url: url)
     }
     
     
@@ -106,10 +118,15 @@ import OSMEditor
     
     /// Save the authorization token based on a code during the Oauth process
     /// - Parameter authorizationCode: The code
-    static func saveAuthorizationToken(from authorizationCode: String) async {
+    @discardableResult
+    static func saveAuthorizationToken(from authorizationCode: String) async -> Bool {
         var serverAuth = osm.OsmOAuth.ServerAuth()
         
-        let authorizationToken = String(describing: serverAuth.FinishAuthorization(std.string(authorizationCode)))
+        let authorizationToken = String(describing: serverAuth.TryFinishAuthorization(std.string(authorizationCode)))
+        guard !authorizationToken.isEmpty else {
+            LOG(.error, "Unable to get an OSM authorization token")
+            return false
+        }
         
         serverAuth.SetAuthToken(std.string(authorizationToken))
         
@@ -120,6 +137,7 @@ import OSMEditor
             userDefaults.set(Int(userPreferences.m_changesets), forKey: userDefaultsKeyNumberOfEdits)
             userDefaults.set(false, forKey: userDefaultsNeedsReauthorization)
         }
+        return true
     }
     
     
