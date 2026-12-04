@@ -79,6 +79,10 @@ struct SettingsView: View {
     @State private var isLogging: Bool = false
     
     
+    /// The name of the OpenStreetMap profile
+    @State private var profileName: String? = nil
+    
+    
     /// The actual view
     var body: some View {
         NavigationView {
@@ -97,7 +101,7 @@ struct SettingsView: View {
                             Spacer(minLength: 0)
                                 .layoutPriority(0)
                             
-                            Text(Profile.name ?? String())
+                            Text(profileName ?? String())
                                 .lineLimit(1)
                                 .foregroundStyle(.secondary)
                                 .layoutPriority(1)
@@ -358,6 +362,10 @@ struct SettingsView: View {
                         }
                     }
                 }
+            }
+            .onAppear {
+                // Refresh the profile name to handle login / logout
+                profileName = Profile.name
             }
         }
         .navigationViewStyle(StackNavigationViewStyle())

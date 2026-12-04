@@ -96,6 +96,7 @@ struct ProfileView: View {
         }
         .tag(lastUpdated)
         .onReceive(stopShowingLoginPublisher) { _ in
+            lastUpdated = Date.now
             if isPresentedAsAlert {
                 dismiss()
             }
