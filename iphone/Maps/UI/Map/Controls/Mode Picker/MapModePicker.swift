@@ -38,6 +38,10 @@ struct MapModePicker: View {
     @State private var hasTransitLinesForPublicTransportMode: Bool = true
     
     
+    /// If the driving mode has traffic
+    @State private var hasTrafficForDrivingMode: Bool = false
+    
+    
     /// If the layers options, that might being presented via the extended layers button, should be temporarily hidden to not be weirdly overlapped by for example the mode options
     @Binding var shouldTemporarilyHideLayersIfNecessary: Bool
     
@@ -174,6 +178,9 @@ struct MapModePicker: View {
                         if selectedMode == .publicTransport {
                             Toggle("mode_option_transitlines", isOn: $hasTransitLinesForPublicTransportMode)
                                 .tint(selectedMode.color)
+                        } else if selectedMode == .driving {
+                            Toggle("mode_option_traffic", isOn: $hasTrafficForDrivingMode)
+                                .tint(selectedMode.color)
                         } else {
                             Toggle("mode_option_comingsoon", isOn: .constant(false))
                                 .hidden()
@@ -262,10 +269,15 @@ struct MapModePicker: View {
         }
         .onAppear {
             hasTransitLinesForPublicTransportMode = MapControls.publicTransportModeHasTransitLines()
+            hasTrafficForDrivingMode = MapControls.drivingModeHasTraffic()
         }
         .onChange(of: hasTransitLinesForPublicTransportMode) { changedHasTransitLinesForPublicTransport in
             hasTransitLinesForPublicTransportMode = changedHasTransitLinesForPublicTransport
             MapControls.publicTransportModeSetTransitLines(changedHasTransitLinesForPublicTransport)
+        }
+        .onChange(of: hasTrafficForDrivingMode) { changedHasTrafficForDriving in
+            hasTrafficForDrivingMode = changedHasTrafficForDriving
+            MapControls.drivingModeSetTraffic(changedHasTrafficForDriving)
         }
     }
 

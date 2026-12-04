@@ -29,7 +29,6 @@ NSString * const kUDFileLoggingEnabledKey = @"FileLoggingEnabledKey";
 
 @implementation MWMSettings
 
-<<<<<<< HEAD
 + (BOOL)liveTrafficEnabled;
 {
   return GetFramework().LoadTrafficHttpEnabled();
@@ -64,29 +63,6 @@ NSString * const kUDFileLoggingEnabledKey = @"FileLoggingEnabledKey";
   }
 }
 
-+ (BOOL)buildings3dViewEnabled;
-{
-  bool _ = true, on = true;
-  GetFramework().Load3dMode(_, on);
-  if (GetFramework().GetPowerManager().GetScheme() == power_management::Scheme::EconomyMaximum) {
-    return false;
-  } else {
-    return on;
-  }
-}
-
-+ (void)setBuildings3dViewEnabled:(BOOL)buildings3dViewEnabled;
-{
-  auto &f = GetFramework();
-  bool _ = true, is3dBuildings = true;
-  f.Load3dMode(_, is3dBuildings);
-  is3dBuildings = static_cast<bool>(buildings3dViewEnabled);
-  f.Save3dMode(_, is3dBuildings);
-  f.Allow3dMode(_, is3dBuildings);
-}
-
-=======
->>>>>>> d348cc62c0ece77a80cb6296b5d563808858f63f
 + (BOOL)perspectiveViewEnabled;
 {
   bool _ = true, on = true;

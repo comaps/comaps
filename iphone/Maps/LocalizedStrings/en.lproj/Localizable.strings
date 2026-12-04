@@ -650,12 +650,6 @@
 "restore" = "Restore";
 "privacy_policy" = "Privacy policy";
 "terms_of_use" = "Terms of use";
-<<<<<<< HEAD
-"button_layer_subway" = "Subway";
-"button_layer_traffic" = "Traffic";
-"layers_title" = "Map Styles and Layers";
-=======
->>>>>>> d348cc62c0ece77a80cb6296b5d563808858f63f
 "subway_data_unavailable" = "Subway map is unavailable";
 "title_error_downloading_bookmarks" = "An error occurred";
 "popular_place" = "Popular";
