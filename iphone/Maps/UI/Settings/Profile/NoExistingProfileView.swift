@@ -8,8 +8,8 @@ struct NoExistingProfileView: View {
     @Environment(\.openURL) private var openUrl
     
     
-    /// If the login form should be shown in the Safari view
-    @State private var showLogin: Bool = false
+    /// The login attempt to show in the Safari view
+    @State private var authorizationRequest: Profile.AuthorizationRequest?
     
     
     /// The publisher to know when to stop showing the Safari view for the login form
@@ -43,7 +43,7 @@ struct NoExistingProfileView: View {
             VStack {
                 VStack {
                     Button {
-                        showLogin = true
+                        authorizationRequest = Profile.makeAuthorizationRequest()
                     } label: {
                         Text("osm_profile_login")
                             .lineLimit(1)
@@ -52,8 +52,8 @@ struct NoExistingProfileView: View {
                     .buttonStyle(BorderedProminentButtonStyle())
                     .controlSize(.large)
                     .font(.headline)
-                    .sheet(isPresented: $showLogin) {
-                        SafariView(url: Profile.authorizationUrl, dismissButton: .cancel)
+                    .sheet(item: $authorizationRequest) { authorizationRequest in
+                        SafariView(url: authorizationRequest.url, dismissButton: .cancel)
                     }
                 }
                 
@@ -80,7 +80,7 @@ struct NoExistingProfileView: View {
             .background(Color(uiColor: .systemGroupedBackground))
         }
         .onReceive(stopShowingLoginPublisher) { _ in
-            showLogin = false
+            authorizationRequest = nil
         }
     }
 }
