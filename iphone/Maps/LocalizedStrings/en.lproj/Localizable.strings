@@ -253,6 +253,12 @@
 "copyright" = "Copyright";
 /* Text in menu + Button in the main Help dialog */
 "report_a_bug" = "Report a bug";
+"bug_report_description_prompt" = "What happened?";
+"bug_report_attach_logs" = "Attach diagnostic logs";
+"bug_report_share_explanation" = "Apple Mail isn't set up. Tap Share, choose your mail app and send the report to %@.";
+"bug_report_no_mail_app" = "There's no mail app on this device. Copy the text and save any logs with Share, then email them to %@, for example from your browser.";
+"bug_report_privacy_info" = "Your report includes the app version, device model, iOS version, language and region, and is sent by email to %@.";
+"bug_report_privacy_logs" = "Logs can include your location, routes, recent searches, opened links, OpenStreetMap edits, and the names or contents of bookmark and track files.";
 /* Button in the About screen */
 "report_incorrect_map_bug" = "Report or fix incorrect map data";
 /* Button in the About screen */

@@ -515,6 +515,9 @@
 		ED914AB82D351DF000973C45 /* StyleApplicable.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED914AB72D351DF000973C45 /* StyleApplicable.swift */; };
 		ED914ABE2D351FF800973C45 /* UILabel+SetFontStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED914ABD2D351FF800973C45 /* UILabel+SetFontStyle.swift */; };
 		ED9857082C4ED02D00694F6C /* MailComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9857072C4ED02D00694F6C /* MailComposer.swift */; };
+		FCE3D532445145069242B9C0 /* MailAvailability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88342A161BFB2E9212214F1D /* MailAvailability.swift */; };
+		DDA5CE1149941DA0DFB9F9D1 /* BugReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2090A1F4AC21CBE915B02E /* BugReportView.swift */; };
+		97AEA84D4A05D25294209192 /* DiagnosticLogFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC42A4C3173D8BB17718E4B9 /* DiagnosticLogFile.swift */; };
 		ED9966802B94FBC20083CE55 /* ColorPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED99667D2B94FBC20083CE55 /* ColorPicker.swift */; };
 		ED9DDF882D6F151000645BC8 /* PlacePageTrackRecordingLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9DDF872D6F151000645BC8 /* PlacePageTrackRecordingLayout.swift */; };
 		ED9DDF9D2D6F6F7900645BC8 /* TrackRecordingManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9DDF9B2D6F6DA300645BC8 /* TrackRecordingManagerTests.swift */; };
@@ -1543,6 +1546,9 @@
 		ED914AB72D351DF000973C45 /* StyleApplicable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleApplicable.swift; sourceTree = "<group>"; };
 		ED914ABD2D351FF800973C45 /* UILabel+SetFontStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UILabel+SetFontStyle.swift"; sourceTree = "<group>"; };
 		ED9857072C4ED02D00694F6C /* MailComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailComposer.swift; sourceTree = "<group>"; };
+		88342A161BFB2E9212214F1D /* MailAvailability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailAvailability.swift; sourceTree = "<group>"; };
+		EC2090A1F4AC21CBE915B02E /* BugReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BugReportView.swift; sourceTree = "<group>"; };
+		AC42A4C3173D8BB17718E4B9 /* DiagnosticLogFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticLogFile.swift; sourceTree = "<group>"; };
 		ED99667D2B94FBC20083CE55 /* ColorPicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ColorPicker.swift; sourceTree = "<group>"; };
 		ED9DDF872D6F151000645BC8 /* PlacePageTrackRecordingLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePageTrackRecordingLayout.swift; sourceTree = "<group>"; };
 		ED9DDF9B2D6F6DA300645BC8 /* TrackRecordingManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackRecordingManagerTests.swift; sourceTree = "<group>"; };
@@ -3356,6 +3362,9 @@
 			isa = PBXGroup;
 			children = (
 				ED9857072C4ED02D00694F6C /* MailComposer.swift */,
+				88342A161BFB2E9212214F1D /* MailAvailability.swift */,
+				EC2090A1F4AC21CBE915B02E /* BugReportView.swift */,
+				AC42A4C3173D8BB17718E4B9 /* DiagnosticLogFile.swift */,
 			);
 			path = MailComposer;
 			sourceTree = "<group>";
@@ -4641,6 +4650,9 @@
 				99C6532223F2F506004322F3 /* IPlacePageLayout.swift in Sources */,
 				270C9C282E16AB6F00ABA688 /* Profile.swift in Sources */,
 				ED9857082C4ED02D00694F6C /* MailComposer.swift in Sources */,
+				FCE3D532445145069242B9C0 /* MailAvailability.swift in Sources */,
+				DDA5CE1149941DA0DFB9F9D1 /* BugReportView.swift in Sources */,
+				97AEA84D4A05D25294209192 /* DiagnosticLogFile.swift in Sources */,
 				99F8B4C623B644A6009FF0B4 /* MapStyleSheet.swift in Sources */,
 				993DF10623F6BDB100AC231A /* UIColor+rgba.swift in Sources */,
 				EDC3573B2B7B5029001AE9CA /* CALayer+SetCorner.swift in Sources */,
