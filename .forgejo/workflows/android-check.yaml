@@ -110,7 +110,7 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           NEXUS_USER: ci
           NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
-        run: ./gradlew -P${{ matrix.arch }} test${{ matrix.flavor }}UnitTest assemble${{ matrix.flavor }}
+        run: ./gradlew -P${{ matrix.arch }} test${{ matrix.flavor }}UnitTest test${{ matrix.type }}UnitTest assemble${{ matrix.flavor }}
 
       - name: Upload apk
         uses: actions/upload-artifact@v3

@@ -1,7 +1,6 @@
 import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.ResValue
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
-import com.android.build.gradle.internal.tasks.factory.dependsOn
 import com.github.triplet.gradle.androidpublisher.ReleaseStatus
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
@@ -76,8 +75,6 @@ if (secureTestPropertiesFileExists) {
 }
 
 android {
-    testBuildType = "beta"
-
     namespace = "app.organicmaps"
 
     // required for stripWebReleaseDebugSymbols
@@ -369,24 +366,22 @@ androidComponents {
         variant.buildConfigFields?.put("FILE_PROVIDER_AUTHORITY", BuildConfigField("String", "\"$authorityValue\"", ""))
         variant.manifestPlaceholders.put("FILE_PROVIDER_PLACEHOLDER", authorityValue)
         variant.resValues.put(variant.makeResValueKey("string", "app_id"), ResValue(applicationId, "Application ID"))
-        gradle.projectsEvaluated {
-            val taskName = variant.name.replaceFirstChar(transform = Char::uppercase)
-            tasks.register<Exec>(name = "run$taskName") {
-                description = "Installs and starts the app."
-                dependsOn("install$taskName")
-                commandLine(
-                    sdkComponents.adb.get().toString(),
-                    "shell",
-                    "am",
-                    "start",
-                    "-n",
-                    "${variant.applicationId.get()}/app.organicmaps.DownloadResourcesActivity",
-                    "-a",
-                    "android.intent.action.MAIN",
-                    "-c",
-                    "android.intent.category.LAUNCHER"
-                )
-            }
+        val taskName = variant.name.replaceFirstChar(transform = Char::uppercase)
+        tasks.register<Exec>(name = "run$taskName") {
+            description = "Installs and starts the app."
+            dependsOn("install$taskName")
+            commandLine(
+                sdkComponents.adb.get().toString(),
+                "shell",
+                "am",
+                "start",
+                "-n",
+                "${variant.applicationId.get()}/app.organicmaps.DownloadResourcesActivity",
+                "-a",
+                "android.intent.action.MAIN",
+                "-c",
+                "android.intent.category.LAUNCHER"
+            )
         }
     }
 }
@@ -487,18 +482,6 @@ tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))
 }
 
-tasks.register<Exec>(name = "executeConfigureScript") {
-    description = "Runs configure.sh"
-    workingDir = project.file("../..")
-    if (!gradle.startParameter.taskNames.toString().contains("Google")) {
-        environment("SKIP_MAP_DOWNLOAD", "1")
-    }
-    if (DefaultNativePlatform.getCurrentOperatingSystem().isWindows) {
-        environment("PYTHONUTF8", "1")
-        commandLine = listOf("C:/Program Files/Git/bin/bash.exe", "./configure.sh")
-    } else {
-        commandLine = listOf("bash", "./configure.sh")
-    }
+tasks.named("preBuild") {
+    dependsOn(":executeConfigureScript")
 }
-
-tasks.named("preBuild").dependsOn("executeConfigureScript")

@@ -1,4 +1,3 @@
-import com.android.build.gradle.internal.tasks.factory.dependsOn
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Locale
 
@@ -146,7 +145,9 @@ project.afterEvaluate {
     }
 }
 
-tasks.named("preBuild").dependsOn(":app:executeConfigureScript")
+tasks.named("preBuild") {
+    dependsOn(":executeConfigureScript")
+}
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))
