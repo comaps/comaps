@@ -47,6 +47,7 @@ public class JavaCrashHandler implements Thread.UncaughtExceptionHandler
       Intent i = new Intent(context, CrashHandlerActivity.class);
       i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       context.startActivity(i);
+      Log.d(TAG, "successfully handled crash");
     }
     catch (Throwable ex)
     {
