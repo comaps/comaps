@@ -3,6 +3,7 @@ package app.organicmaps.crashhandler;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
+import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -26,6 +27,7 @@ public class JavaCrashHandler implements Thread.UncaughtExceptionHandler
   }
 
   @Override
+  @Keep
   public void uncaughtException(@NonNull Thread t, @NonNull Throwable e)
   {
     if (isCrashing) {
