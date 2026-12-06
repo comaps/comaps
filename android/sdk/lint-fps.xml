@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.4.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.4.1)" variant="all" version="9.4.1">
+
+    <!-- FP, see https://codeberg.org/comaps/comaps/issues/5873 -->
+    <issue
+        id="ThreadConstraint"
+        message="Call must be from `@{Main,Ui}Thread`, but context is allowing `@WorkerThread`"
+        errorLine1="      UiThread.run(() -> loadBookmarksFile(tempFile.getAbsolutePath(), true));"
+        errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/app/organicmaps/sdk/bookmarks/data/BookmarkManager.java"
+            line="443"
+            column="16"/>
+    </issue>
+
+</issues>

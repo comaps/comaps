@@ -108,6 +108,7 @@ android {
         disable += "CustomSplashScreen"
         // https://github.com/organicmaps/organicmaps/issues/3610
         disable += "InsecureBaseConfiguration"
+        baseline = file("lint-fps.xml")
         abortOnError = true
     }
     androidResources {
