@@ -391,12 +391,13 @@ public class MapButtonsController extends Fragment
 
     mIndoorLevelsContainer.removeAllViews();
     mHasIndoorLevels = levels.length > 0;
+    final boolean outdoors = IndoorManager.isOutdoors();
 
     for (int i = 0; i < levels.length; i++)
     {
       final double level = levels[i];
-      final MaterialButton button = createIndoorLevelButton(level, i, levels.length, level == activeLevel);
-      button.setOnClickListener(v -> IndoorManager.selectLevel(level));
+      final MaterialButton button = createIndoorLevelButton(level, i, levels.length, !outdoors && level == activeLevel);
+      button.setOnClickListener(v -> IndoorManager.toggleLevel(level));
       mIndoorLevelsContainer.addView(button);
     }
 

@@ -35,6 +35,13 @@ JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_maplayer_indoor_IndoorManage
   return static_cast<jboolean>(g_framework->NativeFramework()->GetIndoorManager().SelectLevel(level));
 }
 
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_maplayer_indoor_IndoorManager_nativeToggleLevel(JNIEnv *, jclass,
+                                                                                                   jdouble level)
+{
+  CHECK(g_framework, ("Framework isn't created yet!"));
+  return static_cast<jboolean>(g_framework->NativeFramework()->GetIndoorManager().ToggleLevel(level));
+}
+
 JNIEXPORT jdoubleArray JNICALL
 Java_app_organicmaps_sdk_maplayer_indoor_IndoorManager_nativeGetViewportLevels(JNIEnv * env, jclass)
 {
@@ -43,6 +50,12 @@ Java_app_organicmaps_sdk_maplayer_indoor_IndoorManager_nativeGetViewportLevels(J
   jdoubleArray result = env->NewDoubleArray(levels.size());
   env->SetDoubleArrayRegion(result, 0, levels.size(), levels.data());
   return result;
+}
+
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_maplayer_indoor_IndoorManager_nativeIsOutdoors(JNIEnv *, jclass)
+{
+  CHECK(g_framework, ("Framework isn't created yet!"));
+  return static_cast<jboolean>(g_framework->NativeFramework()->GetIndoorManager().IsOutdoors());
 }
 
 JNIEXPORT jdouble JNICALL Java_app_organicmaps_sdk_maplayer_indoor_IndoorManager_nativeGetActiveLevel(JNIEnv *, jclass)

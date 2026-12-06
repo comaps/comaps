@@ -103,6 +103,7 @@ import app.organicmaps.sdk.location.LocationListener;
 import app.organicmaps.sdk.location.LocationState;
 import app.organicmaps.sdk.location.SensorListener;
 import app.organicmaps.sdk.location.TrackRecorder;
+import app.organicmaps.sdk.maplayer.indoor.IndoorManager;
 import app.organicmaps.sdk.maplayer.isolines.IsolinesState;
 import app.organicmaps.sdk.routing.RouteMarkType;
 import app.organicmaps.sdk.routing.RoutingController;
@@ -1263,6 +1264,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     RoutingController.get().attach(this);
     MwmApplication.from(getApplicationContext()).getIsolinesManager().attach(this::onIsolinesStateChanged);
     MwmApplication.from(getApplicationContext()).getIndoorManager().setLevelsListener(this::onIndoorLevelsChanged);
+    onIndoorLevelsChanged(IndoorManager.getViewportLevels(), IndoorManager.getActiveLevel());
     LocationState.nativeSetListener(this);
     MwmApplication.from(this).getLocationHelper().addListener(this);
     mSearchController.attach(this);
