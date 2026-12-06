@@ -28,7 +28,7 @@
 // Test indoor scanning and filtering against real MWM fixture data
 //
 // You should regen the MWM fixtures if the indoor type ids in data/mapcss-mapping.csv change, or when the
-// MWM format changes. The MWMs were generated with indoor|room 547, indoor|corridor 639, indoor|area 672,
+// MWM format changes. The MWMs were generated with indoor|corridor 678, indoor|room 679, indoor|area 672,
 // indoor|wall 673, indoor|door 674, indoor|level 676, highway|corridor 677.
 //
 // generator_tool should use a Release or RelWithDebInfo build, Debug builds often have issues with ASSERTs.
