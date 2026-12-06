@@ -28,7 +28,6 @@ plugins {
     id("com.android.application")
     id("com.github.triplet.play") version libs.versions.tripletPlayPublisher
     id("ru.cian.huawei-publish-gradle-plugin") version libs.versions.huaweiPublish
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.dependencyUpdates)
 }
