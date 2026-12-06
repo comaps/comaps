@@ -32,6 +32,11 @@ public class IndoorManager
     return nativeSelectLevel(level);
   }
 
+  public static boolean toggleLevel(double level)
+  {
+    return nativeToggleLevel(level);
+  }
+
   @NonNull
   public static double[] getViewportLevels()
   {
@@ -41,6 +46,11 @@ public class IndoorManager
   public static double getActiveLevel()
   {
     return nativeGetActiveLevel();
+  }
+
+  public static boolean isOutdoors()
+  {
+    return nativeIsOutdoors();
   }
 
   /**
@@ -59,7 +69,9 @@ public class IndoorManager
   private static native void nativeAddListener(@NonNull OnIndoorLevelsChangedListener listener);
   private static native void nativeRemoveListener();
   private static native boolean nativeSelectLevel(double level);
+  private static native boolean nativeToggleLevel(double level);
   @NonNull
   private static native double[] nativeGetViewportLevels();
   private static native double nativeGetActiveLevel();
+  private static native boolean nativeIsOutdoors();
 }

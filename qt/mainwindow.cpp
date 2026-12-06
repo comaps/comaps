@@ -335,12 +335,8 @@ void MainWindow::CreateNavigationBar()
     m_levelSelector->setSelectionMode(QAbstractItemView::SingleSelection);
     m_levelSelector->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_levelSelector->setFixedWidth(48);
-    connect(m_levelSelector, &QListWidget::currentItemChanged, this,
-            [this](QListWidgetItem * current, QListWidgetItem *)
-    {
-      if (current != nullptr)
-        m_pDrawWidget->GetFramework().GetIndoorManager().SelectLevel(current->data(Qt::UserRole).toDouble());
-    });
+    connect(m_levelSelector, &QListWidget::itemClicked, this, [this](QListWidgetItem * item)
+    { m_pDrawWidget->GetFramework().GetIndoorManager().ToggleLevel(item->data(Qt::UserRole).toDouble()); });
     m_levelSelectorAction = pToolBar->addWidget(m_levelSelector);
     m_levelSelectorAction->setVisible(false);
 
@@ -364,7 +360,9 @@ void MainWindow::CreateNavigationBar()
         m_levelSelector->setFixedHeight(std::min(rowH * 4, rowH * static_cast<int>(levels.size())) + frame);
       }
 
-      for (int i = 0; i < m_levelSelector->count(); ++i)
+      m_levelSelector->setCurrentRow(-1);
+      bool const outdoors = m_pDrawWidget->GetFramework().GetIndoorManager().IsOutdoors();
+      for (int i = 0; !outdoors && i < m_levelSelector->count(); ++i)
       {
         if (m_levelSelector->item(i)->data(Qt::UserRole).toDouble() == activeLevel)
         {
