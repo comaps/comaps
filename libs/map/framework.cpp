@@ -2151,6 +2151,8 @@ void Framework::ActivateMapSelection()
   auto const & featureId = m_currentPlacePageInfo->GetID();
 
   m_searchMarks.SetSelected(featureId);
+  m_indoorManager.ShowFloorOf(m_currentPlacePageInfo->GetMercator(),
+                              indoor::ParseLevels(m_currentPlacePageInfo->GetMetadata(feature::Metadata::FMD_LEVEL)));
 
   auto const selObj = m_currentPlacePageInfo->GetSelectedObject();
   CHECK_NOT_EQUAL(selObj, df::SelectionShape::OBJECT_EMPTY, ("Empty selections are impossible."));

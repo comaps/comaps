@@ -8,6 +8,7 @@
 #include "indexer/classificator.hpp"
 #include "indexer/ftypes_matcher.hpp"
 #include "indexer/feature.hpp"
+#include "indexer/feature_algo.hpp"
 #include "indexer/feature_meta.hpp"
 #include "indexer/indoor.hpp"
 #include "indexer/scales.hpp"
@@ -20,14 +21,15 @@
 
 #include <algorithm>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
 // Test indoor scanning and filtering against real MWM fixture data
 //
 // You should regen the MWM fixtures if the indoor type ids in data/mapcss-mapping.csv change, or when the
-// MWM format changes. The MWMs were generated with indoor|room 532, indoor|corridor 533, indoor|area 534,
-// indoor|wall 535, indoor|door 536, indoor|level 537, highway|corridor 538.
+// MWM format changes. The MWMs were generated with indoor|room 547, indoor|corridor 639, indoor|area 672,
+// indoor|wall 673, indoor|door 674, indoor|level 676, highway|corridor 677.
 //
 // generator_tool should use a Release or RelWithDebInfo build, Debug builds often have issues with ASSERTs.
 //
@@ -317,6 +319,112 @@ UNIT_TEST(IndoorRealData_NothingIndoorUnder3d_Charite)
 UNIT_TEST(IndoorRealData_NothingIndoorUnder3d_BerlinHbf)
 {
   CheckNothingIndoorUnder3d(kBerlinHbf);
+}
+
+std::optional<m2::PointD> FindActiveCentre(Framework & frm, Place const & place)
+{
+  double const kStep = 0.0004;
+  for (int dy = -2; dy <= 2; ++dy)
+  {
+    for (int dx = -2; dx <= 2; ++dx)
+    {
+      auto const centre = mercator::FromLatLon(place.m_lat + dy * kStep, place.m_lon + dx * kStep);
+      auto probe = MakeSyncManager(frm);
+      probe.UpdateViewport(MakeScreen(centre, 18));
+      if (probe.GetComplex())
+        return centre;
+    }
+  }
+  return {};
+}
+
+UNIT_TEST(IndoorRealData_ToggleActiveFloorShowsOutdoors)
+{
+  if (!HasMap(kBerlinHbf))
+    return;
+
+  Framework frm(FrameworkParams(false /* m_enableDiffs */));
+  frm.RegisterMap(platform::LocalCountryFile::MakeForTesting(kBerlinHbf.m_country));
+  auto const centre = FindActiveCentre(frm, kBerlinHbf);
+  TEST(centre, ("Berlin Hbf must activate somewhere near the station"));
+
+  auto manager = MakeSyncManager(frm);
+  std::vector<double> reportedLevels;
+  double reportedActive = 0.0;
+  manager.SetLevelsListener([&](std::vector<double> const & levels, double active)
+  {
+    reportedLevels = levels;
+    reportedActive = active;
+  });
+  manager.UpdateViewport(MakeScreen(*centre, 18));
+  TEST(manager.GetActive().IsOn(), ());
+  double const ground = manager.GetActiveLevelValue();
+
+  TEST(manager.ToggleLevel(ground), ());
+  TEST(manager.IsOutdoors(), ());
+  TEST(!manager.GetActive().IsOn(), ());
+  TEST(!reportedLevels.empty(), ("the picker stays so the user can go back inside"));
+
+  manager.UpdateViewport(MakeScreen(*centre, 18));
+  TEST(manager.IsOutdoors(), ("panning within the same complex keeps it outdoors"));
+
+  auto const levels = manager.GetViewportLevels();
+  double const other = levels.front() == ground ? levels.back() : levels.front();
+  TEST(manager.ToggleLevel(other), ());
+  TEST(!manager.IsOutdoors(), ());
+  TEST(manager.GetActive().IsOn(), ());
+  TEST_EQUAL(manager.GetActiveLevelValue(), other, ());
+  TEST_EQUAL(reportedActive, other, ());
+}
+
+UNIT_TEST(IndoorRealData_ShowFloorOfASelectedFeature)
+{
+  if (!HasMap(kBerlinHbf))
+    return;
+
+  Framework frm(FrameworkParams(false /* m_enableDiffs */));
+  frm.RegisterMap(platform::LocalCountryFile::MakeForTesting(kBerlinHbf.m_country));
+  auto const centre = FindActiveCentre(frm, kBerlinHbf);
+  TEST(centre, ());
+
+  auto probe = MakeSyncManager(frm);
+  probe.UpdateViewport(MakeScreen(*centre, 18));
+  auto const complex = probe.GetComplex();
+  TEST(complex, ());
+  double const ground = probe.GetActiveLevelValue();
+
+  std::optional<std::pair<m2::PointD, double>> target;
+  frm.GetDataSource().ForEachInRect([&](FeatureType & ft)
+  {
+    if (target)
+      return;
+    auto const levels = indoor::ParseLevels(ft.GetMetadata(feature::Metadata::FMD_LEVEL));
+    if (levels.size() != 1 || levels.front() == ground)
+      return;
+    auto const & floors = complex->m_levels;
+    if (std::find(floors.begin(), floors.end(), levels.front()) == floors.end())
+      return;
+    auto const point = feature::GetCenter(ft);
+    if (complex->Contains(point))
+      target = std::make_pair(point, levels.front());
+  }, complex->m_rect, scales::GetUpperScale());
+  TEST(target, ("the station has leveled features off the ground floor"));
+
+  auto manager = MakeSyncManager(frm);
+  manager.ShowFloorOf(target->first, {target->second});
+  manager.UpdateViewport(MakeScreen(*centre, 18));
+  TEST_EQUAL(manager.GetActiveLevelValue(), target->second, ("a pending floor applies once its building is found"));
+
+  manager.SelectLevel(ground);
+  manager.ShowFloorOf(target->first, {target->second});
+  TEST_EQUAL(manager.GetActiveLevelValue(), target->second, ("an active building switches right away"));
+
+  manager.ShowFloorOf(target->first, {ground, target->second});
+  TEST_EQUAL(manager.GetActiveLevelValue(), target->second, ("a feature spanning the shown floor keeps it"));
+
+  TEST(manager.ToggleLevel(target->second), ());
+  manager.ShowFloorOf(target->first, {target->second});
+  TEST(!manager.IsOutdoors(), ("selecting an indoor feature goes back inside"));
 }
 
 UNIT_TEST(IndoorRealData_CiteDescartes)

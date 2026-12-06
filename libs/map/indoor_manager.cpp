@@ -118,12 +118,63 @@ bool IndoorManager::SelectLevel(double level)
   if (std::find(levels.begin(), levels.end(), level) == levels.end())
     return false;
 
-  if (indoor::LevelsEqual(m_activeLevel, level))
+  m_pendingFloor.reset();
+  if (!m_outdoors && indoor::LevelsEqual(m_activeLevel, level))
     return true;
 
+  m_outdoors = false;
   m_activeLevel = level;
   PushToDrape();
   NotifyListener();
+  return true;
+}
+
+bool IndoorManager::ToggleLevel(double level)
+{
+  if (m_complex && !m_outdoors && indoor::LevelsEqual(m_activeLevel, level))
+  {
+    m_pendingFloor.reset();
+    m_outdoors = true;
+    PushToDrape();
+    NotifyListener();
+    return true;
+  }
+  return SelectLevel(level);
+}
+
+void IndoorManager::ShowFloorOf(m2::PointD const & point, std::vector<double> const & levels)
+{
+  m_pendingFloor.reset();
+  if (levels.empty())
+    return;
+
+  m_pendingFloor = PendingFloor{point, levels};
+  if (ApplyPendingFloor())
+  {
+    PushToDrape();
+    NotifyListener();
+  }
+}
+
+bool IndoorManager::ApplyPendingFloor()
+{
+  if (!m_pendingFloor || !m_complex || !m_complex->Contains(m_pendingFloor->m_point))
+    return false;
+
+  auto const & levels = m_complex->m_levels;
+  std::vector<double> candidates;
+  for (double const level : m_pendingFloor->m_levels)
+    if (std::find(levels.begin(), levels.end(), level) != levels.end())
+      candidates.push_back(level);
+  m_pendingFloor.reset();
+
+  if (candidates.empty())
+    return false;
+  if (!m_outdoors && std::find(candidates.begin(), candidates.end(), m_activeLevel) != candidates.end())
+    return false;
+
+  m_outdoors = false;
+  m_activeLevel = ClosestToGround(candidates);
   return true;
 }
 
@@ -226,13 +277,16 @@ void IndoorManager::ApplyScanResult(std::optional<indoor::Complex> && complex)
   // Keep the chosen floor while the same building stays in focus.
   bool const sameComplex = wasActive && previousId == m_complex->m_id;
   auto const & levels = m_complex->m_levels;
+  if (!sameComplex)
+    m_outdoors = false;
   if (!sameComplex || std::find(levels.begin(), levels.end(), m_activeLevel) == levels.end())
     m_activeLevel = ClosestToGround(levels);
+  bool const floorChanged = ApplyPendingFloor();
 
   // The footprint too, not just the floors
   bool const sameShape =
       previousRect == m_complex->m_rect && previousTriangles == m_complex->m_triangles.size();
-  if (sameComplex && sameShape && previousLevels == levels)
+  if (sameComplex && sameShape && previousLevels == levels && !floorChanged)
     return;
 
   PushToDrape();

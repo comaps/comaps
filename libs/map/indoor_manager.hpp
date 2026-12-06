@@ -59,15 +59,19 @@ public:
   std::vector<double> GetViewportLevels() const;
   // Returns false when the level isn't a floor of the active complex.
   bool SelectLevel(double level);
+  bool ToggleLevel(double level);
+  void ShowFloorOf(m2::PointD const & point, std::vector<double> const & levels);
 
+  bool IsOutdoors() const { return m_outdoors; }
   double GetActiveLevelValue() const { return m_activeLevel; }
   std::shared_ptr<indoor::Complex const> GetComplex() const { return m_complex; }
-  indoor::Active GetActive() const { return {m_complex, m_activeLevel}; }
+  indoor::Active GetActive() const { return {m_outdoors ? nullptr : m_complex, m_activeLevel}; }
 
 private:
   void ScheduleScan(m2::PointD const & center);
   void RunScan(m2::PointD const & center);
   void ApplyScanResult(std::optional<indoor::Complex> && complex);
+  bool ApplyPendingFloor();
   void PushToDrape();
   void NotifyListener();
 
@@ -88,6 +92,14 @@ private:
 
   std::shared_ptr<indoor::Complex const> m_complex;
   double m_activeLevel = 0.0;
+  bool m_outdoors = false;
+
+  struct PendingFloor
+  {
+    m2::PointD m_point;
+    std::vector<double> m_levels;
+  };
+  std::optional<PendingFloor> m_pendingFloor;
 
   std::shared_ptr<indoor::Complex const> m_lastKnownComplex;
 };
