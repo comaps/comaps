@@ -2,6 +2,8 @@
 
 #include "map/mwm_url.hpp"
 
+#include "editor/osm_auth.hpp"
+
 #include "geometry/mercator.hpp"
 
 #include "coding/url.hpp"
@@ -562,17 +564,26 @@ UNIT_TEST(AppNameTest)
 
 UNIT_TEST(OAuth2Test)
 {
+  // Create an OAuth flow to get a valid state that will return a UrlType::OAuth2
+  std::string const authUrl = osm::OsmOAuth("client", "read_prefs write_api", "cm://oauth2/osm/callback", "https://example.invalid", "https://example.invalid").BuildOAuth2Url();
+  auto statePos = authUrl.find("state=");
+  TEST_NOT_EQUAL(statePos, std::string::npos, ());
+  std::string state = authUrl.substr(statePos + 6);
+  auto const amp = state.find('&');
+  if (amp != std::string::npos)
+    state.erase(amp);
+
   {
-    ParsedMapApi api("cm://oauth2/osm/callback?code=THE_MEGA_CODE");
+    ParsedMapApi api("cm://oauth2/osm/callback?code=THE_MEGA_CODE&state=" + state);
     TEST_EQUAL(api.GetRequestType(), UrlType::OAuth2, ());
     TEST_EQUAL(api.GetOAuth2Code(), "THE_MEGA_CODE", ());
   }
   {
-    ParsedMapApi api("cm://oauth2/google/callback?code=THE_MEGA_CODE");
+    ParsedMapApi api("cm://oauth2/google/callback?code=THE_MEGA_CODE&state=" + state);
     TEST_EQUAL(api.GetRequestType(), UrlType::Incorrect, ());
   }
   {
-    ParsedMapApi api("cm://oauth2/osm/callback?code=");
+    ParsedMapApi api("cm://oauth2/osm/callback?code=&state=" + state);
     TEST_EQUAL(api.GetRequestType(), UrlType::Incorrect, ());
   }
 }
@@ -635,6 +646,30 @@ UNIT_TEST(100FullEnteriesRandomTest)
 UNIT_TEST(StressTestRandomTest)
 {
   generateRandomTest(10000, 100);
+}
+
+UNIT_TEST(OAuth2CallbackStateCheck)
+{
+  // Create an OAuth flow to get a valid state that will return a UrlType::OAuth2
+  std::string const authUrl = osm::OsmOAuth("client", "read_prefs write_api", "cm://oauth2/osm/callback", "https://example.invalid", "https://example.invalid").BuildOAuth2Url();
+  auto statePos = authUrl.find("state=");
+  TEST_NOT_EQUAL(statePos, std::string::npos, ("auth url must have a state", authUrl));
+  std::string state = authUrl.substr(statePos + 6);
+  auto const amp = state.find('&');
+  if (amp != std::string::npos)
+    state.erase(amp);
+
+  ParsedMapApi test;
+
+  // A callback with a valid state is accepted.
+  TEST_EQUAL(test.SetUrlAndParse("cm://oauth2/osm/callback?code=legitcode&state=" + state), UrlType::OAuth2,
+             ("A valid OAuth callback and state should be accepted"));
+
+  // An unsolicited or injected callback (wrong or missing state) is rejected
+  TEST_EQUAL(test.SetUrlAndParse("cm://oauth2/osm/callback?code=attackercode&state=" + state + "x"),
+             UrlType::Incorrect, ("An OAuth callback with invalid state must be rejected"));
+  TEST_EQUAL(test.SetUrlAndParse("cm://oauth2/osm/callback?code=attackercode"), UrlType::Incorrect,
+             ("An OAuth callback with no state must be rejected"));
 }
 
 }  // namespace mwm_url_tests

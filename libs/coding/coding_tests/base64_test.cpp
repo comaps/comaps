@@ -26,3 +26,19 @@ UNIT_TEST(Base64_Smoke)
   TEST_EQUAL(Encode(str), encStr, ());
   TEST_EQUAL(Decode(encStr), str, ());
 }
+
+UNIT_TEST(Base64Url_Smoke)
+{
+  // 63/64th chars should be swapped for the url variant.
+  // 0xFB 0xFF 0xFE -> base64 "+//+" aka base64url "-__-"
+  std::string const bytes = {static_cast<char>(0xFB), static_cast<char>(0xFF), static_cast<char>(0xFE)};
+  TEST_EQUAL(Encode(bytes), "+//+", ());
+  TEST_EQUAL(EncodeUrl(bytes), "-__-", ());
+
+  // Padding should be stripped.
+  // "H" -> base64 "SA==" aka base64url "SA", etc (see the Base64_Smoke test above)
+  TEST_EQUAL(EncodeUrl("H"), "SA", ());
+  TEST_EQUAL(EncodeUrl("He"), "SGU", ());
+  TEST_EQUAL(EncodeUrl("Hel"), "SGVs", ());
+  TEST_EQUAL(EncodeUrl("Hello, World!"), "SGVsbG8sIFdvcmxkIQ", ());
+}

@@ -12,8 +12,8 @@ struct ExistingProfileView: View {
     @Binding var lastUpdated: Date
     
     
-    /// If the login form should be shown in the Safari view
-    @State private var showLogin: Bool = false
+    /// The login attempt to show in the Safari view
+    @State private var authorizationRequest: Profile.AuthorizationRequest?
     
     
     /// If the edit history should be shown in the Safari view
@@ -107,7 +107,7 @@ struct ExistingProfileView: View {
             VStack {
                 if Profile.needsReauthorization {
                     Button {
-                        showLogin = true
+                        authorizationRequest = Profile.makeAuthorizationRequest()
                     } label: {
                         Text("osm_profile_reauthorize")
                             .lineLimit(1)
@@ -116,8 +116,8 @@ struct ExistingProfileView: View {
                     .buttonStyle(BorderedProminentButtonStyle())
                     .controlSize(.large)
                     .font(.headline)
-                    .sheet(isPresented: $showLogin) {
-                        SafariView(url: Profile.authorizationUrl, dismissButton: .cancel)
+                    .sheet(item: $authorizationRequest) { authorizationRequest in
+                        SafariView(url: authorizationRequest.url, dismissButton: .cancel)
                     }
                     
                     Divider()
@@ -159,7 +159,7 @@ struct ExistingProfileView: View {
             .background(Color(uiColor: .systemGroupedBackground))
         }
         .onReceive(stopShowingLoginPublisher) { _ in
-            showLogin = false
+            authorizationRequest = nil
         }
     }
 }

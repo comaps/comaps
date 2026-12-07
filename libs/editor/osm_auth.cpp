@@ -1,10 +1,17 @@
 #include "editor/osm_auth.hpp"
 
 #include "platform/http_client.hpp"
+#include "platform/settings.hpp"
 
+#include "coding/base64.hpp"
+#include "coding/sha256.hpp"
 #include "coding/url.hpp"
 
+#include "base/logging.hpp"
 #include "base/string_utils.hpp"
+
+#include <array>
+#include <random>
 
 #include "cppjansson/cppjansson.hpp"
 
@@ -19,6 +26,9 @@ using std::string;
 
 constexpr char const * kApiVersion = "/api/0.6";
 
+// Save PKCE and OAuth state to disk via these settings keys
+constexpr char const * kPkceVerifierKey = "OsmOAuth2PkceVerifier";
+constexpr char const * kOAuthStateKey = "OsmOAuth2State";
 
 string FindAuthenticityToken(string const & action, string body)
 {
@@ -66,6 +76,46 @@ string FindAccessToken(string const & json)
   return {};
 }
 
+string GenerateSecureURLSafeToken()
+{
+  // 32 random bytes base64url-encoded are a 43 char (RFC 7636 4.1 compliant) token.
+  std::array<uint8_t, 32> bytes{};
+  try
+  {
+    // std::random_device is backed by /dev/urandom or similar on all CoMaps platforms, and throw when missing.
+    std::random_device rd;
+    for (auto & b : bytes)
+      b = static_cast<uint8_t>(rd());
+  }
+  catch (std::exception const & e)
+  {
+    LOG(LERROR, ("Unable to open random_device for the OAuth2 token", e.what()));
+    return {};
+  }
+  return base64::EncodeUrl(string(reinterpret_cast<char const *>(bytes.data()), bytes.size()));
+}
+
+string PkceChallengeS256(string const & codeVerifier)
+{
+  auto const hash = coding::SHA256::CalculateForString(codeVerifier);
+  return base64::EncodeUrl(string(reinterpret_cast<char const *>(hash.data()), hash.size()));
+}
+
+bool PendingOAuth2StateMatches(string const & returnedState)
+{
+  if (returnedState.empty())
+    return false;
+  string pending;
+  if (!settings::Get(kOAuthStateKey, pending) || pending.empty())
+    return false;
+  return pending == returnedState;
+}
+
+void ClearPendingOAuth2State()
+{
+  settings::Delete(kOAuthStateKey);
+}
+
 string BuildPostRequest(std::initializer_list<std::pair<string, string>> const & params)
 {
   string result;
@@ -76,6 +126,26 @@ string BuildPostRequest(std::initializer_list<std::pair<string, string>> const &
     result += it->first + "=" + url::UrlEncode(it->second);
   }
   return result;
+}
+
+string BuildConsentPostRequest(string const & authenticityToken, string const & clientId,
+                               string const & redirectUri, string const & scope,
+                               string const & codeVerifier, string const & state)
+{
+  auto params = BuildPostRequest({{"authenticity_token", authenticityToken},
+                                  {"client_id", clientId},
+                                  {"redirect_uri", redirectUri},
+                                  {"scope", scope},
+                                  {"response_type", "code"}});
+  // Gracefully fall back when no verifier or state are provided
+  if (!codeVerifier.empty())
+  {
+    params += "&code_challenge=" + url::UrlEncode(PkceChallengeS256(codeVerifier));
+    params += "&code_challenge_method=S256";
+  }
+  if (!state.empty())
+    params += "&state=" + url::UrlEncode(state);
+  return params;
 }
 
 // static
@@ -217,11 +287,13 @@ bool OsmOAuth::LoginSocial(string const & callbackPart, string const & socialTok
 // Fakes a buttons press to automatically accept requested permissions.
 string OsmOAuth::SendAuthRequest(string const & requestTokenKey, SessionID const & lastSid) const
 {
-  auto params = BuildPostRequest({{"authenticity_token", requestTokenKey},
-                                  {"client_id", m_oauth2params.m_clientId},
-                                  {"redirect_uri", m_oauth2params.m_redirectUri},
-                                  {"scope", m_oauth2params.m_scope},
-                                  {"response_type", "code"}});
+  string codeVerifier;
+  settings::Get(kPkceVerifierKey, codeVerifier);
+  string state;
+  settings::Get(kOAuthStateKey, state);
+  auto params = BuildConsentPostRequest(requestTokenKey, m_oauth2params.m_clientId,
+                                        m_oauth2params.m_redirectUri, m_oauth2params.m_scope, codeVerifier,
+                                        state);
   HttpClient request(m_baseUrl + "/oauth2/authorize");
   request.SetBodyData(std::move(params), "application/x-www-form-urlencoded")
       .SetCookies(lastSid.m_cookies)
@@ -275,23 +347,49 @@ string OsmOAuth::FetchRequestToken(SessionID const & sid) const
 
 string OsmOAuth::BuildOAuth2Url() const
 {
+  // Prevent Login CSRF attacks with state
+  string const state = GenerateSecureURLSafeToken();
+  // Prevent the callback being intercepted using PKCE
+  string const pkceVerifier = GenerateSecureURLSafeToken();
+  if (state.empty() || pkceVerifier.empty())
+  {
+    LOG(LERROR, ("Could not generate OAuth2 state or PKCE verifier"));
+    return {};
+  }
+  settings::Set(kOAuthStateKey, state);
+  settings::Set(kPkceVerifierKey, pkceVerifier);
+
   auto requestTokenUrl = m_baseUrl + "/oauth2/authorize";
   auto const requestTokenQuery = BuildPostRequest({{"client_id", m_oauth2params.m_clientId},
                                                    {"redirect_uri", m_oauth2params.m_redirectUri},
                                                    {"scope", m_oauth2params.m_scope},
-                                                   {"response_type", "code"}});
+                                                   {"response_type", "code"},
+                                                   {"state", state},
+                                                   {"code_challenge", PkceChallengeS256(pkceVerifier)},
+                                                   {"code_challenge_method", "S256"}});
   return requestTokenUrl.append("?").append(requestTokenQuery);
 }
 
 string OsmOAuth::FinishAuthorization(string const & oauth2code) const
 {
-  auto params = BuildPostRequest({
+  // Clean up OAuth State and PKCE
+  string codeVerifier;
+  settings::Get(kPkceVerifierKey, codeVerifier);
+  settings::Delete(kPkceVerifierKey);
+  settings::Delete(kOAuthStateKey);
+
+  std::initializer_list<std::pair<string, string>> const baseParams = {
       {"grant_type", "authorization_code"},
       {"code", oauth2code},
       {"client_id", m_oauth2params.m_clientId},
       {"redirect_uri", m_oauth2params.m_redirectUri},
       {"scope", m_oauth2params.m_scope},
-  });
+  };
+  auto params = BuildPostRequest(baseParams);
+
+  // If we didn't find a PKCE Verifier, fall back gracefully
+  if (!codeVerifier.empty())
+    params += "&code_verifier=" + url::UrlEncode(codeVerifier);
 
   HttpClient request(m_baseUrl + "/oauth2/token");
   request.SetBodyData(std::move(params), "application/x-www-form-urlencoded").SetFollowRedirects(true);
@@ -304,6 +402,19 @@ string OsmOAuth::FinishAuthorization(string const & oauth2code) const
 
   // Parse response JSON
   return FindAccessToken(request.ServerResponse());
+}
+
+string OsmOAuth::TryFinishAuthorization(string const & oauth2code) const noexcept
+{
+  try
+  {
+    return FinishAuthorization(oauth2code);
+  }
+  catch (std::exception const & e)
+  {
+    LOG(LWARNING, ("FinishAuthorization failed", e.what()));
+  }
+  return {};
 }
 
 // Given a web session id, fetches an OAuth access token.
@@ -319,6 +430,9 @@ string OsmOAuth::FetchAccessToken(SessionID const & sid) const
 
 bool OsmOAuth::AuthorizePassword(string const & login, string const & password)
 {
+  // Drop any leftover state and verifier from an abandoned OAuth2 flow since this path uses no PKCE
+  settings::Delete(kPkceVerifierKey);
+  settings::Delete(kOAuthStateKey);
   SessionID const sid = FetchSessionId();
   if (!LoginUserPassword(login, password, sid))
     return false;

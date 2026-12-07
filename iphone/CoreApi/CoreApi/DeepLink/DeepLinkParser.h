@@ -17,6 +17,7 @@ typedef NS_ENUM(NSUInteger, DeeplinkUrlType) {
 
 + (DeeplinkUrlType)parseAndSetApiURL:(NSURL *)url;
 + (void)executeMapApiRequest;
++ (NSString *)parsedOAuth2Code;
 + (void)addBookmarksFile:(NSURL*)url;
 @end
 
