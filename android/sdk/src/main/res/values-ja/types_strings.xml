@@ -1554,4 +1554,7 @@
     <string name="type.sport.pickleball">ピックルボール</string>
     <string name="type.amenity.ranger_station">レンジャーステーション</string>
     <string name="type.waterway.fuel">マリーナ給油所</string>
+    <string name="type.amenity.research_institute">研究機関</string>
+    <string name="type.boundary.hazard">危険区域</string>
+    <string name="type.club">クラブ</string>
 </resources>

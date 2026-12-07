@@ -115,7 +115,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">二手商店</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">旅館</string>
+    <string name="category_hotel">住宿設施</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">旅遊景點</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -131,7 +131,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">藥局</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">醫院</string>
+    <string name="category_hospital">健康照護</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">廁所</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -1003,4 +1003,11 @@
     <string name="route_preview_next_turn">之後的轉彎</string>
     <string name="route_preview_turn_position">%1$d 的 %2$d</string>
     <string name="route_preview_cancel">關閉導航預覽</string>
+    <string name="category_picnic">野餐桌</string>
+    <string name="category_shelter">涼亭</string>
+    <string name="crashed">需要重新啟動 CoMaps</string>
+    <string name="restart">現在重新啟動 CoMaps</string>
+    <string name="send_report">傳送臭蟲報告</string>
+    <string name="crash_explainer"><![CDATA[CoMaps 發生錯誤，請考慮傳送臭蟲報告給開發者，幫助我們解決問題。所有的臭蟲報告都會有目前位置與最近搜尋歷史，會依據 <a href="https://www.comaps.app/privacy/">隱私政策</a>處理您的傳送的 log 檔案。]]></string>
+    <string name="crash_enable_logging">您也可以啟用記錄功能，當下次當機時能夠提供更多資訊。Logs 會保存在您的裝置上，直到您要傳送為止。您可以在 CoMaps 設定關閉記錄功能。</string>
 </resources>

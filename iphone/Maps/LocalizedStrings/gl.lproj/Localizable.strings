@@ -908,3 +908,5 @@
 "stars_3" = "3 Estrelas";
 "stars_1" = "1 Estrela";
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

@@ -113,7 +113,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Μεταχειρισμένα</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Ξενοδοχείο</string>
+    <string name="category_hotel">Διαμονή</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Αξιοθέατα</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -129,7 +129,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Φαρμακείο</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Νοσοκομείο</string>
+    <string name="category_hospital">Ιατρική περίθαλψη</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Τουαλέτα</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -900,7 +900,7 @@
     <string name="dialog_report_error_missing_folder">Η επιλεγμένη τοποθεσία αντιγράφου ασφαλείας δεν είναι διαθέσιμη ή εγγράψιμη. Παρακαλούμε επιλέξτε μια διαφορετική τοποθεσία.</string>
     <string name="prefs_speed_cameras_information">Οι προειδοποιήσεις καμερών ταχύτητας είναι απενεργοποιημένες σε χώρες όπου ειδοποιήσεις απαγορεύονται από τοπική νομοθεσία.</string>
     <string name="pref_backup_location_summary_initial">Παρακαλούμε επιλέξτε έναν φάκελο πρώτα και παραχωρήστε άδεια</string>
-    <string name="dialog_report_error_with_logs">Παρακαλούμε στείλτε μας μια αναφορά σφάλματος:\n - \"Ενεργοποίηση αρχείου καταγραφής\" στις ρυθμίσεις\n - κάντε αναπαραγωγή του προβλήματος\n - στην οθόνη \"Σχετικά &amp; Βοήθεια\" πατήστε το κουμπί \"Αναφορά σφάλματος\" και στείλτε μέσω email ή συνομιλία\n - απενεργοποιήστε την καταγραφή</string>
+    <string name="dialog_report_error_with_logs">Παρακαλούμε στείλτε μας μια αναφορά σφάλματος:\n - Πηγαίνετε στις Ρυθμίσεις, μετά επιλέξτε Προχωρημένα\n - \"Ενεργοποίηση αρχείου καταγραφής\"\n - κάντε αναπαραγωγή του προβλήματος\n - στην οθόνη \"Σχετικά &amp; Βοήθεια\" πατήστε το κουμπί \"Αναφορά σφάλματος\" και στείλτε μέσω email ή συνομιλία\n - απενεργοποιήστε την καταγραφή</string>
     <string name="pref_alt_map_lang_handling_ignore_alternatives">Να μην χρησιμοποιούνται εναλλακτικές</string>
     <string name="pref_alt_map_lang_handling">Εναλλακτικές γλώσσες χάρτη</string>
     <string name="pref_alt_map_lang_handling_system_order">Χρήση με σειρά συστήματος</string>
@@ -997,4 +997,10 @@
     <string name="stars_3">3 αστέρια</string>
     <string name="stars_4">4 αστέρια</string>
     <string name="stars_5">5 αστέρια</string>
+    <string name="category_picnic">Τραπέζι πικνικ</string>
+    <string name="category_shelter">Καταφύγιο</string>
+    <string name="route_preview_previous_turn">Προηγούμενη στροφή</string>
+    <string name="route_preview_next_turn">Επόμενη στροφή</string>
+    <string name="route_preview_turn_position">%1$d από %2$d</string>
+    <string name="route_preview_cancel">Κλείσιμο προεπισκόπησης διαδρομής</string>
 </resources>

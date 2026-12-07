@@ -109,7 +109,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Taaskasutuspoed</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Hotell</string>
+    <string name="category_hotel">Majutus</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Vaatamisväärsused</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -125,7 +125,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Apteek</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Haigla</string>
+    <string name="category_hospital">Tervishoid</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Tualett</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -997,4 +997,6 @@
     <string name="route_preview_next_turn">Järgmine ärapööre</string>
     <string name="route_preview_cancel">Sulge teekonna eelvaade</string>
     <string name="route_preview_turn_position">%1$d/%2$d</string>
+    <string name="category_picnic">Piknikulaud</string>
+    <string name="category_shelter">Varjualune</string>
 </resources>

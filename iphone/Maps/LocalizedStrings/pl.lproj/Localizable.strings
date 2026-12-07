@@ -908,3 +908,5 @@
 "not_set" = "Nieustawione";
 "custom_map_server" = "Własny serwer map";
 "custom_map_server_message" = "Zastąp domyślny serwer pobierania map. Zostaw puste, by użyć domyślnego serwera CoMaps.";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

@@ -996,4 +996,5 @@
     <string name="permission_read_navigation_label">Разрешить чтение навигационных данных CoMaps</string>
     <string name="permission_read_navigation_description">Доступ к навигационной информации в реальном времени, включая предстоящие маневры и названия улиц</string>
     <string name="charge_socket_type1_combo">Комбинированный разъем Type 1</string>
+    <string name="bookmarks_text_placement_title">Названия избранных на карте</string>
 </resources>

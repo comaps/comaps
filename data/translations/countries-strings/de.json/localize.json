@@ -105,7 +105,7 @@
         "defaultMessage": "Niederösterreich — Westen"
     },
     "Austria_Lower Austria_Wien": {
-        "defaultMessage": "Wien und Niederösterreich — Ost"
+        "defaultMessage": "Wien und Niederösterreich — Osten"
     },
     "Austria_Salzburg": {
         "defaultMessage": "Salzburg"
@@ -3432,7 +3432,7 @@
         "defaultMessage": "Milwaukee"
     },
     "US_Wisconsin_North": {
-        "defaultMessage": "Wisconsin – Nord"
+        "defaultMessage": "Wisconsin — Norden"
     },
     "US_Wyoming": {
         "defaultMessage": "Wyoming"
@@ -7575,10 +7575,10 @@
         "defaultMessage": "DR Kongo"
     },
     "Finland_Eastern Finland_North Short": {
-        "defaultMessage": "Ostfinnland — Nord"
+        "defaultMessage": "Ostfinnland — Norden"
     },
     "Finland_Eastern Finland_South Short": {
-        "defaultMessage": "Ostfinnland — Süd"
+        "defaultMessage": "Ostfinnland — Süden"
     },
     "France_Free County_North Short": {
         "defaultMessage": "Franche-Comté"

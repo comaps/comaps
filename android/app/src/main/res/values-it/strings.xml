@@ -111,7 +111,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Di seconda mano</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Albergo</string>
+    <string name="category_hotel">Alloggio</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Luoghi turistici</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -127,7 +127,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Farmacia</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Ospedale</string>
+    <string name="category_hospital">Assistenza sanitaria</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Toilette</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -847,7 +847,7 @@
     <string name="backup_interval_every_week">Settimanale</string>
     <string name="backup_interval_manual_only">Spento (solo manuale)</string>
     <string name="about_help">Informazioni e assistenza</string>
-    <string name="dialog_report_error_with_logs">Inviaci un rapporto di errore:\n - “Abilita il logging” nelle impostazioni\n - riproduci il problema\n - nella schermata “Informazioni e assitenza” premi il pulsante “Segnala un bug” e invialo via e-mail o chat\n - disabilita il logging</string>
+    <string name="dialog_report_error_with_logs">Inviaci un rapporto di errore:\n - Vai su Impostazioni, quindi scegli Avanzate\n - “Abilita il logging”\n - riproduci il problema\n - nella schermata “Informazioni e assistenza” premi il pulsante “Segnala un bug” e invialo via e-mail o chat\n - disabilita il logging</string>
     <string name="pref_backup_title">Backup dei preferiti</string>
     <string name="pref_backup_now_summary_progress">Backup in corso…</string>
     <string name="pref_backup_now_summary">Crea immediatamente un backup</string>
@@ -916,8 +916,8 @@
     <string name="prefs_group_advanced_summary">Abilita registrazione</string>
     <string name="tts_toggle_enable">Abilita istruzioni vocali</string>
     <string name="tts_toggle_disable">Disabilita istruzioni vocali</string>
-    <string name="enable_long_tap_fullscreen">Tocca a lungo per nascondere l\\\'interfaccia utente</string>
-    <string name="long_tap_disabled_toast">Per nascondere l\\\'interfaccia abilita il tocco prolungato nelle impostazioni</string>
+    <string name="enable_long_tap_fullscreen">Tocca a lungo per nascondere l\'interfaccia utente</string>
+    <string name="long_tap_disabled_toast">Per nascondere l\'interfaccia abilita il tocco prolungato nelle impostazioni</string>
     <string name="downloader_check_updates_button">Controlla aggiornamenti</string>
     <string name="downloader_check_updates_checking">Cerco aggiornamenti…</string>
     <string name="downloader_check_updates_updated">Aggiornamenti mappa disponibili!</string>
@@ -938,7 +938,7 @@
     <string name="by_custom">Per ordine personalizzato</string>
     <string name="editor_add_select_category_all_subtitle">Tutte le categorie</string>
     <string name="search_in_all_lists">Cerca in tutte le liste</string>
-    <string name="change_app_locale">Lingua dell\\\'app</string>
+    <string name="change_app_locale">Lingua dell\'app</string>
     <string name="destination">Destinazione</string>
     <string name="stop">Ferma</string>
     <string name="charge_socket_type2_combo">Tipo 2 combo</string>
@@ -946,7 +946,7 @@
     <string name="list_description_empty">Modifica la lista per aggiungere una descrizione</string>
     <string name="pref_alt_map_lang_handling">Lingue alternative della mappa</string>
     <string name="pref_alt_map_lang_handling_ignore_alternatives">Non usare alternative</string>
-    <string name="pref_alt_map_lang_handling_system_order">Segui l\\\'ordine di sistema</string>
+    <string name="pref_alt_map_lang_handling_system_order">Segui l\'ordine di sistema</string>
     <string name="pref_alt_map_lang_handling_local_only">Preferisci e usa solo dove nativa</string>
     <string name="location_privacy_info">Le app ricevono i dati di posizione dal servizio di localizzazione del sistema operativo, che potrebbe condividere la tua posizione con Google e/o il produttore del dispositivo. Usa un sistema operativo Android che rispetti la privacy per evitarlo.</string>
     <string name="location_privacy">Privacy della posizione</string>
@@ -962,8 +962,8 @@
     <string name="pref_openexternallinks_title">Apri automaticamente i link di terze parti</string>
     <string name="pref_openexternallinks_summary">Apri i link di terze parti in CoMaps per impostazione predefinita</string>
     <string name="pref_aa_support_title">Android Auto</string>
-    <string name="pref_aa_support_summary_yes">L\\\'app è stata installata da Google Play, puoi usarla in auto.</string>
-    <string name="pref_aa_support_summary_no">L\\\'app non è stata installata da Google Play, non puoi usarla in auto. Apri le impostazioni per ulteriori dettagli nelle nostre FAQ.</string>
+    <string name="pref_aa_support_summary_yes">L\'app è stata installata da Google Play, puoi usarla nella tua auto.</string>
+    <string name="pref_aa_support_summary_no">L\'app non è stata installata da Google Play, non puoi usarla nella tua auto. Apri le impostazioni per ulteriori dettagli nelle nostre FAQ.</string>
     <string name="pref_enable_auto_reroute_title">Ricalcolo automatico del percorso</string>
     <string name="pref_enable_auto_reroute_description">Se attivato, ricalcola un nuovo percorso ogni volta che ti allontani da quello pianificato.</string>
     <string name="recalculate_route">Ricalcola</string>
@@ -990,4 +990,19 @@
     <string name="place_reviews">%1$s recensioni</string>
     <string name="reviews_by_mangrove">Recensioni da Mangrove</string>
     <string name="internet_unavailable">Nessuna connessione a Internet</string>
+    <string name="category_shelter">Riparo</string>
+    <string name="category_picnic">Tavolo da picnic</string>
+    <string name="route_preview_previous_turn">Svolta precedente</string>
+    <string name="route_preview_next_turn">Prossima svolta</string>
+    <string name="route_preview_turn_position">%1$d di %2$d</string>
+    <string name="route_preview_cancel">Chiudi anteprima percorso</string>
+    <string name="rating_stars_description">stelle: %.1f</string>
+    <string name="add_review">Aggiungi una recensione tramite %1$s</string>
+    <string name="add_review_url_resolution_failed">Luogo non trovato nell\'ultima versione di OpenStreetMap.</string>
+    <string name="add_review_url_resolution_failed_dev">Luogo non trovato nella versione DEV di OpenStreetMap.</string>
+    <string name="stars_1">1-stella</string>
+    <string name="stars_2">2-stelle</string>
+    <string name="stars_3">3-stelle</string>
+    <string name="stars_4">4-stelle</string>
+    <string name="stars_5">5-stelle</string>
 </resources>

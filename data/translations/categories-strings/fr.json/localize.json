@@ -39,7 +39,7 @@
         "defaultMessage": "Aménagements pour camping-car|4caravane|mobile home"
     },
     "amenity-atm|@category_atm": {
-        "defaultMessage": "DAB|GAB|argent"
+        "defaultMessage": "DAB|GAB|argent|ATM|Distributeur bancaire|Distributeur de billets"
     },
     "@category_bank": {
         "defaultMessage": "3Banque|Agence Bancaire"
@@ -429,7 +429,7 @@
         "defaultMessage": "4Hôpital"
     },
     "amenity-hospital|@category_hospital": {
-        "defaultMessage": "clinique|3médecin|3docteur|centre hospitalier"
+        "defaultMessage": "clinique|3médecin|3docteur|centre hospitalier|service de santé"
     },
     "amenity-clinic|@category_hospital": {
         "defaultMessage": "4Clinique|hôpital"
@@ -1266,7 +1266,7 @@
         "defaultMessage": "Parc national"
     },
     "leisure-nature_reserve|@category_tourism": {
-        "defaultMessage": "Réserve naturelle"
+        "defaultMessage": "Réserve naturelle|6Zone naturelle protégée|4Aire protégée"
     },
     "natural-cape": {
         "defaultMessage": "Cap"
@@ -1726,5 +1726,47 @@
     },
     "shop-telecommunication|@shop": {
         "defaultMessage": "4Boutique télécoms|4Boutique de téléphones|5Téléphonie"
+    },
+    "shop-games|@shop": {
+        "defaultMessage": "Boutique de jeux|boutique de jeux de société|jeux de société|jeux de cartes|jeux de rôle|cartes à collectionner"
+    },
+    "shop-swimming_pool|@shop": {
+        "defaultMessage": "Piscine|accessoires de piscine|jacuzzi|sauna"
+    },
+    "amenity-music_venue|@category_entertainment|@category_nightlife": {
+        "defaultMessage": "Salle de concert|musique live"
+    },
+    "amenity-research_institute": {
+        "defaultMessage": "Institut de recherche|centre de recherche|4laboratoire"
+    },
+    "amenity-fast_food-cafeteria|@category_eat": {
+        "defaultMessage": "Cafétéria|Cantine"
+    },
+    "amenity-prep_school": {
+        "defaultMessage": "Prépa|École préparatoire|Classes préparatoires aux examens|Classes préparatoires aux grandes écoles"
+    },
+    "emergency-access_point": {
+        "defaultMessage": "Point d'urgence"
+    },
+    "leisure-bandstand": {
+        "defaultMessage": "Kiosque à musique|Pavillon à musique"
+    },
+    "social_facility-food_bank": {
+        "defaultMessage": "Banque allimentaire"
+    },
+    "@cuisine_all_asian": {
+        "defaultMessage": "Cuisine Asiatique"
+    },
+    "aerialway-zip_line": {
+        "defaultMessage": "Tyrolienne"
+    },
+    "leisure-picnic_table|@category_picnic": {
+        "defaultMessage": "Pique-nique"
+    },
+    "man_made-cairn": {
+        "defaultMessage": "Cairn"
+    },
+    "cuisine-vegetarian_only|cuisine-vegan_only": {
+        "defaultMessage": "Uniquement végétarien"
     }
 }

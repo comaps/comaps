@@ -333,8 +333,8 @@
     <string name="type.cuisine.tea">Tee</string>
     <string name="type.cuisine.thai">Thailändisch</string>
     <string name="type.cuisine.turkish">Türkisch</string>
-    <string name="type.cuisine.vegan">Veganes Angebot</string>
-    <string name="type.cuisine.vegetarian">Vegetarisches Angebot</string>
+    <string name="type.cuisine.vegan">veganes Angebot</string>
+    <string name="type.cuisine.vegetarian">vegetarisches Angebot</string>
     <string name="type.cuisine.vietnamese">Vietnamesisch</string>
     <string name="type.emergency">Notfall</string>
     <string name="type.emergency.access_point">Rettungspunkt</string>
@@ -1585,10 +1585,12 @@
     <string name="type.club.veterans">Veteranenverein</string>
     <string name="type.club.youth">Jugendverein</string>
     <string name="type.club.youth_movement">Jugendverband</string>
-    <string name="type.cuisine.vegan_only">Rein vegan</string>
-    <string name="type.cuisine.vegetarian_only">Rein vegetarisch</string>
+    <string name="type.cuisine.vegan_only">rein vegan</string>
+    <string name="type.cuisine.vegetarian_only">rein vegetarisch</string>
     <string name="type.club.social">Geselligkeitsverein</string>
     <string name="type.club.student">Studentenverein</string>
     <string name="type.club.surf_life_saving">Surf-Rettungsschwimmverein</string>
     <string name="type.boundary.hazard">Gefahrenzone</string>
+    <string name="type.highway.escape">Notfallspur</string>
+    <string name="type.aerialway.zip_line">Seilrutsche</string>
 </resources>

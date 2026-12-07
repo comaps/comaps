@@ -639,7 +639,7 @@
     <!-- A deep hole drilled into the earth to extract oil or gas. -->
     <string name="type.man_made.petroleum_well">Petrolio edo gas putzua</string>
     <!-- A tower/mast constructed to burn off excess gas. -->
-    <string name="type.man_made.flare">Gas zuzia|Gas sugarra</string>
+    <string name="type.man_made.flare">Quemado en antorcha</string>
     <string name="type.man_made.water_tap">Ura hartzea</string>
     <string name="type.man_made.water_tap.drinking_water_no">Ura hartzea</string>
     <string name="type.man_made.water_tower">Ur depositua</string>
@@ -1564,4 +1564,6 @@
     <string name="type.shop.swimming_pool">Igerilekuko denda</string>
     <string name="type.sport.diving">Goi urpekaritza</string>
     <string name="type.sport.pickleball">Pickleball</string>
+    <string name="type.boundary.hazard">Eremu arriskutsua</string>
+    <string name="type.piste_type.sled.area">Lera-pista</string>
 </resources>

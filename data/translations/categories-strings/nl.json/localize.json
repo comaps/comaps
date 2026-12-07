@@ -18,7 +18,7 @@
         "defaultMessage": "4Winkelen|winkels"
     },
     "@category_hotel": {
-        "defaultMessage": "3Hotel|hotels|4Accomodatie|4Accomodaties|5overnachten"
+        "defaultMessage": "3Hotel|hotels|4Accomodatie|4Accomodaties|5overnachting"
     },
     "@category_tourism": {
         "defaultMessage": "5Bezienswaardigheden|4Toerisme"
@@ -417,7 +417,7 @@
         "defaultMessage": "4Uitvaartondernemer|4Begrafenisondernemer"
     },
     "@category_hospital": {
-        "defaultMessage": "4Ziekenhuis|4hospitaal"
+        "defaultMessage": "5Gezondheidszorg"
     },
     "amenity-hospital|@category_hospital": {
         "defaultMessage": "4Ziekenhuis|kliniek|hospitaal|3dokter|3eerste hulp"
@@ -723,7 +723,7 @@
         "defaultMessage": "Voetbal"
     },
     "sport-swimming": {
-        "defaultMessage": "Zwembad"
+        "defaultMessage": "Zwemmen"
     },
     "sport-table_tennis": {
         "defaultMessage": "Tafeltennis"
@@ -852,7 +852,7 @@
         "defaultMessage": "Handwerk"
     },
     "craft-hvac": {
-        "defaultMessage": "3HVAC|AC|4airco|verwarming|air conditioner|4ventilatie|4klimaat|klimaatbeheer"
+        "defaultMessage": "4Airco|Verwarming|Airconditioning|4Ventilatie|4Klimaat|Klimaatbeheer"
     },
     "craft-metal_construction": {
         "defaultMessage": "5Metaalarbeider"
@@ -1320,7 +1320,7 @@
         "defaultMessage": "5Steenmannetje"
     },
     "wheelchair-yes": {
-        "defaultMessage": "4Rolstoel|toegankelijk|5Toegankelijk voor gehandicapten"
+        "defaultMessage": "4Rolstoel|7Toegankelijk|5Toegankelijk voor gehandicapten|4Rolstoeltoegankelijk"
     },
     "amenity-social_facility": {
         "defaultMessage": "5Sociale voorziening|sociaal|6groepshuis|6ondersteund wonen|6ontwenningshuis|sociale werkplaats|huis voor daklozen"
@@ -1512,7 +1512,7 @@
         "defaultMessage": "4Meetpunt|meetmarkering|3referentiepunt|4geodetisch merkteken|geodetisch punt|4triangulatiepunt|meetpunt|meetpilaar|4meetstation|metingsbaken|4driehoeksmeetkunde"
     },
     "man_made-telescope|man_made-telescope-optical|man_made-telescope-radio|man_made-telescope-gamma": {
-        "defaultMessage": "6Telescoop"
+        "defaultMessage": "4Telescoop"
     },
     "man_made-observatory": {
         "defaultMessage": "4Observatorium"
@@ -1611,7 +1611,7 @@
         "defaultMessage": "4Noodhulppost"
     },
     "power-generator-wind": {
-        "defaultMessage": "Windgenerator"
+        "defaultMessage": "Windgenerator|Windturbine"
     },
     "waterway-fuel": {
         "defaultMessage": "Brandstofsteiger|brandstof"
@@ -1650,7 +1650,7 @@
         "defaultMessage": "5Donuts"
     },
     "cuisine-fish_and_chips": {
-        "defaultMessage": "Fish and chips"
+        "defaultMessage": "Fish and chips|Fish en chips"
     },
     "cuisine-friture|@fastfood": {
         "defaultMessage": "Frituur"
@@ -1860,7 +1860,7 @@
         "defaultMessage": "4Dierenpension"
     },
     "amenity-planetarium|@category_tourism": {
-        "defaultMessage": "5Planetarium|5Astronomie|4Sterrenkunde"
+        "defaultMessage": "5Planetarium|5Astronomie|4Sterrenkunde|4Sterrenwacht"
     },
     "building-abandoned": {
         "defaultMessage": "Verlaten gebouw|verlaten"
@@ -1978,5 +1978,20 @@
     },
     "club-youth_movement|@club": {
         "defaultMessage": "Jeugdbeweging"
+    },
+    "@category_picnic": {
+        "defaultMessage": "4Picknicktafel"
+    },
+    "leisure-picnic_table|@category_picnic": {
+        "defaultMessage": "picknick"
+    },
+    "@category_shelter": {
+        "defaultMessage": "Schuilplaats|onderdak"
+    },
+    "aerialway-zip_line": {
+        "defaultMessage": "4Tokkelbaan|Kabelbaan"
+    },
+    "leisure-ice_rink": {
+        "defaultMessage": "3IJsbaan|IJsstadion|6Schaatsbaan|400 meter ijsbaan|400 meter schaatsbaan|Schaatsen|Kunstijsbaan|Langebaanschaatsen"
     }
 }

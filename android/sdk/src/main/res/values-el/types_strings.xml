@@ -186,8 +186,8 @@
     <string name="type.building">Κτίριο</string>
     <!-- Duplicates [address] in strings.txt -->
     <string name="type.building.address">Διεύθυνση</string>
-    <string name="type.building.has_parts">Κτίριο</string>
-    <string name="type.building_part">Κτίριο</string>
+    <string name="type.building.has_parts">Κτίριο με διακριτά μέρη</string>
+    <string name="type.building_part">Μέρος κτιρίου</string>
     <string name="type.building.garage">Γκαράζ</string>
     <string name="type.building.train_station">Κτίριο σταθμού</string>
     <string name="type.cemetery.grave">Τάφος</string>
@@ -583,7 +583,7 @@
     <string name="type.sport.yoga">Γιόγκα</string>
     <string name="type.leisure.stadium">Στάδιο</string>
     <string name="type.leisure.swimming_pool">Πισίνα</string>
-    <string name="type.leisure.swimming_pool.private">Πισίνα</string>
+    <string name="type.leisure.swimming_pool.private">Ιδιωτική πισίνα</string>
     <string name="type.leisure.water_park">Υδάτινο πάρκο</string>
     <string name="type.man_made.chimney">Καμινάδα</string>
     <string name="type.man_made.survey_point">Τοπογραφικό Σημείο</string>
@@ -723,10 +723,10 @@
     <!-- Short service tracks: siding, yard, crossover. -->
     <string name="type.railway.rail.service">Βοηθητική σιδηροδρομική γραμμή</string>
     <string name="type.railway.rail.bridge">Σιδηροδρομική γέφυρα</string>
-    <string name="type.railway.rail.highspeed.bridge">Σιδηροδρομική γέφυρα</string>
+    <string name="type.railway.rail.highspeed.bridge">Σιδηροδρομική γέφυρα υψηλής ταχύτητας</string>
     <string name="type.railway.rail.tourism.bridge">Σιδηροδρομική γέφυρα</string>
-    <string name="type.railway.rail.main.bridge">Σιδηροδρομική γέφυρα</string>
-    <string name="type.railway.rail.branch.bridge">Σιδηροδρομική γέφυρα</string>
+    <string name="type.railway.rail.main.bridge">Κύρια σιδηροδρομική γέφυρα</string>
+    <string name="type.railway.rail.branch.bridge">Σιδηροδρομική γέφυρα διακλάδωσης</string>
     <string name="type.railway.rail.utility.bridge">Σιδηροδρομική γέφυρα</string>
     <string name="type.railway.rail.spur.bridge">Σιδηροδρομική γέφυρα</string>
     <string name="type.railway.rail.service.bridge">Σιδηροδρομική γέφυρα</string>
@@ -749,21 +749,21 @@
     <string name="type.railway.station.subway.adana">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.algiers">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.almaty">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.amsterdam">Σταθμός μετρό</string>
+    <string name="type.railway.station.subway.amsterdam">Σταθμός μετρό του Άμεστερνταμ</string>
     <string name="type.railway.station.subway.ankara">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.athens">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.baku">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.bangkok">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.barcelona">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.beijing">Σταθμός μετρό</string>
+    <string name="type.railway.station.subway.athens">Σταθμός μετρό Αθήνας</string>
+    <string name="type.railway.station.subway.baku">Σταθμός μετρό του Μπακού</string>
+    <string name="type.railway.station.subway.bangkok">Σταθμός μετρό της Μπανκγόκ</string>
+    <string name="type.railway.station.subway.barcelona">Σταθμός μετρό Βαρκελώνης</string>
+    <string name="type.railway.station.subway.beijing">Σταθμός μετρό Πεκίνου</string>
     <string name="type.railway.station.subway.bengalore">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.berlin">Σταθμός μετρό</string>
+    <string name="type.railway.station.subway.berlin">Σταθμός μετρό Βερολίνου</string>
     <string name="type.railway.station.subway.bilbao">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.brasilia">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.brescia">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.brussels">Σταθμός μετρό</string>
+    <string name="type.railway.station.subway.brussels">Σταθμός μετρό Βρυξελλών</string>
     <string name="type.railway.station.subway.bucharest">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.budapest">Σταθμός μετρό</string>
+    <string name="type.railway.station.subway.budapest">Σταθμός μετρό Βουδαπέστης</string>
     <string name="type.railway.station.subway.buenos_aires">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.bursa">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.cairo">Σταθμός μετρό</string>
@@ -771,7 +771,7 @@
     <string name="type.railway.station.subway.catania">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.changchun">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.chengdu">Σταθμός μετρό</string>
-    <string name="type.railway.station.subway.chicago">Σταθμός μετρό</string>
+    <string name="type.railway.station.subway.chicago">Σταθμός μετρό Σικάγο</string>
     <string name="type.railway.station.subway.chongqing">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.dalian">Σταθμός μετρό</string>
     <string name="type.railway.station.subway.delhi">Σταθμός μετρό</string>
@@ -1396,10 +1396,10 @@
     <string name="type.emergency.disaster_help_point">Σημείο Βοήθειας σε Καταστροφή</string>
     <string name="type.emergency.life_ring">Κυκλικό Σωσίβιο</string>
     <string name="type.amenity.hydrant">Διαφραγματική Υδροληψία Άρδευσης</string>
-    <string name="type.beacon.cardinal.east">Φάρος Κατεύθυνσης</string>
-    <string name="type.beacon.cardinal.north">Φάρος Κατεύθυνσης</string>
-    <string name="type.beacon.cardinal.south">Φάρος Κατεύθυνσης</string>
-    <string name="type.beacon.cardinal.west">Φάρος Κατεύθυνσης</string>
+    <string name="type.beacon.cardinal.east">Ανατολικός Φάρος Κατεύθυνσης</string>
+    <string name="type.beacon.cardinal.north">Βόρειος Φάρος Κατεύθυνσης</string>
+    <string name="type.beacon.cardinal.south">Νότιος Φάρος Κατεύθυνσης</string>
+    <string name="type.beacon.cardinal.west">Δυτικός Φάρος Κατεύθυνσης</string>
     <string name="type.beacon.isolated_danger">Φάρος Μονωμένου Κινδύνου</string>
     <string name="type.beacon.lateral.port">Πλευρικός Φάρος</string>
     <string name="type.beacon.lateral.starboard">Πλευρικός Φάρος</string>
@@ -1538,7 +1538,7 @@
     <string name="type.amenity.toilets.customers">Πρόσβαση για πελάτες</string>
     <string name="type.amenity.toilets.private">Ιδιωτική πρόσβαση</string>
     <string name="type.landuse.military.danger_area">Επικίνδυνη στρατιωτική περιοχή</string>
-    <string name="type.railway.station.subway.boston">Σταθμός μετρό</string>
+    <string name="type.railway.station.subway.boston">Σταθμός μετρό Βοστώνης</string>
     <string name="type.railway.subway_entrance.boston">Είσοδος μετρό</string>
     <string name="type.railway.subway_entrance.qingdao">Είσοδος μετρό</string>
     <string name="type.amenity.tool_library">Βιβλιοθήκη εργαλείων</string>
@@ -1552,4 +1552,18 @@
     <string name="type.second_hand.yes">Επιλογές για μεταχειρισμένα</string>
     <string name="type.second_hand.no">Καμία επιλογή για μεταχειρισμένα</string>
     <string name="type.amenity.research_institute">Ερευνητικό ινστιτούτο</string>
+    <string name="type.amenity.music_venue">Xώρος μουσικών εκδηλώσεων</string>
+    <string name="type.barrier.bus_trap">Παγίδα λεωφορείου</string>
+    <string name="type.barrier.sump_buster">Προφυλακτήρας κάρτερ</string>
+    <string name="type.boundary.hazard">Επικίνδυνη περιοχή</string>
+    <string name="type.club">Κλαμπ</string>
+    <string name="type.club.art">Κλαμπ τεχνών</string>
+    <string name="type.club.automobile">Κλαμπ αυτοκινήτων</string>
+    <string name="type.club.board_games">Κλαμπ επιτραπέζιων παιχνιδιών</string>
+    <string name="type.club.computer">Κλαμπ υπολογιστών</string>
+    <string name="type.club.fraternity">Αδελφότητα</string>
+    <string name="type.club.game">Κλαμπ βιντεοπαιχνιδιών</string>
+    <string name="type.club.gardening">Κλαμπ κηπουρικής</string>
+    <string name="type.shop.games">Κατάστημα παιχνιδιών</string>
+    <string name="type.shop.swimming_pool">Κατάστημα ειδών πισίνας</string>
 </resources>

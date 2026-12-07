@@ -439,5 +439,17 @@
     },
     "from_over_2_miles": {
         "defaultMessage": "més de dos milles"
+    },
+    "from_1500_feet": {
+        "defaultMessage": "A mil cinc-cents peus"
+    },
+    "from_2500_feet": {
+        "defaultMessage": "A dos mil cinc-cents peus"
+    },
+    "from_3500_feet": {
+        "defaultMessage": "A tres mil cinc-cents peus"
+    },
+    "from_4500_feet": {
+        "defaultMessage": "A quatre mil cinc-cents peus"
     }
 }

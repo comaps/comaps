@@ -726,7 +726,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">地图数据来自 OpenStreetMap</string>
     <!-- Translated CoMaps site, add new translations here: https://translate.codeberg.org/projects/comaps/website -->
-    <string name="translated_om_site_url">https://comaps.app/zh-Hans/</string>
+    <string name="translated_om_site_url">https://www.comaps.app/zh-Hans/</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/Zh-hans:关于</string>
     <!-- App Tip #00 -->
@@ -817,7 +817,7 @@
     <string name="nav_auto">在导航中自动</string>
     <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
-    <string name="app_site_url">https://comaps.app/zh-Hans/</string>
+    <string name="app_site_url">https://www.comaps.app/zh-Hans/</string>
     <string name="telegram_url">https://t.me/CoMapsApp/</string>
     <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="error_enter_correct_fediverse_page">请输入有效的 Mastodon 用户名或网址</string>

@@ -233,7 +233,6 @@
 "type.barrier.turnstile" = "Turnstile";
 "type.barrier.wicket_gate" = "Wicket Gate";
 "type.barrier.swing_gate" = "Swing Gate";
-"type.barrier.toll_booth" = "Toll Booth";
 "type.barrier.wall" = "Wall";
 "type.boundary" = "Boundary";
 "type.boundary.administrative" = "Administrative Boundary";
@@ -426,7 +425,7 @@
 "type.entrance.entry" = "Entry (Only)";
 "type.entrance.exit" = "Exit (Only)";
 "type.entrance.emergency" = "Emergency Exit";
-"type.fee.yes" = "$";
+"type.fee.yes" = "£";
 "type.fee.no" = "Free";
 "type.healthcare.laboratory" = "Medical Laboratory";
 "type.healthcare.physiotherapist" = "Physiotherapist";
@@ -459,7 +458,7 @@
 /* These translations are used for all type.highway.*.tunnel. */
 "type.highway.cycleway.tunnel" = "Tunnel";
 "type.highway.elevator" = "Lift";
-"type.highway.footway" = "Foot Path";
+"type.highway.footway" = "Footpath";
 "type.highway.footway.sidewalk" = "Pavement";
 "type.highway.footway.crossing" = "Pedestrian Crossing";
 "type.highway.footway.area" = "Foot Path";
@@ -590,7 +589,7 @@
 /* These translations are used for all type.highway.*.tunnel. */
 "type.highway.unclassified.tunnel" = "Tunnel";
 "type.area_highway.cycleway" = "Cycle Path";
-"type.area_highway.footway" = "Foot Path";
+"type.area_highway.footway" = "Footpath";
 "type.area_highway.living_street" = "Living Street";
 "type.area_highway.motorway" = "Motorway";
 "type.area_highway.path" = "Path";
@@ -683,13 +682,13 @@
 "type.landuse.military" = "Military Area";
 "type.landuse.orchard" = "Orchard";
 "type.landuse.quarry" = "Quarry";
-"type.landuse.railway" = "Railway Premises";
+"type.landuse.railway" = "Railway Land";
 "type.landuse.recreation_ground" = "Recreation Ground";
 "type.landuse.reservoir" = "Reservoir";
 "type.landuse.residential" = "Residential Area";
 "type.landuse.retail" = "Retail Area";
 "type.landuse.salt_pond" = "Salt Pond";
-"type.landuse.village_green" = "Land";
+"type.landuse.village_green" = "Village Green";
 "type.landuse.vineyard" = "Vineyard";
 "type.landuse.plant_nursery" = "Plant Nursery";
 "type.leisure" = "Leisure";
@@ -760,7 +759,7 @@
 "type.leisure.fitness_centre.sport.yoga" = "Yoga Studio";
 "type.leisure.stadium" = "Stadium";
 "type.leisure.swimming_pool" = "Swimming Pool";
-"type.leisure.swimming_pool.private" = "Swimming Pool";
+"type.leisure.swimming_pool.private" = "Private Swimming Pool";
 "type.leisure.track" = "Track";
 "type.leisure.track.area" = "Track";
 "type.leisure.water_park" = "Water Park";
@@ -919,7 +918,7 @@
 "type.power.plant.gas" = "Gas Turbine Power Plant";
 "type.power.plant.hydro" = "Hydroelectric Power Plant";
 "type.power.plant.solar" = "Solar Power Plant";
-"type.power.plant.wind" = "Wind Power Plant";
+"type.power.plant.wind" = "Wind Farm";
 "type.power.substation" = "Substation";
 /* A tower or pylon carrying high voltage electricity cables. */
 "type.power.tower" = "Power Tower";
@@ -959,7 +958,7 @@
 "type.railway.preserved.tunnel" = "Preserved Rail Tunnel";
 "type.railway.rail" = "Railway";
 "type.railway.rail.highspeed" = "High-Speed Railway";
-"type.railway.rail.tourism" = "Touristic Railway";
+"type.railway.rail.tourism" = "Tourism Railway";
 "type.railway.rail.main" = "Railway";
 "type.railway.turntable" = "Railway Turntable";
 /* Includes ordinary railway=rail w/o more specific usage= and service= tags. */
@@ -1278,7 +1277,7 @@
 "type.shop.hairdresser" = "Hairdresser";
 "type.shop.hardware" = "Hardware Shop";
 "type.shop.health_food" = "Health Food Shop";
-"type.shop.hearing_aids" = "Hearing Aid Store";
+"type.shop.hearing_aids" = "Hearing Aid Shop";
 "type.shop.herbalist" = "Herbalist";
 "type.shop.hifi" = "HiFi Audio Shop";
 "type.shop.houseware" = "Housewares Shop";
@@ -1443,8 +1442,8 @@
 "type.tourism.zoo" = "Zoo";
 "type.tourism.zoo.petting" = "Petting Zoo";
 "type.traffic_calming" = "Traffic Calming";
-"type.traffic_calming.bump" = "Traffic Bump";
-"type.traffic_calming.hump" = "Traffic Hump";
+"type.traffic_calming.bump" = "Speed Bump";
+"type.traffic_calming.hump" = "Speed Hump";
 "type.waterway" = "Waterway";
 "type.waterway.canal" = "Canal";
 "type.waterway.canal.tunnel" = "Canal Tunnel";
@@ -1536,7 +1535,7 @@
 "type.highway.construction.living_street" = "Road Under Construction";
 "type.highway.construction.road" = "Road Under Construction";
 "type.highway.construction.track" = "Road Under Construction";
-"type.building.guardhouse" = "Security Booth";
+"type.building.guardhouse" = "Guardhouse";
 "type.craft.confectionery" = "Confectioner";
 "type.cuisine.crepe" = "Crepe";
 "type.landuse.military.danger_area" = "Military Danger Area";
@@ -1564,7 +1563,7 @@
 "type.club.computer" = "Computer Club";
 "type.club.culture" = "Cultural Association";
 "type.club.youth_movement" = "Youth Organisation";
-"type.club.cadet" = "Cadet Club";
+"type.club.cadet" = "Cadet Group";
 "type.club.theatre" = "Theatre Club";
 "type.club.music" = "Music Club";
 "type.club.scout" = "Scout Group";
@@ -1586,3 +1585,7 @@
 "type.club" = "Club";
 "type.club.automobile" = "Automobile Club";
 "type.boundary.hazard" = "Hazardous Area";
+"type.barrier.toll_booth" = "Toll Booth";
+"type.aerialway.zip_line" = "Zip Line";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

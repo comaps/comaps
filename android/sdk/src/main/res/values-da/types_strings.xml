@@ -555,7 +555,7 @@
     <string name="type.leisure.park.no.access">Park</string>
     <string name="type.leisure.park.permissive">Park</string>
     <string name="type.leisure.park.private">Park</string>
-    <string name="type.leisure.picnic_table">Picnic bord</string>
+    <string name="type.leisure.picnic_table">Picnicbord</string>
     <string name="type.leisure.pitch">Sportsbane</string>
     <string name="type.leisure.playground">Legeplads</string>
     <string name="type.leisure.sauna">Sauna</string>
@@ -1584,4 +1584,6 @@
     <string name="type.club.youth">Ungdomsklub</string>
     <string name="type.club.youth_movement">Ungdomsbevægelse</string>
     <string name="type.boundary.hazard">Farligt område</string>
+    <string name="type.aerialway.zip_line">Zipline</string>
+    <string name="type.highway.escape">Nødbremsebane</string>
 </resources>

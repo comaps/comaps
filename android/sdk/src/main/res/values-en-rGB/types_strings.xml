@@ -350,4 +350,25 @@
     <string name="type.shop.alcohol">Off-licence</string>
     <string name="type.amenity.stage">Stage</string>
     <string name="type.man_made.silo">Silo</string>
+    <string name="type.fee.yes">£</string>
+    <string name="type.fee.no">Free</string>
+    <string name="type.amenity.bench.backless">Without Backrest</string>
+    <string name="type.amenity.charging_station.motorcar">Cars</string>
+    <string name="type.amenity.charging_station.bicycle">Bicycles</string>
+    <string name="type.area_highway.footway">Footpath</string>
+    <string name="type.place.neighbourhood">Neighbourhood</string>
+    <string name="type.power.plant.wind">Wind Farm</string>
+    <string name="type.shop.hearing_aids">Hearing Aid Shop</string>
+    <string name="type.leisure.swimming_pool.private">Private Swimming Pool</string>
+    <string name="type.landuse.railway">Railway Land</string>
+    <string name="type.landuse.village_green">Village Green</string>
+    <string name="type.highway.escape">Emergency Escape Lane</string>
+    <string name="type.highway.footway">Footpath</string>
+    <string name="type.aerialway.zip_line">Zip Line</string>
+    <string name="type.club.cadet">Cadet Group</string>
+    <string name="type.building.guardhouse">Guardhouse</string>
+    <string name="type.traffic_calming.bump">Speed Bump</string>
+    <string name="type.traffic_calming.hump">Speed Hump</string>
+    <string name="type.railway.rail.tourism">Tourism Railway</string>
+    <string name="type.boundary.hazard">Hazardous Area</string>
 </resources>

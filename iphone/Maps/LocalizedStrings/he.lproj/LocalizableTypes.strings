@@ -1586,3 +1586,6 @@
 "type.club" = "קלאב";
 "type.club.automobile" = "מועדון רכבים";
 "type.boundary.hazard" = "אזור מסוכן";
+"type.aerialway.zip_line" = "Zip Line";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

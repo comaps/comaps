@@ -18,7 +18,7 @@
     <string name="type.aerialway.chair_lift">Seĝa telfero</string>
     <string name="type.aerialway.drag_lift">Skitelfero</string>
     <string name="type.aerialway.mixed_lift">Hibrida telfero</string>
-    <string name="type.aerialway.station">Telfera stacio</string>
+    <string name="type.aerialway.station">Telferstacio</string>
     <string name="type.aeroway">Aerspaca Infrastrukturo</string>
     <string name="type.aeroway.runway">Aviokurejo</string>
     <string name="type.aeroway.taxiway">Vojo inter kurejoj</string>
@@ -30,7 +30,7 @@
     <string name="type.amenity">Oportunaĵo</string>
     <string name="type.amenity.arts_centre">Artejo</string>
     <string name="type.amenity.atm">Bankaŭtomato</string>
-    <string name="type.amenity.bar">Drinkejo</string>
+    <string name="type.amenity.bar">Trinkejo</string>
     <string name="type.amenity.bbq">Kradrostilo</string>
     <string name="type.amenity.bench">Benko</string>
     <string name="type.amenity.bench.backless">Sen dorsosubtenilo</string>
@@ -42,7 +42,7 @@
     <string name="type.amenity.animal_shelter">Ŝirmejo por bestoj</string>
     <string name="type.amenity.biergarten">Bierĝardeno</string>
     <string name="type.amenity.brothel">Prostituejo</string>
-    <string name="type.amenity.love_hotel">Am-hotelo</string>
+    <string name="type.amenity.love_hotel">Amhotelo</string>
     <string name="type.sport.four_square">Kvar-kvadrat-ludo</string>
     <string name="type.tourism.attraction">Vidindaĵo</string>
     <string name="type.attraction">Allogaĵo</string>
@@ -61,7 +61,7 @@
     <string name="type.leisure.amusement_arcade">Ludejo</string>
     <string name="type.amenity.charging_station">Ŝargostacio</string>
     <string name="type.amenity.charging_station.bicycle">Bicikloj</string>
-    <string name="type.amenity.car_wash">Lavejo por aŭtoj</string>
+    <string name="type.amenity.car_wash">Aŭtolavejo</string>
     <string name="type.man_made.telescope">Teleskopo</string>
     <string name="type.man_made.telescope.optical">Teleskopo (optika)</string>
     <string name="type.man_made.telescope.radio">Teleskopo (radio)</string>
@@ -95,14 +95,14 @@
     <string name="type.building.guardhouse">Gardistejo</string>
     <string name="type.amenity.fast_food">Rapidmanĝejo</string>
     <string name="type.amenity.ferry_terminal">Pramŝiphaltejo</string>
-    <string name="type.amenity.fire_station">Fajrobrigado</string>
+    <string name="type.amenity.fire_station">Fajrobrigadejo</string>
     <string name="type.amenity.food_court">Manĝejaro</string>
     <string name="type.amenity.fountain">Fontano</string>
     <string name="type.amenity.fuel">Benzinejo</string>
     <string name="type.amenity.grave_yard">Tombejo</string>
     <string name="type.amenity.grave_yard.christian">Kristana tombejo</string>
     <string name="type.amenity.hospital">Malsanulejo</string>
-    <string name="type.amenity.hunting_stand">Ĉaso-turo</string>
+    <string name="type.amenity.hunting_stand">Ĉasoturo</string>
     <string name="type.amenity.ice_cream">Glaciaĵejo</string>
     <string name="type.amenity.internet_cafe">Retkafejo</string>
     <string name="type.amenity.kindergarten">Infanĝardeno</string>
@@ -158,12 +158,12 @@
     <string name="type.amenity.place_of_worship.hindu">Hindua templo</string>
     <string name="type.amenity.place_of_worship.jewish">Sinagogo</string>
     <string name="type.amenity.place_of_worship.muslim">Moskeo</string>
-    <string name="type.amenity.place_of_worship.shinto">Ŝintoa templo</string>
+    <string name="type.amenity.place_of_worship.shinto">Ŝintoa sanktejo</string>
     <string name="type.amenity.place_of_worship.taoist">Taoista templo</string>
-    <string name="type.amenity.police">Policio</string>
+    <string name="type.amenity.police">Policejo</string>
     <string name="type.amenity.post_box">Poŝtkesto</string>
     <string name="type.amenity.post_office">Poŝtejo</string>
-    <string name="type.amenity.public_bookcase">Libro-interŝanĝo</string>
+    <string name="type.amenity.public_bookcase">Librointerŝanĝo</string>
     <string name="type.amenity.recycling.centre">Recikla centro</string>
     <string name="type.amenity.recycling.container">Recikla ujo</string>
     <string name="type.recycling.batteries">Baterioj</string>
@@ -186,7 +186,7 @@
     <string name="type.amenity.shower">Duŝo</string>
     <string name="type.amenity.taxi">Taksistacio</string>
     <string name="type.amenity.theatre">Teatro</string>
-    <string name="type.amenity.toilets">Tualeto</string>
+    <string name="type.amenity.toilets">Necesejo</string>
     <string name="type.toilets.yes">Tualeto</string>
     <string name="type.amenity.townhall">Urbodomo</string>
     <string name="type.amenity.university">Universitato</string>
@@ -335,7 +335,7 @@
     <string name="type.fee.yes">$</string>
     <string name="type.fee.no">Senpage</string>
     <string name="type.cuisine.african">Afrika</string>
-    <string name="type.cuisine.american">Amerika</string>
+    <string name="type.cuisine.american">Usona</string>
     <string name="type.cuisine.arab">Araba</string>
     <string name="type.cuisine.argentinian">Argentina</string>
     <string name="type.cuisine.asian">Azia</string>
@@ -1331,7 +1331,7 @@
     <string name="type.leisure.bandstand">Orkestrejeto</string>
     <string name="type.natural.bare_rock">Roko</string>
     <string name="type.place.isolated_dwelling">Solstaranta domo</string>
-    <string name="type.recycling.cartons">Kartona trinkpakumo</string>
+    <string name="type.recycling.cartons">Kartonaj trinkpakumoj</string>
     <string name="type.barrier.sump_buster">Karterrompilo</string>
     <string name="type.barrier.turnstile">Turnkruco</string>
     <string name="type.club">Klubo</string>
@@ -1416,7 +1416,7 @@
     <string name="type.landuse.village_green">Vilaĝa herbejo</string>
     <string name="type.leisure.dog_park">Hundparko</string>
     <string name="type.leisure.fitness_centre">Trejnejo</string>
-    <string name="type.leisure.fitness_station">Ekzercstacio</string>
+    <string name="type.leisure.fitness_station">Ekzercostacio</string>
     <string name="type.leisure.dance">Dancejo</string>
     <string name="type.leisure.hackerspace">Kodumulejo</string>
     <string name="type.leisure.indoor_play">Endoma ludejo</string>
@@ -1429,7 +1429,7 @@
     <string name="type.place.locality">Loko</string>
     <string name="type.shop.bookmaker">Vetperistejo</string>
     <string name="type.shop.car_parts">Aŭtopartvendejo</string>
-    <string name="type.shop.funeral_directors">Funebr-oficejo</string>
+    <string name="type.shop.funeral_directors">Funebrooficejo</string>
     <string name="type.shop.gas">Gasujvendejo</string>
     <string name="type.shop.gift">Donacvendejo</string>
     <string name="type.shop.greengrocer">Fruktovendejo</string>
@@ -1494,4 +1494,6 @@
     <string name="type.aerialway.rope_tow">Skitelfero (ŝnura)</string>
     <string name="type.piste_type.downhill.freeride">Eksterskivoja alpa malsupreniro</string>
     <string name="type.boundary.hazard">Danĝera areo</string>
+    <string name="type.aerialway.zip_line">Glitkablo</string>
+    <string name="type.highway.escape">Krizhaltdeklivo</string>
 </resources>

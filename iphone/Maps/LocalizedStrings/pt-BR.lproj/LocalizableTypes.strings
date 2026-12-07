@@ -475,7 +475,7 @@
 /* These translations are used for all type.highway.*.tunnel. */
 "type.highway.cycleway.tunnel" = "Túnel para ciclistas";
 "type.highway.elevator" = "Elevador";
-"type.highway.footway" = "Caminho pedonal";
+"type.highway.footway" = "Caminho de pedestre";
 "type.highway.footway.sidewalk" = "Calçada";
 "type.highway.footway.crossing" = "Travessia de pedestres";
 "type.highway.footway.area" = "Área de pedestres";
@@ -1585,4 +1585,7 @@
 "type.club.amateur_radio" = "Clube de radioamadores";
 "type.club" = "Clube";
 "type.club.automobile" = "Clube automotivo";
-"type.boundary.hazard" = "Hazardous Area";
+"type.boundary.hazard" = "Área perigosa";
+"type.aerialway.zip_line" = "Tirolesa";
+"type.highway.escape" = "Área de escape";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

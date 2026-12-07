@@ -7662,16 +7662,16 @@
         "defaultMessage": "Mappa mondiale (Linee costiere)"
     },
     "Tanzania_Southern Highlands": {
-        "defaultMessage": "Tanzania — Southern Highlands"
+        "defaultMessage": "Tanzania — Altipiani del sud"
     },
     "Tanzania_Coastal": {
-        "defaultMessage": "Tanzania — Coast"
+        "defaultMessage": "Tanzania — Costa"
     },
     "Malaysia_East": {
-        "defaultMessage": "Malaysia — East"
+        "defaultMessage": "Malesia — Est"
     },
     "Malaysia_West": {
-        "defaultMessage": "Malaysia — West"
+        "defaultMessage": "Malesia - Ovest"
     },
     "Tanzania_Coastal Description": {
         "defaultMessage": "Morogoro, Dar es Salaam, Lindi, Mtwara, Kibaha"
@@ -7680,13 +7680,13 @@
         "defaultMessage": "Kigoma, Mpanda"
     },
     "Tanzania_Northern Description": {
-        "defaultMessage": "Tanga, Babati, Arusha, Kilimanjaro, Moshi"
+        "defaultMessage": "Tanga, Babati, Arusha, Kilimangiaro, Moshi"
     },
     "Tanzania_Offshore Islands Description": {
         "defaultMessage": "Zanzibar, Pemba, Mafia, Wete, Mikoani, Mkokotoni, Koani"
     },
     "Tanzania_Offshore Islands": {
-        "defaultMessage": "Tanzania — Offshore Islands"
+        "defaultMessage": "Tanzania — Isole Offshore"
     },
     "China_Hainan Description": {
         "defaultMessage": "Haikou, Sanya, Wanning"
@@ -7695,28 +7695,28 @@
         "defaultMessage": "Kuala Lumpur, Johor Bahru, George Town, Malacca, Ipoh"
     },
     "Tanzania_Lake": {
-        "defaultMessage": "Tanzania — Lake"
+        "defaultMessage": "Tanzania — Lago"
     },
     "Macau Description": {
-        "defaultMessage": "Macau, Taipa, Coloane"
+        "defaultMessage": "Macao, Taipa, Coloane"
     },
     "Tanzania_Central": {
-        "defaultMessage": "Tanzania — Centre"
+        "defaultMessage": "Tanzania — Centrale"
     },
     "Tanzania_Western": {
-        "defaultMessage": "Tanzania — West"
+        "defaultMessage": "Tanzania — Ovest"
     },
     "Vietnam_South": {
-        "defaultMessage": "Vietnam — South"
+        "defaultMessage": "Vietnam — Sud"
     },
     "Vietnam_North Description": {
-        "defaultMessage": "Hanoi, Hai Phong, Hue, Sa Pa"
+        "defaultMessage": "Hanoi, Haiphong, Huế, Sa Pa"
     },
     "Tanzania_Lake Description": {
         "defaultMessage": "Bukoba, Musoma, Mwanza, Shinyanga"
     },
     "Macau": {
-        "defaultMessage": "Macau"
+        "defaultMessage": "Macao"
     },
     "Tanzania_Central Description": {
         "defaultMessage": "Tabora, Singida, Dodoma"
@@ -7728,13 +7728,13 @@
         "defaultMessage": "Hainan"
     },
     "Vietnam_South Description": {
-        "defaultMessage": "Ho Chi Minh City, Da Nang, Can Tho, Nha Trang"
+        "defaultMessage": "Hồ Chí Minh, Đà Nẵng, Cần Thơ, Nha Trang"
     },
     "Tanzania_Southern Highlands Description": {
         "defaultMessage": "Songea, Iringa, Mbeya, Sumbawanga"
     },
     "Tanzania_Northern": {
-        "defaultMessage": "Tanzania — North"
+        "defaultMessage": "Tanzania — Nord"
     },
     "Hong Kong Description": {
         "defaultMessage": "Hong Kong, Kowloon, Tsuen Wan"
@@ -7743,6 +7743,6 @@
         "defaultMessage": "Kota Kinabalu, Kuching, Sandakan"
     },
     "Vietnam_North": {
-        "defaultMessage": "Vietnam — North"
+        "defaultMessage": "Vietnam — Nord"
     }
 }

@@ -1495,4 +1495,5 @@
     <string name="type.amenity.prep_school">补习学校</string>
     <string name="type.amenity.lounger">躺椅</string>
     <string name="type.amenity.payment_centre">付款中心</string>
+    <string name="type.amenity.mobile_money_agent">移动货币代理点</string>
 </resources>

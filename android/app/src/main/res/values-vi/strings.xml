@@ -109,7 +109,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Đồ cũ</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Khách sạn</string>
+    <string name="category_hotel">Chỗ ở</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Điểm tham quan</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -125,7 +125,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Hiệu thuốc</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Bệnh viện</string>
+    <string name="category_hospital">Chăm sóc sức khỏe</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Nhà vệ sinh</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -413,7 +413,7 @@
     <string name="social_media">Truyền thông xã hội</string>
     <string name="building">Tòa nhà</string>
     <!-- Text field to enter non-existing street name, below list of known streets around -->
-    <string name="add_street">Thêm con đường</string>
+    <string name="add_street">Thêm một phố</string>
     <string name="choose_language">Chọn một ngôn ngữ</string>
     <string name="choose_street">Chọn một con đường</string>
     <string name="cuisine">Ẩm thực</string>
@@ -501,13 +501,13 @@
     <string name="accept">Chấp nhận</string>
     <!-- For the first routing -->
     <string name="decline">Từ chối</string>
-    <string name="mobile_data_dialog">Sử dụng mạng Internet di động để hiển thị thông tin chi tiết?</string>
+    <string name="mobile_data_dialog">Sử dụng mạng Internet di động?</string>
     <string name="mobile_data_option_always">Luôn Sử dụng</string>
     <string name="mobile_data_option_today">Chỉ Hôm nay</string>
     <string name="mobile_data_option_not_today">Không Sử dụng Hôm nay</string>
     <string name="mobile_data">Internet Di động</string>
     <!-- NOTE to translators: please synchronize your translation with the English one. -->
-    <string name="mobile_data_description">Mạng di động là cần thiết để hiển thị thông báo về việc cập nhật bản đồ và tải lên các chỉnh sửa</string>
+    <string name="mobile_data_description">Mạng di động là cần thiết để hiển thị thông báo về việc cập nhật bản đồ, tải lên các chỉnh sửa và kết nối đến các trang web đánh giá</string>
     <string name="mobile_data_option_never">Không bao giờ sử dụng</string>
     <string name="mobile_data_option_ask">Luôn Hỏi</string>
     <string name="traffic_update_maps_text">Để hiển thị dữ liệu giao thông, cần cập nhật bản đồ</string>
@@ -885,7 +885,7 @@
     <string name="pref_backup_history_title">Số lượng bản sao lưu cần giữ</string>
     <string name="backup_interval_manual_only">Tắt (chỉ làm thủ công)</string>
     <string name="dialog_report_error_missing_folder">Vị trí sao lưu đã chọn không có sẵn hoặc không ghi vào được. Vui lòng chọn vị trí khác.</string>
-    <string name="dialog_report_error_with_logs">Vui lòng gửi cho chúng tôi một bản báo cáo lỗi:\n - \"Bật nhật ký hoạt động\" trong phần cài đặt\n - tạo lại vấn đề\n - trong phần \"Giới thiệu &amp; Trợ giúp\" nhấn nút \"Báo cáo lỗi\" và gửi qua email hoặc tin nhắn\n - tắt nhật ký hoạt động</string>
+    <string name="dialog_report_error_with_logs">Vui lòng gửi cho chúng tôi một bản báo cáo lỗi:\n - Đi đến Cài đặt, sau đó chọn Nâng cao\n - \"Bật nhật ký hoạt động\"\n - tái tạo lại vấn đề\n - trong phần \"Giới thiệu &amp; Trợ giúp\" nhấn nút \"Báo cáo lỗi\" và gửi qua email hoặc tin nhắn\n - tắt nhật ký hoạt động</string>
     <string name="bookmark_color">Màu cho Ưa thích</string>
     <string name="about_help">Giới thiệu &amp; Trợ giúp</string>
     <string name="pref_tts_no_system_tts_short">Không có công cụ chuyển văn bản thành giọng nói nào được tìm thấy, kiểm tra cài đặt ứng dụng</string>
@@ -961,4 +961,27 @@
     <string name="capacity_charging_no">Không có chỗ đỗ có cây sạc</string>
     <string name="permission_read_navigation_label">Đọc dữ liệu điều hướng CoMaps</string>
     <string name="permission_read_navigation_description">đọc thông tin điều hướng trực tiếp ví dụ như các lối rẽ tiếp theo hoặc tên đường bạn đang đi</string>
+    <string name="category_shelter">Chỗ trú ẩn</string>
+    <string name="category_picnic">Bàn dã ngoại</string>
+    <string name="route_preview_previous_turn">Lối rẽ trước</string>
+    <string name="route_preview_next_turn">Lối rẽ tiếp theo</string>
+    <string name="route_preview_turn_position">%1$d của %2$d</string>
+    <string name="route_preview_cancel">Đóng xem trước tuyến đường</string>
+    <string name="opens_tomorrow_at">Mở vào ngày mai lúc %s</string>
+    <string name="pref_font_size">Kích thước phông chữ cho nhãn bản đồ</string>
+    <string name="decrease_font_size">Giảm kích thước các nhãn bản đồ</string>
+    <string name="bookmarks_text_placement_title">Hiện tên các điểm yêu thích trên bản đồ</string>
+    <string name="place_reviews_title">Đánh giá về địa điểm</string>
+    <string name="place_reviews">%1$s đánh giá</string>
+    <string name="rating_stars_description">sao: %.1f</string>
+    <string name="reviews_by_mangrove">Đánh giá từ Mangrove</string>
+    <string name="add_review">Thêm một đánh giá qua %1$s</string>
+    <string name="add_review_url_resolution_failed">Địa điểm không được tìm thấy trong OpenStreetMap mới nhất.</string>
+    <string name="add_review_url_resolution_failed_dev">Địa điểm không được tìm thấy trong DEV OpenStreetMap.</string>
+    <string name="internet_unavailable">Không có kết nối mạng</string>
+    <string name="stars_1">1 sao</string>
+    <string name="stars_2">2 sao</string>
+    <string name="stars_3">3 sao</string>
+    <string name="stars_4">4 sao</string>
+    <string name="stars_5">5 sao</string>
 </resources>

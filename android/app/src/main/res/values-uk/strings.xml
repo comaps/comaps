@@ -951,4 +951,7 @@
     <string name="downloader_check_updates_eol">Оновлень карт для цієї версії додатку більше немає. Будь ласка, оновіть додаток!</string>
     <string name="downloader_check_updates_error">Помилка перевірки оновлень</string>
     <string name="downloader_check_updates_updated">Доступні оновлення карти!</string>
+    <string name="tts_toggle_enable">Дозволити голосові інструкції</string>
+    <string name="tts_toggle_disable">Вимкнути голосові інструкції</string>
+    <string name="enable_long_tap_fullscreen">Довге натискання ховає інтерфейс</string>
 </resources>

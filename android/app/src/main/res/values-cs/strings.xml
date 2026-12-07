@@ -111,7 +111,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Second-hand</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Hotel</string>
+    <string name="category_hotel">Ubytování</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Památky</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -127,7 +127,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Lékárna</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Nemocnice</string>
+    <string name="category_hospital">Zdravotnictví</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Záchody</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -996,4 +996,13 @@
     <string name="stars_3">3 hvězdy</string>
     <string name="stars_4">4 hvězdy</string>
     <string name="stars_5">5 hvězd</string>
+    <string name="category_picnic">Piknikový stůl</string>
+    <string name="category_shelter">Přístřešek</string>
+    <string name="route_preview_previous_turn">Předchozí krok</string>
+    <string name="route_preview_cancel">Zavřít náhled trasy</string>
+    <string name="route_preview_next_turn">Další krok</string>
+    <string name="route_preview_turn_position">%1$d z %2$d</string>
+    <string name="crashed">Aplikace CoMaps se potřebuje restartovat</string>
+    <string name="restart">Restartovat CoMaps</string>
+    <string name="send_report">Odeslat hlášení o chybě</string>
 </resources>

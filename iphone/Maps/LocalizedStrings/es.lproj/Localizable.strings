@@ -908,3 +908,5 @@
 "stars_3" = "3-estrellas";
 "stars_1" = "1-estrella";
 "custom_map_server_message" = "Sobreescribe el servidor de mapas por defecto. Déjalo en blanco para usar el servidor de CoMaps por defecto.";
+"category_picnic" = "Mesa de pícnic";
+"category_shelter" = "Refugios";

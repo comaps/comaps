@@ -908,3 +908,5 @@
 "stars_3" = "3-stjärnigt";
 "stars_1" = "1-stjärnigt";
 "custom_map_server_message" = "Ange en annan server för kartnedladdningar. Lämna fältet tomt för att använda CoMaps standardserver.";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

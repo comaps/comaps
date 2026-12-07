@@ -84,7 +84,7 @@
         "defaultMessage": "NULL"
     },
     "route_recalculating": {
-        "defaultMessage": "Neuberechnung der Route"
+        "defaultMessage": "Route wird neu berechnet"
     },
     "destination": {
         "defaultMessage": "Hast du das Ziel erreicht."

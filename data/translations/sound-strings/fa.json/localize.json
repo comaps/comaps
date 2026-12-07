@@ -1,6 +1,6 @@
 {
     "make_a_slight_right_turn": {
-        "defaultMessage": "از راست ادامه دهید."
+        "defaultMessage": "سمتِ راست بمانید."
     },
     "make_a_slight_right_turn_street": {
         "defaultMessage": "NULL"
@@ -9,19 +9,19 @@
         "defaultMessage": "NULL"
     },
     "make_a_right_turn": {
-        "defaultMessage": "به راست بگردید."
+        "defaultMessage": "به راست بپیچید."
     },
     "make_a_right_turn_street": {
         "defaultMessage": "NULL"
     },
     "make_a_sharp_right_turn": {
-        "defaultMessage": "به سوی راست تیز بچرخید."
+        "defaultMessage": "پیچِ تند به راست."
     },
     "make_a_sharp_right_turn_street": {
         "defaultMessage": "NULL"
     },
     "enter_the_roundabout": {
-        "defaultMessage": "به میدان اَندر آیید."
+        "defaultMessage": "در میدان،"
     },
     "enter_the_roundabout_street": {
         "defaultMessage": "NULL"
@@ -30,7 +30,7 @@
         "defaultMessage": "NULL"
     },
     "leave_the_roundabout": {
-        "defaultMessage": "از میدان بیاُوزید."
+        "defaultMessage": "از میدان، خارج شوید."
     },
     "leave_the_roundabout_street": {
         "defaultMessage": "NULL"
@@ -39,7 +39,7 @@
         "defaultMessage": "NULL"
     },
     "make_a_slight_left_turn": {
-        "defaultMessage": "از چپ ادامه دهید."
+        "defaultMessage": "سمتِ چپ بمانید."
     },
     "make_a_slight_left_turn_street": {
         "defaultMessage": "NULL"
@@ -48,19 +48,19 @@
         "defaultMessage": "NULL"
     },
     "make_a_left_turn": {
-        "defaultMessage": "به چپ بگردید."
+        "defaultMessage": "به چپ بپیچید."
     },
     "make_a_left_turn_street": {
         "defaultMessage": "NULL"
     },
     "make_a_sharp_left_turn": {
-        "defaultMessage": "به سوی چپ تیز بچرخید."
+        "defaultMessage": "پیچِ تند به چپ."
     },
     "make_a_sharp_left_turn_street": {
         "defaultMessage": "NULL"
     },
     "make_a_u_turn": {
-        "defaultMessage": "دور بزنید."
+        "defaultMessage": "دُور بزنید."
     },
     "make_a_u_turn_street": {
         "defaultMessage": "NULL"
@@ -69,79 +69,79 @@
         "defaultMessage": "NULL"
     },
     "go_straight": {
-        "defaultMessage": "سر‌راست بروید."
+        "defaultMessage": "مستقیم بروید."
     },
     "exit": {
-        "defaultMessage": "اوزین."
+        "defaultMessage": "خارج شوید."
     },
     "onto": {
-        "defaultMessage": "به"
+        "defaultMessage": "به‌سویِ"
     },
     "take_exit_number": {
-        "defaultMessage": "اوزیدن به"
+        "defaultMessage": "خروجیِ"
     },
     "take_exit_number_street_verb": {
         "defaultMessage": "NULL"
     },
     "route_recalculating": {
-        "defaultMessage": "در حال بازهَماریدن راه"
+        "defaultMessage": "مسیریابیِ دوباره"
     },
     "destination": {
-        "defaultMessage": "شما می‌رسید."
+        "defaultMessage": "شما خواهید رسید."
     },
     "you_have_reached_the_destination": {
-        "defaultMessage": "شما رسیده‌اید."
+        "defaultMessage": "رسیدید."
     },
     "in_50_meters": {
-        "defaultMessage": "در پنجاه متری"
+        "defaultMessage": "پنجاه مِتر جلوتر،"
     },
     "in_100_meters": {
-        "defaultMessage": "در صد متری"
+        "defaultMessage": "صد مِتر جلوتر،"
     },
     "in_200_meters": {
-        "defaultMessage": "در دویست متری"
+        "defaultMessage": "دویست مِتر جلوتر،"
     },
     "in_250_meters": {
-        "defaultMessage": "در دوصد و پنجاه متری"
+        "defaultMessage": "دویستُ پنجاه مِتر جلوتر،"
     },
     "in_300_meters": {
-        "defaultMessage": "در سیصد متری"
+        "defaultMessage": "سیصد مِتر جلوتر،"
     },
     "in_400_meters": {
-        "defaultMessage": "در چهارصد متری"
+        "defaultMessage": "چهارصد مِتر جلوتر،"
     },
     "in_500_meters": {
-        "defaultMessage": "در پانصد متری"
+        "defaultMessage": "پانصد مِتر جلوتر،"
     },
     "in_600_meters": {
-        "defaultMessage": "در ششصد متری"
+        "defaultMessage": "شِشصد مِتر جلوتر،"
     },
     "in_700_meters": {
-        "defaultMessage": "در هفتصد متری"
+        "defaultMessage": "هفتصد مِتر جلوتر،"
     },
     "in_750_meters": {
-        "defaultMessage": "در هفتصد و پنجاه متری"
+        "defaultMessage": "هفتصدُ پنجاه مِتر جلوتر،"
     },
     "in_800_meters": {
-        "defaultMessage": "در هشتصد متری"
+        "defaultMessage": "هشتصد مِتر جلوتر،"
     },
     "in_900_meters": {
-        "defaultMessage": "در نهصد متری"
+        "defaultMessage": "نهصد مِتر جلوتر،"
     },
     "in_1_kilometer": {
-        "defaultMessage": "در یک کیلومتری"
+        "defaultMessage": "یک کیلومِتر جلوتر،"
     },
     "in_1_5_kilometers": {
-        "defaultMessage": "در یک و نیم کیلومتری"
+        "defaultMessage": "یکُ نیم کیلومِتر جلوتر،"
     },
     "in_2_kilometers": {
-        "defaultMessage": "در دو کیلومتری"
+        "defaultMessage": "دو کیلومِتر جلوتر،"
     },
     "in_2_5_kilometers": {
-        "defaultMessage": "در دو و نیم کیلومتری"
+        "defaultMessage": "دُِوُنیم کیلومِتر جلوتر،"
     },
     "in_3_kilometers": {
-        "defaultMessage": "در سه کیلومتری"
+        "defaultMessage": "سه کیلومِتر جلوتر،"
     },
     "then": {
         "defaultMessage": "سپس"
@@ -150,7 +150,7 @@
         "defaultMessage": "%1$s %2$s %3$s %4$s"
     },
     "take_the_1_exit": {
-        "defaultMessage": "نخستین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ اول بروید."
     },
     "take_the_1_exit_street": {
         "defaultMessage": "NULL"
@@ -159,7 +159,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_2_exit": {
-        "defaultMessage": "دومین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ دوم بروید."
     },
     "take_the_2_exit_street": {
         "defaultMessage": "NULL"
@@ -168,7 +168,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_3_exit": {
-        "defaultMessage": "سومین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ سوم بروید."
     },
     "take_the_3_exit_street": {
         "defaultMessage": "NULL"
@@ -177,7 +177,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_4_exit": {
-        "defaultMessage": "چهارمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ چهارم بروید."
     },
     "take_the_4_exit_street": {
         "defaultMessage": "NULL"
@@ -186,7 +186,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_5_exit": {
-        "defaultMessage": "پنجمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ پنجم بروید."
     },
     "take_the_5_exit_street": {
         "defaultMessage": "NULL"
@@ -195,7 +195,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_6_exit": {
-        "defaultMessage": "ششمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ ششم بروید."
     },
     "take_the_6_exit_street": {
         "defaultMessage": "NULL"
@@ -204,7 +204,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_7_exit": {
-        "defaultMessage": "هفتمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ هفتم بروید."
     },
     "take_the_7_exit_street": {
         "defaultMessage": "NULL"
@@ -213,7 +213,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_8_exit": {
-        "defaultMessage": "هشتمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ هشتم بروید."
     },
     "take_the_8_exit_street": {
         "defaultMessage": "NULL"
@@ -222,7 +222,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_9_exit": {
-        "defaultMessage": "نهمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ نهم بروید."
     },
     "take_the_9_exit_street": {
         "defaultMessage": "NULL"
@@ -231,7 +231,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_10_exit": {
-        "defaultMessage": "دهمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ دهُُم بروید."
     },
     "take_the_10_exit_street": {
         "defaultMessage": "NULL"
@@ -240,7 +240,7 @@
         "defaultMessage": "NULL"
     },
     "take_the_11_exit": {
-        "defaultMessage": "یازدهمین اوزین را اَندر آیید."
+        "defaultMessage": "از خروجیِ یازدهُُم بروید."
     },
     "take_the_11_exit_street": {
         "defaultMessage": "NULL"
@@ -249,72 +249,207 @@
         "defaultMessage": "NULL"
     },
     "in_50_feet": {
-        "defaultMessage": "در پنجاه پایی"
+        "defaultMessage": "پنجاه فوت جلوتر،"
     },
     "in_100_feet": {
-        "defaultMessage": "در یک صد پایی"
+        "defaultMessage": "صد فوت جلوتر،"
     },
     "in_200_feet": {
-        "defaultMessage": "در دویست پایی"
+        "defaultMessage": "دویست فوت جلوتر،"
     },
     "in_300_feet": {
-        "defaultMessage": "در سیصد پایی"
+        "defaultMessage": "سیصد فوت جلوتر،"
     },
     "in_400_feet": {
-        "defaultMessage": "در چهارصد پایی"
+        "defaultMessage": "چهارصد فوت جلوتر،"
     },
     "in_500_feet": {
-        "defaultMessage": "در پانصد پایی"
+        "defaultMessage": "پانصد فوت جلوتر،"
     },
     "in_600_feet": {
-        "defaultMessage": "در ششصد پایی"
+        "defaultMessage": "شِشصد فوت جلوتر،"
     },
     "in_700_feet": {
-        "defaultMessage": "در هفتصد پایی"
+        "defaultMessage": "هفتصد فوت جلوتر،"
     },
     "in_800_feet": {
-        "defaultMessage": "در هشتصد پایی"
+        "defaultMessage": "هشتصد فوت جلوتر،"
     },
     "in_900_feet": {
-        "defaultMessage": "در نه صد پایی"
+        "defaultMessage": "نهصد فوت جلوتر،"
     },
     "in_1000_feet": {
-        "defaultMessage": "در یک‌هزار پایی"
+        "defaultMessage": "هزار فوت جلوتر،"
     },
     "in_1500_feet": {
-        "defaultMessage": "در یک‌هزار و پانصد پایی"
+        "defaultMessage": "هِزارُپانصد فوت جلوتر،"
     },
     "in_2000_feet": {
-        "defaultMessage": "در دو هزار پایی"
+        "defaultMessage": "دُهِزار فوت جلوتر،"
     },
     "in_2500_feet": {
-        "defaultMessage": "در دو‌هزار و پانصد پایی"
+        "defaultMessage": "دُهِزارُپانصد فوت جلوتر،"
     },
     "in_3000_feet": {
-        "defaultMessage": "در سه هزار پایی"
+        "defaultMessage": "سه هزار فوت جلوتر،"
     },
     "in_3500_feet": {
-        "defaultMessage": "در سه هزار و پانصد پایی"
+        "defaultMessage": "سه هزارُ پانصد فوت جلوتر،"
     },
     "in_4000_feet": {
-        "defaultMessage": "در چهار هزار پایی"
+        "defaultMessage": "چهار هزار فوت جلوتر،"
     },
     "in_4500_feet": {
-        "defaultMessage": "در چهار هزار و پانصد پایی"
+        "defaultMessage": "چهار هزارُ پانصد فوت جلوتر،"
     },
     "in_5000_feet": {
-        "defaultMessage": "در پنج هزار پایی"
+        "defaultMessage": "پنج هزار فوت جلوتر،"
     },
     "in_1_mile": {
-        "defaultMessage": "در یک مایلی"
+        "defaultMessage": "یک مایْلْ جلوتر،"
     },
     "in_1_5_miles": {
-        "defaultMessage": "در یک و نیم مایلی"
+        "defaultMessage": "یکُ نیم مایْلْ جلوتر،"
     },
     "in_2_miles": {
-        "defaultMessage": "در دو مایلی"
+        "defaultMessage": "دو مایْلْ جلوتر،"
     },
     "unknown_camera": {
-        "defaultMessage": "دوربین در پیشِ‌رو"
+        "defaultMessage": "دوربینِ کنترلِ‌سرعت، پیشِ رو."
+    },
+    "route_not_recalculating": {
+        "defaultMessage": "شما %1$s از مسیر، فاصله دارید."
+    },
+    "in_over_3_kilometers": {
+        "defaultMessage": "بیش از سه کیلومِتر جلوتر،"
+    },
+    "from_50_meters": {
+        "defaultMessage": "پنجاه مِتر"
+    },
+    "from_100_meters": {
+        "defaultMessage": "صد مِتر"
+    },
+    "from_200_meters": {
+        "defaultMessage": "دویست مِتر"
+    },
+    "from_250_meters": {
+        "defaultMessage": "دویستُ پنجاه مِتر"
+    },
+    "from_300_meters": {
+        "defaultMessage": "سیصد مِتر"
+    },
+    "from_400_meters": {
+        "defaultMessage": "چهارصد مِتر"
+    },
+    "from_500_meters": {
+        "defaultMessage": "پانصد مِتر"
+    },
+    "from_600_meters": {
+        "defaultMessage": "شِشصد مِتر"
+    },
+    "from_700_meters": {
+        "defaultMessage": "هفتصد مِتر"
+    },
+    "from_750_meters": {
+        "defaultMessage": "هفتصدُ پنجاه مِتر"
+    },
+    "from_800_meters": {
+        "defaultMessage": "هشتصد مِتر"
+    },
+    "from_900_meters": {
+        "defaultMessage": "نهصد مِتر"
+    },
+    "from_1_kilometer": {
+        "defaultMessage": "یک کیلومِتر"
+    },
+    "from_1_5_kilometers": {
+        "defaultMessage": "یکُ نیم کیلومِتر"
+    },
+    "from_2_kilometers": {
+        "defaultMessage": "دو کیلومِتر"
+    },
+    "from_2_5_kilometers": {
+        "defaultMessage": "دُوُنیم کیلومِتر"
+    },
+    "from_3_kilometers": {
+        "defaultMessage": "سه کیلومِتر"
+    },
+    "from_over_3_kilometers": {
+        "defaultMessage": "بیش از سه کیلومِتر"
+    },
+    "at_the_end_of_the_road": {
+        "defaultMessage": "در انتهایِ جادّه،"
+    },
+    "in_over_2_miles": {
+        "defaultMessage": "بیش از دو مایْلْ جلوتر،"
+    },
+    "from_50_feet": {
+        "defaultMessage": "پنجاه فوت"
+    },
+    "from_100_feet": {
+        "defaultMessage": "صد فوت"
+    },
+    "from_200_feet": {
+        "defaultMessage": "دویست فوت"
+    },
+    "from_300_feet": {
+        "defaultMessage": "سیصد فوت"
+    },
+    "from_400_feet": {
+        "defaultMessage": "چهارصد فوت"
+    },
+    "from_500_feet": {
+        "defaultMessage": "پانصد فوت"
+    },
+    "from_600_feet": {
+        "defaultMessage": "ششصد فوت"
+    },
+    "from_700_feet": {
+        "defaultMessage": "هفتصد فوت"
+    },
+    "from_800_feet": {
+        "defaultMessage": "هشتصد فوت"
+    },
+    "from_900_feet": {
+        "defaultMessage": "نهصد فوت"
+    },
+    "from_1000_feet": {
+        "defaultMessage": "هزار فوت"
+    },
+    "from_1500_feet": {
+        "defaultMessage": "هزارُ پانصد فوت"
+    },
+    "from_2000_feet": {
+        "defaultMessage": "دُهِزار فوت"
+    },
+    "from_2500_feet": {
+        "defaultMessage": "دُهِزارُپانصد فوت"
+    },
+    "from_3000_feet": {
+        "defaultMessage": "سه هزار فوت"
+    },
+    "from_3500_feet": {
+        "defaultMessage": "سه هزارُ پانصد فوت"
+    },
+    "from_4000_feet": {
+        "defaultMessage": "چهار هزار فوت"
+    },
+    "from_4500_feet": {
+        "defaultMessage": "چهار هِزارُپانصد فوت"
+    },
+    "from_5000_feet": {
+        "defaultMessage": "پانصد هِزار فوت"
+    },
+    "from_1_mile": {
+        "defaultMessage": "یک مایْلْ"
+    },
+    "from_1_5_miles": {
+        "defaultMessage": "یکُ نیم مایْلْ"
+    },
+    "from_2_miles": {
+        "defaultMessage": "دو مایْلْ"
+    },
+    "from_over_2_miles": {
+        "defaultMessage": "بیش از دو مایْلْ"
     }
 }

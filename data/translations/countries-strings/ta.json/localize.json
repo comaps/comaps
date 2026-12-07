@@ -9,13 +9,13 @@
         "defaultMessage": "அலபாமா"
     },
     "Albania": {
-        "defaultMessage": "ஆல்பேனியா"
+        "defaultMessage": "அல்பேனியா"
     },
     "Algeria": {
-        "defaultMessage": "ஆல்ஜீரியா"
+        "defaultMessage": "அல்ஜீரியா"
     },
     "Algeria_Central": {
-        "defaultMessage": "ஆல்ஜீரியா — மையம்"
+        "defaultMessage": "அல்ஜீரியா — மையம்"
     },
     "Algeria_Coast": {
         "defaultMessage": "அல்ஜீரியா — வடக்கு"
@@ -30,19 +30,19 @@
         "defaultMessage": "அங்கியுலா"
     },
     "Antarctica": {
-        "defaultMessage": "அண்டார்ட்டிக்கா"
+        "defaultMessage": "அந்தாட்டிக்கா"
     },
     "Antigua and Barbuda": {
         "defaultMessage": "அன்டிகுவாவும் பர்புடாவும்"
     },
     "Argentina": {
-        "defaultMessage": "அர்ஜென்டினா"
+        "defaultMessage": "அர்ஜென்த்தீனா"
     },
     "Argentina_Buenos Aires_North": {
-        "defaultMessage": "புவெனஸ் ஐரிஸ் மாநிலம் — வடக்கு"
+        "defaultMessage": "புவெனொஸ் ஐரேஸ் மாநிலம் — வடக்கு"
     },
     "Argentina_Buenos Aires_South": {
-        "defaultMessage": "புவெனஸ் ஐரிஸ் மாநிலம் — தெற்கு"
+        "defaultMessage": "புவெனொஸ் ஐரேஸ் மாநிலம் — தெற்கு"
     },
     "Argentina_Cuyo": {
         "defaultMessage": "குயோ"
@@ -51,7 +51,7 @@
         "defaultMessage": "மெசொப்பொதாமியா"
     },
     "Argentina_Northwest": {
-        "defaultMessage": "அர்ஜென்டினா — வடமேற்கு"
+        "defaultMessage": "அர்ஜென்த்தீனா — வடமேற்கு"
     },
     "Argentina_Pampas": {
         "defaultMessage": "பம்பாஸ்"
@@ -72,19 +72,19 @@
         "defaultMessage": "மெல்பேர்ண்"
     },
     "Australia_New South Wales": {
-        "defaultMessage": "நியூ சவுத் வேல்சு"
+        "defaultMessage": "நியூ சவுத் வேல்ஸ்"
     },
     "Australia_Northern Territory": {
         "defaultMessage": "வட ஆள்புலம்"
     },
     "Australia_Queensland": {
-        "defaultMessage": "குயின்ஸ்லாந்து"
+        "defaultMessage": "குவீன்ஸ்லான்ட்"
     },
     "Australia_South Australia": {
         "defaultMessage": "தெற்கு ஆஸ்திரேலியா"
     },
     "Australia_Tasmania": {
-        "defaultMessage": "தாசுமேனியா"
+        "defaultMessage": "டாஸ்மேனியா"
     },
     "Australia_Victoria": {
         "defaultMessage": "விக்டோரியா"
@@ -99,19 +99,19 @@
         "defaultMessage": "புர்கென்லான்ட்"
     },
     "Austria_Carinthia": {
-        "defaultMessage": "கரின்தையா"
+        "defaultMessage": "கரின்தியா"
     },
     "Austria_Lower Austria_West": {
         "defaultMessage": "கீழ் ஆஸ்திரியா — மேற்கு"
     },
     "Austria_Lower Austria_Wien": {
-        "defaultMessage": "வியன்னா மற்றும் கிழக்கத்திய கீழ் ஆஸ்திரியா"
+        "defaultMessage": "வியன்னா மற்றும் கீழ் ஆஸ்திரியா — கிழக்கு"
     },
     "Austria_Salzburg": {
-        "defaultMessage": "சல்பேர்க்"
+        "defaultMessage": "சல்ஸ்புர்க்"
     },
     "Austria_Styria": {
-        "defaultMessage": "சிடிரியா"
+        "defaultMessage": "ஸ்டிரியா"
     },
     "Austria_Tyrol": {
         "defaultMessage": "டைரொல்"
@@ -120,13 +120,13 @@
         "defaultMessage": "மேல் ஆஸ்திரியா"
     },
     "Austria_Vorarlberg": {
-        "defaultMessage": "வொரர்ல்பேர்க்"
+        "defaultMessage": "வொரார்ல்புர்க்"
     },
     "Azerbaijan": {
-        "defaultMessage": "அசர்பைஜான்"
+        "defaultMessage": "அஜர்பைஜான்"
     },
     "Azerbaijan Region": {
-        "defaultMessage": "அசர்பைஜான்"
+        "defaultMessage": "அஜர்பைஜான் வட்டாரம்"
     },
     "Bahrain": {
         "defaultMessage": "பகுரைன்"
@@ -135,7 +135,7 @@
         "defaultMessage": "வங்களதேசம்"
     },
     "Barbados": {
-        "defaultMessage": "பார்படோசு"
+        "defaultMessage": "பார்படோஸ்"
     },
     "Belarus": {
         "defaultMessage": "பெலருஸ்"
@@ -156,13 +156,13 @@
         "defaultMessage": "மின்ஸ்க் வட்டாரம்"
     },
     "Belarus_Vitebsk Region": {
-        "defaultMessage": "வைடெப்ஸ்க் வட்டாரம்"
+        "defaultMessage": "விட்டெப்ஸ்க் வட்டாரம்"
     },
     "Belgium": {
         "defaultMessage": "பெல்ஜியம்"
     },
     "Belgium_Antwerp": {
-        "defaultMessage": "ஆண்ட்வெர்ப் மாவட்டாரம்"
+        "defaultMessage": "ஆண்ட்வெர்ப் மாநிலம்"
     },
     "US_Illinois_Springfield": {
         "defaultMessage": "Springfield"
@@ -228,7 +228,7 @@
         "defaultMessage": "Prešov Region"
     },
     "Canada_British Columbia_Far_North": {
-        "defaultMessage": "British Columbia — East"
+        "defaultMessage": "பிரித்தானிய கொலம்பியா — கிழக்கு"
     },
     "Ethiopia": {
         "defaultMessage": "Ethiopia"
@@ -363,7 +363,7 @@
         "defaultMessage": "Madison"
     },
     "Brazil_Bahia": {
-        "defaultMessage": "Bahia"
+        "defaultMessage": "பஹியா"
     },
     "Estonia_West": {
         "defaultMessage": "Estonia — West"
@@ -396,7 +396,7 @@
         "defaultMessage": "Fort Worth, Weatherford, Sherman"
     },
     "Botswana": {
-        "defaultMessage": "Botswana"
+        "defaultMessage": "போட்ஸ்வானா"
     },
     "France_Ile-de-France_Paris": {
         "defaultMessage": "Paris"
@@ -420,13 +420,13 @@
         "defaultMessage": "Abu Dhabi, Dubai, Ajman"
     },
     "Brazil_Parana": {
-        "defaultMessage": "Paraná"
+        "defaultMessage": "பரனா"
     },
     "US_Mississippi_Gulfport Description": {
         "defaultMessage": "Hattiesburg, Pascagoula, Biloxi"
     },
     "Canada_Alberta_North": {
-        "defaultMessage": "Alberta — North"
+        "defaultMessage": "அல்பெர்டா — வடக்கு"
     },
     "US_Florida_Jacksonville Description": {
         "defaultMessage": "Tallahassee, Pensacola, Panama City"
@@ -501,7 +501,7 @@
         "defaultMessage": "Rennes, Saint-Malo, Fougères"
     },
     "Burkina Faso": {
-        "defaultMessage": "Burkina Faso"
+        "defaultMessage": "புர்கினா ஃபாசோ"
     },
     "Czech_Moravskoslezsko": {
         "defaultMessage": "Moravian-Silesian Region"
@@ -561,7 +561,7 @@
         "defaultMessage": "Lille"
     },
     "Canada_Manitoba_Northeast": {
-        "defaultMessage": "Manitoba — North"
+        "defaultMessage": "மனிட்டோபா — வடக்கு"
     },
     "Japan_Chugoku Region": {
         "defaultMessage": "Chūgoku Region"
@@ -714,7 +714,7 @@
         "defaultMessage": "Zhongwei, Wuzhong, Qingtongxia"
     },
     "Belize": {
-        "defaultMessage": "Belize"
+        "defaultMessage": "பெலீஸ்"
     },
     "Russia_Kirov Oblast Description": {
         "defaultMessage": "Kirov, Kirovo-Chepetsk, Slobodskoy"
@@ -756,7 +756,7 @@
         "defaultMessage": "Blacksburg, Christiansburg, Radford"
     },
     "Canada_British Columbia": {
-        "defaultMessage": "British Columbia"
+        "defaultMessage": "பிரித்தானிய கொலம்பியா"
     },
     "Russia_Yugra_Khanty": {
         "defaultMessage": "Yugra — Khanty-Mansiysk"
@@ -768,7 +768,7 @@
         "defaultMessage": "Zaragoza, Teruel, Huesca"
     },
     "Canada_Ontario": {
-        "defaultMessage": "Ontario"
+        "defaultMessage": "ஒன்டாரியோ"
     },
     "Poland_Masovian Voivodeship Description": {
         "defaultMessage": "Warsaw, Radom, Płock"
@@ -786,7 +786,7 @@
         "defaultMessage": "Baja California"
     },
     "Canada_British Columbia_Northeast": {
-        "defaultMessage": "British Columbia — North"
+        "defaultMessage": "பிரித்தானிய கொலம்பியா — வடக்கு"
     },
     "Tanzania": {
         "defaultMessage": "Tanzania"
@@ -891,7 +891,7 @@
         "defaultMessage": "France"
     },
     "Brazil": {
-        "defaultMessage": "Brazil"
+        "defaultMessage": "பிரேசில்"
     },
     "US_California_Santa_Clara_Palo Alto": {
         "defaultMessage": "San Francisco"
@@ -906,7 +906,7 @@
         "defaultMessage": "Klagenfurt, Villach, Wolfsberg"
     },
     "Canada_British Columbia_North": {
-        "defaultMessage": "British Columbia — West"
+        "defaultMessage": "பிரித்தானிய கொலம்பியா — மேற்கு"
     },
     "France_Midi-Pyrenees_Tarn": {
         "defaultMessage": "Tarn"
@@ -945,7 +945,7 @@
         "defaultMessage": "Cleveland"
     },
     "Canada_Labrador_North": {
-        "defaultMessage": "Labrador — North"
+        "defaultMessage": "லாப்ரடோர் — வடக்கு"
     },
     "Saudi Arabia_North": {
         "defaultMessage": "Saudi Arabia — North"
@@ -975,13 +975,13 @@
         "defaultMessage": "South — Southland Region"
     },
     "Bosnia and Herzegovina_Republic of Srpska": {
-        "defaultMessage": "Republika Srpska"
+        "defaultMessage": "சிர்ப்ஸ்கா குடியரசு நாடு"
     },
     "Croatia_Central Description": {
         "defaultMessage": "Zagreb, Osijek, Ozalj"
     },
     "Brazil_Rio Grande do Norte": {
-        "defaultMessage": "Rio Grande do Norte"
+        "defaultMessage": "ரியோ கிரான்டே டே நொர்சி"
     },
     "Mexico_Central_West": {
         "defaultMessage": "Nayarit"
@@ -1176,7 +1176,7 @@
         "defaultMessage": "Pordenone, Sacile, San Vito al Tagliamento"
     },
     "Canada_British Columbia_Central": {
-        "defaultMessage": "British Columbia — Centre"
+        "defaultMessage": "பிரித்தானிய கொலம்பியா — மையம்"
     },
     "France_Limousin Description": {
         "defaultMessage": "Limoges, Brive-la-Gaillarde, Tulle"
@@ -1194,7 +1194,7 @@
         "defaultMessage": "Podlaskie Voivodeship"
     },
     "Brunei": {
-        "defaultMessage": "Brunei"
+        "defaultMessage": "பிருனே"
     },
     "China_Jilin": {
         "defaultMessage": "Jilin"
@@ -1302,7 +1302,7 @@
         "defaultMessage": "Maine-et-Loire"
     },
     "Canada_Labrador_West": {
-        "defaultMessage": "Labrador — West"
+        "defaultMessage": "லாப்ரடோர் — மேற்கு"
     },
     "Russia_Ryazan Oblast Description": {
         "defaultMessage": "Ryazan, Kasimov, Skopin"
@@ -1314,7 +1314,7 @@
         "defaultMessage": "Buenos Aires"
     },
     "Canada": {
-        "defaultMessage": "Canada"
+        "defaultMessage": "கனடா"
     },
     "Indonesia_Jawa Tengah Description": {
         "defaultMessage": "Semarang, Yogyakarta, Surakarta"
@@ -1536,7 +1536,7 @@
         "defaultMessage": "Port St. Lucie, Sarasota, Lakeland"
     },
     "Brazil_Southeast Region_Minas Gerais_North": {
-        "defaultMessage": "Minas Gerais — North"
+        "defaultMessage": "மினாஸ் கெரைஸ் — வடக்கு"
     },
     "US_South Carolina_Florence Description": {
         "defaultMessage": "Myrtle Beach, Rock Hill, Sumter"
@@ -1578,7 +1578,7 @@
         "defaultMessage": "Krasnodar Krai, Republic of Adygea"
     },
     "Brazil_Southeast Region_Espirito Santo": {
-        "defaultMessage": "Espírito Santo"
+        "defaultMessage": "எஸ்பீரிட்டொ சான்டொ"
     },
     "Saint Helena Ascension and Tristan da Cunha Description": {
         "defaultMessage": "Jamestown, Half Tree Hollow, Georgetown"
@@ -1587,7 +1587,7 @@
         "defaultMessage": "Del Rio, Eagle Pass, Uvalde"
     },
     "Canada_Nova Scotia_Sydney": {
-        "defaultMessage": "Sydney"
+        "defaultMessage": "சிட்னி"
     },
     "Djibouti Description": {
         "defaultMessage": "Djibouti, Randa, Yoboki"
@@ -1602,7 +1602,7 @@
         "defaultMessage": "Rivne Oblast"
     },
     "Bosnia and Herzegovina": {
-        "defaultMessage": "Bosnia and Herzegovina"
+        "defaultMessage": "பொஸ்னியா மற்றும் ஹெர்செகோவினா"
     },
     "New Jersey": {
         "defaultMessage": "New Jersey"
@@ -1743,7 +1743,7 @@
         "defaultMessage": "Cayenne, Saint-Laurent-du-Maroni, Matoury"
     },
     "Bolivia": {
-        "defaultMessage": "Bolivia"
+        "defaultMessage": "பொலிவியா"
     },
     "Ukraine_Chernivtsi Oblast Description": {
         "defaultMessage": "Chernivtsi, Storozhynets, Zastavna"
@@ -1866,7 +1866,7 @@
         "defaultMessage": "Giessen"
     },
     "Burundi": {
-        "defaultMessage": "Burundi"
+        "defaultMessage": "புருந்தி"
     },
     "US_Maryland_Baltimore": {
         "defaultMessage": "Baltimore"
@@ -1893,7 +1893,7 @@
         "defaultMessage": "Lithuania"
     },
     "Belgium_Limburg": {
-        "defaultMessage": "Limburg Province"
+        "defaultMessage": "லிம்புர்க் மாநிலம்"
     },
     "South Africa_Eastern Cape": {
         "defaultMessage": "Eastern Cape"
@@ -1926,10 +1926,10 @@
         "defaultMessage": "Evansville"
     },
     "Canada_Labrador": {
-        "defaultMessage": "Labrador"
+        "defaultMessage": "லாப்ரடோர்"
     },
     "Canada_Nunavut": {
-        "defaultMessage": "Nunavut"
+        "defaultMessage": "நுனவுட்"
     },
     "Italy_Veneto": {
         "defaultMessage": "Veneto"
@@ -2025,7 +2025,7 @@
         "defaultMessage": "Harrisonburg, Charlottesville, Danville"
     },
     "Brazil_Southeast Region_Sao Paulo_City": {
-        "defaultMessage": "São Paulo — Santos"
+        "defaultMessage": "சாவோ பாவுலோ — சான்டோஸ்"
     },
     "Italy_Lombardy_Bergamo": {
         "defaultMessage": "Province of Bergamo"
@@ -2037,7 +2037,7 @@
         "defaultMessage": "Nurpur, Mandi, Bharmour"
     },
     "Belgium_West Flanders": {
-        "defaultMessage": "West Flanders Province"
+        "defaultMessage": "மேற்கு ஃபிலான்டர்ஸ் மாநிலம்"
     },
     "Turkey_Central Anatolia Region_Ankara": {
         "defaultMessage": "Central Anatolia — Ankara"
@@ -2151,10 +2151,10 @@
         "defaultMessage": "Astana, Karaganda, Pavlodar"
     },
     "Canada_Newfoundland": {
-        "defaultMessage": "Newfoundland"
+        "defaultMessage": "நியூஃபண்ட்லன்ட்"
     },
     "Canada_Ontario_Northeastern_North": {
-        "defaultMessage": "Moose Factory"
+        "defaultMessage": "மூஸ் ஃபாக்டொரி"
     },
     "Venezuela_North Description": {
         "defaultMessage": "Valencia, Barquisimeto, Maracay"
@@ -2235,7 +2235,7 @@
         "defaultMessage": "Mostviertel, Waldviertel"
     },
     "Belgium_East Flanders": {
-        "defaultMessage": "East Flanders Province"
+        "defaultMessage": "கிழக்கு ஃபிலான்டர்ஸ் மாநிலம்"
     },
     "Kenya": {
         "defaultMessage": "Kenya"
@@ -2307,7 +2307,7 @@
         "defaultMessage": "Lom, Raufoss, Gjøvik"
     },
     "Canada_Manitoba": {
-        "defaultMessage": "Manitoba"
+        "defaultMessage": "மனிட்டோபா"
     },
     "Netherlands_North Brabant_Tiburg Description": {
         "defaultMessage": "Tilburg, Breda, Baarle-Hertog"
@@ -2373,7 +2373,7 @@
         "defaultMessage": "Bridgetown, Oistins, Speightstown"
     },
     "Cameroon_Central": {
-        "defaultMessage": "Cameroon — Centre"
+        "defaultMessage": "கமெரூன் — மையம்"
     },
     "Russia_Omsk Oblast Description": {
         "defaultMessage": "Omsk, Tara, Isilkul"
@@ -2403,7 +2403,7 @@
         "defaultMessage": "Nantes, Saint-Herblain, Rezé"
     },
     "Canada_Ontario_London": {
-        "defaultMessage": "London"
+        "defaultMessage": "லண்டன்"
     },
     "US_Wisconsin_North Description": {
         "defaultMessage": "Superior, Rhinelander, Marinette"
@@ -2481,13 +2481,13 @@
         "defaultMessage": "Jordan"
     },
     "Brazil_Mato Grosso Do Sul": {
-        "defaultMessage": "Mato Grosso do Sul"
+        "defaultMessage": "மாட்டோ கிரோசோ டோ சுல்"
     },
     "Switzerland_Espace Mittelland_East Short": {
         "defaultMessage": "Espace Mittelland"
     },
     "Belgium_Flemish Brabant": {
-        "defaultMessage": "Flemish Brabant Province"
+        "defaultMessage": "ஃபிலெமிஷ் பிரபான்ட் மாநிலம்"
     },
     "US_North Dakota_Bismarck Description": {
         "defaultMessage": "Dickinson, Mandan, Watford City"
@@ -2676,7 +2676,7 @@
         "defaultMessage": "Sydney, Canberra, Newcastle"
     },
     "Bosnia and Herzegovina_Entity Federation of Bosnia and Herzegovina": {
-        "defaultMessage": "Federation of Bosnia and Herzegovina"
+        "defaultMessage": "பொஸ்னியா ஹெர்செகோவினா கூட்டரசு"
     },
     "China_Jiangsu": {
         "defaultMessage": "Jiangsu"
@@ -2724,7 +2724,7 @@
         "defaultMessage": "Brussels, Schaerbeek - Schaarbeek, Anderlecht"
     },
     "Belgium_Luxembourg": {
-        "defaultMessage": "Luxembourg Province"
+        "defaultMessage": "லக்சம்பர்க் மாநிலம்"
     },
     "Germany_Schleswig-Holstein": {
         "defaultMessage": "Schleswig-Holstein"
@@ -2862,7 +2862,7 @@
         "defaultMessage": "Eswatini"
     },
     "Canada_Nova Scotia_Halifax": {
-        "defaultMessage": "Halifax"
+        "defaultMessage": "ஹாலிஃபாக்ஸ்"
     },
     "Netherlands_North Holland_Zaandam": {
         "defaultMessage": "North Holland — Zaanstad"
@@ -2907,13 +2907,13 @@
         "defaultMessage": "Savannah, Albany, Valdosta"
     },
     "Canada_Northwest Territories_East": {
-        "defaultMessage": "Northwest Territories — East"
+        "defaultMessage": "வடமேற்கு பிராந்தியங்கள் — கிழக்கு"
     },
     "Norway_Southern": {
         "defaultMessage": "Southern Norway"
     },
     "Canada_Nunavut_North": {
-        "defaultMessage": "Nunavut — North"
+        "defaultMessage": "நுனவுட் — வடக்கு"
     },
     "Canada_Quebec_Quebec Description": {
         "defaultMessage": "Quebec, Sherbrooke, Drummondville"
@@ -3216,7 +3216,7 @@
         "defaultMessage": "Perugia, Terni, Foligno"
     },
     "Canada_Ontario_Bame": {
-        "defaultMessage": "Barrie"
+        "defaultMessage": "பாரி"
     },
     "Russia_Magadan Oblast Description": {
         "defaultMessage": "Magadan, Ola, Susuman"
@@ -3252,7 +3252,7 @@
         "defaultMessage": "Arkhangelsk, Severodvinsk, Novodvinsk"
     },
     "Canada_Newfoundland_East": {
-        "defaultMessage": "Newfoundland — East"
+        "defaultMessage": "நியூஃபண்ட்லன்ட் — கிழக்கு"
     },
     "Ukraine_Volyn Oblast Description": {
         "defaultMessage": "Lutsk, Kovel, Novovolynsk"
@@ -3381,7 +3381,7 @@
         "defaultMessage": "Essonne"
     },
     "British Virgin Islands": {
-        "defaultMessage": "British Virgin Islands"
+        "defaultMessage": "பிரித்தானிய கன்னி தீவுகள்"
     },
     "Brazil_North Region_East Short": {
         "defaultMessage": "North Region"
@@ -3399,7 +3399,7 @@
         "defaultMessage": "North Macedonia"
     },
     "Canada_British Columbia_Vancouver": {
-        "defaultMessage": "Vancouver"
+        "defaultMessage": "வான்குவர்"
     },
     "Finland_Western Finland_Jyvaskyla": {
         "defaultMessage": "Western Finland — Jyväskylä"
@@ -3471,7 +3471,7 @@
         "defaultMessage": "Würzburg, Aschaffenburg, Schweinfurt"
     },
     "Canada_Alberta_Edmonton": {
-        "defaultMessage": "Edmonton"
+        "defaultMessage": "எட்மொன்டன்"
     },
     "Russia_Jewish Autonomous Oblast": {
         "defaultMessage": "Jewish Autonomous Oblast"
@@ -3588,7 +3588,7 @@
         "defaultMessage": "Nantucket, Provincetown, Falmouth"
     },
     "Canada_Nova Scotia": {
-        "defaultMessage": "Nova Scotia"
+        "defaultMessage": "நோவா ஸ்கோஷா"
     },
     "Japan_Hokkaido Region_East": {
         "defaultMessage": "Hokkaidō — East"
@@ -3699,7 +3699,7 @@
         "defaultMessage": "Shaanxi"
     },
     "Bolivia_South": {
-        "defaultMessage": "Bolivia – South"
+        "defaultMessage": "பொலிவியா – தெற்கு"
     },
     "Nicaragua": {
         "defaultMessage": "Nicaragua"
@@ -3810,7 +3810,7 @@
         "defaultMessage": "Norway"
     },
     "Canada_New Brunswick": {
-        "defaultMessage": "New Brunswick"
+        "defaultMessage": "நியூ பிருன்ஸ்விக்"
     },
     "Brazil_Southeast Region_Sao Paulo_West Description": {
         "defaultMessage": "Ribeirão Preto, São José do Rio Preto, Franca"
@@ -3828,7 +3828,7 @@
         "defaultMessage": "Sardinia"
     },
     "Campo de Hielo Sur": {
-        "defaultMessage": "Southern Patagonian Ice Field"
+        "defaultMessage": "தென் பட்டகோனிய பனிக்கட்டி புலம்"
     },
     "Italy_Tuscany_Grosseto": {
         "defaultMessage": "Tuscany — South East"
@@ -3843,7 +3843,7 @@
         "defaultMessage": "Saint Petersburg"
     },
     "Bulgaria": {
-        "defaultMessage": "Bulgaria"
+        "defaultMessage": "புல்காரியா"
     },
     "Nepal_East": {
         "defaultMessage": "Nepal — East"
@@ -4053,7 +4053,7 @@
         "defaultMessage": "Izmir, Denizli, Muğla"
     },
     "Brazil_Southeast Region_Rio de Janeiro": {
-        "defaultMessage": "Rio de Janeiro"
+        "defaultMessage": "ரியோ டே ஜனேரோ"
     },
     "Thailand_South Description": {
         "defaultMessage": "Bangkok, Nonthaburi, Chaophraya Surasak"
@@ -4080,7 +4080,7 @@
         "defaultMessage": "Tokyo Prefecture"
     },
     "Canada_Labrador_South": {
-        "defaultMessage": "Labrador — South"
+        "defaultMessage": "லாப்ரடோர் — தெற்கு"
     },
     "France_Auvergne_Cantal": {
         "defaultMessage": "Cantal"
@@ -4131,7 +4131,7 @@
         "defaultMessage": "Vendée"
     },
     "Brazil_Southeast Region_Minas Gerais_Contagem": {
-        "defaultMessage": "Minas Gerais — Contagem"
+        "defaultMessage": "மினாஸ் கெரைஸ் — கொன்டாகெம்"
     },
     "US_Oregon_Eugene Description": {
         "defaultMessage": "Medford, Corvallis, Roseburg"
@@ -4140,7 +4140,7 @@
         "defaultMessage": "Clermont-Ferrand, Cournon-d'Auvergne, Riom"
     },
     "Canada_Manitoba_South": {
-        "defaultMessage": "Brandon"
+        "defaultMessage": "பிரான்டன்"
     },
     "Romania_South_West Description": {
         "defaultMessage": "Craiova, Slatina, Râmnicu Vâlcea"
@@ -4167,7 +4167,7 @@
         "defaultMessage": "Davenport, Iowa City, Burlington"
     },
     "Brazil_Santa Catarina": {
-        "defaultMessage": "Santa Catarina"
+        "defaultMessage": "சான்டா கட்டரீனா"
     },
     "US_Georgia_Macon": {
         "defaultMessage": "Macon"
@@ -4188,7 +4188,7 @@
         "defaultMessage": "Hauts-de-Seine"
     },
     "Bhutan": {
-        "defaultMessage": "Bhutan"
+        "defaultMessage": "புட்டான்"
     },
     "Japan_Kyushu Region_Oita": {
         "defaultMessage": "Ōita Prefecture"
@@ -4380,7 +4380,7 @@
         "defaultMessage": "Michigan"
     },
     "Belgium_Namur": {
-        "defaultMessage": "Namur Province"
+        "defaultMessage": "நமுர் மாநிலம்"
     },
     "US_Puerto Rico Description": {
         "defaultMessage": "San Juan, Mayaguez, Ponce"
@@ -4446,7 +4446,7 @@
         "defaultMessage": "Stockholm, Huddinge, Nacka"
     },
     "Cameroon_West": {
-        "defaultMessage": "Cameroon — West"
+        "defaultMessage": "கமெரூன் — மேரற்கு"
     },
     "France_Picardy_Somme": {
         "defaultMessage": "Somme"
@@ -4569,7 +4569,7 @@
         "defaultMessage": "Kotlas, Koryazhma, Vychegodskiy"
     },
     "Canada_Newfoundland_West": {
-        "defaultMessage": "Newfoundland — West"
+        "defaultMessage": "நியூஃபண்ட்லன்ட் — மேற்கு"
     },
     "Russian Federation": {
         "defaultMessage": "Russia"
@@ -4755,7 +4755,7 @@
         "defaultMessage": "Aachen, Düren, Simmerath"
     },
     "California": {
-        "defaultMessage": "California"
+        "defaultMessage": "கலிஃபோர்னியா"
     },
     "Norway_North Trondelag Description": {
         "defaultMessage": "Kolvereid, Stjørdal, Steinkjer"
@@ -4908,7 +4908,7 @@
         "defaultMessage": "Lozère"
     },
     "Canada_Nunavut_South": {
-        "defaultMessage": "Nunavut — South"
+        "defaultMessage": "நுனவுட் — தெற்கு"
     },
     "UK_England_Greater London Description": {
         "defaultMessage": "London, Croydon, Ilford"
@@ -4992,7 +4992,7 @@
         "defaultMessage": "Modesto, Merced, Madera"
     },
     "Canada_Manitoba_Northwest": {
-        "defaultMessage": "Manitoba — West"
+        "defaultMessage": "மனிட்டோபா — மேற்கு"
     },
     "France_New Caledonia": {
         "defaultMessage": "New Caledonia"
@@ -5238,7 +5238,7 @@
         "defaultMessage": "Malta"
     },
     "Brazil_Northeast Region": {
-        "defaultMessage": "Northeast Region"
+        "defaultMessage": "வடகிழக்கு வட்டாரம்"
     },
     "Nepal_West": {
         "defaultMessage": "Nepal — West"
@@ -5259,7 +5259,7 @@
         "defaultMessage": "Chūbu Region"
     },
     "Belgium_Liege": {
-        "defaultMessage": "Liège Province"
+        "defaultMessage": "லியெஜ் மிநலிம்"
     },
     "Russia_Chukotka Autonomous Okrug": {
         "defaultMessage": "Chukotka Autonomous Okrug"
@@ -5307,7 +5307,7 @@
         "defaultMessage": "Inner Mongolia"
     },
     "Bermuda": {
-        "defaultMessage": "Bermuda"
+        "defaultMessage": "பெர்மியுடா"
     },
     "Ghana Description": {
         "defaultMessage": "Accra, Kumasi, Wechiau"
@@ -5379,7 +5379,7 @@
         "defaultMessage": "Perpignan, Canet-en-Roussillon, Saint-Estève"
     },
     "Bolivia_North": {
-        "defaultMessage": "Bolivia – North"
+        "defaultMessage": "பெலிவியா – வடக்கு"
     },
     "Sudan": {
         "defaultMessage": "Sudan"
@@ -5553,7 +5553,7 @@
         "defaultMessage": "Buala, Lata, Honiara"
     },
     "Cambodia": {
-        "defaultMessage": "Cambodia"
+        "defaultMessage": "கம்போடியா"
     },
     "Germany_Hamburg_main": {
         "defaultMessage": "Hamburg"
@@ -5637,7 +5637,7 @@
         "defaultMessage": "Feridhoo, Malé, Dhiggiri"
     },
     "Canada_Northwest Territories_Yellowknife": {
-        "defaultMessage": "Yellowknife"
+        "defaultMessage": "யெலோனைஃப்"
     },
     "US_Wyoming": {
         "defaultMessage": "Wyoming"
@@ -5862,7 +5862,7 @@
         "defaultMessage": "Port Lavaca, Cuero, Gonzales"
     },
     "Brazil_Southeast Region_Sao Paulo_Campinas": {
-        "defaultMessage": "São Paulo — Campinas"
+        "defaultMessage": "சாவோ பாவுலோ — காம்பினாஸ்"
     },
     "South Africa_Northern Cape": {
         "defaultMessage": "Northern Cape"
@@ -5910,7 +5910,7 @@
         "defaultMessage": "Fresno"
     },
     "British Indian Ocean Territory": {
-        "defaultMessage": "British Indian Ocean Territory"
+        "defaultMessage": "பிரித்தானிய இந்திய கரைகடந்த ஆள்புலம்"
     },
     "India_Karnataka": {
         "defaultMessage": "Karnataka"
@@ -5952,7 +5952,7 @@
         "defaultMessage": "Hokkaidō — West"
     },
     "Brazil_Goias": {
-        "defaultMessage": "Goiás"
+        "defaultMessage": "கோயாஸ்"
     },
     "Japan_Kinki Region_Osaka_West": {
         "defaultMessage": "Ōsaka — West"
@@ -6039,7 +6039,7 @@
         "defaultMessage": "Melilla"
     },
     "Canada_Alberta": {
-        "defaultMessage": "Alberta"
+        "defaultMessage": "அல்பெர்டா"
     },
     "US_Virginia_Norfolk Description": {
         "defaultMessage": "Virginia Beach, Chesapeake, Newport News"
@@ -6105,7 +6105,7 @@
         "defaultMessage": "Kherson, Nova Kakhovka, Наддніпрянське"
     },
     "Canada_British Columbia_Islands": {
-        "defaultMessage": "Vancouver Island"
+        "defaultMessage": "வான்குவர் தீவு"
     },
     "US_Oklahoma_Tulsa Description": {
         "defaultMessage": "Muskogee, Stillwater, Bartlesville"
@@ -6324,7 +6324,7 @@
         "defaultMessage": "Jihlava, Třebíč, Havlíčkův Brod"
     },
     "Canada_Ontario_Northeastern_Central": {
-        "defaultMessage": "Timmins"
+        "defaultMessage": "டிம்மின்ஸ்"
     },
     "Canada_Ontario_Toronto Description": {
         "defaultMessage": "Toronto, Guelph, Mississauga"
@@ -6417,7 +6417,7 @@
         "defaultMessage": "Utrecht, Nieuwegein, Houten"
     },
     "Brazil_North Region": {
-        "defaultMessage": "North Region, Brazil"
+        "defaultMessage": "வடக்கு வட்டாரம், பிரேசில்"
     },
     "Germany_Saxony-Anhalt_Halle Description": {
         "defaultMessage": "Halle (Saale), Dessau-Roßlau, Zerbst/Anhalt"
@@ -6441,7 +6441,7 @@
         "defaultMessage": "Albany, Utica, Watertown"
     },
     "Cameroon": {
-        "defaultMessage": "Cameroon"
+        "defaultMessage": "கமெரூன்"
     },
     "Spain_Ceuta Description": {
         "defaultMessage": "Ceuta"
@@ -6531,7 +6531,7 @@
         "defaultMessage": "Manila, Quezon City, Pasig"
     },
     "Canada_Manitoba_Winnipeg": {
-        "defaultMessage": "Winnipeg"
+        "defaultMessage": "வின்னிபெக்"
     },
     "Germany_Baden-Wurttemberg_Regierungsbezirk Freiburg": {
         "defaultMessage": "Freiburg im Breisgau"
@@ -6618,7 +6618,7 @@
         "defaultMessage": "La Roche-sur-Yon, Les Sables-d'Olonne, Challans"
     },
     "Canada_British Columbia_Southeast": {
-        "defaultMessage": "Kelowna"
+        "defaultMessage": "கெலொனா"
     },
     "US_Illinois_South Description": {
         "defaultMessage": "Belleville, Marion, East St. Louis"
@@ -6678,7 +6678,7 @@
         "defaultMessage": "Vienna, Industrieviertel, Weinviertel"
     },
     "Brazil_Mato Grosso": {
-        "defaultMessage": "Mato Grosso"
+        "defaultMessage": "மாட்டோ கிரோசோ"
     },
     "US_Mississippi_Gulfport": {
         "defaultMessage": "Gulfport"
@@ -6726,7 +6726,7 @@
         "defaultMessage": "Sofia, Plovdiv, Pleven"
     },
     "Canada_Newfoundland_South": {
-        "defaultMessage": "Newfoundland — South"
+        "defaultMessage": "நியூஃபண்ட்லன்ட் — தெற்கு"
     },
     "France_Picardy_Oise Description": {
         "defaultMessage": "Beauvais, Compiègne, Creil"
@@ -6888,7 +6888,7 @@
         "defaultMessage": "Rostov Oblast"
     },
     "Belgium_Walloon Brabant": {
-        "defaultMessage": "Walloon Brabant Province"
+        "defaultMessage": "வலூன் பிரபான்ட் மாநிலம்"
     },
     "Canada_Ontario_Bame Description": {
         "defaultMessage": "Barrie, Wasaga Beach, Deep River"
@@ -6984,7 +6984,7 @@
         "defaultMessage": "Guatemala"
     },
     "Canada_Northwest Territories_North": {
-        "defaultMessage": "Northwest Territories — North"
+        "defaultMessage": "வடமேற்கு பிராந்தியங்கள் — வடக்கு"
     },
     "Italy_Piemont_Vercelli": {
         "defaultMessage": "Province of Vercelli"
@@ -6999,7 +6999,7 @@
         "defaultMessage": "North Brabant — Uden"
     },
     "Brazil_South Region": {
-        "defaultMessage": "Southern Brazil"
+        "defaultMessage": "பிரேசில் தெற்கு வட்டாரம்"
     },
     "Germany_Brandenburg_South": {
         "defaultMessage": "Cottbus"
@@ -7089,7 +7089,7 @@
         "defaultMessage": "Puerto Princesa, Masbate, Calapan"
     },
     "Canada_Newfoundland_North": {
-        "defaultMessage": "Newfoundland — North"
+        "defaultMessage": "நியூஃபண்ட்லன்ட் — வடக்கு"
     },
     "Japan_Kanto_Ibaraki Description": {
         "defaultMessage": "Inashiki, Hokota, Ishioka"
@@ -7110,7 +7110,7 @@
         "defaultMessage": "Northern Ireland"
     },
     "Bosnia and Herzegovina_Brcko district of Bosnia and Herzegowina": {
-        "defaultMessage": "Brčko District"
+        "defaultMessage": "பிர்ச்கோ வட்டாரம்"
     },
     "Philippines_Visayas": {
         "defaultMessage": "Visayas"
@@ -7200,7 +7200,7 @@
         "defaultMessage": "Finland"
     },
     "Belgium_Hainaut": {
-        "defaultMessage": "Hainaut Province"
+        "defaultMessage": "ஹைனௌட் மாநிலம்"
     },
     "Canada_Manitoba_Northeast Description": {
         "defaultMessage": "Caribou, Manigotagan, English Brook"
@@ -7236,7 +7236,7 @@
         "defaultMessage": "Khabarovsk, Komsomolsk-on-Amur, Amursk"
     },
     "Canada_Ontario_Kingston": {
-        "defaultMessage": "Kingston"
+        "defaultMessage": "கிங்ஸ்டன்"
     },
     "US_Puerto Rico": {
         "defaultMessage": "Puerto Rico"
@@ -7341,7 +7341,7 @@
         "defaultMessage": "Pilsen, Klatovy, Rokycany"
     },
     "Benin": {
-        "defaultMessage": "Benin"
+        "defaultMessage": "பெநின்"
     },
     "Netherlands_North Brabant_Uden Description": {
         "defaultMessage": "Oss, Uden, Deurne"
@@ -7374,7 +7374,7 @@
         "defaultMessage": "Penza Oblast"
     },
     "Canada_Northwest Territories": {
-        "defaultMessage": "Northwest Territories"
+        "defaultMessage": "வடமேற்கு பிராந்தியங்கள்"
     },
     "Ukraine_Lviv Oblast Description": {
         "defaultMessage": "Lviv, Sambir City Council, Drohobych"
@@ -7449,7 +7449,7 @@
         "defaultMessage": "Glasgow, Edinburgh, Millport"
     },
     "Brazil_Southeast Region_Sao Paulo_West": {
-        "defaultMessage": "São Paulo — Ribeirão Preto"
+        "defaultMessage": "சாவோ பாவுலோ — ரிபேவாவொ பிரெட்டொ"
     },
     "India_Goa": {
         "defaultMessage": "Goa"
@@ -7560,7 +7560,7 @@
         "defaultMessage": "Trenčín, Prievidza, Považská Bystrica"
     },
     "Canada_Alberta_South": {
-        "defaultMessage": "Alberta — South"
+        "defaultMessage": "அல்பெர்டா — தெற்கு"
     },
     "Russia_Bryansk Oblast": {
         "defaultMessage": "Bryansk Oblast"
@@ -7629,7 +7629,7 @@
         "defaultMessage": "Narbonne, Carcassonne, Castelnaudary"
     },
     "Brazil_Paraiba": {
-        "defaultMessage": "Paraíba"
+        "defaultMessage": "பரைபா"
     },
     "Finland_Eastern Finland_South Description": {
         "defaultMessage": "Kuopio, Joensuu, Mikkeli"

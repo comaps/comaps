@@ -28,7 +28,7 @@
 /* View and button titles for accessibility */
 "zoom_to_country" = "Weergeven op kaart";
 /* Button text for the button at the center of the screen when the country is not downloaded and the size should not be shown */
-"country_status_download_without_size" = "Download kaart";
+"country_status_download_without_size" = "Kaart downloaden";
 /* Message to display at the center of the screen when the country download has failed */
 "country_status_download_failed" = "Downloaden is mislukt";
 /* Text in About screen */
@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "Tweedehands";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Accomodaties";
+"category_hotel" = "Accomodatie";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Bezienswaardigheden";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Apotheek";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Ziekenhuis";
+"category_hospital" = "Gezondheidszorg";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Toilet";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -307,7 +307,7 @@
 /* blue gray color */
 "blue_gray" = "Grijsblauw";
 "dialog_routing_disclaimer_title" = "Belangrijk bij het volgen van een route:";
-"dialog_routing_disclaimer_priority" = "— De situatie op de weg, verkeersregels en verkeersborden gaan altijd vóór op navigatie-aanwijzingen;";
+"dialog_routing_disclaimer_priority" = "— De situatie op de weg, verkeersregels, verkeersborden en verkeerstekens gaan altijd vóór op navigatie-aanwijzingen;";
 "dialog_routing_disclaimer_precision" = "— De kaart kan onnauwkeurig zijn en de voorgestelde route is niet altijd de optimale manier om de bestemming te bereiken;";
 "dialog_routing_disclaimer_recommendations" = "— Beschouw voorgestelde routes enkel als aanbevelingen;";
 "dialog_routing_disclaimer_borders" = "— Wees voorzichtig met routes in grensgebieden: door onze app gemaakte routes kunnen soms landsgrenzen kruisen waar toegangsbeperkingen gelden.";
@@ -638,7 +638,7 @@
 "pref_tts_speedcams_always" = "Waarschuw altijd";
 /* Speed camera settings menu option - Never warn (about speedcams) */
 "pref_tts_speedcams_never" = "Waarschuw nooit";
-"power_managment_title" = "Energiebesparende modus";
+"power_managment_title" = "Energiebesparingsmodus";
 "power_managment_description" = "Probeer energieverbruik te verminderen ten koste van enkele functies.";
 "power_managment_setting_never" = "Nooit";
 "power_managment_setting_auto" = "Wanneer batterij bijna leeg is";
@@ -885,7 +885,7 @@
 "layers_option_contour-lines" = "Hoogtelijnen";
 "layers_option_outdoor" = "Buitensport";
 "layers_option_buildings-3d" = "3D-gebouwen";
-"layers_power-saving" = "Deze laag is momenteel uitgeschakeld vanwege je instelling voor de energiebesparende modus";
+"layers_power-saving" = "Deze laag is momenteel uitgeschakeld vanwege je instelling voor de energiebesparingsmodus";
 "postionmode_locate" = "Eigen locatie vinden";
 "postionmode_locating" = "Eigen locatie vinden…";
 "postionmode_following" = "Locatie volgen met kaart gericht op het noorden";
@@ -908,3 +908,5 @@
 "stars_3" = "3-sterren";
 "stars_1" = "1-ster";
 "custom_map_server_message" = "Overschrijf de standaard server voor het downloaden van kaarten. Laat leeg om de standaardserver van CoMaps te gebruiken.";
+"category_picnic" = "Picknicktafel";
+"category_shelter" = "Schuilplaats";

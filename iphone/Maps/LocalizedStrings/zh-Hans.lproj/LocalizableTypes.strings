@@ -101,7 +101,7 @@
 "type.amenity.lounger" = "躺椅";
 "type.amenity.luggage_locker" = "行李寄存处";
 "type.amenity.marketplace" = "市场";
-"type.amenity.mobile_money_agent" = "Mobile Money Agent";
+"type.amenity.mobile_money_agent" = "移动货币代理点";
 "type.amenity.motorcycle_parking" = "摩托车停车场";
 "type.amenity.nightclub" = "夜总会";
 "type.amenity.nursing_home" = "养老院";
@@ -1586,3 +1586,6 @@
 "type.club" = "Club";
 "type.club.automobile" = "Automobile Club";
 "type.boundary.hazard" = "Hazardous Area";
+"type.aerialway.zip_line" = "Zip Line";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

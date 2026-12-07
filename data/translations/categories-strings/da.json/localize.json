@@ -18,7 +18,7 @@
         "defaultMessage": "Indkøb"
     },
     "@category_hotel": {
-        "defaultMessage": "Hotel|Hoteller"
+        "defaultMessage": "4Overnatning"
     },
     "@category_tourism": {
         "defaultMessage": "5Seværdigheder|4Turisme|3sightseeing"
@@ -408,10 +408,10 @@
         "defaultMessage": "Bedemand"
     },
     "@category_hospital": {
-        "defaultMessage": "4Hospital|3Sygehus"
+        "defaultMessage": "4Sundhedspleje"
     },
     "amenity-hospital|@category_hospital": {
-        "defaultMessage": "sygehus"
+        "defaultMessage": "4Hospital|3Sygehus"
     },
     "amenity-clinic|@category_hospital": {
         "defaultMessage": "4Klinik|hospital"
@@ -1975,5 +1975,20 @@
     },
     "club-youth_movement|@club": {
         "defaultMessage": "Ungdomsbevægelse"
+    },
+    "@category_picnic": {
+        "defaultMessage": "4Picnicbord"
+    },
+    "leisure-picnic_table|@category_picnic": {
+        "defaultMessage": "Picnic"
+    },
+    "@category_shelter": {
+        "defaultMessage": "Ly"
+    },
+    "aerialway-zip_line": {
+        "defaultMessage": "3Zipline"
+    },
+    "leisure-ice_rink": {
+        "defaultMessage": "Skøjtebane|Skøjte|Hurtigløb på skøjter|Speedskating|Skøjtearena"
     }
 }

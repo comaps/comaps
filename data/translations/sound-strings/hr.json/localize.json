@@ -319,5 +319,137 @@
     },
     "at_the_end_of_the_road": {
         "defaultMessage": "Na kraju ceste,"
+    },
+    "route_not_recalculating": {
+        "defaultMessage": "Nalaziš se %1$s od rute"
+    },
+    "in_over_3_kilometers": {
+        "defaultMessage": "U više od tri kilometra"
+    },
+    "from_50_meters": {
+        "defaultMessage": "pedeset metara"
+    },
+    "from_100_meters": {
+        "defaultMessage": "stotinu metara"
+    },
+    "from_200_meters": {
+        "defaultMessage": "dvije stotine metara"
+    },
+    "from_250_meters": {
+        "defaultMessage": "dvije stotine pedeset metara"
+    },
+    "from_300_meters": {
+        "defaultMessage": "tristo metara"
+    },
+    "from_400_meters": {
+        "defaultMessage": "četristo metara"
+    },
+    "from_500_meters": {
+        "defaultMessage": "petsto metara"
+    },
+    "from_600_meters": {
+        "defaultMessage": "šesto metara"
+    },
+    "from_700_meters": {
+        "defaultMessage": "sedamsto metara"
+    },
+    "from_750_meters": {
+        "defaultMessage": "sedamsto pedeset metara"
+    },
+    "from_800_meters": {
+        "defaultMessage": "osamstotina metara"
+    },
+    "from_900_meters": {
+        "defaultMessage": "devetsto metara"
+    },
+    "from_1_kilometer": {
+        "defaultMessage": "kilometar"
+    },
+    "from_1_5_kilometers": {
+        "defaultMessage": "jedan i pol kilometara"
+    },
+    "from_2_kilometers": {
+        "defaultMessage": "dva kilometra"
+    },
+    "from_2_5_kilometers": {
+        "defaultMessage": "dva i pol kilometra"
+    },
+    "from_3_kilometers": {
+        "defaultMessage": "tri kilometra"
+    },
+    "from_over_3_kilometers": {
+        "defaultMessage": "više od tri kilometra"
+    },
+    "in_over_2_miles": {
+        "defaultMessage": "Za više od dvije milje"
+    },
+    "from_50_feet": {
+        "defaultMessage": "pedeset stopa"
+    },
+    "from_100_feet": {
+        "defaultMessage": "stotinu stopa"
+    },
+    "from_200_feet": {
+        "defaultMessage": "dvjesto stopa"
+    },
+    "from_300_feet": {
+        "defaultMessage": "tristo stopa"
+    },
+    "from_400_feet": {
+        "defaultMessage": "četristo stopa"
+    },
+    "from_500_feet": {
+        "defaultMessage": "petsto stopa"
+    },
+    "from_600_feet": {
+        "defaultMessage": "šesto stopa"
+    },
+    "from_700_feet": {
+        "defaultMessage": "sedamsto stopa"
+    },
+    "from_800_feet": {
+        "defaultMessage": "osamsto stopa"
+    },
+    "from_900_feet": {
+        "defaultMessage": "devetsto stopa"
+    },
+    "from_1000_feet": {
+        "defaultMessage": "tisuću stopa"
+    },
+    "from_1500_feet": {
+        "defaultMessage": "petsto stopa"
+    },
+    "from_2000_feet": {
+        "defaultMessage": "dvije tisuće stopa"
+    },
+    "from_2500_feet": {
+        "defaultMessage": "dvijetisuće petsto stopa"
+    },
+    "from_3000_feet": {
+        "defaultMessage": "tri tisuće stopa"
+    },
+    "from_3500_feet": {
+        "defaultMessage": "tri tisuće petsto stopa"
+    },
+    "from_4000_feet": {
+        "defaultMessage": "četiri tisuće stopa"
+    },
+    "from_4500_feet": {
+        "defaultMessage": "četiri tisuće petsto stopa"
+    },
+    "from_5000_feet": {
+        "defaultMessage": "pet tisuća stopa"
+    },
+    "from_1_mile": {
+        "defaultMessage": "jedna milja"
+    },
+    "from_1_5_miles": {
+        "defaultMessage": "jedna i pol milja"
+    },
+    "from_2_miles": {
+        "defaultMessage": "dvije milje"
+    },
+    "from_over_2_miles": {
+        "defaultMessage": "više od dvije milje"
     }
 }

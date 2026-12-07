@@ -1870,5 +1870,56 @@
     },
     "amenity-tool_library": {
         "defaultMessage": "Werkzeugbibliothek"
+    },
+    "amenity-fast_food-cafeteria|@category_eat": {
+        "defaultMessage": "4Cafeteria|4Kantine|2SB-Restaurant"
+    },
+    "shop-games|@shop": {
+        "defaultMessage": "Spielwarengeschäft|Spielwaren|Spielzeugladen|Spielzeug|Spiele|Brettspielladen|Brettspiele|Gesellschaftsspiele|Spielkartenladen|Kartenspiele|Tauschkarten|Sammlerkarten|Rollenspiele"
+    },
+    "amenity-research_institute": {
+        "defaultMessage": "4Forschungsinstitut|Forschungszentrum|Forschungslabor|4Labor"
+    },
+    "cuisine-vegetarian_only|cuisine-vegan_only": {
+        "defaultMessage": "4Rein vegetarisch"
+    },
+    "cuisine-vegan_only": {
+        "defaultMessage": "4Rein vegan"
+    },
+    "@club": {
+        "defaultMessage": "Verein|Vereine|Club|Clubs"
+    },
+    "club-allotments|@club": {
+        "defaultMessage": "4Kleingartenverein|Kleingarten"
+    },
+    "club-amateur_radio|@club": {
+        "defaultMessage": "4Amateurfunkverein|4Funkverein|4Radio-Club"
+    },
+    "club-art|@club": {
+        "defaultMessage": "4Kunstverein|Kunstgesellschaft"
+    },
+    "club-automobile|@club": {
+        "defaultMessage": "4Automobilclub|4Verkehrsclub|Autoclub|Automobilverein|4Motorclub|Motorklub|4Touringclub"
+    },
+    "club-board_games|@club": {
+        "defaultMessage": "4Brettspielverein|Brettspiele|Brettspielclub|4Spieleverein|Spielegemeinschaft|Spieleclub|Spieleklub|4Tabletop"
+    },
+    "club-cadet|@club": {
+        "defaultMessage": "4Kadettenverein|Kadettenkorps|Kadetten"
+    },
+    "club-computer|@club": {
+        "defaultMessage": "4Computerclub|Computerklub|Computerverein"
+    },
+    "club-culture|@club": {
+        "defaultMessage": "4Kulturverein|Kulturgesellschaft"
+    },
+    "club-dog|@club": {
+        "defaultMessage": "4Hundeverein|Hundeclub|Hundeklub"
+    },
+    "club-fraternity|@club": {
+        "defaultMessage": "4Studentenverbindung|4Verbindung|4Burschenschaft|4Corps|4Korporation|4Landsmannschaft|4Fraternity|4Sorority|"
+    },
+    "club-freemasonry|@club": {
+        "defaultMessage": "5Freimaurerloge|Freimaurer|Loge"
     }
 }

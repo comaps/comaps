@@ -18,7 +18,7 @@
         "defaultMessage": "4Compras"
     },
     "@category_hotel": {
-        "defaultMessage": "Hotel|Hoteles"
+        "defaultMessage": "4Alojamento|4Acomodação|3Hotel|3Albergue|Pousada|dormir|4Alojamentos|4acomodações|3Hotéis|Albergue"
     },
     "@category_tourism": {
         "defaultMessage": "4Atrações|4Atrações turísticas|3Turismo|Mirantes|Lugares de interesse"
@@ -123,7 +123,7 @@
         "defaultMessage": "Bens domésticos"
     },
     "shop-jewelry|@category_shopping|@shop": {
-        "defaultMessage": "Joalheria"
+        "defaultMessage": "4Joalheria|4Diamante"
     },
     "shop-optician|@shop": {
         "defaultMessage": "Ótica|4oculista|3óculos"
@@ -339,16 +339,16 @@
         "defaultMessage": "5Funerária"
     },
     "@category_hospital": {
-        "defaultMessage": "3Hospital"
+        "defaultMessage": "3Assistência médica"
     },
     "amenity-hospital|@category_hospital": {
-        "defaultMessage": "3Hospital|3clínica|3médico|saúde|serviços de saúde|primeiros socorros"
+        "defaultMessage": "4Hospital|3clínica|3médico|saúde|serviços de saúde|primeiros socorros"
     },
     "amenity-clinic|@category_hospital": {
-        "defaultMessage": "4Clínica|centro de saúde|posto de saúde|policlínica|centro médico|posto médico"
+        "defaultMessage": "4Clínica|centro de saúde|posto de saúde|policlínica|centro médico|posto médico|postinho"
     },
     "amenity-doctors|@category_hospital": {
-        "defaultMessage": "Consultório médico|clínica|saúde"
+        "defaultMessage": "Consultório médico|clínica|saúde|médico|consulta"
     },
     "amenity-dentist": {
         "defaultMessage": "4Dentista|cirurgião dentista|centro odontológico"
@@ -1348,5 +1348,17 @@
     },
     "amenity-research_institute": {
         "defaultMessage": "Centro de pesquisa|Instituto de pesquisa|Pesquisa|4Laboratório|U+1F52C|U+1F9EA"
+    },
+    "@category_picnic": {
+        "defaultMessage": "Mesa de piquenique"
+    },
+    "leisure-picnic_table|@category_picnic": {
+        "defaultMessage": "piquenique"
+    },
+    "@category_shelter": {
+        "defaultMessage": "Abrigo|refúgio"
+    },
+    "aerialway-zip_line": {
+        "defaultMessage": "Tirolesa|Slide"
     }
 }

@@ -472,7 +472,7 @@
 "editor_sharing_title" = "I improved the CoMaps maps";
 /* Downloaded 10 **of** 20 <- it is that "of" */
 "downloader_of" = "%1$d of %2$d";
-"download_over_mobile_header" = "Download over a mobile network connection?";
+"download_over_mobile_header" = "Download over mobile data?";
 "download_over_mobile_message" = "This could be considerably expensive with some plans or if roaming.";
 "error_enter_correct_house_number" = "Enter a valid building number";
 "editor_storey_number" = "Number of floors (maximum of %d)";
@@ -933,3 +933,5 @@
 "stars_3" = "3-star";
 "stars_1" = "1-star";
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

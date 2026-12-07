@@ -1,0 +1,455 @@
+{
+    "make_a_slight_right_turn": {
+        "defaultMessage": "Tenu dekstre."
+    },
+    "make_a_slight_right_turn_street": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_slight_right_turn_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_right_turn": {
+        "defaultMessage": "Turnu dekstren."
+    },
+    "make_a_right_turn_street": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_sharp_right_turn": {
+        "defaultMessage": "Akre dekstren."
+    },
+    "make_a_sharp_right_turn_street": {
+        "defaultMessage": "NULL"
+    },
+    "enter_the_roundabout": {
+        "defaultMessage": "Ĉe la trafikcirklo."
+    },
+    "enter_the_roundabout_street": {
+        "defaultMessage": "NULL"
+    },
+    "enter_the_roundabout_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "leave_the_roundabout": {
+        "defaultMessage": "Eliru la trafikcirklon."
+    },
+    "leave_the_roundabout_street": {
+        "defaultMessage": "NULL"
+    },
+    "leave_the_roundabout_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_slight_left_turn": {
+        "defaultMessage": "Tenu maldekstre."
+    },
+    "make_a_slight_left_turn_street": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_slight_left_turn_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_left_turn": {
+        "defaultMessage": "Turnu maldekstren."
+    },
+    "make_a_left_turn_street": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_sharp_left_turn": {
+        "defaultMessage": "Akre maldekstren."
+    },
+    "make_a_sharp_left_turn_street": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_u_turn": {
+        "defaultMessage": "Turnu vin."
+    },
+    "make_a_u_turn_street": {
+        "defaultMessage": "NULL"
+    },
+    "make_a_u_turn_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "go_straight": {
+        "defaultMessage": "Iru rekte."
+    },
+    "exit": {
+        "defaultMessage": "Prenu la elirejon."
+    },
+    "onto": {
+        "defaultMessage": "al"
+    },
+    "take_exit_number": {
+        "defaultMessage": "Prenu la elirejon"
+    },
+    "take_exit_number_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "route_not_recalculating": {
+        "defaultMessage": "Vi estas %1$s for de la itinero"
+    },
+    "route_recalculating": {
+        "defaultMessage": "Rekalkulante la itineron"
+    },
+    "destination": {
+        "defaultMessage": "Vi alvenos."
+    },
+    "you_have_reached_the_destination": {
+        "defaultMessage": "Vi alvenis al via celo."
+    },
+    "in_50_meters": {
+        "defaultMessage": "Post kvindek metroj"
+    },
+    "in_100_meters": {
+        "defaultMessage": "Post cent metroj"
+    },
+    "in_200_meters": {
+        "defaultMessage": "Post ducent metroj"
+    },
+    "in_250_meters": {
+        "defaultMessage": "Post ducent kvindek metroj"
+    },
+    "in_300_meters": {
+        "defaultMessage": "Post tricent metroj"
+    },
+    "in_400_meters": {
+        "defaultMessage": "Post kvarcent metroj"
+    },
+    "in_500_meters": {
+        "defaultMessage": "Post kvincent metroj"
+    },
+    "in_600_meters": {
+        "defaultMessage": "Post sescent metroj"
+    },
+    "in_700_meters": {
+        "defaultMessage": "Post sepcent metroj"
+    },
+    "in_750_meters": {
+        "defaultMessage": "Post sepcent kvindek metroj"
+    },
+    "in_800_meters": {
+        "defaultMessage": "Post okcent metroj"
+    },
+    "in_900_meters": {
+        "defaultMessage": "Post naŭcent metroj"
+    },
+    "in_1_kilometer": {
+        "defaultMessage": "Post unu kilometro"
+    },
+    "in_1_5_kilometers": {
+        "defaultMessage": "Post unu kaj duona kilometro"
+    },
+    "in_2_kilometers": {
+        "defaultMessage": "Post du kilometroj"
+    },
+    "in_2_5_kilometers": {
+        "defaultMessage": "Post du kaj duona kilometroj"
+    },
+    "in_3_kilometers": {
+        "defaultMessage": "Post tri kilometroj"
+    },
+    "in_over_3_kilometers": {
+        "defaultMessage": "Post pli ol tri kilometroj"
+    },
+    "from_50_meters": {
+        "defaultMessage": "kvindek metroj"
+    },
+    "from_100_meters": {
+        "defaultMessage": "cent metroj"
+    },
+    "from_200_meters": {
+        "defaultMessage": "ducent metroj"
+    },
+    "from_250_meters": {
+        "defaultMessage": "ducent kvindek metroj"
+    },
+    "from_300_meters": {
+        "defaultMessage": "tricent metroj"
+    },
+    "from_400_meters": {
+        "defaultMessage": "kvarcent metroj"
+    },
+    "from_500_meters": {
+        "defaultMessage": "kvincent metroj"
+    },
+    "from_600_meters": {
+        "defaultMessage": "sescent metroj"
+    },
+    "from_700_meters": {
+        "defaultMessage": "sepcent metroj"
+    },
+    "from_750_meters": {
+        "defaultMessage": "sepcent kvindek metroj"
+    },
+    "from_800_meters": {
+        "defaultMessage": "okcent metroj"
+    },
+    "from_900_meters": {
+        "defaultMessage": "naŭcent metroj"
+    },
+    "from_1_kilometer": {
+        "defaultMessage": "unu kilometro"
+    },
+    "from_1_5_kilometers": {
+        "defaultMessage": "unu kaj duona kilometro"
+    },
+    "from_2_kilometers": {
+        "defaultMessage": "du kilometroj"
+    },
+    "from_2_5_kilometers": {
+        "defaultMessage": "du kaj duona kilometroj"
+    },
+    "from_3_kilometers": {
+        "defaultMessage": "tri kilometroj"
+    },
+    "from_over_3_kilometers": {
+        "defaultMessage": "pli ol tri kilometroj"
+    },
+    "then": {
+        "defaultMessage": "Poste"
+    },
+    "at_the_end_of_the_road": {
+        "defaultMessage": "Ĉe la fino de la vojo,"
+    },
+    "take_the_1_exit": {
+        "defaultMessage": "Prenu la unuan elirejon."
+    },
+    "take_the_1_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_1_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_2_exit": {
+        "defaultMessage": "Prenu la duan elirejon."
+    },
+    "take_the_2_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_2_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_3_exit": {
+        "defaultMessage": "Prenu la trian elirejon."
+    },
+    "take_the_3_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_3_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_4_exit": {
+        "defaultMessage": "Prenu la kvaran elirejon."
+    },
+    "take_the_4_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_4_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_5_exit": {
+        "defaultMessage": "Prenu la kvinan elirejon."
+    },
+    "take_the_5_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_5_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_6_exit": {
+        "defaultMessage": "Prenu la sesan elirejon."
+    },
+    "take_the_6_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_6_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_7_exit": {
+        "defaultMessage": "Prenu la sepan elirejon."
+    },
+    "take_the_7_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_7_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_8_exit": {
+        "defaultMessage": "Prenu la okan elirejon."
+    },
+    "take_the_8_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_8_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_9_exit": {
+        "defaultMessage": "Prenu la naŭan elirejon."
+    },
+    "take_the_9_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_9_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_10_exit": {
+        "defaultMessage": "Prenu la dekan elirejon."
+    },
+    "take_the_10_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_10_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_11_exit": {
+        "defaultMessage": "Prenu la dek unuan elirejon."
+    },
+    "take_the_11_exit_street": {
+        "defaultMessage": "NULL"
+    },
+    "take_the_11_exit_street_verb": {
+        "defaultMessage": "NULL"
+    },
+    "in_50_feet": {
+        "defaultMessage": "Post kvindek futoj"
+    },
+    "in_100_feet": {
+        "defaultMessage": "Post cent futoj"
+    },
+    "in_200_feet": {
+        "defaultMessage": "Post ducent futoj"
+    },
+    "in_300_feet": {
+        "defaultMessage": "Post tricent futoj"
+    },
+    "in_400_feet": {
+        "defaultMessage": "Post kvarcent futoj"
+    },
+    "in_500_feet": {
+        "defaultMessage": "Post kvincent futoj"
+    },
+    "in_600_feet": {
+        "defaultMessage": "Post sescent futoj"
+    },
+    "in_700_feet": {
+        "defaultMessage": "Post sepcent futoj"
+    },
+    "in_800_feet": {
+        "defaultMessage": "Post okcent futoj"
+    },
+    "in_900_feet": {
+        "defaultMessage": "Post naŭcent futoj"
+    },
+    "in_1000_feet": {
+        "defaultMessage": "Post mil futoj"
+    },
+    "in_1500_feet": {
+        "defaultMessage": "Post mil kvincent futoj"
+    },
+    "in_2000_feet": {
+        "defaultMessage": "Post du mil futoj"
+    },
+    "in_2500_feet": {
+        "defaultMessage": "Post du mil kvincent futoj"
+    },
+    "in_3000_feet": {
+        "defaultMessage": "Post tri mil futoj"
+    },
+    "in_3500_feet": {
+        "defaultMessage": "Post tri mil kvincent futoj"
+    },
+    "in_4000_feet": {
+        "defaultMessage": "Post kvar mil futoj"
+    },
+    "in_4500_feet": {
+        "defaultMessage": "Post kvar mil kvincent futoj"
+    },
+    "in_5000_feet": {
+        "defaultMessage": "Post kvin mil futoj"
+    },
+    "in_1_mile": {
+        "defaultMessage": "Post unu mejlo"
+    },
+    "in_1_5_miles": {
+        "defaultMessage": "Post unu kaj duona mejlo"
+    },
+    "in_2_miles": {
+        "defaultMessage": "Post du mejloj"
+    },
+    "in_over_2_miles": {
+        "defaultMessage": "Post pli ol du mejloj"
+    },
+    "from_50_feet": {
+        "defaultMessage": "kvindek futoj"
+    },
+    "from_100_feet": {
+        "defaultMessage": "cent futoj"
+    },
+    "from_200_feet": {
+        "defaultMessage": "ducent futoj"
+    },
+    "from_300_feet": {
+        "defaultMessage": "tricent futoj"
+    },
+    "from_400_feet": {
+        "defaultMessage": "kvarcent futoj"
+    },
+    "from_500_feet": {
+        "defaultMessage": "kvincent futoj"
+    },
+    "from_600_feet": {
+        "defaultMessage": "sescent futoj"
+    },
+    "from_700_feet": {
+        "defaultMessage": "sepcent futoj"
+    },
+    "from_800_feet": {
+        "defaultMessage": "okcent futoj"
+    },
+    "from_900_feet": {
+        "defaultMessage": "naŭcent futoj"
+    },
+    "from_1000_feet": {
+        "defaultMessage": "mil futoj"
+    },
+    "from_1500_feet": {
+        "defaultMessage": "mil kvincent futoj"
+    },
+    "from_2000_feet": {
+        "defaultMessage": "du mil futoj"
+    },
+    "from_2500_feet": {
+        "defaultMessage": "du mil kvincent futoj"
+    },
+    "from_3000_feet": {
+        "defaultMessage": "tri mil futoj"
+    },
+    "from_3500_feet": {
+        "defaultMessage": "tri mil kvincent futoj"
+    },
+    "from_4000_feet": {
+        "defaultMessage": "kvar mil futoj"
+    },
+    "from_4500_feet": {
+        "defaultMessage": "kvar mil kvincent futoj"
+    },
+    "from_5000_feet": {
+        "defaultMessage": "kvin mil futoj"
+    },
+    "from_1_mile": {
+        "defaultMessage": "unu mejlo"
+    },
+    "from_1_5_miles": {
+        "defaultMessage": "unu kaj duona mejo"
+    },
+    "from_2_miles": {
+        "defaultMessage": "du mejloj"
+    },
+    "from_over_2_miles": {
+        "defaultMessage": "pli ol du mejloj"
+    },
+    "unknown_camera": {
+        "defaultMessage": "Rapidkontrolilo antaŭe"
+    },
+    "dist_direction_onto_street": {
+        "defaultMessage": "%1$s %2$s %3$s %4$s"
+    }
+}

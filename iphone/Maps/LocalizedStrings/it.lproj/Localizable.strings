@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "Di seconda mano";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Albergo";
+"category_hotel" = "Alloggio";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Luoghi turistici";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Farmacia";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Ospedale";
+"category_hospital" = "Assistenza sanitaria";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Toilette";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -576,7 +576,7 @@
 "log_file_size" = "Dimensione del file di log: %@";
 "pref_alt_map_lang_handling" = "Lingue alternative della mappa";
 "pref_alt_map_lang_handling_ignore_alternatives" = "Non usare alternative";
-"pref_alt_map_lang_handling_system_order" = "Segui l\\'ordine di sistema";
+"pref_alt_map_lang_handling_system_order" = "Segui l'ordine di sistema";
 "pref_alt_map_lang_handling_local_only" = "Preferisci e usa solo dove nativa";
 "transliteration_title" = "Traslittera in caratteri latini";
 "transliteration_title_disabled_summary" = "Disabilitato quando si usa la lingua locale sulla mappa";
@@ -898,13 +898,15 @@
 "pref_font_size" = "Dimensione del testo per le etichette della mappa";
 "font_size" = "Font size";
 "mode_options_accessibility_hint" = "Shows options for this mode";
-"stars_5" = "5-star";
+"stars_5" = "5-stelle";
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
-"stars_4" = "4-star";
-"stars_2" = "2-star";
+"stars_4" = "4-stelle";
+"stars_2" = "2-stelle";
 "custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
-"stars_3" = "3-star";
-"stars_1" = "1-star";
+"stars_3" = "3-stelle";
+"stars_1" = "1-stella";
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
+"category_picnic" = "Tavolo da picnic";
+"category_shelter" = "Riparo";

@@ -18,7 +18,7 @@
         "defaultMessage": "Шопинг|Куповина|Šoping|Kupovina"
     },
     "@category_hotel": {
-        "defaultMessage": "Хотел|Хотели|Hotel|Hoteli"
+        "defaultMessage": "4Смештај|Хотел|Хотели|4Smeštaj|Hotel|Hoteli"
     },
     "@category_tourism": {
         "defaultMessage": "5Туристичка атракција|5Атракција|Атракције|6Знаменитости|5Туризам|5Turistička atrakcija|5Atrakcija|Atrakcije|6Znamenitosti|5Turizam"
@@ -312,10 +312,10 @@
         "defaultMessage": "Погребне услуге|Pogrebne usluge"
     },
     "@category_hospital": {
-        "defaultMessage": "Болница|Bolnica"
+        "defaultMessage": "4Здравствена установа|Болница|4Zdravstvena ustanova|Bolnica"
     },
     "amenity-hospital|@category_hospital": {
-        "defaultMessage": "Болница|Bolnica"
+        "defaultMessage": "4Болница|4Bolnica"
     },
     "amenity-clinic|@category_hospital": {
         "defaultMessage": "Поликлиника|Дом здравља|Poliklinika|Dom zdravlja"
@@ -441,7 +441,7 @@
         "defaultMessage": "Тоалет|Toalet"
     },
     "amenity-toilets|toilets-yes|@category_toilet": {
-        "defaultMessage": "тоалет|toalet"
+        "defaultMessage": "4тоалет|4toalet"
     },
     "amenity-university": {
         "defaultMessage": "Универзитет|Univerzitet"
@@ -552,7 +552,7 @@
         "defaultMessage": "Базен|Bazen"
     },
     "sport-american_football": {
-        "defaultMessage": "Амерички фудбал|Američki fudbal"
+        "defaultMessage": "6Амерички фудбал|6Američki fudbal"
     },
     "sport-archery": {
         "defaultMessage": "Стреличарство|Streličarstvo"
@@ -561,7 +561,7 @@
         "defaultMessage": "Ателтика|Atletika"
     },
     "sport-australian_football": {
-        "defaultMessage": "Аустралијски фудбал|Australijski fudbal"
+        "defaultMessage": "6Аустралијски фудбал|6Australijski fudbal"
     },
     "sport-baseball": {
         "defaultMessage": "Бејзбол|Bejzbol"
@@ -702,7 +702,7 @@
         "defaultMessage": "5Мобилни оператер|5Mobilni operater"
     },
     "craft-beekeeper": {
-        "defaultMessage": "Пчелар|Pčelar"
+        "defaultMessage": "4Пчелар|4Pčelar"
     },
     "craft-blacksmith": {
         "defaultMessage": "Ковач|Kovač"
@@ -822,7 +822,7 @@
         "defaultMessage": "5Ветеринар|5Veterinar"
     },
     "@charging_station": {
-        "defaultMessage": "6Станица за пуњење|6Stanica za punjenje"
+        "defaultMessage": "6Станица за пуњење|2ЕВ станица|6Stanica za punjenje|2EV stanica"
     },
     "amenity-childcare": {
         "defaultMessage": "Јасле|Jasle"
@@ -831,7 +831,7 @@
         "defaultMessage": "Паркинг за бицикле|Parking za bicikle"
     },
     "amenity-waste_basket": {
-        "defaultMessage": "5Канта за смеће|5Kanta za smeće"
+        "defaultMessage": "5Канта за смеће|4ђубријера|5Kanta za smeće|4đubrijera"
     },
     "emergency-phone": {
         "defaultMessage": "СОС телефон|SOS telefon"
@@ -909,7 +909,7 @@
         "defaultMessage": "4Одмориште|станица|4Odmorište|stanica"
     },
     "man_made-chimney": {
-        "defaultMessage": "Фабрички димњак|Fabrički dimnjak"
+        "defaultMessage": "4Димњак|6Фабрички димњак|4Dimnjak|6Fabrički dimnjak"
     },
     "man_made-tower|man_made-flare": {
         "defaultMessage": "Торањ|Кула|Toranj|Kula"
@@ -975,7 +975,7 @@
         "defaultMessage": "Капија|Kapija"
     },
     "amenity-public_bookcase": {
-        "defaultMessage": "7Размена књига|7Razmena knjiga"
+        "defaultMessage": "5Размена књига|5Razmena knjiga"
     },
     "sport-climbing": {
         "defaultMessage": "4Вештачка стена|Слободно пењање|4Veštačka stena|Slobodno penjanje"
@@ -990,7 +990,7 @@
         "defaultMessage": "Одмаралиште|Ризорт|Odmaralište|Rizort"
     },
     "amenity-biergarten|@category_eat|@category_nightlife": {
-        "defaultMessage": "Пивница|Pivnica"
+        "defaultMessage": "4Пивница|4Pivnica"
     },
     "amenity-driving_school": {
         "defaultMessage": "4Ауто-школа|Аутошкола|4Auto-škola|Autoškola"
@@ -1092,7 +1092,7 @@
         "defaultMessage": "5Национални парк|5Nacionalni park"
     },
     "leisure-nature_reserve|@category_tourism": {
-        "defaultMessage": "7Резерват природе|7Rezervat prirode"
+        "defaultMessage": "6Резерват природе|6Rezervat prirode"
     },
     "natural-cape": {
         "defaultMessage": "Рт|Rt"
@@ -1227,7 +1227,7 @@
         "defaultMessage": "6Опрема за купатило|6Oprema za kupatilo"
     },
     "shop-bed|@shop": {
-        "defaultMessage": "4Кревети|Продавница кревета|4Kreveti|Prodavnica kreveta"
+        "defaultMessage": "4Кревети|Продавница кревета|Душек|4Kreveti|Prodavnica kreveta|Dušek"
     },
     "shop-boutique|@shop": {
         "defaultMessage": "Бутик|Butik"
@@ -1293,7 +1293,7 @@
         "defaultMessage": "4Бургер|4Хамбургер|4Burger|4Hamburger"
     },
     "cuisine-bubble_tea": {
-        "defaultMessage": "Боба чај|бабл ти|Чај с мехурићима|Boba čaj|babl ti|Čaj s mehurićima"
+        "defaultMessage": "4Боба чај|4бабл ти|3Чај с мехурићима|4Boba čaj|4babl ti|3Čaj s mehurićima"
     },
     "cuisine-cake": {
         "defaultMessage": "Колачи|Торта|Kolači|Torta"
@@ -1353,7 +1353,7 @@
         "defaultMessage": "5Морски плодови|4Плодови мора|риба|5Morski plodovi|4Plodovi mora|riba"
     },
     "cuisine-steak_house": {
-        "defaultMessage": "Бифтек|Одрезак|Стек|Biftek|Odrezak|Stek"
+        "defaultMessage": "4Бифтек|Одрезак|Стек|4Biftek|Odrezak|Stek"
     },
     "cuisine-sushi": {
         "defaultMessage": "Суши|Suši"
@@ -1876,5 +1876,29 @@
     },
     "shop-tool_hire|@shop": {
         "defaultMessage": "3Изнајмљивање алата|alat|3Iznajmljivanje alata|alat"
+    },
+    "amenity-music_venue|@category_entertainment|@category_nightlife": {
+        "defaultMessage": "4Музички простор|жива музика|жива свирка|свирка|наступ|бенд|4Muzički prostor|živa muzika|živa svirka|nastup|bend"
+    },
+    "amenity-research_institute": {
+        "defaultMessage": "4Истраживачки институт|истраживачки центар|лабораторија|4Istraživački institut|istraživački centar|laboratorija"
+    },
+    "amenity-tool_library": {
+        "defaultMessage": "4Изнајмљивање алата|алат|4Iznajmljivanje alata|alat"
+    },
+    "building-abandoned": {
+        "defaultMessage": "6Напуштена зграда|напуштено|6Napuštena zgrada|napušteno"
+    },
+    "amenity-bicycle_parking-covered": {
+        "defaultMessage": "4Покривени паркинг за бицикле|4Pokriveni parking za bicikle"
+    },
+    "cuisine-vegetarian_only|cuisine-vegan_only": {
+        "defaultMessage": "4Вегетаријанска (искључиво)|4Vegetarijanska (isključivo)"
+    },
+    "cuisine-vegan_only": {
+        "defaultMessage": "4Веганска (искључиво)|4Veganska (isključivo)"
+    },
+    "@club": {
+        "defaultMessage": "Клуб|клубови|klub|klubovi"
     }
 }

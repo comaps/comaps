@@ -12,7 +12,6 @@
 "type.aeroway.aerodrome" = "Aeropuerto";
 "type.aeroway.aerodrome.international" = "Aeropuerto internacional";
 "type.aeroway.apron" = "Plataforma aeronáutica";
-"type.aeroway.gate" = "Puerta de embarque";
 "type.aeroway.helipad" = "Helipuerto";
 "type.aeroway.runway" = "Pista de despegue";
 "type.aeroway.taxiway" = "Pista de rodaje";
@@ -26,10 +25,10 @@
 "type.amenity.bench" = "Asiento";
 "type.amenity.bench.backless" = "Sin respaldo";
 "type.amenity.bicycle_parking" = "Aparcamiento de bicicletas";
-"type.amenity.bicycle_parking.covered" = "Parking de bici cubierto";
+"type.amenity.bicycle_parking.covered" = "Aparcamiento de bici cubierto";
 "type.amenity.boat_rental" = "Alquiler de botes";
 "type.amenity.bicycle_rental" = "Alquiler de bicicletas";
-"type.amenity.bicycle_repair_station" = "Estación de reparación de bicicletas|Estación de autorreparación de bicicletas|Punto de reparación de bicicletas|Punto de autorreparación de bicicletas|Estación de mantenimiento de bicicletas|Punto de mantenimiento de bicicletas|Puesto de reparación de bicicletas|Estación reparadora de bicicletas|Estación de reparación de bicis|Punto de reparación de bicis";
+"type.amenity.bicycle_repair_station" = "Estación de reparación de bicicletas";
 "type.amenity.biergarten" = "Biergarten";
 "type.amenity.brothel" = "Burdel";
 "type.amenity.love_hotel" = "Hotel del amor";
@@ -176,7 +175,7 @@
 /* Compared to wilderness_hut its smaller and simpler, without a fireplace. */
 "type.amenity.shelter.basic_hut" = "Cabaña de vivac";
 /* A traditional 3-walled shelter (one side open), suitable for overnight camping. */
-"type.amenity.shelter.lean_to" = "Refugio de campaña|Abrigo de campaña|Toldo de campaña|Refugio de lona|Abrigo de lona|Refugio inclinado|Abrigo inclinado|Refugio de emergencia|Cobertizo de campaña|Refugio de un solo lado|Refugio para dormir|Abrigo para dormir";
+"type.amenity.shelter.lean_to" = "Cobertizo de montaña";
 "type.amenity.public_bath" = "Baños públicos";
 "type.amenity.shower" = "Ducha";
 "type.amenity.stripclub" = "Club de estriptis";
@@ -267,7 +266,7 @@
 "type.craft.carpenter" = "Carpintero";
 "type.craft.confectionery" = "Confitería";
 "type.craft.electrician" = "Electricista";
-"type.craft.electronics_repair" = "10Reparación de electrónica";
+"type.craft.electronics_repair" = "Reparación de electrónica";
 "type.craft.gardener" = "Jardinero";
 "type.craft.grinding_mill" = "Molino de molienda";
 "type.craft.handicraft" = "Artesanía";
@@ -281,7 +280,7 @@
 "type.shop.camera" = "Tienda de fotografía";
 "type.craft.plumber" = "Fontanero";
 "type.craft.sawmill" = "Aserradero";
-"type.craft.shoemaker" = "Reparación de zapatos|Zapatería|Reparación de calzado|Reparaciones de zapatos|Taller de zapatería|Servicio de reparación de calzado|Taller de reparación de calzado|Arreglos de zapatos|Arreglo de zapatos|Zapatería de reparación|Zapatería y arreglos|Taller de reparación de zapatos|Zapatero|Compostura de calzado|Arreglo de zapatos|Zapatería rápida|Remendonería|Renovadora de calzado|Remendón|renovadora";
+"type.craft.shoemaker" = "Zapatero";
 "type.craft.winery" = "Bodega vinícola";
 "type.craft.tailor" = "Sastre";
 "type.cuisine.african" = "Africana";
@@ -464,10 +463,10 @@
 "type.highway.construction.tertiary_link" = "Vía en construcción";
 "type.highway.construction.residential" = "Vía en construcción";
 "type.highway.construction.unclassified" = "Vía en construcción";
-"type.highway.construction.service" = "Carretera en obras|Carretera en construcción|Vía en obras|Vía en construcción|Camino en obras|Camino en construcción|Tramo en obras|Tramo en construcción|Carretera en reparación|Carretera en mantenimiento|Carretera en pavimentación|Carretera en remodelación|Carretera en obras de mejora|Carretera en obras de ampliación|Obras en la carretera|Obras viales|Tramo en reparación";
-"type.highway.construction.living_street" = "Carretera en obras|Carretera en construcción|Vía en obras|Vía en construcción|Camino en obras|Camino en construcción|Tramo en obras|Tramo en construcción|Carretera en reparación|Carretera en mantenimiento|Carretera en pavimentación|Carretera en remodelación|Carretera en obras de mejora|Carretera en obras de ampliación|Obras en la carretera|Obras viales|Tramo en reparación";
-"type.highway.construction.road" = "Carretera en obras|Carretera en construcción|Vía en obras|Vía en construcción|Camino en obras|Camino en construcción|Tramo en obras|Tramo en construcción|Carretera en reparación|Carretera en mantenimiento|Carretera en pavimentación|Carretera en remodelación|Carretera en obras de mejora|Carretera en obras de ampliación|Obras en la carretera|Obras viales|Tramo en reparación";
-"type.highway.construction.track" = "Carretera en obras|Carretera en construcción|Vía en obras|Vía en construcción|Camino en obras|Camino en construcción|Tramo en obras|Tramo en construcción|Carretera en reparación|Carretera en mantenimiento|Carretera en pavimentación|Carretera en remodelación|Carretera en obras de mejora|Carretera en obras de ampliación|Obras en la carretera|Obras viales|Tramo en reparación";
+"type.highway.construction.service" = "Vía en construcción";
+"type.highway.construction.living_street" = "Vía en construcción";
+"type.highway.construction.road" = "Vía en construcción";
+"type.highway.construction.track" = "Vía en construcción";
 "type.highway.cycleway" = "Ciclovía";
 /* These translations are used for all type.highway.*.bridge. */
 "type.highway.cycleway.bridge" = "Puente";
@@ -923,9 +922,9 @@
 "type.power.generator.wind" = "Aerogenerador";
 "type.power.generator.gas" = "Planta termoeléctrica a gas";
 "type.power.generator.hydro" = "Planta hidroeléctrica";
-"type.power.line" = "Línea eléctrica|Línea de alta tensión|Línea de transmisión|Línea de distribución|Cable de alta tensión|Cable eléctrico|Cable de energía|Cable de potencia|Tendido eléctrico|Tendido de alta tensión|Tendido de energía|Línea de energía|Línea de potencia|Cable de distribución|Cable de fuerza";
-"type.power.line.underground" = "Línea eléctrica subterránea|Cable eléctrico subterráneo|Línea de alta tensión subterránea|Cable de alta tensión subterráneo|Tendido eléctrico subterráneo|Línea de distribución subterránea|Cable de distribución subterráneo|Línea eléctrica enterrada|Cable eléctrico enterrado|Línea de energía subterránea|Cable de energía subterráneo|Tendido de alta tensión subterráneo|Línea de potencia subterránea|Cable de potencia subterráneo";
-"type.power.minor_line" = "Línea eléctrica menor|Línea de baja tensión|Línea de baja capacidad|Línea de baja potencia|Línea eléctrica secundaria|Línea de distribución menor|Línea de distribución secundaria|Cable eléctrico menor|Cable de baja tensión|Cable de baja potencia|Cable eléctrico secundario|Tendido eléctrico menor|Tendido de baja tensión|Cable de distribución menor";
+"type.power.line" = "Línea de alta tensión";
+"type.power.line.underground" = "Línea eléctrica subterránea";
+"type.power.minor_line" = "Línea eléctrica menor";
 "type.power.plant" = "Planta eléctrica";
 "type.power.plant.coal" = "Central eléctrica de carbón";
 "type.power.plant.gas" = "Planta termoeléctrica de gas";
@@ -1316,7 +1315,7 @@
 "type.shop.pawnbroker" = "Casa de empeños";
 "type.shop.pet" = "Tienda de mascotas";
 "type.shop.pet_grooming" = "Aseo de mascotas";
-"type.shop.photo" = "Tienda de fotografía|Laboratorio fotográfico|Fotolaboratorio|Tienda de fotos|Laboratorio de fotos|Fotocopiadora y fotos|Tienda de revelado|Laboratorio de revelado|Estudio fotográfico|Tienda de impresión de fotos|Laboratorio de fotografía|Fotografía y revelado|Tienda de fotografía y laboratorio|Laboratorio de copias|Fotocopia y fotos";
+"type.shop.photo" = "Artículos de fotografía";
 "type.shop.rental" = "Tienda de alquiler";
 "type.shop.rental.bicycle" = "Tienda de alquiler de bicicletas";
 "type.shop.seafood" = "Pescadería";
@@ -1339,7 +1338,7 @@
 "type.shop.agrarian" = "Tienda agrícola";
 "type.shop.antiques" = "Antigüedades";
 "type.shop.appliance" = "Tienda de electrodomésticos";
-"type.shop.water" = "Tienda de agua|Tienda de aguas|Tienda de agua embotellada|Tienda de agua mineral|Tienda de agua purificada|Venta de agua|Venta de aguas|Venta de agua embotellada|Almacén de agua|Distribuidora de agua|Tienda de agua natural|Tienda de agua de manantial|Tienda de agua en garrafón|Venta de agua en garrafón|Tienda de agua y bebidas|Depósito de agua";
+"type.shop.water" = "Tienda de agua potable";
 /* maybe change to Art Gallery for en-US when supported */
 "type.shop.art" = "Tienda de arte";
 "type.shop.baby_goods" = "Tienda de artículos para bebés";
@@ -1531,7 +1530,7 @@
 "type.leisure.sports_centre.sport.boules" = "Centro deportivo";
 "type.sport.pickleball" = "Pickleball";
 "type.leisure.sports_centre.sport.pickleball" = "Centro deportivo";
-"type.organic.no" = "No hay opciones orgánicas|Sin opciones orgánicas|No hay opciones biológicas|Sin opciones biológicas|No hay opciones ecológicas|Sin opciones ecológicas|No hay productos orgánicos|Sin productos orgánicos|No hay productos biológicos|Sin productos biológicos|No hay productos ecológicos|Sin productos ecológicos|No hay opciones de productos orgánicos|Sin opciones de productos orgánicos|No hay opciones de productos biológicos|Sin opciones de productos ecológicos";
+"type.organic.no" = "Sin opciones orgánicas";
 "type.amenity.stage" = "Tarima";
 "type.amenity.animal_boarding" = "Alojamiento para animales";
 "type.amenity.toilets.customers" = "Acceso para clientes";
@@ -1553,7 +1552,7 @@
 "type.shop.games" = "Tienda de juegos";
 "type.amenity.fast_food.cafeteria" = "Cafetería";
 "type.shop.swimming_pool" = "Tienda de piscinas";
-"type.amenity.music_venue" = "Music Venue";
+"type.amenity.music_venue" = "Sala de conciertos";
 "type.cuisine.vegetarian_only" = "Solo para vegetarianos";
 "type.amenity.research_institute" = "Centro de investigación";
 "type.cuisine.vegan_only" = "Solo para veganos";
@@ -1570,7 +1569,7 @@
 "type.club.scout" = "Asociación Scout";
 "type.club.dog" = "Club canino";
 "type.club.social" = "Club social";
-"type.club.surf_life_saving" = "Surf Life Saving";
+"type.club.surf_life_saving" = "Socorristas voluntarios de surf";
 "type.club.hunting" = "Club de caza";
 "type.club.fraternity" = "Fraternidad";
 "type.club.motorcycle" = "Club de motociclismo";
@@ -1586,3 +1585,7 @@
 "type.club" = "Club";
 "type.club.automobile" = "Club de automovilismo";
 "type.boundary.hazard" = "Área peligrosa";
+"type.aeroway.gate" = "Puerta de embarque";
+"type.aerialway.zip_line" = "Tirolina";
+"type.highway.escape" = "Rampa de frenado";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

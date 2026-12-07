@@ -980,4 +980,5 @@
     <string name="capacity_charging_no">Ez dago lekurik kargagailuekin</string>
     <string name="permission_read_navigation_label">Irakurri CoMaps nabigazio-datuak</string>
     <string name="permission_read_navigation_description">irakurri zuzeneko nabigazio-informazioa, hala nola datozen biraketak edo zoazen errepidearen izena</string>
+    <string name="internet_unavailable">Ez dago Interneteko konexiorik</string>
 </resources>

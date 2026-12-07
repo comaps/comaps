@@ -8,18 +8,18 @@
     <!-- Default bookmark list name -->
     <string name="core_my_places">我的地点</string>
     <!-- Internal storage type in Maps Storage settings (not accessible by the user) -->
-    <string name="maps_storage_internal">内部私人存储</string>
+    <string name="maps_storage_internal">内部私有存储</string>
     <!-- Shared storage type in Maps Storage settings (a primary storage usually) -->
     <string name="maps_storage_shared">内部共享存储</string>
     <!-- Removable external storage type in Maps Storage settings, e.g. an SD card -->
-    <string name="maps_storage_removable">SD 卡</string>
+    <string name="maps_storage_removable">移动扩展存储</string>
     <!-- Generic external storage type in Maps Storage settings -->
     <string name="maps_storage_external">外部共享存储</string>
     <!-- Search category for WiFi access; any changes should be duplicated in categories.txt @category_wifi! -->
     <string name="category_wifi">Wi-Fi</string>
     <string name="postal_code">邮政编码</string>
     <!-- Place Page title for long tap -->
-    <string name="core_placepage_unknown_place">地图点</string>
+    <string name="core_placepage_unknown_place">地图选点</string>
     <!-- abbreviation for meters -->
     <string name="m">米</string>
     <!-- abbreviation for kilometers -->
@@ -31,22 +31,22 @@
     <!-- Subway exits for public transport marks on the map -->
     <string name="core_exit">出口</string>
     <string name="core_entrance">入口</string>
-    <string name="subway_data_unavailable">地铁地图不可用</string>
-    <string name="public_access">允许公众访问</string>
-    <string name="limited_access">不允许访问的私人空间</string>
-    <string name="not_shared">私人</string>
+    <string name="subway_data_unavailable">暂无地铁数据</string>
+    <string name="public_access">公众开放</string>
+    <string name="limited_access">出入受限</string>
+    <string name="not_shared">私人区域</string>
     <string name="access_rules_author_only">在线编辑</string>
     <string name="today">今天</string>
     <string name="yesterday">昨天</string>
-    <string name="days_ago">%s 天前</string>
-    <string name="week_ago">%s 周前</string>
-    <string name="weeks_ago">%s 周前</string>
-    <string name="month_ago">%s 个月前</string>
-    <string name="months_ago">%s 个月前</string>
-    <string name="year_ago">%s 年前</string>
-    <string name="years_ago">%s 年前</string>
-    <string name="accessibility_map_content_description_collapsed">地图。用单指上下滑动，然后展开即可触摸浏览。</string>
-    <string name="accessibility_map_content_description_expanded">地图。点按并按住即可触摸浏览。手指移动到地点时会朗读。要停止，请用单指上下滑动并关闭。</string>
+    <string name="days_ago">%s天前</string>
+    <string name="week_ago">%s周前</string>
+    <string name="weeks_ago">%s周前</string>
+    <string name="month_ago">%s个月前</string>
+    <string name="months_ago">%s个月前</string>
+    <string name="year_ago">%s年前</string>
+    <string name="years_ago">%s年前</string>
+    <string name="accessibility_map_content_description_collapsed">地图。单指上下滑动展开即可触摸浏览。</string>
+    <string name="accessibility_map_content_description_expanded">地图。按住即可触摸浏览。手指触及地点时将会朗读。要停止，请单指上下滑动以关闭。</string>
     <string name="accessibility_map_action_expand_label">触摸浏览</string>
     <string name="accessibility_map_action_collapse_label">结束触摸浏览</string>
 </resources>

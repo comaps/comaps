@@ -45,4 +45,7 @@
     <string name="months_ago">منذ %s أشهر</string>
     <string name="year_ago">منذ %s سنة</string>
     <string name="years_ago">منذ %s سنين</string>
+    <string name="accessibility_map_content_description_collapsed">الخريطة. مرر بإصبع واحد لأعلى أو لأسفل لتكبير الخريطة واستكشافها باللمس.</string>
+    <string name="accessibility_map_action_expand_label">استكشاف عن طريق اللمس</string>
+    <string name="accessibility_map_action_collapse_label">إنهاء الاستكشاف باللمس</string>
 </resources>

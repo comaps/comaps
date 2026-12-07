@@ -8,21 +8,21 @@ Aplikasi peta bebas & bersumber terbuka berbasis komunitas yang menggunakan data
 ‣ Pengambilan Keputusan dan Keuangan yang Terbuka dan Transparan, Nirlaba dan Sepenuhnya Open Source.
 
 Fitur Utama:
--  Peta terperinci yang dapat diunduh dengan tempat-tempat yang tidak tersedia di banyak peta komersial
--  Mode luar ruang dengan jalur pendakian, area berkemah, sumber air, puncak, garis kontur, dll yang ditampilkan secara menonjol
--  Jalur pejalan kaki dan jalur sepeda
--  Tempat menarik seperti restoran, SPBU, hotel, toko, tempat wisata, dan masih banyak lagi
--  Cari berdasarkan nama, alamat, atau kategori tempat menarik
--  Navigasi dengan pengumuman suara untuk berjalan kaki, bersepeda, atau berkendara
--  Tandai tempat favorit Anda dengan satu ketukan
--  Sinkronisasi iCloud untuk penanda dan trek Anda
--  Artikel Wikipedia offline
--  Lapisan dan petunjuk arah transit bawah tanah
--  Perekaman trek
--  Ekspor dan impor penanda dan trek dalam format KML, KMZ, GPX
--  Mode gelap untuk digunakan pada malam hari
+- Peta terperinci yang dapat diunduh dengan tempat-tempat yang tidak tersedia di banyak peta komersial
+- Mode luar ruang dengan jalur pendakian, area berkemah, sumber air, puncak, garis kontur, dll yang ditampilkan secara menonjol
+- Jalur pejalan kaki dan jalur sepeda
+- Tempat menarik seperti restoran, SPBU, hotel, toko, tempat wisata, dan masih banyak lagi
+- Cari berdasarkan nama, alamat, atau kategori tempat menarik
+- Navigasi dengan pengumuman suara untuk berjalan kaki, bersepeda, atau berkendara
+- Tandai tempat favorit Anda dengan satu ketukan
+- Sinkronisasi iCloud untuk penanda dan trek Anda
+- Artikel Wikipedia offline
+- Lapisan dan petunjuk arah transit bawah tanah
+- Perekaman trek
+- Ekspor dan impor penanda dan trek dalam format KML, KMZ, GPX
+- Mode gelap untuk digunakan pada malam hari
 - Tingkatkan data peta untuk semua orang menggunakan editor bawaan yang sederhana
--  Dukungan CarPlay
+- Dukungan CarPlay
 
 Kebebasan Ada di Sini
 Temukan perjalanan Anda, navigasi dunia dengan privasi dan komunitas sebagai prioritas utama!

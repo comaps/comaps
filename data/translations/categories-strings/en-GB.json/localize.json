@@ -28,5 +28,23 @@
     },
     "shop-convenience|@category_food|@shop": {
         "defaultMessage": "corner shop"
+    },
+    "amenity-clinic|@category_hospital": {
+        "defaultMessage": "2GP"
+    },
+    "amenity-doctors|@category_hospital": {
+        "defaultMessage": "2GP"
+    },
+    "amenity-hospital|@category_hospital": {
+        "defaultMessage": "3A&E"
+    },
+    "amenity-dentist": {
+        "defaultMessage": "4Dental Surgery"
+    },
+    "amenity-waste_disposal": {
+        "defaultMessage": "5Rubbish bin|2Bin"
+    },
+    "power-generator-wind": {
+        "defaultMessage": "Wind Turbine"
     }
 }

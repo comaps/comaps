@@ -402,7 +402,7 @@
         "defaultMessage": "zeshonderd voet"
     },
     "route_not_recalculating": {
-        "defaultMessage": "Je bent %1$s van de route"
+        "defaultMessage": "Je bent %1$s verwijderd van de route"
     },
     "from_700_feet": {
         "defaultMessage": "zevenhonderd voet"

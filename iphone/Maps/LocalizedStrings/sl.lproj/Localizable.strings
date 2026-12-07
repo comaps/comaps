@@ -908,3 +908,5 @@
 "stars_3" = "3-zvezdično";
 "stars_1" = "1-zvezdično";
 "custom_map_server_message" = "Prepiše privzeti strežnik za prenos zemljevida. Pustite prazno, če želite uporabiti privzeti zemljevidni strežnik CoMaps.";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

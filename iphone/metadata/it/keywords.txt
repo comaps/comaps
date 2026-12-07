@@ -1,1 +1,1 @@
-comaps,mappe,open street maps,osm,viaggi,escursione,guida,offline,privacy,navigazione,gps
+comaps,mappe,open street maps,osm,viaggia,escursione,ciclismo,guida,offline,privacy,navigazione,gps

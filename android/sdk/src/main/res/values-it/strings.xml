@@ -39,4 +39,8 @@
     <string name="year_ago">%s anno fa</string>
     <string name="years_ago">%s anni fa</string>
     <string name="days_ago">%s giorni fa</string>
+    <string name="accessibility_map_content_description_collapsed">Mappa. Scorri sù e giù con un dito ed espandi per esplorare con il tocco.</string>
+    <string name="accessibility_map_content_description_expanded">Mappa. Premi e tieni premuto per esplorare con il tocco. I posti verranno letti quando il tuo dito le incontra. Per interrompere, scorri sù o giù con un dito e termina.</string>
+    <string name="accessibility_map_action_expand_label">Esplora toccando</string>
+    <string name="accessibility_map_action_collapse_label">Termina esplorazione tattile</string>
 </resources>

@@ -381,7 +381,7 @@
         "defaultMessage": "3Alquiler de bicicletas|4bicicleta|alquiler|Alquiler de bicis|Bicicletas|Bicis|Ciclismo"
     },
     "amenity-bicycle_repair_station": {
-        "defaultMessage": "4Reparación de bicicletas|Reparación de bicis|Bicicletas|Bicis|taller de bicis|taller de bicicletas|estación de reparación de bicis|stand de reparación de bicis|puesto de reparación de bicis|punto de reparación de bicis"
+        "defaultMessage": "4Reparación de bicicletas|Reparación de bicis|Bicicletas|Bicis|taller de bicis|taller de bicicletas|estación de reparación de bicis|stand de reparación de bicis|puesto de reparación de bicis|punto de reparación de bicis|Estación de autorreparación de bicicletas|Punto de reparación de bicicletas|Punto de autorreparación de bicicletas|Estación de mantenimiento de bicicletas|Punto de mantenimiento de bicicletas|Puesto de reparación de bicicletas|Estación reparadora de bicicletas|Estación de reparación de bicis|Punto de reparación de bicis"
     },
     "amenity-car_sharing": {
         "defaultMessage": "Coche compartido|4carsharing"
@@ -564,7 +564,7 @@
         "defaultMessage": "4Cabaña de Vivac|vivac|cabaña"
     },
     "amenity-shelter-lean_to": {
-        "defaultMessage": "Alpende|Cobertizo|4Refugio de alpende|resguardo"
+        "defaultMessage": "Alpende|Cobertizo de montaña|alpende de montaña|Refugio|Cobertizo|4Refugio de alpende|resguardo|Refugio de campaña|Abrigo de campaña|Toldo de campaña|Refugio de lona|Abrigo de lona|Refugio inclinado|Abrigo inclinado|Refugio de emergencia|Cobertizo de campaña|Refugio de un solo lado|Refugio para dormir|Abrigo para dormir"
     },
     "amenity-stripclub": {
         "defaultMessage": "Club de striptease|Club de estriptis|Striptease|Estriptis"
@@ -918,7 +918,7 @@
         "defaultMessage": "Serrería|Aserradero"
     },
     "craft-shoemaker": {
-        "defaultMessage": "5Zapatero|zapatería|10reparación de calzado"
+        "defaultMessage": "5Zapatero|zapatería|10reparación de calzado|Reparación de zapatos|Zapatería|Reparación de calzado|Reparaciones de zapatos|Taller de zapatería|Servicio de reparación de calzado|Taller de reparación de calzado|Arreglos de zapatos|Arreglo de zapatos|Zapatería de reparación|Zapatería y arreglos|Taller de reparación de zapatos|Zapatero|Compostura de calzado|Arreglo de zapatos|Zapatería rápida|Remendonería|Renovadora de calzado|Remendón|renovadora"
     },
     "craft-winery": {
         "defaultMessage": "4Bodega de vino|Vino|vinoteca"
@@ -969,7 +969,7 @@
         "defaultMessage": "4Copistería|4imprenta|Centro de copiado|Centro de fotocopiado|Fotocopiadora|Copias|fotocopias|copiado"
     },
     "shop-photo|@shop": {
-        "defaultMessage": "Artículos de fotografía|5Fotografía|laboratorio fotográfico|revelado|revelado de fotos|revelado de fotografías|revelar fotos"
+        "defaultMessage": "Artículos de fotografía|5Fotografía|laboratorio fotográfico|revelado|revelado de fotos|revelado de fotografías|revelar fotos|Tienda de fotografía|Laboratorio fotográfico|Fotolaboratorio|Tienda de fotos|Laboratorio de fotos|Tienda de revelado|Laboratorio de revelado|Estudio fotográfico|Tienda de impresión de fotos|Laboratorio de fotografía|Fotografía y revelado|Tienda de fotografía y laboratorio"
     },
     "shop-camera|@shop": {
         "defaultMessage": "Tienda de cámaras|cámaras|Tienda de fotografía|equipos de fotografía"
@@ -1975,5 +1975,20 @@
     },
     "club-amateur_radio|@club": {
         "defaultMessage": "Club de radioaficionados|Asociación de radioaficionados|Radioaficionados|Radioafición|Radio club|Radioclub|Club de radio|Asociación de radio|Estación de radioaficionado|Estación de radioaficionados|Sede de radioaficionados|Unión de radioaficionados|Círculo de radioaficionados"
+    },
+    "leisure-ice_rink": {
+        "defaultMessage": "pista de patinaje|pista de hielo|patinaje en hielo|pista de patinaje sobre hielo|patinaje sobre hielo"
+    },
+    "aerialway-zip_line": {
+        "defaultMessage": "4Tirolina|tirolesa|tirolínea|dosel|canopi|canopy|cable"
+    },
+    "@category_picnic": {
+        "defaultMessage": "4Mesa de picnic|picnic"
+    },
+    "leisure-picnic_table|@category_picnic": {
+        "defaultMessage": "picnic"
+    },
+    "@category_shelter": {
+        "defaultMessage": "Refugio"
     }
 }

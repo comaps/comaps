@@ -480,7 +480,7 @@
 "editor_zip_code" = "邮政编码";
 "error_enter_correct_zip_code" = "输入有效的邮政编码";
 /* Place Page title for long tap */
-"core_placepage_unknown_place" = "地图点";
+"core_placepage_unknown_place" = "地图选点";
 /* Title for OSM note section in the editor */
 "editor_other_info" = "OpenStreetMap 志愿者注记（选填）";
 "editor_detailed_description_hint" = "详细备注";
@@ -621,7 +621,7 @@
 "restore" = "恢复";
 "privacy_policy" = "隐私政策";
 "terms_of_use" = "使用条款";
-"subway_data_unavailable" = "地铁地图不可用";
+"subway_data_unavailable" = "暂无地铁数据";
 "title_error_downloading_bookmarks" = "发生错误";
 "popular_place" = "受欢迎的";
 "export_file" = "导出为 KMZ";
@@ -908,3 +908,5 @@
 "stars_3" = "3星";
 "stars_1" = "1星";
 "custom_map_server_message" = "覆盖用于地图下载的默认地图下载服务器。留空则使用默认的 CoMaps 地图服务器。";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

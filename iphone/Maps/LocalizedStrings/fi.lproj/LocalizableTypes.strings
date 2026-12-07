@@ -1586,3 +1586,6 @@
 "type.club" = "Klubi";
 "type.club.automobile" = "Autokerho";
 "type.boundary.hazard" = "Vaarallinen alue";
+"type.aerialway.zip_line" = "Zip Line";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";
