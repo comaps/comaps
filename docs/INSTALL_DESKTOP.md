@@ -81,8 +81,10 @@ sudo dnf install -y \
     optipng \
     git \
     clang \
+    gcc-c++ \
     cmake \
     icu \
+    harfbuzz-devel \
     ninja-build \
     freetype-devel \
     libicu-devel \
