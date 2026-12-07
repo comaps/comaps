@@ -21,8 +21,6 @@
 #include "platform/country_defines.hpp"
 #include "platform/location.hpp"
 
-#include "geometry/avg_vector.hpp"
-
 #include "base/timer.hpp"
 
 #include <cstdint>
@@ -66,7 +64,6 @@ private:
   drape_ptr<dp::GraphicsContextFactory> m_vulkanContextFactory;
   ::Framework m_work;
 
-  math::LowPassVector<float, 3> m_sensors[2];
   double m_lastCompass = 0;
 
   std::string m_searchQuery;
@@ -213,7 +210,7 @@ public:
   ChoosePositionMode GetChoosePositionMode();
 
   void UpdateMyPositionRoutingOffset(int offsetY);
-  void SetCarNavigationView (bool enabled);
+  void SetCarNavigationView(bool enabled);
   void SetupWidget(gui::EWidget widget, float x, float y, dp::Anchor anchor);
   void ApplyWidgets();
   void CleanWidgets();
