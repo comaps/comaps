@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "Половна одећа";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Хотел";
+"category_hotel" = "Смештај";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Туристичка атракција";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Апотека";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Болница";
+"category_hospital" = "Здравствене установе";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Тоалет";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -908,3 +908,5 @@
 "stars_3" = "3 звездице";
 "stars_1" = "1 звездица";
 "custom_map_server_message" = "Замените подразумевани сервер за преузимање мапа. Оставите празно да бисте користили подразумевани CoMaps сервер.";
+"category_picnic" = "Сто за пикник";
+"category_shelter" = "Склониште";

@@ -55,7 +55,7 @@
     <!-- Used in DownloadResources startup screen -->
     <string name="not_enough_free_space_on_sdcard">Maak eerst ruimte vrij op de SD-kaart/USB-opslag om de app te gebruiken</string>
     <string name="download_resources">Laten we, voor de eerste start, de algemene wereldkaart downloaden. \nDeze gebruikt %s aan opslag.</string>
-    <string name="download_resources_continue">Ga naar kaart</string>
+    <string name="download_resources_continue">Naar de kaart</string>
     <string name="downloading_country_can_proceed">%1$s (%2$s) wordt gedownload. Je kunt nu\ndoorgaan naar de kaart.</string>
     <string name="download_country_ask">%1$s downloaden? (%2$s)</string>
     <string name="update_country_ask">%1$s bijwerken? (%2$s)</string>
@@ -98,7 +98,7 @@
     <!-- Measurement units title in settings activity -->
     <string name="measurement_units">Eenheid van afstand</string>
     <!-- Detailed description of Measurement Units settings button -->
-    <string name="measurement_units_summary">Kies tussen mijlen en kilometers</string>
+    <string name="measurement_units_summary">Kies tussen kilometers en mijlen</string>
     <!-- SECTION: Search categories -->
     <!-- Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! -->
     <string name="category_eat">Eetgelegenheden</string>
@@ -115,7 +115,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Tweedehands</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Accomodaties</string>
+    <string name="category_hotel">Accomodatie</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Bezienswaardigheden</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -131,7 +131,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Apotheek</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Ziekenhuis</string>
+    <string name="category_hospital">Gezondheidszorg</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Toilet</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -191,7 +191,7 @@
     <string name="prefs_group_information">Informatie</string>
     <string name="prefs_group_route">Navigatie</string>
     <string name="pref_zoom_title">Zoomknoppen</string>
-    <string name="pref_zoom_summary">Toon op de kaart</string>
+    <string name="pref_zoom_summary">Weergeven op de kaart</string>
     <string name="prefs_group_advanced">Geavanceerd</string>
     <string name="download_resources_custom_url_title">Aangepaste kaartserver</string>
     <string name="download_resources_custom_url_message">Overschrijf de standaard server voor het downloaden van kaarten. Laat leeg om de standaardserver van CoMaps te gebruiken.</string>
@@ -233,7 +233,7 @@
     <!-- Text in About menu, opens CoMaps news website -->
     <string name="news">Nieuws</string>
     <!-- Settings: Send feedback button and dialog title -->
-    <string name="feedback">Reacties</string>
+    <string name="feedback">Feedback</string>
     <!-- Text in menu -->
     <string name="rate_the_app">Beoordeel de app</string>
     <!-- Text in menu -->
@@ -329,7 +329,7 @@
     <string name="blue_gray">Grijsblauw</string>
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Belangrijk bij het volgen van een route:</string>
-    <string name="dialog_routing_disclaimer_priority">— De situatie op de weg, verkeersregels en verkeersborden gaan altijd vóór op navigatie-aanwijzingen;</string>
+    <string name="dialog_routing_disclaimer_priority">— De situatie op de weg, verkeersregels, verkeersborden en verkeerstekens gaan altijd vóór op navigatie-aanwijzingen;</string>
     <string name="dialog_routing_disclaimer_precision">— De kaart kan onnauwkeurig zijn en de voorgestelde route is niet altijd de optimale manier om de bestemming te bereiken;</string>
     <string name="dialog_routing_disclaimer_recommendations">— Beschouw voorgestelde routes enkel als aanbevelingen;</string>
     <string name="dialog_routing_disclaimer_borders">— Wees voorzichtig met routes in grensgebieden: door onze app gemaakte routes kunnen soms landsgrenzen kruisen waar toegangsbeperkingen gelden.</string>
@@ -610,7 +610,7 @@
     <string name="pref_tts_speedcams_always">Waarschuw altijd</string>
     <!-- Speed camera settings menu option - Never warn (about speedcams) -->
     <string name="pref_tts_speedcams_never">Waarschuw nooit</string>
-    <string name="power_managment_title">Energiebesparende modus</string>
+    <string name="power_managment_title">Energiebesparingsmodus</string>
     <string name="power_managment_description">Probeer energieverbruik te verminderen ten koste van enkele functies</string>
     <string name="power_managment_setting_never">Nooit</string>
     <string name="power_managment_setting_auto">Wanneer batterij bijna leeg is</string>
@@ -1001,4 +1001,11 @@
     <string name="route_preview_previous_turn">Vorige bocht</string>
     <string name="route_preview_next_turn">Volgende bocht</string>
     <string name="route_preview_cancel">Routevoorbeeld sluiten</string>
+    <string name="category_picnic">Picknicktafel</string>
+    <string name="category_shelter">Schuilplaats</string>
+    <string name="crashed">CoMaps moet herstarten</string>
+    <string name="restart">CoMaps nu herstarten</string>
+    <string name="send_report">Foutrapport versturen</string>
+    <string name="crash_explainer"><![CDATA[Er is een fout opgetreden in CoMaps. Overweeg om een foutrapport te sturen naar onze ontwikkelaars om te helpen het probleem op te lossen. Alle foutrapporten bevatten je huidige locatie en recente zoekgeschiedenis. Je logbestand wordt volgens ons <a href="https://www.comaps.app/nl/privacy/">privacybeleid</a> behandeld.]]></string>
+    <string name="crash_enable_logging">Je kunt ook logboekregistratie inschakelen zodat er meer informatie beschikbaar is als zich weer een crash voordoet. Logboeken blijven op je apparaat tot je besluit om ze te versturen. Logboekregistratie kan weer uitgeschakeld worden in de instellingen van CoMaps.</string>
 </resources>

@@ -59,7 +59,7 @@
 "type.amenity.cinema" = "Bioscoop";
 "type.leisure.bowling_alley" = "Bowlingcentrum";
 "type.amenity.clinic" = "Kliniek";
-"type.amenity.college" = "Hogeschool";
+"type.amenity.college" = "College";
 "type.amenity.community_centre" = "Gemeenschapscentrum";
 "type.amenity.community_centre.youth_centre" = "Jeugdcentrum";
 "type.amenity.compressed_air" = "Perslucht";
@@ -1586,3 +1586,6 @@
 "type.club" = "Club";
 "type.club.automobile" = "Autoclub";
 "type.boundary.hazard" = "Gevaarlijk gebied";
+"type.aerialway.zip_line" = "Tokkelbaan";
+"type.highway.escape" = "Noodstopstrook";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

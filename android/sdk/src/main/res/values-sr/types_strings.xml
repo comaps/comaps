@@ -1588,4 +1588,7 @@
     <string name="type.cuisine.vegetarian_only">Само вегетаријанска</string>
     <string name="type.shop.games">Продавница игара</string>
     <string name="type.shop.swimming_pool">Продавница опреме за базене</string>
+    <string name="type.boundary.hazard">Опасна зона</string>
+    <string name="type.highway.escape">Трака за хитно заустављање</string>
+    <string name="type.aerialway.zip_line">Зип-лајн</string>
 </resources>

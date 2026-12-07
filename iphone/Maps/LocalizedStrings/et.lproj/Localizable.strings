@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "Taaskasutuspoed";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Hotell";
+"category_hotel" = "Majutus";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Vaatamisväärsused";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Apteek";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Haigla";
+"category_hospital" = "Tervishoid";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Tualett";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -908,3 +908,5 @@
 "stars_3" = "3 tärni";
 "stars_1" = "1 tärn";
 "custom_map_server_message" = "Kui tahad kasutada oma kaardiserverit, siis lisa ta siia. CoMapsi vaikimisi serveri kasutamiseks jäta tühjaks.";
+"category_picnic" = "Piknikulaud";
+"category_shelter" = "Varjualune";

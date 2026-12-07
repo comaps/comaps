@@ -1,0 +1,1994 @@
+{
+    "@category_eat": {
+        "defaultMessage": "Manĝejoj|Manĝaĵo|Manĝi"
+    },
+    "@category_food": {
+        "defaultMessage": "Manĝvendejoj|Manĝaĵo"
+    },
+    "@category_transport": {
+        "defaultMessage": "5Transporto|4Publika transporto"
+    },
+    "@category_fuel": {
+        "defaultMessage": "4Benzinejo|Benzinejoj|4Benzinstacio|Benzinstacioj|4Benzino|5Dizeloleo"
+    },
+    "@category_parking": {
+        "defaultMessage": "4Parkumejo|Parkumejoj"
+    },
+    "@category_shopping": {
+        "defaultMessage": "4Vendejo|Vendejoj|5Butiko"
+    },
+    "@category_hotel": {
+        "defaultMessage": "3Loĝejo|Loĝejoj|Dormi"
+    },
+    "@category_tourism": {
+        "defaultMessage": "4Vidindaĵoj|6Turistaj allogaĵoj"
+    },
+    "@category_entertainment": {
+        "defaultMessage": "4Amuzejoj"
+    },
+    "@category_nightlife": {
+        "defaultMessage": "4Nokta vivo"
+    },
+    "@category_children": {
+        "defaultMessage": "5Infanaj allogaĵoj|Infano|Infanoj"
+    },
+    "@category_atm": {
+        "defaultMessage": "4Bankaŭtomato|3Monaŭtomato|Bankaŭtomatoj"
+    },
+    "amenity-atm|@category_atm": {
+        "defaultMessage": "4Bankaŭtomato|3Monaŭtomato|Bankaŭtomatoj|Mono"
+    },
+    "@category_bank": {
+        "defaultMessage": "4Banko|Bankoj"
+    },
+    "@category_secondhand": {
+        "defaultMessage": "6Brokantaĵoj"
+    },
+    "amenity-bank|@category_bank": {
+        "defaultMessage": "Banko|Mono"
+    },
+    "amenity-fast_food|@category_eat": {
+        "defaultMessage": "5Rapidmanĝejo|5Rapidmanĝaĵo"
+    },
+    "amenity-cafe|@category_eat": {
+        "defaultMessage": "3Kafejo|Kafo|Teo"
+    },
+    "amenity-fast_food-cafeteria|@category_eat": {
+        "defaultMessage": "5Kantino"
+    },
+    "amenity-restaurant|@category_eat": {
+        "defaultMessage": "3Restoracio"
+    },
+    "amenity-fuel|@category_fuel": {
+        "defaultMessage": "4Benzinejo|Benzinejoj|4Benzinstacio|Benzinstacioj|4Benzino|5Dizeloleo"
+    },
+    "shop-bakery|shop-pastry|@category_eat|@category_food|@shop": {
+        "defaultMessage": "3Bakejo|3Panbakejo|3Kukbakejo"
+    },
+    "shop-convenience|@category_food|@shop": {
+        "defaultMessage": "4Oportuna butiko"
+    },
+    "shop-deli|@category_food|@shop": {
+        "defaultMessage": "4Delikataĵvendejo"
+    },
+    "shop-farm|@category_food|@shop": {
+        "defaultMessage": "4Farmvendejo|4Farmmanĝaĵo"
+    },
+    "shop-grocery|@category_food|@shop": {
+        "defaultMessage": "6Nutraĵvendejo"
+    },
+    "shop-health_food|@category_food|@shop": {
+        "defaultMessage": "5Naturmanĝaĵvendejo"
+    },
+    "shop-butcher|@category_food|@shop": {
+        "defaultMessage": "5Viandovendejo"
+    },
+    "shop-alcohol|@category_food|@shop": {
+        "defaultMessage": "5Alkoholvendejo"
+    },
+    "shop-shoes|@category_shopping|@shop": {
+        "defaultMessage": "4Ŝuvendejo"
+    },
+    "shop-jewelry|@category_shopping|@shop": {
+        "defaultMessage": "5Juvelvendejo|5Juveloj|4Diamanto"
+    },
+    "historic-stone": {
+        "defaultMessage": "Historia ŝtono"
+    },
+    "historic-boundary_stone": {
+        "defaultMessage": "Limŝtono"
+    },
+    "historic-fort|@category_tourism": {
+        "defaultMessage": "Burgo"
+    },
+    "historic-gallows|@category_tourism": {
+        "defaultMessage": "Pendumiloj"
+    },
+    "historic-memorial-cross": {
+        "defaultMessage": "Memorkruco"
+    },
+    "historic-memorial-stolperstein": {
+        "defaultMessage": "Stumbliga ŝtoneto"
+    },
+    "historic-memorial-war_memorial|@category_tourism": {
+        "defaultMessage": "Milita memorejo"
+    },
+    "historic-pillory|@category_tourism": {
+        "defaultMessage": "Punpilorio"
+    },
+    "historic-cannon": {
+        "defaultMessage": "Kanono"
+    },
+    "historic-wreck": {
+        "defaultMessage": "Ŝipvrako"
+    },
+    "man_made-cross": {
+        "defaultMessage": "Kruco"
+    },
+    "historic-wayside_cross": {
+        "defaultMessage": "Vojkruco"
+    },
+    "historic-wayside_shrine": {
+        "defaultMessage": "Adorejo apudvoja"
+    },
+    "amenity-bench": {
+        "defaultMessage": "Benko"
+    },
+    "leisure-adult_gaming_centre|@gambling": {
+        "defaultMessage": "Ludejo por plenkreskuloj"
+    },
+    "healthcare-alternative": {
+        "defaultMessage": "5Alternativa medicino"
+    },
+    "healthcare-psychotherapist": {
+        "defaultMessage": "3Psiĥoterapiisto"
+    },
+    "amenity-vehicle_inspection": {
+        "defaultMessage": "Aŭtomobilkontrolejo"
+    },
+    "place-region": {
+        "defaultMessage": "Regiono"
+    },
+    "place-locality": {
+        "defaultMessage": "Loko"
+    },
+    "natural-peak|@mountain": {
+        "defaultMessage": "Pinto"
+    },
+    "natural-strait": {
+        "defaultMessage": "Markolo"
+    },
+    "tourism-aquarium|@category_tourism": {
+        "defaultMessage": "Akvario"
+    },
+    "sport-archery": {
+        "defaultMessage": "Arkpafado"
+    },
+    "sport-athletics": {
+        "defaultMessage": "Atletiko"
+    },
+    "sport-baseball": {
+        "defaultMessage": "Basbalo"
+    },
+    "sport-basketball": {
+        "defaultMessage": "Korbopilko"
+    },
+    "sport-beachvolleyball": {
+        "defaultMessage": "Plaĝa volejbalo"
+    },
+    "sport-bowls": {
+        "defaultMessage": "Herbejglobludo"
+    },
+    "sport-chess": {
+        "defaultMessage": "Ŝako"
+    },
+    "sport-cricket": {
+        "defaultMessage": "Kriketo"
+    },
+    "sport-curling": {
+        "defaultMessage": "Glitŝtonludo"
+    },
+    "sport-four_square": {
+        "defaultMessage": "Kvar-kvadrat-ludo"
+    },
+    "sport-golf": {
+        "defaultMessage": "Golfo"
+    },
+    "sport-gymnastics": {
+        "defaultMessage": "Gimnastiko"
+    },
+    "sport-handball": {
+        "defaultMessage": "Manpilkado"
+    },
+    "sport-scuba_diving": {
+        "defaultMessage": "Aparatplonĝado"
+    },
+    "sport-skiing": {
+        "defaultMessage": "Skiado"
+    },
+    "sport-soccer": {
+        "defaultMessage": "Futbalo"
+    },
+    "sport-swimming": {
+        "defaultMessage": "Naĝado"
+    },
+    "sport-table_tennis": {
+        "defaultMessage": "Tabloteniso"
+    },
+    "sport-tennis": {
+        "defaultMessage": "Teniso"
+    },
+    "sport-padel": {
+        "defaultMessage": "Padelo"
+    },
+    "sport-volleyball": {
+        "defaultMessage": "Volejbalo"
+    },
+    "sport-9pin": {
+        "defaultMessage": "Bovlingo"
+    },
+    "sport-10pin": {
+        "defaultMessage": "Bovlingo"
+    },
+    "natural-bay": {
+        "defaultMessage": "Golfeto"
+    },
+    "man_made-water_well|@category_water": {
+        "defaultMessage": "Akvoputo"
+    },
+    "natural-water-basin|landuse-basin|@waterbody": {
+        "defaultMessage": "Baseno"
+    },
+    "natural-water-pond|@waterbody": {
+        "defaultMessage": "Lageto"
+    },
+    "natural-water-lake|@waterbody": {
+        "defaultMessage": "Lago"
+    },
+    "waterway-canal": {
+        "defaultMessage": "Kanalo"
+    },
+    "office-company": {
+        "defaultMessage": "Oficejo de firmao"
+    },
+    "craft-electronics_repair": {
+        "defaultMessage": "Elektronikriparejo"
+    },
+    "craft-grinding_mill": {
+        "defaultMessage": "Muelejo"
+    },
+    "craft-handicraft": {
+        "defaultMessage": "Manmetia laborejo"
+    },
+    "craft-locksmith": {
+        "defaultMessage": "Seruristo"
+    },
+    "attraction-animal": {
+        "defaultMessage": "Enfermejo"
+    },
+    "amenity-vending_machine": {
+        "defaultMessage": "Vendaŭtomato"
+    },
+    "man_made-crane": {
+        "defaultMessage": "Gruo"
+    },
+    "man_made-tower|man_made-flare": {
+        "defaultMessage": "Turo"
+    },
+    "tourism-information-board": {
+        "defaultMessage": "Informtabulo"
+    },
+    "tourism-information-guidepost": {
+        "defaultMessage": "Vojmontrilo"
+    },
+    "man_made-water_tower": {
+        "defaultMessage": "Akvoturo"
+    },
+    "waterway-lock_gate": {
+        "defaultMessage": "Kluzpordo"
+    },
+    "sport-yoga": {
+        "defaultMessage": "Jogo"
+    },
+    "leisure-fitness_centre-sport-yoga": {
+        "defaultMessage": "Jogejo"
+    },
+    "leisure-resort|@category_hotel": {
+        "defaultMessage": "Feriejo"
+    },
+    "amenity-shower": {
+        "defaultMessage": "Duŝo"
+    },
+    "natural-cape": {
+        "defaultMessage": "Kabo"
+    },
+    "natural-glacier|@category_tourism": {
+        "defaultMessage": "Glaĉero"
+    },
+    "amenity-events_venue": {
+        "defaultMessage": "Domo de ceremonioj"
+    },
+    "shop-coffee|@category_food|@shop": {
+        "defaultMessage": "Kafvendejo|Kafo"
+    },
+    "shop-lottery|@gambling": {
+        "defaultMessage": "Loterivendejo"
+    },
+    "power-plant": {
+        "defaultMessage": "Elektrejo"
+    },
+    "power-generator-wind": {
+        "defaultMessage": "Ventoturbino"
+    },
+    "leisure-sports_hall": {
+        "defaultMessage": "Sporthalo"
+    },
+    "amenity-waste_transfer_station": {
+        "defaultMessage": "Stacio de rubmastrumado"
+    },
+    "shop-pasta|@shop": {
+        "defaultMessage": "Pastaĵvendejo|Pastaĵo"
+    },
+    "@fastfood": {
+        "defaultMessage": "Rapidmanĝejo"
+    },
+    "cuisine-breakfast": {
+        "defaultMessage": "Matenmanĝo"
+    },
+    "cuisine-curry": {
+        "defaultMessage": "Kareo"
+    },
+    "cuisine-diner": {
+        "defaultMessage": "Vespermanĝo|Vespermangxo"
+    },
+    "cuisine-fish_and_chips": {
+        "defaultMessage": "Fish and Chips|Fish kaj Chips"
+    },
+    "historic-memorial-statue|@category_tourism": {
+        "defaultMessage": "Stato"
+    },
+    "place-country": {
+        "defaultMessage": "Lando"
+    },
+    "building-address": {
+        "defaultMessage": "Adreso"
+    },
+    "craft-gardener": {
+        "defaultMessage": "Ĝardenisto"
+    },
+    "natural-cave_entrance": {
+        "defaultMessage": "Kaverno"
+    },
+    "amenity-stage": {
+        "defaultMessage": "Scenejo"
+    },
+    "leisure-garden": {
+        "defaultMessage": "3Gardenio"
+    },
+    "@gambling": {
+        "defaultMessage": "Vetludo"
+    },
+    "@category_post": {
+        "defaultMessage": "3Poŝto"
+    },
+    "place-county": {
+        "defaultMessage": "County"
+    },
+    "highway-path|highway-footway|highway-steps|highway-cycleway": {
+        "defaultMessage": "Pado"
+    },
+    "shop-tea|@shop": {
+        "defaultMessage": "Tevendejo|Teo"
+    },
+    "shop-bag|@category_shopping|@shop": {
+        "defaultMessage": "Sakvendejo|Sakoj"
+    },
+    "shop-paint|@shop": {
+        "defaultMessage": "Farbvendejo"
+    },
+    "shop-watches|@category_shopping|@shop": {
+        "defaultMessage": "Horloĝetvendejo"
+    },
+    "leisure-track": {
+        "defaultMessage": "Vego"
+    },
+    "amenity-studio": {
+        "defaultMessage": "Studio"
+    },
+    "amenity-bar|amenity-pub|@category_eat|@category_nightlife": {
+        "defaultMessage": "5Trinkejo|Koktelejo"
+    },
+    "@shop": {
+        "defaultMessage": "Vendejo|Butiko"
+    },
+    "shop-cannabis|@shop": {
+        "defaultMessage": "Kanabejo|Kanabo"
+    },
+    "shop-cosmetics|@category_shopping|@shop": {
+        "defaultMessage": "4Kosmetikaĵvendejo|Kosmetikaĵoj"
+    },
+    "shop-water|@category_water|@category_food|@shop": {
+        "defaultMessage": "4Akvovendejo|4Trinkakvo"
+    },
+    "shop-games|@shop": {
+        "defaultMessage": "3Ludvendejo|3Ludoj|Tabulludoj|Kartludoj|Rolludoj"
+    },
+    "shop-garden_centre|@shop": {
+        "defaultMessage": "4Ĝardenvendejo"
+    },
+    "shop-hearing_aids|@shop": {
+        "defaultMessage": "3Aŭdaparatvendejo|3Aŭdaparatoj"
+    },
+    "shop-florist|@shop": {
+        "defaultMessage": "4Florvendejo|4Floroj"
+    },
+    "shop-furniture|@shop": {
+        "defaultMessage": "4Meblovendejo|Mebloj"
+    },
+    "cuisine-friture|@fastfood": {
+        "defaultMessage": "Fritbudo"
+    },
+    "cuisine-grill": {
+        "defaultMessage": "Kradrostilo"
+    },
+    "cuisine-kebab|@fastfood": {
+        "defaultMessage": "Kebabo"
+    },
+    "cuisine-noodles": {
+        "defaultMessage": "Nudelo"
+    },
+    "cuisine-pasta": {
+        "defaultMessage": "Pastaĵo|Pastajxo"
+    },
+    "cuisine-ramen": {
+        "defaultMessage": "Rameno"
+    },
+    "cuisine-sausage|@fastfood": {
+        "defaultMessage": "Kolbaso"
+    },
+    "cuisine-soba": {
+        "defaultMessage": "Soba"
+    },
+    "cuisine-sushi": {
+        "defaultMessage": "Suŝio|Susxio"
+    },
+    "cuisine-tapas": {
+        "defaultMessage": "Tapo"
+    },
+    "cuisine-tea": {
+        "defaultMessage": "Teo"
+    },
+    "club-religion|@club": {
+        "defaultMessage": "Religia klubo"
+    },
+    "club-youth|@club": {
+        "defaultMessage": "Junulara klubo"
+    },
+    "shop-kitchen|@shop": {
+        "defaultMessage": "4Kuirejvendejo|Kuirejo"
+    },
+    "shop-books|@shop": {
+        "defaultMessage": "4Librovendejo|4Libroj"
+    },
+    "shop-electronics|@shop": {
+        "defaultMessage": "5Elektronikvendejo|Elektroniko"
+    },
+    "shop-hardware|shop-doityourself|@shop": {
+        "defaultMessage": "3Memfaradilvendejo|4Feraĵvendejo"
+    },
+    "shop-houseware|@shop": {
+        "defaultMessage": "5Hejmaĵvendejo"
+    },
+    "shop-optician|@shop": {
+        "defaultMessage": "4Optikisto|Optikbutiko"
+    },
+    "shop-gift|@category_shopping|@shop": {
+        "defaultMessage": "5Donacvendejo|5Suvenirvendejo"
+    },
+    "shop-beauty": {
+        "defaultMessage": "5Belecsalono"
+    },
+    "shop-beauty-nails": {
+        "defaultMessage": "4Ungosalono"
+    },
+    "shop-greengrocer|@category_food|@shop": {
+        "defaultMessage": "5Fruktovendejo|5Legomvendejo"
+    },
+    "shop-sports|@category_shopping|@shop": {
+        "defaultMessage": "5Sportvendejo"
+    },
+    "shop-supermarket|@category_food|@shop": {
+        "defaultMessage": "3Superbazaro"
+    },
+    "shop-mall|@category_shopping|@shop": {
+        "defaultMessage": "4Vendejaro|4Vendejcentro|5Butikumcentro"
+    },
+    "shop-department_store|@category_shopping|@shop": {
+        "defaultMessage": "3Ĉiovendejo"
+    },
+    "shop-beverages|@category_food|@shop": {
+        "defaultMessage": "5Trinkaĵvendejo|Trinkaĵoj"
+    },
+    "shop-computer|@shop": {
+        "defaultMessage": "6Komputilvendejo|Komputiloj"
+    },
+    "shop-confectionery|craft-confectionery|@category_food|@shop": {
+        "defaultMessage": "4Dolĉaĵvendejo|Dolĉaĵoj"
+    },
+    "shop-laundry": {
+        "defaultMessage": "4Vestaĵolavejo|3Lavejo"
+    },
+    "shop-swimming_pool|@shop": {
+        "defaultMessage": "5Naĝejvendejo"
+    },
+    "shop-tool_hire|@shop": {
+        "defaultMessage": "5Luejo de laboriloj"
+    },
+    "shop-toys|@category_children|@shop": {
+        "defaultMessage": "5Ludilvendejo|Ludiloj"
+    },
+    "amenity-marketplace|@category_food": {
+        "defaultMessage": "5Bazarejo"
+    },
+    "amenity-mobile_money_agent": {
+        "defaultMessage": "Ejo por poŝtelefona mono"
+    },
+    "amenity-money_transfer": {
+        "defaultMessage": "5Transpagejo"
+    },
+    "shop-clothes|@category_shopping|@shop": {
+        "defaultMessage": "4Vestvendejo|Vestoj"
+    },
+    "shop-caravan|@category_rv|@shop": {
+        "defaultMessage": "6Kampadveturilvendejo"
+    },
+    "shop-car|@shop": {
+        "defaultMessage": "4Aŭtovendejo"
+    },
+    "shop-bicycle|@shop": {
+        "defaultMessage": "4Biciklovendejo|Bicikloj"
+    },
+    "shop-kiosk": {
+        "defaultMessage": "3Kiosko"
+    },
+    "highway-bus_stop|@category_transport": {
+        "defaultMessage": "3Bushaltejo|5Aŭtobusa haltejo|Buso|Haltejo"
+    },
+    "railway-tram_stop|@category_transport": {
+        "defaultMessage": "4Tramhaltejo|5Trama haltejo|Tramo|Haltejo"
+    },
+    "amenity-bus_station|@category_transport": {
+        "defaultMessage": "4Busa stacidomo|Buso"
+    },
+    "railway-station|railway-halt|building-train_station|@category_transport": {
+        "defaultMessage": "5Stacio fervoja|4Stacio|4Fervoja stacidomo|5Stacidomo"
+    },
+    "railway-station-funicular": {
+        "defaultMessage": "4Funikularo"
+    },
+    "railway-station-subway|@category_transport": {
+        "defaultMessage": "3Metrostacio|3Metroo"
+    },
+    "amenity-ferry_terminal|@category_transport": {
+        "defaultMessage": "4Pramŝiphaltejo|Pramŝipo"
+    },
+    "amenity-taxi|@category_transport": {
+        "defaultMessage": "5Taksistacio|Taksi"
+    },
+    "amenity-townhall": {
+        "defaultMessage": "3Urbodomo"
+    },
+    "healthcare-physiotherapist": {
+        "defaultMessage": "5Fizioterapiisto"
+    },
+    "@category_picnic": {
+        "defaultMessage": "4Pikniktablo"
+    },
+    "leisure-picnic_table|@category_picnic": {
+        "defaultMessage": "4Pikniktablo"
+    },
+    "@category_hospital": {
+        "defaultMessage": "4Sanzorgado"
+    },
+    "healthcare-laboratory": {
+        "defaultMessage": "5Medicina laboratorio"
+    },
+    "healthcare-audiologist": {
+        "defaultMessage": "3Aŭdologiisto|Aŭdologio"
+    },
+    "healthcare-optometrist": {
+        "defaultMessage": "4Optometriisto|Optometrio"
+    },
+    "healthcare-podiatrist": {
+        "defaultMessage": "5Piedkuracisto"
+    },
+    "healthcare-sample_collection": {
+        "defaultMessage": "Prenejo de medicinaj specimenoj"
+    },
+    "amenity-music_venue|@category_entertainment|@category_nightlife": {
+        "defaultMessage": "5Muzikejo"
+    },
+    "amenity-brothel": {
+        "defaultMessage": "Prostituejo"
+    },
+    "amenity-love_hotel": {
+        "defaultMessage": "4Amhotelo|Amorhotelo"
+    },
+    "amenity-casino|@category_entertainment|@category_nightlife|@gambling": {
+        "defaultMessage": "Kazino|Monludejo"
+    },
+    "leisure-amusement_arcade|@category_entertainment": {
+        "defaultMessage": "Ludejo"
+    },
+    "amenity-college": {
+        "defaultMessage": "Altlernejo"
+    },
+    "amenity-research_institute": {
+        "defaultMessage": "6Esplorinstituto|6Esplorada instituto|4Laboratorio|"
+    },
+    "amenity-fire_station": {
+        "defaultMessage": "4Fajrobrigadejo|4Fajroestingistejo"
+    },
+    "amenity-fountain": {
+        "defaultMessage": "4Fontano"
+    },
+    "amenity-grave_yard|landuse-cemetery": {
+        "defaultMessage": "4Tombejo"
+    },
+    "shop-funeral_directors": {
+        "defaultMessage": "4Funebrooficejo|5Tombistejo"
+    },
+    "amenity-hospital|@category_hospital": {
+        "defaultMessage": "4Malsanulejo|4Sanigejo|4Hospitalo"
+    },
+    "amenity-clinic|@category_hospital": {
+        "defaultMessage": "4Kliniko|5Kuracistejo"
+    },
+    "amenity-doctors|@category_hospital": {
+        "defaultMessage": "Oficejo de kuracisto|5Kuracistejo"
+    },
+    "amenity-dentist": {
+        "defaultMessage": "4Dentisto"
+    },
+    "healthcare-blood_donation": {
+        "defaultMessage": "5Sango-donacocentro"
+    },
+    "healthcare-speech_therapist": {
+        "defaultMessage": "Logopediisto|Logopedio|Ortofona kuracado"
+    },
+    "amenity-hunting_stand": {
+        "defaultMessage": "3Ĉasoturo|Cxasoturo"
+    },
+    "amenity-kindergarten": {
+        "defaultMessage": "5Infanĝardeno|Infangxardeno"
+    },
+    "amenity-library": {
+        "defaultMessage": "4Biblioteko|Libroj|Libro"
+    },
+    "amenity-parking|amenity-parking_entrance|@category_parking": {
+        "defaultMessage": "4Parkado"
+    },
+    "@category_pharmacy": {
+        "defaultMessage": "3Apoteko|Apotekoj"
+    },
+    "amenity-pharmacy|@category_pharmacy": {
+        "defaultMessage": "Kuracilo|Medikamento|Resanigilo"
+    },
+    "amenity-post_box|@category_post": {
+        "defaultMessage": "3Poŝtkesto|Posxtkesto"
+    },
+    "amenity-post_office|post_office-post_partner|@category_post": {
+        "defaultMessage": "3Poŝtejo|Posxtejo|Poŝtoficejo|Posxtoficejo"
+    },
+    "amenity-waste_disposal": {
+        "defaultMessage": "4Rubujego"
+    },
+    "amenity-recycling-centre|@category_recycling": {
+        "defaultMessage": "4Recikla centro"
+    },
+    "amenity-recycling-container|@category_recycling": {
+        "defaultMessage": "4Recikla ujo"
+    },
+    "recycling-batteries|@category_recycling": {
+        "defaultMessage": "Baterioj|Reciklado de baterioj"
+    },
+    "recycling-clothes|@category_recycling": {
+        "defaultMessage": "5Malnovaj vestoj|Reciklado de malnovaj vestoj"
+    },
+    "recycling-glass_bottles|@category_recycling": {
+        "defaultMessage": "4Reciklado de vitraj boteloj"
+    },
+    "recycling-paper|@category_recycling": {
+        "defaultMessage": "4Reciklado de papero"
+    },
+    "recycling-plastic|@category_recycling": {
+        "defaultMessage": "4Reciklado de plasto"
+    },
+    "recycling-plastic_bottles|@category_recycling": {
+        "defaultMessage": "4Reciklado de plastaj boteloj"
+    },
+    "recycling-scrap_metal|@category_recycling": {
+        "defaultMessage": "4Reciklado de metalruboj"
+    },
+    "recycling-small_appliances|@category_recycling": {
+        "defaultMessage": "4Reciklado de elektraj ruboj"
+    },
+    "recycling-cardboard|@category_recycling": {
+        "defaultMessage": "4Reciklado de kartono"
+    },
+    "recycling-cans|@category_recycling": {
+        "defaultMessage": "4Reciklado de ladskatoloj"
+    },
+    "recycling-shoes|@category_recycling": {
+        "defaultMessage": "4Reciklado de ŝuoj"
+    },
+    "recycling-green_waste|@category_recycling": {
+        "defaultMessage": "4Reciklado de bioruboj"
+    },
+    "recycling-cartons|@category_recycling": {
+        "defaultMessage": "4Reciklado de kartonaj trinkpakumoj"
+    },
+    "amenity-sanitary_dump_station|@category_rv": {
+        "defaultMessage": "6Stacio de forigo de fekaĵoj"
+    },
+    "amenity-school": {
+        "defaultMessage": "3Lernejo"
+    },
+    "amenity-shelter": {
+        "defaultMessage": "3Ŝirmejoj|Sxirmejoj"
+    },
+    "amenity-shelter-basic_hut": {
+        "defaultMessage": "4Kabano"
+    },
+    "amenity-shelter-lean_to": {
+        "defaultMessage": "4Duon-ferma ŝirmejo"
+    },
+    "amenity-stripclub": {
+        "defaultMessage": "5Striptizejo"
+    },
+    "amenity-telephone": {
+        "defaultMessage": "4Telefono"
+    },
+    "@category_toilet": {
+        "defaultMessage": "3Necesejo"
+    },
+    "amenity-toilets|toilets-yes|@category_toilet": {
+        "defaultMessage": "Klozeto|Banĉambro"
+    },
+    "amenity-tool_library": {
+        "defaultMessage": "2Ilbiblioteko|Luejo de laboriloj"
+    },
+    "amenity-university": {
+        "defaultMessage": "4Universitato|3Altlernejo"
+    },
+    "place-continent": {
+        "defaultMessage": "Kontinento"
+    },
+    "place-city": {
+        "defaultMessage": "Urbo"
+    },
+    "place-town": {
+        "defaultMessage": "Urbeto"
+    },
+    "place-city-capital": {
+        "defaultMessage": "Ĉefurbo|Urbo|Cxefurbo"
+    },
+    "place-state": {
+        "defaultMessage": "Subŝtato|Provinco"
+    },
+    "place-island|place-islet": {
+        "defaultMessage": "Insulo|Insuleto"
+    },
+    "place-suburb|place-quarter|place-neighbourhood|landuse-residential": {
+        "defaultMessage": "Antaŭurbo|Urboparto|Kvartalo|Loĝareo"
+    },
+    "place-hamlet": {
+        "defaultMessage": "3Domaro"
+    },
+    "place-village": {
+        "defaultMessage": "Vilaĝo|Vilagxo"
+    },
+    "place-farm": {
+        "defaultMessage": "Bieno"
+    },
+    "highway-raceway": {
+        "defaultMessage": "Dromo"
+    },
+    "highway-pedestrian|highway-primary|highway-primary_link|highway-residential|highway-secondary|highway-secondary_link|highway-tertiary|highway-tertiary_link|highway-service|highway-road|highway-track|highway-trunk|highway-trunk_link|highway-living_street|highway-unclassified|highway-motorway_link|highway-motorway|highway-cycleway": {
+        "defaultMessage": "Vojo|Strato"
+    },
+    "highway-motorway_junction": {
+        "defaultMessage": "Elirejo"
+    },
+    "highway-elevator": {
+        "defaultMessage": "4Lifto"
+    },
+    "@mountain": {
+        "defaultMessage": "3Pinto|3Monto"
+    },
+    "natural-saddle|mountain_pass": {
+        "defaultMessage": "5Montoselo|4Montpasejo"
+    },
+    "landuse-forest": {
+        "defaultMessage": "Arbaro"
+    },
+    "leisure-park": {
+        "defaultMessage": "Parko"
+    },
+    "tourism-hostel|@category_hotel": {
+        "defaultMessage": "4Junulargastejo"
+    },
+    "tourism-hotel|@category_hotel": {
+        "defaultMessage": "3Hotelo"
+    },
+    "tourism-guest_house|@category_hotel": {
+        "defaultMessage": "4Gastloĝejo|Gastlogxejo"
+    },
+    "tourism-motel|@category_hotel": {
+        "defaultMessage": "3Motelo"
+    },
+    "tourism-alpine_hut|@category_hotel": {
+        "defaultMessage": "4Montara kabano"
+    },
+    "shop-hairdresser": {
+        "defaultMessage": "4Frizistejo|Frizisto|Barbisto|Barbiro|Hartondisto"
+    },
+    "aeroway-aerodrome": {
+        "defaultMessage": "4Flughaveno|4Aerodromo|4Aerokampo"
+    },
+    "leisure-stadium": {
+        "defaultMessage": "4Stadiono|Sportejo|Areno|Dromo|Stadio"
+    },
+    "leisure-playground|@category_children": {
+        "defaultMessage": "5Infanludejo"
+    },
+    "leisure-sports_centre": {
+        "defaultMessage": "4Sportejo|4Sporta centro|4Sportcentro|Sportocentro"
+    },
+    "leisure-sports_centre-sport-swimming": {
+        "defaultMessage": "3Naĝcentro|Nagxcentro"
+    },
+    "leisure-golf_course": {
+        "defaultMessage": "4Golfejo|Golfo"
+    },
+    "leisure-miniature_golf": {
+        "defaultMessage": "4Lengolfo"
+    },
+    "leisure-escape_game": {
+        "defaultMessage": "4Eskapĉambro|Eskapcxambro"
+    },
+    "leisure-hackerspace": {
+        "defaultMessage": "5Kodumulejo"
+    },
+    "leisure-pitch": {
+        "defaultMessage": "3Ludkampo"
+    },
+    "leisure-swimming_pool": {
+        "defaultMessage": "3Naĝejo|Nagxejo|Sporto"
+    },
+    "sport-american_football": {
+        "defaultMessage": "4Usona piedpilkado"
+    },
+    "sport-australian_football": {
+        "defaultMessage": "4Aŭstralia piedpilkado|Auxstralia piedpilkado"
+    },
+    "sport-boules": {
+        "defaultMessage": "Globludo|Petanko"
+    },
+    "sport-equestrian": {
+        "defaultMessage": "Rajdado"
+    },
+    "sport-shooting": {
+        "defaultMessage": "Sporta pafado"
+    },
+    "sport-skateboard": {
+        "defaultMessage": "Rultabulado"
+    },
+    "building": {
+        "defaultMessage": "Konstruaĵo|Konstruajxo"
+    },
+    "building-abandoned": {
+        "defaultMessage": "Forlasita konstruaĵo|Forlasita|Forlasita konstruajxo"
+    },
+    "@category_police": {
+        "defaultMessage": "4Policio"
+    },
+    "amenity-police|@category_police": {
+        "defaultMessage": "5Policejo|Policejoj|Polico"
+    },
+    "office-diplomatic": {
+        "defaultMessage": "4Ambasadejo|4Konsulejo"
+    },
+    "@category_water": {
+        "defaultMessage": "3Akvo"
+    },
+    "amenity-drinking_water|drinking_water-yes|@category_water": {
+        "defaultMessage": "4Trinkakvo|Trinkebla akvo"
+    },
+    "natural-hot_spring|@category_water": {
+        "defaultMessage": "4Termofonto"
+    },
+    "natural-spring|@category_water": {
+        "defaultMessage": "Fonto"
+    },
+    "amenity-water_point|@category_water|@category_rv": {
+        "defaultMessage": "4Akvoplenigejo"
+    },
+    "man_made-water_tap|@category_water": {
+        "defaultMessage": "4Akvokrano"
+    },
+    "@waterbody": {
+        "defaultMessage": "Akvejo"
+    },
+    "natural-water-reservoir|landuse-reservoir|@waterbody": {
+        "defaultMessage": "4Baraĵlago|Barajxlago"
+    },
+    "waterway-river|waterway-stream|natural-water-river": {
+        "defaultMessage": "Rivero|Rivereto"
+    },
+    "waterway-fuel": {
+        "defaultMessage": "Ŝipkarburaĵejo"
+    },
+    "shop-car_repair": {
+        "defaultMessage": "4Aŭtoriparejo|Auxtoriparejo|Aŭtomobilriparejo|Auxtomobilriparejo|Meĥanisto|Mehxanisto|Meĥanikisto|Mehxanikisto"
+    },
+    "tourism-camp_site|@category_hotel": {
+        "defaultMessage": "4Kampadejo|Tendo"
+    },
+    "tourism-caravan_site|@category_rv||@category_hotel": {
+        "defaultMessage": "5Kampadveturila parkumejo"
+    },
+    "office": {
+        "defaultMessage": "Oficejo|Ofico|Firmao|Kompanio"
+    },
+    "office-government": {
+        "defaultMessage": "5Registara oficejo"
+    },
+    "office-lawyer": {
+        "defaultMessage": "5Oficejo de leĝisto|Oficejo de legxisto|3Leĝisto|Legxisto"
+    },
+    "office-telecommunication": {
+        "defaultMessage": "5Oficejo de telekomunikado"
+    },
+    "craft-beekeeper": {
+        "defaultMessage": "Abelisto"
+    },
+    "craft-blacksmith": {
+        "defaultMessage": "Forĝisto|Forgxisto"
+    },
+    "craft-brewery": {
+        "defaultMessage": "Bierfarejo|Biero"
+    },
+    "craft-caterer": {
+        "defaultMessage": "5Oficejo de manĝprovizisto|Oficejo de mangxprovizisto|4Manĝprovizisto|Mangxprovizisto"
+    },
+    "craft-carpenter": {
+        "defaultMessage": "4Ĉarpentisto|Cxarpentisto"
+    },
+    "craft-confectionery": {
+        "defaultMessage": "Sukeraĵejo|Sukerajxejo"
+    },
+    "craft-electrician": {
+        "defaultMessage": "4Elektristo"
+    },
+    "craft-hvac": {
+        "defaultMessage": "5Hejtado- kaj klimatizilisto|Klimatizilo|Ventolado"
+    },
+    "craft-metal_construction": {
+        "defaultMessage": "5Metalkonstruaĵisto|Metalkonstruajxisto"
+    },
+    "craft-key_cutter": {
+        "defaultMessage": "4Ŝlosilkopiejo|Sxlosilkopiejo|Ŝlosilkopiisto|Sxlosilkopiisto"
+    },
+    "craft-painter": {
+        "defaultMessage": "Farbisto"
+    },
+    "craft-photographer": {
+        "defaultMessage": "3Fotisto|Studio"
+    },
+    "craft-plumber": {
+        "defaultMessage": "3Tubisto"
+    },
+    "craft-sawmill": {
+        "defaultMessage": "3Segejo"
+    },
+    "craft-shoemaker": {
+        "defaultMessage": "2Ŝuisto|Sxuisto"
+    },
+    "craft-winery": {
+        "defaultMessage": "Vinbieno|Vino"
+    },
+    "craft-tailor": {
+        "defaultMessage": "Tajloro|Tajlora laborejo|Tajlora vendejo|Tajlaborvendejo"
+    },
+    "area:highway-footway|area:highway-pedestrian|area:highway-steps|place-square": {
+        "defaultMessage": "Placo"
+    },
+    "place-sea": {
+        "defaultMessage": "Maro"
+    },
+    "place-ocean": {
+        "defaultMessage": "Oceano"
+    },
+    "@category_wifi": {
+        "defaultMessage": "Wi-Fi"
+    },
+    "internet_access|internet_access-wlan|@category_wifi": {
+        "defaultMessage": "3Interreto"
+    },
+    "natural-beach|natural-beach-sand|natural-beach-gravel|leisure-beach_resort": {
+        "defaultMessage": "Strando"
+    },
+    "man_made-lighthouse": {
+        "defaultMessage": "3Lumturo"
+    },
+    "man_made-survey_point": {
+        "defaultMessage": "4Mezurpunkto"
+    },
+    "man_made-flagpole": {
+        "defaultMessage": "4Flagmasto"
+    },
+    "man_made-mast": {
+        "defaultMessage": "Masto"
+    },
+    "man_made-communications_tower|man_made-tower-communication": {
+        "defaultMessage": "Televida turo|Elsendoturo"
+    },
+    "man_made-petroleum_well": {
+        "defaultMessage": "5Naftoputo|3Gasputo"
+    },
+    "organic-only|organic-yes": {
+        "defaultMessage": "4Ekologia"
+    },
+    "shop-copyshop": {
+        "defaultMessage": "4Kopiilejo"
+    },
+    "shop-photo|@shop": {
+        "defaultMessage": "4Fotovendejo|Fotografia vendejo"
+    },
+    "shop-camera|@shop": {
+        "defaultMessage": "3Fotilvendejo|Fotiloj|Lensoj|Objektivoj|Kameraoj"
+    },
+    "shop-travel_agency": {
+        "defaultMessage": "Vojaĝagentejo|Vojagxagentejo|Vojaĝa oficejo|Vojagxa oficejo"
+    },
+    "shop-outdoor|@shop": {
+        "defaultMessage": "3Subĉielekipaĵvendejo|Subcxielekipajxvendejo|Subĉielekipaĵoj|Subcxielekipajxoj"
+    },
+    "shop-dry_cleaning": {
+        "defaultMessage": "4Tinkturejo"
+    },
+    "shop-tyres|@shop": {
+        "defaultMessage": "4Pneŭvendejo|Pneuxvendejo|Pneŭo|Pneuxo|Pneŭoj|Pneuxoj"
+    },
+    "amenity-car_wash": {
+        "defaultMessage": "4Aŭtolavejo|Auxtolavejo|Lavejo por aŭtoj|Lavejo por auxtoj"
+    },
+    "man_made-telescope|man_made-telescope-optical|man_made-telescope-radio|man_made-telescope-gamma": {
+        "defaultMessage": "4Teleskopo"
+    },
+    "man_made-observatory": {
+        "defaultMessage": "4Observatorio"
+    },
+    "amenity-veterinary": {
+        "defaultMessage": "4Veterinaro|4Bestokuracisto"
+    },
+    "amenity-animal_shelter": {
+        "defaultMessage": "5Ŝirmejo por bestoj|Sxirmejo por bestoj"
+    },
+    "amenity-animal_boarding": {
+        "defaultMessage": "5Hotelo por hejmbestoj"
+    },
+    "waterway-waterfall|@category_tourism": {
+        "defaultMessage": "3Akvofalo"
+    },
+    "historic-archaeological_site|@category_tourism": {
+        "defaultMessage": "4Arkeologia loko"
+    },
+    "historic-city_gate|@category_tourism": {
+        "defaultMessage": "4Urbopordego"
+    },
+    "historic-citywalls|@category_tourism": {
+        "defaultMessage": "4Urbomurego"
+    },
+    "historic-memorial-sculpture|@category_tourism": {
+        "defaultMessage": "5Skulptarto"
+    },
+    "historic-anchor": {
+        "defaultMessage": "4Historia ankro|Ankro"
+    },
+    "@charging_station": {
+        "defaultMessage": "4Ŝargostacio|Sxargostacio|Ŝargo|Sxargo|Ŝargi|Sxargi"
+    },
+    "amenity-charging_station-bicycle|@charging_station": {
+        "defaultMessage": "4Ŝargostacio por bicikloj|Sxargostacio por bicikloj"
+    },
+    "amenity-charging_station-motorcycle|@charging_station": {
+        "defaultMessage": "4Ŝargostacio por motorcikloj|4Sxargostacio por motorcikloj"
+    },
+    "amenity-charging_station-motorcar|@charging_station": {
+        "defaultMessage": "4Ŝargostacio por aŭtoj|4Sxargostacio por auxtoj"
+    },
+    "amenity-childcare": {
+        "defaultMessage": "5Infanvartejo"
+    },
+    "amenity-bicycle_parking": {
+        "defaultMessage": "4Bicikla parkumejo"
+    },
+    "amenity-bicycle_parking-covered": {
+        "defaultMessage": "4Kovrita bicikla parkumejo"
+    },
+    "amenity-waste_basket": {
+        "defaultMessage": "3Rubujo"
+    },
+    "emergency-phone": {
+        "defaultMessage": "4Alarma telefono"
+    },
+    "historic-mine": {
+        "defaultMessage": "4Historia minejo"
+    },
+    "historic-locomotive|@category_tourism": {
+        "defaultMessage": "4Historia lokomotivo"
+    },
+    "historic-tank|@category_tourism": {
+        "defaultMessage": "4Historia tanko"
+    },
+    "historic-aircraft|@category_tourism": {
+        "defaultMessage": "4Historia aeroplano"
+    },
+    "leisure-firepit": {
+        "defaultMessage": "4Fajrejo"
+    },
+    "leisure-bowling_alley|@category_entertainment": {
+        "defaultMessage": "4Bovlingejo"
+    },
+    "amenity-community_centre": {
+        "defaultMessage": "4Komunumejo"
+    },
+    "amenity-community_centre-youth_centre": {
+        "defaultMessage": "4Junulejo"
+    },
+    "amenity-compressed_air": {
+        "defaultMessage": "4Aerpumpilo"
+    },
+    "amenity-courthouse": {
+        "defaultMessage": "4Kortumo|4Tribunalo|3Juĝejo|Jugxejo"
+    },
+    "shop-bookmaker|@gambling": {
+        "defaultMessage": "4Vetperistejo"
+    },
+    "tourism-information-map": {
+        "defaultMessage": "4Turista mapo|Mapo|Informo"
+    },
+    "aeroway-helipad": {
+        "defaultMessage": "4Helikoptera teriĝejo"
+    },
+    "barrier-border_control": {
+        "defaultMessage": "3Lima kontrolejo"
+    },
+    "barrier-toll_booth": {
+        "defaultMessage": "5Vojimposta pagejo"
+    },
+    "natural-volcano|@mountain": {
+        "defaultMessage": "4Vulkano"
+    },
+    "tourism-apartment|@category_hotel": {
+        "defaultMessage": "4Feriapartamento|4Feria apartamento"
+    },
+    "amenity-driving_school": {
+        "defaultMessage": "4Aŭtolernejo|Auxtolernejo"
+    },
+    "amenity-music_school": {
+        "defaultMessage": "5Muziklernejo"
+    },
+    "amenity-language_school": {
+        "defaultMessage": "4Lingvolernejo"
+    },
+    "amenity-motorcycle_parking": {
+        "defaultMessage": "6Parkumejo por motorcikloj"
+    },
+    "amenity-payment_centre": {
+        "defaultMessage": "3Pagcentro"
+    },
+    "amenity-public_bath": {
+        "defaultMessage": "3Banejo"
+    },
+    "emergency-assembly_point": {
+        "defaultMessage": "5Renkontejo post evakuo"
+    },
+    "emergency-defibrillator": {
+        "defaultMessage": "4Defibrilatoro"
+    },
+    "office-insurance": {
+        "defaultMessage": "6Asekurkompaniejo"
+    },
+    "office-ngo": {
+        "defaultMessage": "Oficejo de ne-registara organizaĵo"
+    },
+    "shop-motorcycle_repair": {
+        "defaultMessage": "5Motorcikloriparejo|Motorcikla riparejo"
+    },
+    "shop-pawnbroker": {
+        "defaultMessage": "4Lombardejo"
+    },
+    "boundary-national_park|@category_tourism": {
+        "defaultMessage": "4Nacia parko"
+    },
+    "natural-geyser": {
+        "defaultMessage": "3Gejsero"
+    },
+    "leisure-marina": {
+        "defaultMessage": "4Jaĥthaveno|Jahxthaveno"
+    },
+    "social_facility-soup_kitchen": {
+        "defaultMessage": "4Supokuirejo|Manĝaĵo|Mangxajxo"
+    },
+    "amenity-exhibition_centre": {
+        "defaultMessage": "5Ekspoziciejo"
+    },
+    "shop-bathroom_furnishing|@shop": {
+        "defaultMessage": "9Banĉambra ekipaĵvendejo|Bancxambra ekipajxvendejo"
+    },
+    "shop-boutique|@shop": {
+        "defaultMessage": "4Modbutiko|Moda butiko"
+    },
+    "amenity-food_court": {
+        "defaultMessage": "4Manĝejaro|Mangxejaro"
+    },
+    "shop-curtain|@shop": {
+        "defaultMessage": "6Kurtenvendejo"
+    },
+    "amenity-conference_centre": {
+        "defaultMessage": "7Kongresejo"
+    },
+    "shop-herbalist|@shop": {
+        "defaultMessage": "5Herbokuracvendejo"
+    },
+    "shop-fashion_accessories|@shop": {
+        "defaultMessage": "4Modakcesoraĵvendejo"
+    },
+    "cuisine-vegetarian_only|cuisine-vegan_only": {
+        "defaultMessage": "3Nur vegetara"
+    },
+    "cuisine-vegan_only": {
+        "defaultMessage": "3Nur vegana"
+    },
+    "man_made-windmill": {
+        "defaultMessage": "4Ventmuelejo"
+    },
+    "amenity-parking_space-disabled|@category_parking": {
+        "defaultMessage": "6Parkumejo por handikapuloj|5Handikapulparkumejo|5Handikapula parkumejo"
+    },
+    "shop-motorcycle|@shop": {
+        "defaultMessage": "5Motorciklovendejo|Motorcikla vendejo"
+    },
+    "@category_rv": {
+        "defaultMessage": "Lokoj por kampadveturiloj|6Kampadveturilo|Domveturilo|4Loĝaŭto|Logxauxto|5Ruldomo|Ruldometo|Loĝveturilo|Logxveturilo"
+    },
+    "@category_recycling": {
+        "defaultMessage": "4Recikligado"
+    },
+    "amenity-bureau_de_change": {
+        "defaultMessage": "4Tipo-ŝanĝilo de mono"
+    },
+    "shop-mobile_phone|@shop": {
+        "defaultMessage": "4Poŝtelefonvendejo|Posxtelefonvendejo|Poŝtelefona vendejo|Posxtelefona vendejo|Telefono|Poŝtelefono|Posxtelefono"
+    },
+    "tourism-attraction|@category_tourism": {
+        "defaultMessage": "4Vidindaĵo|Vidindajxo|4Allogaĵo|Allogajxo|5Turista allogaĵo|Turista allogajxo"
+    },
+    "tourism-artwork": {
+        "defaultMessage": "3Artverko"
+    },
+    "tourism-artwork-sculpture": {
+        "defaultMessage": "5Skulptarto|Artverko"
+    },
+    "tourism-artwork-statue": {
+        "defaultMessage": "4Statuo|Artverko"
+    },
+    "tourism-artwork-painting": {
+        "defaultMessage": "4Pentraĵo|Pentrajxo|Artverko"
+    },
+    "tourism-viewpoint|@category_tourism": {
+        "defaultMessage": "4Belvidejo"
+    },
+    "tourism-information": {
+        "defaultMessage": "5Turisma informo|informo"
+    },
+    "tourism-picnic_site|amenity-bbq|leisure-picnic_table": {
+        "defaultMessage": "3Piknikejo|4Kradrostilo"
+    },
+    "amenity-place_of_worship": {
+        "defaultMessage": "4Adorloko|3Templo"
+    },
+    "amenity-place_of_worship-christian": {
+        "defaultMessage": "4Kirko|Adorloko|Templo|4Kristana preĝejo|Kristana pregxejo|4Katedralo|Kristanismo|4Baziliko"
+    },
+    "amenity-place_of_worship-muslim": {
+        "defaultMessage": "4Moskeo|Amorloko|Templo|Islamo|4Islama preĝejo|Islama pregxejo"
+    },
+    "amenity-place_of_worship-buddhist": {
+        "defaultMessage": "3Templo|Adorloko|Budhisma templo|3Budhismo"
+    },
+    "amenity-place_of_worship-hindu": {
+        "defaultMessage": "3Templo|Adorloko|4Hinduisma templo|Hinduismo"
+    },
+    "amenity-place_of_worship-shinto": {
+        "defaultMessage": "5Sanktejo|Adorloko|Templo|4Ŝintoa sanktejo|Sxintoa sanktejo|Ŝintoa templo|Sxintoa templo|Ŝintoo|Sxintoo|Ŝintoismo|Sxintoismo"
+    },
+    "amenity-place_of_worship-jewish": {
+        "defaultMessage": "4Sinagogo|Adorloko|Templo|Judismo|Judaismo"
+    },
+    "amenity-place_of_worship-taoist": {
+        "defaultMessage": "3Templo|Adorloko|Taoismo|Daŭismo|Dauxismo|Taŭismo|Tauxismo"
+    },
+    "tourism-museum|@category_tourism": {
+        "defaultMessage": "3Muzeo|3Artgalerio"
+    },
+    "amenity-planetarium|@category_tourism": {
+        "defaultMessage": "5Planetario|5Astronomio"
+    },
+    "historic-battlefield": {
+        "defaultMessage": "5Historia batalkampo|5Batalkampo"
+    },
+    "historic-castle|@category_tourism": {
+        "defaultMessage": "4Kastelo|4Castrum|3Burgo|5Defendpreĝejo|4Fortikaĵo|4Remparburgo|4Kremlo|4Biendomo|4Palaco|4Japana kastelo|4Palaceto"
+    },
+    "historic-memorial|@category_tourism": {
+        "defaultMessage": "5Memorejo"
+    },
+    "historic-memorial-plaque": {
+        "defaultMessage": "Memorplato"
+    },
+    "historic-monument|@category_tourism": {
+        "defaultMessage": "4Monumento"
+    },
+    "historic-ruins|@category_tourism": {
+        "defaultMessage": "4Historia ruino|3Ruino"
+    },
+    "historic-ship|@category_tourism": {
+        "defaultMessage": "4Historia ŝipo|Ŝipo|Boato"
+    },
+    "historic-tomb|@category_tourism": {
+        "defaultMessage": "Tombo|Memorejo"
+    },
+    "leisure-dog_park": {
+        "defaultMessage": "4Hundparko|Hunda parko"
+    },
+    "leisure-dance|@category_entertainment": {
+        "defaultMessage": "4Dancejo|Danclernejo"
+    },
+    "amenity-boat_rental": {
+        "defaultMessage": "5Luejo de boatoj|Boato|Boatoj|4Luejo"
+    },
+    "amenity-bicycle_rental": {
+        "defaultMessage": "5Luejo de bicikloj|3Luejo|Biciklo|Bicikloj"
+    },
+    "amenity-bicycle_repair_station": {
+        "defaultMessage": "4Bicikla memriparejo|Biciklo"
+    },
+    "amenity-car_sharing": {
+        "defaultMessage": "Pruntejo de aŭtoj|Pruntejo de auxtoj|Aŭto|Auxto"
+    },
+    "amenity-car_rental": {
+        "defaultMessage": "5Luejo de aŭtoj|Luejo de auxtoj|4Luejo|Aŭto|Auxto"
+    },
+    "amenity-motorcycle_rental": {
+        "defaultMessage": "5Luejo de motocikloj|Motorciklo|4Luejo"
+    },
+    "amenity-cinema|@category_entertainment": {
+        "defaultMessage": "3Kinejo|4Filmo|4Filmoj"
+    },
+    "amenity-theatre|@category_entertainment": {
+        "defaultMessage": "4Teatro"
+    },
+    "amenity-nightclub|@category_entertainment|@category_nightlife": {
+        "defaultMessage": "4Noktklubo|Diskoo|Danco"
+    },
+    "leisure-fitness_centre": {
+        "defaultMessage": "4Trejnejo"
+    },
+    "leisure-sauna": {
+        "defaultMessage": "3Saŭno|Sauxno"
+    },
+    "shop-car_repair-tyres|shop-car_repair": {
+        "defaultMessage": "4Pneŭriparejo|Pneuxriparejo"
+    },
+    "shop-chemist|@shop": {
+        "defaultMessage": "4Drogejo"
+    },
+    "shop-pet|@shop": {
+        "defaultMessage": "4Hejmbesta vendejo|6Dorlotbesta vendejo"
+    },
+    "tourism-zoo|@category_tourism|@category_children": {
+        "defaultMessage": "4Bestoĝardeno|Bestogxardeno"
+    },
+    "tourism-information-office|amenity-ranger_station|@category_tourism": {
+        "defaultMessage": "4Turisminforma oficejo|5Naturgardistejo|Informo"
+    },
+    "tourism-information-visitor_centre|amenity-ranger_station|@category_tourism": {
+        "defaultMessage": "3Vizitcentro|5Naturgardistejo|Informo"
+    },
+    "amenity-vending_machine-cigarettes": {
+        "defaultMessage": "4Vendilo de cigaredoj|Vendilo"
+    },
+    "amenity-vending_machine-coffee": {
+        "defaultMessage": "3Kafvendilo|Kafo|Vendilo"
+    },
+    "amenity-vending_machine-condoms": {
+        "defaultMessage": "4Vendilo de kondomoj|Vendilo"
+    },
+    "amenity-vending_machine-drinks": {
+        "defaultMessage": "5Trinkaĵaŭtomato|Trinkajxauxtomato|5Trinkaĵoj|Trinkajxoj|Vendilo"
+    },
+    "amenity-vending_machine-food|@category_food": {
+        "defaultMessage": "4Vendilo de manĝaĵo|Vendilo de mangxajxo|Manĝaĵo|Mangxajxo|Vendilo"
+    },
+    "amenity-vending_machine-parking_tickets|@category_parking": {
+        "defaultMessage": "4Vendilo de parkumbiletoj|Parkhorloĝo|Parkhorlogxo"
+    },
+    "amenity-vending_machine-public_transport_tickets|@category_transport": {
+        "defaultMessage": "4Vendilo de biletoj publikaj transportaj|4Vendilo de biletoj|5Biletoj publikaj transportaj|5Transportaj biletoj|3Busaj biletoj|4Trajna biletoj|Vendilo"
+    },
+    "amenity-vending_machine-newspapers": {
+        "defaultMessage": "4Vendilo de gazetoj|Gazetoj|Vendilo"
+    },
+    "amenity-vending_machine-sweets": {
+        "defaultMessage": "4Vendilo de dolĉaĵoj|Dolĉaĵoj|Bombonoj|Lekbombonoj|Vendilo"
+    },
+    "amenity-vending_machine-excrement_bags": {
+        "defaultMessage": "4Vendilo de saketoj por fekaĵoj|Saketoj por fekaĵoj|Saketoj por hunda fekaĵoj"
+    },
+    "amenity-parcel_locker|@category_post": {
+        "defaultMessage": "4Poŝtaŭtomato|Posxtauxtomato"
+    },
+    "shop-outpost": {
+        "defaultMessage": "4Prenadpunkto"
+    },
+    "amenity-vending_machine-fuel|@category_fuel": {
+        "defaultMessage": "Fuelpumpilo"
+    },
+    "building-garage": {
+        "defaultMessage": "Garaĝo|Garagxo"
+    },
+    "highway-rest_area|highway-services": {
+        "defaultMessage": "4Servejo de vojaĝantoj"
+    },
+    "man_made-chimney": {
+        "defaultMessage": "Fumtubo"
+    },
+    "shop-seafood|@category_food|@shop": {
+        "defaultMessage": "3Fiŝvendejo|Fisxvendejo|Fiŝa vendejo|Fisxa vendejo"
+    },
+    "shop-second_hand|@category_shopping|@shop|@category_secondhand": {
+        "defaultMessage": "4Brokantvendejo|Brokanta vendejo"
+    },
+    "shop-charity|@shop|@category_secondhand": {
+        "defaultMessage": "Bonfaradvendejo|Bonfarada vendejo"
+    },
+    "shop-ticket": {
+        "defaultMessage": "5Biletvendejo|Bileta vendejo|Biletoj|Bileto"
+    },
+    "shop-wine|@category_food|@shop": {
+        "defaultMessage": "3Vinvendejo|Vina vendejo|Vino"
+    },
+    "shop-car_parts|@shop": {
+        "defaultMessage": "4Aŭtopartvendejo|Auxtopartvendejo|Aŭtoparta vendejo|Auxtoparta vendejo|Aŭtopartoj|Auxtopartoj"
+    },
+    "tourism-chalet|@category_hotel": {
+        "defaultMessage": "4Feridomo|Feria domo"
+    },
+    "tourism-information-tactile_map": {
+        "defaultMessage": "3Tuŝebla mapo|Mapo|Informo"
+    },
+    "aerialway-station": {
+        "defaultMessage": "4Telferstacio|Telfera stacio"
+    },
+    "leisure-water_park|@category_tourism|@category_children": {
+        "defaultMessage": "4Akvoparko|Akva parko"
+    },
+    "office-estate_agent": {
+        "defaultMessage": "5Oficejo de nemoveblaĵisto"
+    },
+    "amenity-public_bookcase": {
+        "defaultMessage": "4Librointerŝanĝo|Librointersxangxo"
+    },
+    "sport-climbing": {
+        "defaultMessage": "4Grimpadcentro|Grimpado"
+    },
+    "amenity-biergarten|@category_eat|@category_nightlife": {
+        "defaultMessage": "4Bierĝardeno|Biergxardeno"
+    },
+    "amenity-sailing_school": {
+        "defaultMessage": "5Veladlernejo"
+    },
+    "amenity-flight_school": {
+        "defaultMessage": "5Flugadlernejo"
+    },
+    "amenity-prep_school": {
+        "defaultMessage": "3Alilernejo"
+    },
+    "amenity-ice_cream": {
+        "defaultMessage": "4Glaciaĵejo|Glaciajxejo|Glaciaĵvendejo|Glaciajxvendejo"
+    },
+    "amenity-internet_cafe": {
+        "defaultMessage": "3Retkafejo|5Interretkafejo"
+    },
+    "amenity-car_pooling|@category_parking": {
+        "defaultMessage": "4Kunveturado"
+    },
+    "amenity-nursing_home": {
+        "defaultMessage": "4Maljunulejo"
+    },
+    "amenity-payment_terminal": {
+        "defaultMessage": "3Pagterminalo"
+    },
+    "emergency-access_point": {
+        "defaultMessage": "4Savpunkto"
+    },
+    "emergency-disaster_help_point": {
+        "defaultMessage": "5Katastrofa helpopunkto"
+    },
+    "emergency-life_ring": {
+        "defaultMessage": "4Savoringo"
+    },
+    "emergency-fire_hydrant": {
+        "defaultMessage": "4Hidranto|Fajrohidranto"
+    },
+    "amenity-hydrant": {
+        "defaultMessage": "4Akvuma hidranto|Hidranto"
+    },
+    "emergency-lifeguard": {
+        "defaultMessage": "4Akva savisto|4Akvosavisto|4Akva vivgardisto"
+    },
+    "emergency-mountain_rescue": {
+        "defaultMessage": "5Stacio de montara savservo"
+    },
+    "leisure-fitness_station": {
+        "defaultMessage": "4Ekzercostacio"
+    },
+    "shop-erotic|@shop": {
+        "defaultMessage": "6Seksumilvendejo|Seksumila vendejo"
+    },
+    "shop-beauty-day_spa": {
+        "defaultMessage": "4Tagkuracloko"
+    },
+    "shop-massage": {
+        "defaultMessage": "5Masaĝsalono|Masagxsalono|Masaĝo|Masagxo"
+    },
+    "shop-newsagent": {
+        "defaultMessage": "5Gazetvendejo|Gazeta vendejo"
+    },
+    "shop-stationery|@shop": {
+        "defaultMessage": "5Skribilarvendejo|Skribilara vendejo"
+    },
+    "shop-tattoo": {
+        "defaultMessage": "4Tatuadsalono|Tatuada salono"
+    },
+    "shop-variety_store|@category_shopping|@shop": {
+        "defaultMessage": "5Rabataĵvendejo|Rabatajxvendejo"
+    },
+    "shop-video|@shop": {
+        "defaultMessage": "4Filmovendejo"
+    },
+    "shop-video_games|@shop": {
+        "defaultMessage": "5Videoludvendejo|Videoluda vendejo"
+    },
+    "tourism-wilderness_hut|@category_hotel": {
+        "defaultMessage": "4Sovaĝeja kabano"
+    },
+    "tourism-gallery|@category_tourism": {
+        "defaultMessage": "3Artgalerio|3Muzeo"
+    },
+    "tourism-theme_park|@category_tourism|@category_children": {
+        "defaultMessage": "4Amuzparko"
+    },
+    "leisure-nature_reserve|@category_tourism": {
+        "defaultMessage": "5Naturrezervejo"
+    },
+    "highway-ford": {
+        "defaultMessage": "Vadejo"
+    },
+    "leisure-indoor_play": {
+        "defaultMessage": "4Endoma ludejo|Endoma infanludejo"
+    },
+    "piste:type-downhill|piste:type-nordic": {
+        "defaultMessage": "3Skivojo|4Alpa skivojo"
+    },
+    "shop-chocolate|@category_food|@shop": {
+        "defaultMessage": "4Ĉokoladvendejo|Cxokoladvendejo|Ĉokolada vendejo|Cxokolada vendejo"
+    },
+    "shop-fabric|@shop": {
+        "defaultMessage": "4Tekstilvendejo|Tekstila vendejo"
+    },
+    "shop-money_lender": {
+        "defaultMessage": "4Monpruntejo"
+    },
+    "shop-music|@shop": {
+        "defaultMessage": "5Muzikvendejo|Muzika vendejo|Muziko|5Gramofondiskoj|Vinila diskoj"
+    },
+    "shop-musical_instrument|@shop": {
+        "defaultMessage": "5Muzikilvendejo|Muzikila vendejo|5Muzikiloj"
+    },
+    "shop-telecommunication|@shop": {
+        "defaultMessage": "6Telekomunikadvendejo|Telekomunikada vendejo|Telekomunikado"
+    },
+    "shop-antiques|@category_shopping|@shop|@category_secondhand": {
+        "defaultMessage": "5Antikvaĵvendejo|Antikvajxvendejo|Antikvaĵa vendejo|Antikvajxa vendejo|5Antikvaĵoj|Antikvajxoj"
+    },
+    "shop-art|@category_shopping|@shop": {
+        "defaultMessage": "4Artaĵvendejo|Artajxvendejo|Artaĵoj|Artajxoj"
+    },
+    "shop-baby_goods|@category_children|@shop": {
+        "defaultMessage": "4Bebaĵvendejo|Bebajxvendejo|Bebaĵa vendejo|Bebajxa vendejo"
+    },
+    "shop-cheese|@category_food|@shop": {
+        "defaultMessage": "5Fromaĝvendejo|Fromagxvendejo|Fromaĝa vendejo|Fromagxa vendejo|Fromaĝo|Fromagxo"
+    },
+    "shop-dairy|@category_food|@shop": {
+        "defaultMessage": "5Laktaĵvendejo|Laktajxvendejo|Laktaĵo|Laktajxo"
+    },
+    "shop-electrical|@shop": {
+        "defaultMessage": "5Elektraĵvendejo|Elektrajxvendejo"
+    },
+    "shop-fishing|@shop": {
+        "defaultMessage": "4Fiŝkaptilvendejo|Fisxkaptilvendejo|Fiŝkaptila vendejo|Fisxkaptila vendejo|Fiŝkaptiloj|Fisxkaptiloj"
+    },
+    "shop-interior_decoration|@shop": {
+        "defaultMessage": "4Vendejo de hejmaj ornamaĵoj|4Vendejo de hejmaj ornamajxoj|4Hejmaj ornamaĵoj|Hejmaj ornamajxoj"
+    },
+    "shop-lighting|@shop": {
+        "defaultMessage": "3Lumigvendejo|Lumiga vendejo|3Lumigiloj|4Lampoj"
+    },
+    "shop-medical_supply|@shop": {
+        "defaultMessage": "4Medicinhelpilvendejo|4Medicinhelpiloj"
+    },
+    "shop-nutrition_supplements|@shop": {
+        "defaultMessage": "4Dietsuplementvendejo|4Dietsuplementoj"
+    },
+    "shop-perfumery|@category_shopping|@shop": {
+        "defaultMessage": "6Parfumvendejo|4Parfumo|Parfumoj"
+    },
+    "shop-sewing|@shop": {
+        "defaultMessage": "5Kudromaterialvendejo|5Kudromaterialoj|5Kudraj materialoj"
+    },
+    "shop-storage_rental": {
+        "defaultMessage": "4Stokspacluigejo"
+    },
+    "shop-tobacco|@shop": {
+        "defaultMessage": "Tabakvendejo|Tabako"
+    },
+    "shop-trade|@shop": {
+        "defaultMessage": "7Specialigita provizvendejo|7Specialigita provizoj"
+    },
+    "shop-wholesale|@shop": {
+        "defaultMessage": "4Pogranda vendejo|4Pogranda komerco"
+    },
+    "leisure-bandstand": {
+        "defaultMessage": "6Orkestrejeto"
+    },
+    "shop-auction|@category_secondhand": {
+        "defaultMessage": "4Aŭkciejo|Auxkciejo|Aŭkcio|Auxkcio"
+    },
+    "shop-collector|@category_shopping|@category_secondhand": {
+        "defaultMessage": "6Kolektervendejo|6Kolektero|6Kolektaĵo|Kolektajxo"
+    },
+    "man_made-cairn": {
+        "defaultMessage": "4Kairno"
+    },
+    "wheelchair-yes": {
+        "defaultMessage": "5Plena rulseĝalireblo|Plena rulsegxalireblo|4Rulseĝo|Rulsegxo"
+    },
+    "amenity-social_facility": {
+        "defaultMessage": "4Socia servejo"
+    },
+    "social_facility-food_bank": {
+        "defaultMessage": "4Manĝaĵa banko|Mangxajxa banko|5Nutraĵbanko|Nutrajxbanko"
+    },
+    "amenity-food_sharing": {
+        "defaultMessage": "4Manĝaĵkundividejo|Mangxajxkundividejo|Manĝaĵo|Mangxajxo|Donaci"
+    },
+    "amenity-give_box": {
+        "defaultMessage": "5Donacŝranko|Donacsxranko|Donaci"
+    },
+    "amenity-arts_centre|@category_tourism": {
+        "defaultMessage": "3Artejo|Artcentro|Kulturcentro"
+    },
+    "amenity-prison": {
+        "defaultMessage": "6Malliberejo"
+    },
+    "shop-bed|@shop": {
+        "defaultMessage": "3Litvendejo|4Matraco"
+    },
+    "shop-gas|@shop": {
+        "defaultMessage": "4Gasujvendejo|4Gasvendejo"
+    },
+    "shop-pet_grooming": {
+        "defaultMessage": "4Hejmbesta beligejo|4Dorlotbesta beligejo"
+    },
+    "shop-hifi|@shop": {
+        "defaultMessage": "4HiFi-vendejo"
+    },
+    "shop-appliance|@shop": {
+        "defaultMessage": "4Hejmaparatvendejo"
+    },
+    "shop-agrarian|@shop": {
+        "defaultMessage": "4Agrikulturvendejo|Agrikultura vendejo"
+    },
+    "shop-carpet|@shop": {
+        "defaultMessage": "4Tapiŝvendejo|Tapisxvendejo|Tapiŝoj|Tapisxoj"
+    },
+    "shop-craft|@shop": {
+        "defaultMessage": "Vendejo de materialoj por metio"
+    },
+    "attraction-amusement_ride|attraction-carousel|attraction-roller_coaster|attraction-maze|attraction-historic|attraction-big_wheel|attraction-bumper_car|@category_children": {
+        "defaultMessage": "Atrakcio|Labirinto|Atrakcioj"
+    },
+    "amenity-luggage_locker": {
+        "defaultMessage": "5Ŝrankoj de pakaĵoj|Sxrankoj de pakajxoj"
+    },
+    "office-security": {
+        "defaultMessage": "Oficejo de gardistoj|5Gardistoficejo"
+    },
+    "building-guardhouse": {
+        "defaultMessage": "5Gardistejo|Gardisto"
+    },
+    "cuisine-bagel": {
+        "defaultMessage": "Bagelo|Bageloj"
+    },
+    "cuisine-burger|@fastfood": {
+        "defaultMessage": "4Hamburgero"
+    },
+    "cuisine-bubble_tea": {
+        "defaultMessage": "5Bobelteo"
+    },
+    "cuisine-cake": {
+        "defaultMessage": "Kuko"
+    },
+    "cuisine-coffee_shop": {
+        "defaultMessage": "Kafo"
+    },
+    "cuisine-donut": {
+        "defaultMessage": "4Benjeto"
+    },
+    "cuisine-hotdog|@fastfood": {
+        "defaultMessage": "4Kolbasobulko"
+    },
+    "cuisine-ice_cream": {
+        "defaultMessage": "Glaciaĵo|Glaciajxo"
+    },
+    "cuisine-pancake|cuisine-crepe": {
+        "defaultMessage": "Patkuko|Krespo"
+    },
+    "cuisine-pizza|@fastfood": {
+        "defaultMessage": "Pico"
+    },
+    "cuisine-sandwich|@fastfood": {
+        "defaultMessage": "Sandviĉo|Sandvicxo"
+    },
+    "cuisine-seafood|cuisine-fish": {
+        "defaultMessage": "Marfruktoj|Fiŝo|Fisxo"
+    },
+    "cuisine-steak_house": {
+        "defaultMessage": "Bifsteko"
+    },
+    "@cuisine_all_vegetarian": {
+        "defaultMessage": "4Vegetara|4Vegetara opcioj|Vegetara manĝaĵo|Vegetara mangxajxo"
+    },
+    "cuisine-vegan|cuisine-vegan_only|@cuisine_all_vegetarian": {
+        "defaultMessage": "4Vegana|4Vegana opcioj|Vegana manĝaĵo|Vegana mangxajxo"
+    },
+    "@cuisine_all_asian": {
+        "defaultMessage": "4Azia manĝaĵo"
+    },
+    "cuisine-vietnamese|@cuisine_all_asian": {
+        "defaultMessage": "8Vjetnama manĝaĵo|Vjetnama mangxajxo|9Vjetnama kuirarto"
+    },
+    "cuisine-turkish": {
+        "defaultMessage": "5Turka manĝaĵo|Turka mangxajxo|7Turka kuirarto"
+    },
+    "cuisine-thai|@cuisine_all_asian": {
+        "defaultMessage": "4Taja manĝaĵo|Taja mangxajxo|6Taja kuirarto"
+    },
+    "cuisine-spanish": {
+        "defaultMessage": "7Hispana manĝaĵo|Hispana mangxajxo|9Hispana kuirarto"
+    },
+    "cuisine-russian": {
+        "defaultMessage": "4Rusa manĝaĵo|Rusa mangxajxo|6Rusa kuirarto"
+    },
+    "cuisine-portuguese": {
+        "defaultMessage": "9Portugala manĝaĵo|Portugala mangxajxo|9Portugala kuirarto"
+    },
+    "cuisine-polish": {
+        "defaultMessage": "4Pola manĝaĵo|Pola mangxajxo|6Pola kuirarto"
+    },
+    "cuisine-peruvian": {
+        "defaultMessage": "5Perua manĝaĵo|Perua mangxajxo|7Perua kuirarto"
+    },
+    "cuisine-persian": {
+        "defaultMessage": "5Persa manĝaĵo|Persa mangxajxo|7Persa kuirarto"
+    },
+    "cuisine-oriental": {
+        "defaultMessage": "9Orientazia manĝaĵo|Orientazia mangxajxo|9Orientazia kuirarto"
+    },
+    "cuisine-moroccan": {
+        "defaultMessage": "6Maroka manĝaĵo|Maroka mangxajxo|8Maroka kuirarto"
+    },
+    "cuisine-mexican": {
+        "defaultMessage": "7Meksika manĝaĵo|Meksika mangxajxo|9Meksika kuirarto"
+    },
+    "cuisine-mediterranean": {
+        "defaultMessage": "9Mediteranea manĝaĵo|Mediteranea mangxajxo|9Mediteranea kuirarto"
+    },
+    "cuisine-malaysian|@cuisine_all_asian": {
+        "defaultMessage": "7Malajza manĝaĵo|Malajza mangxajxo|9Malajza kuirarto"
+    },
+    "cuisine-malagasy": {
+        "defaultMessage": "9Madagaskara manĝaĵo|Madagaskara mangxajxo|9Madagaskara kuirarto"
+    },
+    "cuisine-lebanese": {
+        "defaultMessage": "6Libana manĝaĵo|Libana mangxajxo|8Libana kuirarto"
+    },
+    "cuisine-lao|@cuisine_all_asian": {
+        "defaultMessage": "5Laosa manĝaĵo|Laosa mangxajxo|7Laosa kuirarto"
+    },
+    "cuisine-korean|@cuisine_all_asian": {
+        "defaultMessage": "5Korea manĝaĵo|Korea mangxajxo|7Korea kuirarto"
+    },
+    "cuisine-japanese|@cuisine_all_asian": {
+        "defaultMessage": "6Japana manĝaĵo|Japana mangxajxo|8Japana kuirarto"
+    },
+    "cuisine-italian": {
+        "defaultMessage": "5Itala manĝaĵo|Itala mangxajxo|7Itala kuirarto"
+    },
+    "cuisine-irish": {
+        "defaultMessage": "7Irlanda manĝaĵo|Irlanda mangxajxo|9Irlanda kuirarto"
+    },
+    "cuisine-indonesian|@cuisine_all_asian": {
+        "defaultMessage": "9Indonezia manĝaĵo|Indonezia mangxajxo|9Indonezia kuirarto"
+    },
+    "cuisine-indian": {
+        "defaultMessage": "6Barata manĝaĵo|Barata mangxajxo|8Barata kuirarto"
+    },
+    "cuisine-hungarian": {
+        "defaultMessage": "7Hungara manĝaĵo|Hungara mangxajxo|9Hungara kuirarto"
+    },
+    "cuisine-greek": {
+        "defaultMessage": "5Greka manĝaĵo|Greka mangxajxo|7Greka kuirarto"
+    },
+    "cuisine-german": {
+        "defaultMessage": "7Germana manĝaĵo|Germana mangxajxo|9Germana kuirarto"
+    },
+    "cuisine-georgian": {
+        "defaultMessage": "8Kartvela manĝaĵo|Kartvela mangxajxo|9Kartvela kuirarto"
+    },
+    "cuisine-french": {
+        "defaultMessage": "6Franca manĝaĵo|Franca mangxajxo|8Franca kuirarto"
+    },
+    "cuisine-filipino": {
+        "defaultMessage": "8Filipina manĝaĵo|Filipina mangxajxo|9Filipina kuirarto"
+    },
+    "cuisine-ethiopian": {
+        "defaultMessage": "6Etiopa manĝaĵo|Etiopa mangxajxo|8Etiopa kuirarto"
+    },
+    "cuisine-croatian": {
+        "defaultMessage": "6Kroata manĝaĵo|Kroata mangxajxo|8Kroata kuirarto"
+    },
+    "cuisine-chinese|@cuisine_all_asian": {
+        "defaultMessage": "4Ĉina manĝaĵo|Cxina mangxajxo|6Ĉina kuirarto|Cxina kuirarto"
+    },
+    "cuisine-caribbean": {
+        "defaultMessage": "6Kariba manĝaĵo|Kariba mangxajxo|8Kariba kuirarto"
+    },
+    "cuisine-brazilian": {
+        "defaultMessage": "7Brazila manĝaĵo|Brazila mangxajxo|9Brazila kuirarto"
+    },
+    "cuisine-bavarian": {
+        "defaultMessage": "6Bavara manĝaĵo|Bavara mangxajxo|8Bavara kuirarto"
+    },
+    "cuisine-balkan": {
+        "defaultMessage": "7Balkana manĝaĵo|Balkana mangxajxo|9Balkana kuirarto"
+    },
+    "cuisine-austrian": {
+        "defaultMessage": "7Aŭstria manĝaĵo|Auxstria mangxajxo|9Aŭstria kuirarto|Auxstria kuirarto"
+    },
+    "cuisine-argentinian": {
+        "defaultMessage": "9Argentina manĝaĵo|Argentina mangxajxo|9Argentina kuirarto"
+    },
+    "cuisine-arab": {
+        "defaultMessage": "5Araba manĝaĵo|Araba mangxajxo|7Araba kuirarto"
+    },
+    "cuisine-american": {
+        "defaultMessage": "5Usona manĝaĵo|Usona mangxajxo|7Usona kuirarto"
+    },
+    "cuisine-african": {
+        "defaultMessage": "6Afrika manĝaĵo|Afrika mangxajxo|8Afrika kuirarto"
+    },
+    "@club": {
+        "defaultMessage": "Klubo|Asocio"
+    },
+    "club-allotments|@club": {
+        "defaultMessage": "6Asocio de parcelĝardenistoj"
+    },
+    "club-amateur_radio|@club": {
+        "defaultMessage": "6Radioamatora klubo"
+    },
+    "club-art|@club": {
+        "defaultMessage": "4Arta klubo"
+    },
+    "club-automobile|@club": {
+        "defaultMessage": "Aŭtomobila klubo|Auxtomobila klubo"
+    },
+    "club-board_games|@club": {
+        "defaultMessage": "6Tabulluda klubo"
+    },
+    "club-cadet|@club": {
+        "defaultMessage": "6Kadeta klubo"
+    },
+    "club-computer|@club": {
+        "defaultMessage": "9Komputila klubo"
+    },
+    "club-culture|@club": {
+        "defaultMessage": "7Kultura asocio"
+    },
+    "club-dog|@club": {
+        "defaultMessage": "5Hunda klubo"
+    },
+    "club-fraternity|@club": {
+        "defaultMessage": "4Fratrio"
+    },
+    "club-freemasonry|@club": {
+        "defaultMessage": "6Framasona loĝio|ramasona logxio"
+    },
+    "club-game|@club": {
+        "defaultMessage": "6Videoluda klubo"
+    },
+    "club-gardening|@club": {
+        "defaultMessage": "6Ĝardenada klubo|Gxardenada klubo"
+    },
+    "club-history|@club": {
+        "defaultMessage": "5Historia klubo"
+    },
+    "club-hunting|@club": {
+        "defaultMessage": "4Ĉasa klubo|Cxasa klubo"
+    },
+    "club-model_railway|@club": {
+        "defaultMessage": "6Modelfervoja klubo"
+    },
+    "club-motorcycle|@club": {
+        "defaultMessage": "6Motorcikla klubo"
+    },
+    "club-music|@club": {
+        "defaultMessage": "6Muzika klubo"
+    },
+    "club-scout|@club": {
+        "defaultMessage": "6Skolta klubo"
+    },
+    "club-social|@club": {
+        "defaultMessage": "5Socia klubo"
+    },
+    "club-student|@club": {
+        "defaultMessage": "6Studenta asocio"
+    },
+    "club-surf_life_saving|@club": {
+        "defaultMessage": "6Stranda savklubo"
+    },
+    "club-theatre|@club": {
+        "defaultMessage": "6Teatra klubo"
+    },
+    "club-veterans|@club": {
+        "defaultMessage": "9Veterana klubo"
+    },
+    "club-youth_movement|@club": {
+        "defaultMessage": "8Junulara movado"
+    },
+    "@category_shelter": {
+        "defaultMessage": "4Ŝirmejo|Sxirmejo"
+    },
+    "aerialway-zip_line": {
+        "defaultMessage": "4Glitkablo|Glitŝnuro"
+    },
+    "leisure-ice_rink": {
+        "defaultMessage": "5Glitkurejo|4Sketejo|Glitkurado|Sketkurado"
+    }
+}

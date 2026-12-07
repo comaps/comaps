@@ -115,7 +115,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Second-hand</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Hotel</string>
+    <string name="category_hotel">Unterkunft</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Sehenswürdigkeiten</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -131,7 +131,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Apotheke</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Krankenhaus</string>
+    <string name="category_hospital">Gesundheitswesen</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Toilette</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -1001,4 +1001,6 @@
     <string name="route_preview_cancel">Routenvorschau schließen</string>
     <string name="route_preview_previous_turn">Vorheriger Richtungswechsel</string>
     <string name="route_preview_next_turn">Nächster Richtungswechsel</string>
+    <string name="category_picnic">Picknicktisch</string>
+    <string name="category_shelter">Unterstand</string>
 </resources>

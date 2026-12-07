@@ -42,5 +42,125 @@
 			<string>%lld putovi</string>
 		</dict>
 	</dict>
+	<key>bookmarks_places</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@nevertranslate@</string>
+		<key>nevertranslate</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld mjesta</string>
+			<key>one</key>
+			<string>%lld mjesto</string>
+			<key>few</key>
+			<string>%lld mjesta</string>
+			<key>other</key>
+			<string>%lld mjesta</string>
+		</dict>
+	</dict>
+	<key>population</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@nevertranslate@</string>
+		<key>nevertranslate</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld stanovnika</string>
+			<key>one</key>
+			<string>%lld stanovnik</string>
+			<key>few</key>
+			<string>%lld stanovnika</string>
+			<key>other</key>
+			<string>%lld stanovnika</string>
+		</dict>
+	</dict>
+	<key>rooms</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@nevertranslate@</string>
+		<key>nevertranslate</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld soba</string>
+			<key>one</key>
+			<string>%lld soba</string>
+			<key>few</key>
+			<string>%lld sobe</string>
+			<key>other</key>
+			<string>%lld soba</string>
+		</dict>
+	</dict>
+	<key>capacity_disabled</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@nevertranslate@</string>
+		<key>nevertranslate</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld namjenskih prostor za osobe s invaliditetom</string>
+			<key>one</key>
+			<string>%lld namjenski prostor za osobe s invaliditetom</string>
+			<key>few</key>
+			<string>%lld namjenska prostora za osobe s invaliditetom</string>
+			<key>other</key>
+			<string>%lld namjenskih prostora za osobe s invaliditetom</string>
+		</dict>
+	</dict>
+	<key>capacity_charging</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@nevertranslate@</string>
+		<key>nevertranslate</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld mjesta s punjačem</string>
+			<key>one</key>
+			<string>%lld mjesto s punjačem</string>
+			<key>few</key>
+			<string>%lld mjesta s punjačem</string>
+			<key>other</key>
+			<string>%lld mjesta s punjačem</string>
+		</dict>
+	</dict>
+	<key>capacity</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@nevertranslate@</string>
+		<key>nevertranslate</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld mjesta</string>
+			<key>one</key>
+			<string>%lld mjesto</string>
+			<key>few</key>
+			<string>%lld mjesta</string>
+			<key>other</key>
+			<string>%lld mjesta</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

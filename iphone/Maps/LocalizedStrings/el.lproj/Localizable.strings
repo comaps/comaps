@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "Μεταχειρισμένα";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Ξενοδοχείο";
+"category_hotel" = "Διαμονή";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Αξιοθέατα";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Φαρμακείο";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Νοσοκομείο";
+"category_hospital" = "Ιατρική περίθαλψη";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Τουαλέτα";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -908,3 +908,5 @@
 "stars_3" = "3 αστέρια";
 "stars_1" = "1 αστέρι";
 "custom_map_server_message" = "Παρακάμπτει τον προσαρμοσμένο διακομιστή λήψης χάρτη που χρησιμοποιείται για λήψεις χάρτη. Αφήστε το κενό για να χρησιμοποιήσετε τον προεπιλεγμένο διακομιστή χάρτη του CoMaps.";
+"category_picnic" = "Τραπέζι πικνικ";
+"category_shelter" = "Καταφύγιο";

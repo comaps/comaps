@@ -90,7 +90,7 @@
     <string name="type.amenity.parking.no.access">Stationnement privé</string>
     <string name="type.amenity.parking.permissive">Stationnement privé</string>
     <string name="type.amenity.parking.private">Stationnement privé</string>
-    <string name="type.amenity.parking.park_and_ride">Parking relais|Parking-relais|Parc relais|Parc-relais|P+R</string>
+    <string name="type.amenity.parking.park_and_ride">Parking relais</string>
     <string name="type.amenity.parking.underground">Parking souterrain</string>
     <string name="type.amenity.parking.underground.fee">Stationnement souterrain</string>
     <string name="type.amenity.parking.underground.private">Parking privé souterrain</string>
@@ -395,14 +395,14 @@
     <!-- These translations are used for all type.highway.*.tunnel. -->
     <string name="type.highway.cycleway.tunnel">Tunnel</string>
     <string name="type.highway.elevator">Ascenseur</string>
-    <string name="type.highway.footway">Chemin</string>
+    <string name="type.highway.footway">Chemin piétonnier</string>
     <string name="type.highway.footway.sidewalk">Trottoir</string>
-    <string name="type.highway.footway.crossing">Passage pour piétons</string>
-    <string name="type.highway.footway.area">Chemin</string>
+    <string name="type.highway.footway.crossing">Passage piétons</string>
+    <string name="type.highway.footway.area">Zone piétonne</string>
     <!-- These translations are used for all type.highway.*.bridge. -->
-    <string name="type.highway.footway.bridge">Pont</string>
+    <string name="type.highway.footway.bridge">Pont piéton</string>
     <!-- These translations are used for all type.highway.*.tunnel. -->
-    <string name="type.highway.footway.tunnel">Tunnel</string>
+    <string name="type.highway.footway.tunnel">Tunnel piéton</string>
     <string name="type.highway.ford">Gué</string>
     <string name="type.highway.living_street">Zone de rencontre</string>
     <!-- These translations are used for all type.highway.*.bridge. -->
@@ -1589,4 +1589,6 @@
     <string name="type.cuisine.vegan_only">Uniquement végétalien</string>
     <string name="type.cuisine.vegetarian_only">Uniquement végétarien</string>
     <string name="type.boundary.hazard">Zone à risque</string>
+    <string name="type.highway.escape">Voie d\'évacuation d\'urgence</string>
+    <string name="type.aerialway.zip_line">Tyrolienne</string>
 </resources>

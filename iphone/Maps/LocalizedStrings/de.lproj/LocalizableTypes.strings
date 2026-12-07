@@ -366,8 +366,8 @@
 "type.cuisine.tea" = "Tee";
 "type.cuisine.thai" = "Thailändisch";
 "type.cuisine.turkish" = "Türkisch";
-"type.cuisine.vegan" = "Veganes Angebot";
-"type.cuisine.vegetarian" = "Vegetarisches Angebot";
+"type.cuisine.vegan" = "veganes Angebot";
+"type.cuisine.vegetarian" = "vegetarisches Angebot";
 "type.cuisine.vietnamese" = "Vietnamesisch";
 "type.emergency" = "Notfall";
 "type.emergency.access_point" = "Rettungspunkt";
@@ -1554,9 +1554,9 @@
 "type.amenity.fast_food.cafeteria" = "Cafeteria";
 "type.shop.swimming_pool" = "Schwimmbad-Geschäft";
 "type.amenity.music_venue" = "Musiklokal";
-"type.cuisine.vegetarian_only" = "Rein vegetarisch";
+"type.cuisine.vegetarian_only" = "rein vegetarisch";
 "type.amenity.research_institute" = "Forschungsinstitut";
-"type.cuisine.vegan_only" = "Rein vegan";
+"type.cuisine.vegan_only" = "rein vegan";
 "type.club.history" = "Geschichtsverein";
 "type.club.model_railway" = "Modelleisenbahnverein";
 "type.club.youth" = "Jugendverein";
@@ -1586,3 +1586,6 @@
 "type.club" = "Verein";
 "type.club.automobile" = "Automobilclub";
 "type.boundary.hazard" = "Gefahrenzone";
+"type.aerialway.zip_line" = "Seilrutsche";
+"type.highway.escape" = "Notfallspur";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

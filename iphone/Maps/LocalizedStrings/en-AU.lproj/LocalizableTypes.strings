@@ -126,7 +126,7 @@
 "type.internet_access" = "Internet";
 "type.landuse.greenhouse_horticulture" = "Greenhouse";
 "type.landuse.farmland" = "Farmland";
-"type.office.security" = "Security Guards Office";
+"type.office.security" = "Security Guard Office";
 "type.place.city.capital.3" = "City";
 "type.amenity.grave_yard.christian" = "Christian Graveyard";
 "type.railway.station.subway.mashhad" = "Metro Station";
@@ -197,7 +197,7 @@
 "type.railway.disused.bridge" = "Disused Railway Bridge";
 "type.organic.yes" = "Organic options";
 "type.amenity.lounger" = "Lounger";
-"type.amenity.parking.street_side.fee" = "Street-Side Parking";
+"type.amenity.parking.street_side.fee" = "Streetside Parking";
 "type.cuisine.seafood" = "Seafood";
 "type.area_highway.trunk" = "Trunk Road";
 "type.railway.subway" = "Metro Line";
@@ -302,7 +302,7 @@
 "type.craft.electronics_repair" = "Electronics Repair";
 "type.amenity.library" = "Library";
 "type.railway.subway_entrance.boston" = "Metro Entrance";
-"type.amenity.place_of_worship.christian.mormon" = "Church of Jesus Christ of Latter Day Saints";
+"type.amenity.place_of_worship.christian.mormon" = "Church of Jesus Christ of Latter-Day Saints";
 "type.barrier.stile" = "Stile";
 "type.sport.basketball" = "Basketball";
 "type.self_service.yes" = "Self-service available";
@@ -493,7 +493,7 @@
 "type.amenity.parking_entrance" = "Parking Entrance";
 "type.railway.station.subway.amsterdam" = "Metro Station";
 "type.leisure.sports_centre.sport.handball" = "Sports Centre";
-"type.amenity.loading_dock" = "Loading Dock";
+"type.amenity.loading_dock" = "Loading Bay";
 "type.railway.subway_entrance.ankara" = "Metro Entrance";
 "type.railway.station.subway.kazan" = "Metro Station";
 "type.railway.subway_entrance.minsk" = "Metro Entrance";
@@ -543,7 +543,7 @@
 "type.amenity.fountain" = "Fountain";
 "type.railway.station.subway.madrid" = "Metro Station";
 "type.leisure.park.private" = "Private Park";
-"type.amenity.vending_machine.coffee" = "Coffee Dispenser";
+"type.amenity.vending_machine.coffee" = "Coffee Vending Machine";
 "type.railway.station.subway.hamburg" = "Metro Station";
 "type.railway.station.subway.sf" = "Metro Station";
 "type.highway.service" = "Service Road";
@@ -569,7 +569,7 @@
 "type.cuisine.vegetarian" = "Vegetarian";
 "type.railway.light_rail" = "Light Rail";
 "type.cuisine.malaysian" = "Malaysian";
-"type.amenity.parking.street_side.private" = "Private Street-Side Parking";
+"type.amenity.parking.street_side.private" = "Private Streetside Parking";
 "type.piste_type.downhill.novice" = "Novice Downhill Ski Run";
 "type.historic.ruins" = "Historic Ruins";
 "type.barrier.lift_gate" = "Lift Gate";
@@ -680,7 +680,7 @@
 "type.highway.path.difficult" = "Difficult or Indistinct Trail";
 "type.highway.secondary_link.bridge" = "Bridge";
 "type.amenity.nightclub" = "Nightclub";
-"type.amenity.vending_machine.drinks" = "Drinks Dispenser";
+"type.amenity.vending_machine.drinks" = "Drink Vending Machine";
 "type.shop.travel_agency" = "Travel Agency";
 "type.amenity.place_of_worship.buddhist" = "Buddhist Temple";
 "type.amenity.doctors" = "Doctor";
@@ -739,7 +739,7 @@
 "type.cuisine.pizza" = "Pizza";
 "type.craft.blacksmith" = "Blacksmith";
 "type.sport.bowls" = "Bowls";
-"type.amenity.parking.street_side" = "Street-Side Parking";
+"type.amenity.parking.street_side" = "Streetside Parking";
 "type.highway.motorway.tunnel" = "Freeway Tunnel";
 "type.railway.subway_entrance.warszawa" = "Metro Entrance";
 "type.tourism.camp_site" = "Campground";
@@ -783,7 +783,7 @@
 "type.area_highway.primary" = "Primary Road";
 "type.shop.cannabis" = "Cannabis Shop";
 "type.craft.plumber" = "Plumber";
-"type.amenity.vending_machine.parking_tickets" = "Parking Meter";
+"type.amenity.vending_machine.parking_tickets" = "Parking Metre";
 "type.historic.wayside_shrine" = "Wayside Shrine";
 "type.highway.secondary_link" = "Secondary Road Ramp";
 "type.amenity.post_office" = "Post Office";
@@ -811,7 +811,7 @@
 "type.cuisine.caribbean" = "Caribbean";
 "type.highway.track.grade1" = "Track";
 "type.amenity.food_sharing" = "Food Sharing";
-"type.amenity.vending_machine.food" = "Food Dispenser";
+"type.amenity.vending_machine.food" = "Food Vending Machine";
 "type.historic.memorial.plaque" = "Commemorative Plaque";
 "type.place.farm" = "Farm";
 "type.amenity.bicycle_rental" = "Bike Rental";
@@ -967,7 +967,7 @@
 "type.leisure.picnic_table" = "Picnic Table";
 "type.highway.construction.living_street" = "Road Under Construction";
 "type.shop.outpost" = "Pickup Point";
-"type.recycling.small_appliances" = "Electronic Waste";
+"type.recycling.small_appliances" = "Ewaste";
 "type.shop.beauty.nails" = "Nail Salon";
 "type.entrance.service" = "Service Entrance";
 "type.amenity.pub" = "Pub";
@@ -1138,7 +1138,7 @@
 "type.natural.scree" = "Scree";
 "type.railway.subway_entrance.kiev" = "Metro Entrance";
 "type.railway.station.subway.algiers" = "Metro Station";
-"type.amenity.vending_machine.sweets" = "Sweets Dispenser";
+"type.amenity.vending_machine.sweets" = "Lolly Dispenser";
 "type.shop.fabric" = "Fabric Shop";
 "type.amenity.community_centre" = "Community Centre";
 "type.spherical_buoy.special_purpose" = "Spherical Special Purpose Buoy";
@@ -1152,7 +1152,7 @@
 "type.lateral.port" = "Port";
 "type.shop.florist" = "Florist";
 "type.man_made.flagpole" = "Flagpole";
-"type.building.guardhouse" = "Security Booth";
+"type.building.guardhouse" = "Guardhouse";
 "type.railway.station.subway.montreal" = "Metro Station";
 "type.tourism.caravan_site" = "RV Park";
 "type.place.city.capital.11" = "City";
@@ -1244,7 +1244,7 @@
 "type.shop.interior_decoration" = "Interior Decorations Shop";
 "type.natural.water.drain" = "Drain";
 "type.amenity.parking.underground.private" = "Private Underground Parking";
-"type.amenity.taxi" = "Taxi Stand";
+"type.amenity.taxi" = "Taxi";
 "type.cuisine.fish_and_chips" = "Fish and Chips";
 "type.shop.alcohol" = "Bottle Shop";
 "type.place.ocean" = "Ocean";
@@ -1294,7 +1294,7 @@
 "type.historic.memorial.war_memorial" = "War Memorial";
 "type.railway.tram" = "Tramway";
 "type.historic.battlefield" = "Historic Battlefield";
-"type.amenity.public_bookcase" = "Book Exchange";
+"type.amenity.public_bookcase" = "Public Bookshelf";
 "type.railway.station.subway.bucharest" = "Metro Station";
 "type.railway.subway_entrance.kobe" = "Metro Entrance";
 "type.leisure.sports_centre.sport.pickleball" = "Sports Centre";
@@ -1449,10 +1449,10 @@
 "type.amenity.parking_entrance.permissive" = "Parking Entrance";
 "type.man_made.silo" = "Silo";
 "type.building.abandoned" = "Abandoned Building";
-"type.shop.tool_hire" = "Tool Hire";
+"type.shop.tool_hire" = "Tool Rental";
 "type.amenity.tool_library" = "Tool Library";
 "type.amenity.parking.customers" = "Customer Parking";
-"type.barrier.bus_trap" = "Bus Trap";
+"type.barrier.bus_trap" = "Car Trap";
 "type.barrier.sump_buster" = "Sump Buster";
 "type.second_hand.no" = "No second-hand options";
 "type.second_hand.yes" = "Second-hand options";
@@ -1493,3 +1493,6 @@
 "type.club" = "Club";
 "type.club.automobile" = "Automobile Club";
 "type.boundary.hazard" = "Hazardous Area";
+"type.aerialway.zip_line" = "Flying Fox";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "D’occasion";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Hôtel";
+"category_hotel" = "Hébergement";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Sites touristiques";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Pharmacie";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Hôpital";
+"category_hospital" = "Santé";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Toilettes";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -908,3 +908,5 @@
 "stars_3" = "3 étoiles";
 "stars_1" = "1 étoile";
 "custom_map_server_message" = "Remplacer le serveur de téléchargement de cartes par défaut utilisé pour le téléchargement des cartes. Laisser ce champ vide pour utiliser le serveur de cartes CoMaps par défaut.";
+"category_picnic" = "Table de pique-nique";
+"category_shelter" = "Abri";

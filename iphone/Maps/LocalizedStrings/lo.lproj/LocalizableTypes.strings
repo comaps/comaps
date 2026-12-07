@@ -1493,3 +1493,6 @@
 "type.club" = "Club";
 "type.club.automobile" = "Automobile Club";
 "type.boundary.hazard" = "Hazardous Area";
+"type.aerialway.zip_line" = "Zip Line";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

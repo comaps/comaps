@@ -731,7 +731,7 @@
 "type.leisure.park.no.access" = "Park";
 "type.leisure.park.permissive" = "Park";
 "type.leisure.park.private" = "Park";
-"type.leisure.picnic_table" = "Picnic bord";
+"type.leisure.picnic_table" = "Picnicbord";
 "type.leisure.pitch" = "Sportsbane";
 "type.leisure.playground" = "Legeplads";
 "type.leisure.recreation_ground" = "Fritidsområde";
@@ -1586,3 +1586,6 @@
 "type.club" = "Klub";
 "type.club.automobile" = "Motorklub";
 "type.boundary.hazard" = "Farligt område";
+"type.aerialway.zip_line" = "Zipline";
+"type.highway.escape" = "Nødbremsebane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

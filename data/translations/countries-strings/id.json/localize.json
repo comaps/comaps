@@ -3186,7 +3186,7 @@
         "defaultMessage": "Kentucky — Barat"
     },
     "US_Louisiana_Central": {
-        "defaultMessage": "Louisiana — Barat"
+        "defaultMessage": "Louisiana — Pusat"
     },
     "US_Louisiana_New Orleans": {
         "defaultMessage": "New Orleans"
@@ -3198,7 +3198,7 @@
         "defaultMessage": "Baltimore, Maryland"
     },
     "US_Maryland_and_DC": {
-        "defaultMessage": "Barat, Washington"
+        "defaultMessage": "Barat dan Washington, D.C."
     },
     "US_Massachusetts_Boston": {
         "defaultMessage": "Boston"
@@ -3384,7 +3384,7 @@
         "defaultMessage": "Waco"
     },
     "US_Texas_West": {
-        "defaultMessage": "Odessa"
+        "defaultMessage": "El Paso"
     },
     "US_United States Minor Outlying Islands": {
         "defaultMessage": "Kepulauan Terluar Kecil Amerika Serikat"
@@ -3423,7 +3423,7 @@
         "defaultMessage": "Milwaukee"
     },
     "US_Wisconsin_North": {
-        "defaultMessage": "Wisconsin Utara"
+        "defaultMessage": "Wisconsin — Utara"
     },
     "US_Wyoming": {
         "defaultMessage": "Wyoming"
@@ -7629,7 +7629,7 @@
         "defaultMessage": "Nouvelle-Aquitaine"
     },
     "France_Occitania": {
-        "defaultMessage": "Occitania"
+        "defaultMessage": "Oksitania"
     },
     "France_Auvergne-Rhone-Alpes": {
         "defaultMessage": "Auvergne-Rhône-Alpes"
@@ -7638,16 +7638,16 @@
         "defaultMessage": "Brandenburg"
     },
     "World": {
-        "defaultMessage": "World Overview"
+        "defaultMessage": "Tinjauan Dunia"
     },
     "France_Bourgogne-Franche-Comte": {
         "defaultMessage": "Bourgogne-Franche-Comté"
     },
     "WorldCoasts": {
-        "defaultMessage": "World Overview (Coastlines)"
+        "defaultMessage": "Tinjauan Dunia (Garis Pantai)"
     },
     "Germany_Saxony": {
-        "defaultMessage": "Saxony"
+        "defaultMessage": "Sachsen"
     },
     "France_Grand_Est": {
         "defaultMessage": "Grand Est"
@@ -7656,22 +7656,22 @@
         "defaultMessage": "Hauts-de-France"
     },
     "Germany_Rhineland-Palatinate": {
-        "defaultMessage": "Rhineland-Palatinate"
+        "defaultMessage": "Rheinland-Pfalz"
     },
     "France_Normandy": {
-        "defaultMessage": "Normandy"
+        "defaultMessage": "Normandia"
     },
     "Tanzania_Southern Highlands": {
-        "defaultMessage": "Tanzania — Southern Highlands"
+        "defaultMessage": "Tanzania — Dataran Tinggi Selatan"
     },
     "Tanzania_Coastal": {
-        "defaultMessage": "Tanzania — Coast"
+        "defaultMessage": "Tanzania — Pesisir"
     },
     "Malaysia_East": {
-        "defaultMessage": "Malaysia — East"
+        "defaultMessage": "Malaysia — Timur"
     },
     "Malaysia_West": {
-        "defaultMessage": "Malaysia — West"
+        "defaultMessage": "Malaysia — Barat"
     },
     "Tanzania_Coastal Description": {
         "defaultMessage": "Morogoro, Dar es Salaam, Lindi, Mtwara, Kibaha"
@@ -7686,28 +7686,28 @@
         "defaultMessage": "Zanzibar, Pemba, Mafia, Wete, Mikoani, Mkokotoni, Koani"
     },
     "Tanzania_Offshore Islands": {
-        "defaultMessage": "Tanzania — Offshore Islands"
+        "defaultMessage": "Tanzania — Kepulauan Lepas Pantai"
     },
     "China_Hainan Description": {
         "defaultMessage": "Haikou, Sanya, Wanning"
     },
     "Malaysia_West Description": {
-        "defaultMessage": "Kuala Lumpur, Johor Bahru, George Town, Malacca, Ipoh"
+        "defaultMessage": "Kuala Lumpur, Johor Bahru, George Town, Melaka, Ipoh"
     },
     "Tanzania_Lake": {
-        "defaultMessage": "Tanzania — Lake"
+        "defaultMessage": "Tanzania — Danau"
     },
     "Macau Description": {
-        "defaultMessage": "Macau, Taipa, Coloane"
+        "defaultMessage": "Makau, Taipa, Coloane"
     },
     "Tanzania_Central": {
-        "defaultMessage": "Tanzania — Centre"
+        "defaultMessage": "Tanzania — Pusat"
     },
     "Tanzania_Western": {
-        "defaultMessage": "Tanzania — West"
+        "defaultMessage": "Tanzania — Barat"
     },
     "Vietnam_South": {
-        "defaultMessage": "Vietnam — South"
+        "defaultMessage": "Vietnam — Selatan"
     },
     "Vietnam_North Description": {
         "defaultMessage": "Hanoi, Hai Phong, Hue, Sa Pa"
@@ -7716,7 +7716,7 @@
         "defaultMessage": "Bukoba, Musoma, Mwanza, Shinyanga"
     },
     "Macau": {
-        "defaultMessage": "Macau"
+        "defaultMessage": "Makau"
     },
     "Tanzania_Central Description": {
         "defaultMessage": "Tabora, Singida, Dodoma"
@@ -7734,7 +7734,7 @@
         "defaultMessage": "Songea, Iringa, Mbeya, Sumbawanga"
     },
     "Tanzania_Northern": {
-        "defaultMessage": "Tanzania — North"
+        "defaultMessage": "Tanzania — Utara"
     },
     "Hong Kong Description": {
         "defaultMessage": "Hong Kong, Kowloon, Tsuen Wan"
@@ -7743,6 +7743,6 @@
         "defaultMessage": "Kota Kinabalu, Kuching, Sandakan"
     },
     "Vietnam_North": {
-        "defaultMessage": "Vietnam — North"
+        "defaultMessage": "Vietnam — Utara"
     }
 }

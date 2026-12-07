@@ -1,6 +1,6 @@
 "type.addr_interpolation.even" = "Address/Block";
 "type.addr_interpolation.odd" = "Address/Block";
-"type.aerialway" = "Aerialway";
+"type.aerialway" = "Aerial Lift";
 "type.aerialway.cable_car" = "Cable Car";
 "type.aerialway.chair_lift" = "Chair Lift";
 "type.aerialway.drag_lift" = "Drag Lift";
@@ -1586,3 +1586,6 @@
 "type.club" = "Club";
 "type.club.automobile" = "Automobile Club";
 "type.boundary.hazard" = "Hazardous Area";
+"type.aerialway.zip_line" = "Zip Line";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

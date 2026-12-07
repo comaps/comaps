@@ -7,7 +7,7 @@
 "type.aerialway.drag_lift" = "Skitelfero";
 "type.aerialway.gondola" = "Nacela telfero";
 "type.aerialway.mixed_lift" = "Hibrida telfero";
-"type.aerialway.station" = "Telfera stacio";
+"type.aerialway.station" = "Telferstacio";
 "type.aeroway" = "Aerspaca Infrastrukturo";
 "type.aeroway.aerodrome" = "Flughaveno";
 "type.aeroway.aerodrome.international" = "Internacia flughaveno";
@@ -21,7 +21,7 @@
 "type.amenity.arts_centre" = "Artejo";
 "type.amenity.atm" = "Bankaŭtomato";
 "type.amenity.bank" = "Banko";
-"type.amenity.bar" = "Drinkejo";
+"type.amenity.bar" = "Trinkejo";
 "type.amenity.bbq" = "Kradrostilo";
 "type.amenity.bench" = "Benko";
 "type.amenity.bench.backless" = "Sen dorsosubtenilo";
@@ -32,14 +32,14 @@
 "type.amenity.bicycle_repair_station" = "Bicikla memriparejo";
 "type.amenity.biergarten" = "Bierĝardeno";
 "type.amenity.brothel" = "Prostituejo";
-"type.amenity.love_hotel" = "Am-hotelo";
+"type.amenity.love_hotel" = "Amhotelo";
 "type.amenity.bureau_de_change" = "Tipo-ŝanĝilo de mono";
 "type.amenity.bus_station" = "Busa stacidomo";
 "type.amenity.cafe" = "Kafejo";
 "type.amenity.car_rental" = "Luejo de aŭtoj";
 "type.amenity.motorcycle_rental" = "Luejo de motocikloj";
 "type.amenity.car_sharing" = "Pruntejo de aŭtoj";
-"type.amenity.car_wash" = "Lavejo por aŭtoj";
+"type.amenity.car_wash" = "Aŭtolavejo";
 "type.man_made.telescope" = "Teleskopo";
 "type.man_made.telescope.optical" = "Teleskopo (optika)";
 "type.man_made.telescope.radio" = "Teleskopo (radio)";
@@ -82,7 +82,7 @@
 "type.building.guardhouse" = "Gardistejo";
 "type.amenity.fast_food" = "Rapidmanĝejo";
 "type.amenity.ferry_terminal" = "Pramŝiphaltejo";
-"type.amenity.fire_station" = "Fajrobrigado";
+"type.amenity.fire_station" = "Fajrobrigadejo";
 "type.amenity.food_court" = "Manĝejaro";
 "type.amenity.fountain" = "Fontano";
 "type.amenity.fuel" = "Benzinejo";
@@ -91,7 +91,7 @@
 /* In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. */
 "type.amenity.grave_yard.christian" = "Kristana tombejo";
 "type.amenity.hospital" = "Malsanulejo";
-"type.amenity.hunting_stand" = "Ĉaso-turo";
+"type.amenity.hunting_stand" = "Ĉasoturo";
 "type.amenity.ice_cream" = "Glaciaĵejo";
 "type.amenity.internet_cafe" = "Retkafejo";
 "type.amenity.kindergarten" = "Infanĝardeno";
@@ -141,13 +141,13 @@
 "type.amenity.place_of_worship.hindu" = "Hindua templo";
 "type.amenity.place_of_worship.jewish" = "Sinagogo";
 "type.amenity.place_of_worship.muslim" = "Moskeo";
-"type.amenity.place_of_worship.shinto" = "Ŝintoa templo";
+"type.amenity.place_of_worship.shinto" = "Ŝintoa sanktejo";
 "type.amenity.place_of_worship.taoist" = "Taoista templo";
-"type.amenity.police" = "Policio";
+"type.amenity.police" = "Policejo";
 "type.amenity.post_box" = "Poŝtkesto";
 "type.amenity.post_office" = "Poŝtejo";
 "type.amenity.prison" = "Malliberejo";
-"type.amenity.public_bookcase" = "Libro-interŝanĝo";
+"type.amenity.public_bookcase" = "Librointerŝanĝo";
 "type.amenity.recycling.centre" = "Recikla centro";
 "type.amenity.recycling.container" = "Recikla ujo";
 "type.recycling.batteries" = "Baterioj";
@@ -162,7 +162,7 @@
 "type.recycling.cans" = "Ladskatoloj";
 "type.recycling.shoes" = "Ŝuoj";
 "type.recycling.green_waste" = "Bioruboj";
-"type.recycling.cartons" = "Kartona trinkpakumo";
+"type.recycling.cartons" = "Kartonaj trinkpakumoj";
 "type.amenity.restaurant" = "Restoracio";
 "type.amenity.sanitary_dump_station" = "Stacio de forigo de fekaĵoj";
 "type.amenity.school" = "Lernejo";
@@ -180,7 +180,7 @@
 "type.amenity.taxi" = "Taksistacio";
 "type.amenity.telephone" = "Telefono";
 "type.amenity.theatre" = "Teatro";
-"type.amenity.toilets" = "Tualeto";
+"type.amenity.toilets" = "Necesejo";
 "type.toilets.yes" = "Tualeto";
 "type.amenity.townhall" = "Urbodomo";
 "type.amenity.university" = "Universitato";
@@ -282,7 +282,7 @@
 "type.craft.winery" = "Vinbieno";
 "type.craft.tailor" = "Tajloro";
 "type.cuisine.african" = "Afrika";
-"type.cuisine.american" = "Amerika";
+"type.cuisine.american" = "Usona";
 "type.cuisine.arab" = "Araba";
 "type.cuisine.argentinian" = "Argentina";
 "type.cuisine.asian" = "Azia";
@@ -695,7 +695,7 @@
 "type.leisure.dog_park" = "Hundparko";
 "type.leisure.escape_game" = "Eskapĉambro";
 "type.leisure.fitness_centre" = "Trejnejo";
-"type.leisure.fitness_station" = "Ekzercstacio";
+"type.leisure.fitness_station" = "Ekzercostacio";
 "type.leisure.dance" = "Dancejo";
 "type.leisure.garden" = "Ĝardeno";
 "type.leisure.garden.residential" = "Ĝardeno";
@@ -1261,7 +1261,7 @@
 "type.shop.farm" = "Farmvendejo";
 "type.shop.fashion_accessories" = "Modakcesoraĵvendejo";
 "type.shop.florist" = "Florvendejo";
-"type.shop.funeral_directors" = "Funebr-oficejo";
+"type.shop.funeral_directors" = "Funebrooficejo";
 "type.shop.furniture" = "Meblovendejo";
 "type.shop.garden_centre" = "Ĝardenvendejo";
 "type.shop.gas" = "Gasujvendejo";
@@ -1586,3 +1586,6 @@
 "type.club" = "Klubo";
 "type.club.automobile" = "Aŭtomobila klubo";
 "type.boundary.hazard" = "Danĝera areo";
+"type.aerialway.zip_line" = "Glitkablo";
+"type.highway.escape" = "Krizhaltdeklivo";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

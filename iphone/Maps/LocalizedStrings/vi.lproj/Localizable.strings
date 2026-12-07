@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "Đồ cũ";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Khách sạn";
+"category_hotel" = "Chỗ ở";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Điểm tham quan";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Hiệu thuốc";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Bệnh viện";
+"category_hospital" = "Chăm sóc sức khỏe";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Nhà vệ sinh";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -434,7 +434,7 @@
 "house_number" = "Số nhà";
 "details" = "Chi tiết";
 /* Text field to enter non-existing street name, below list of known streets around */
-"add_street" = "Thêm con đường";
+"add_street" = "Thêm một phố";
 "choose_language" = "Chọn một ngôn ngữ";
 "choose_street" = "Chọn một con đường";
 "postal_code" = "Mã bưu chính";
@@ -892,19 +892,21 @@
 "postionmode_following-and-rotated" = "Following location with map roated towards traveling direction";
 "zoom_in" = "Zoom in";
 "zoom_out" = "Zoom out";
-"record_track" = "Record Track";
+"record_track" = "Ghi lại lộ trình";
 "recording_track" = "Recording Track";
-"bookmarks_text_placement_title" = "Show names of favorites on map";
-"pref_font_size" = "Font size for map labels";
+"bookmarks_text_placement_title" = "Hiện tên các điểm yêu thích trên bản đồ";
+"pref_font_size" = "Kích thước phông chữ cho nhãn bản đồ";
 "font_size" = "Font size";
 "mode_options_accessibility_hint" = "Shows options for this mode";
-"stars_5" = "5-star";
+"stars_5" = "5 sao";
 "custom_map_server_error_scheme" = "The URL must start with http:// or https://";
-"stars_4" = "4-star";
-"stars_2" = "2-star";
+"stars_4" = "4 sao";
+"stars_2" = "2 sao";
 "custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
 "not_set" = "Not set";
 "custom_map_server" = "Custom Map Server";
-"stars_3" = "3-star";
-"stars_1" = "1-star";
+"stars_3" = "3 sao";
+"stars_1" = "1 sao";
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
+"category_picnic" = "Bàn dã ngoại";
+"category_shelter" = "Chỗ trú ẩn";

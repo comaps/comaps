@@ -48,13 +48,13 @@
 /* Add Bookmark list dialog - hint when the list name is empty */
 "bookmark_set_name" = "Nom de la llista";
 /* "Bookmark Lists" dialog title */
-"bookmark_sets" = "Llistes de marcadors";
+"bookmark_sets" = "Llistes de preferits";
 /* Should be used in the bookmarks-only context, see bookmarks_and_tracks if tracks are also implied. */
 "bookmarks" = "Llocs";
 /* "Bookmarks and Tracks" dialog title, also sync it with iphone/plist.txt */
 "bookmarks_and_tracks" = "Preferits";
 /* Default bookmark list name */
-"core_my_places" = "Els meus llocs";
+"core_my_places" = "Preferits";
 /* Editor title above street and house number, duplicates [type.building.address] in types_strings.txt */
 "address" = "Adreça";
 /* Settings button in system menu */
@@ -64,7 +64,7 @@
 /* Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! */
 "category_eat" = "On menjar";
 /* Search category for grocery stores; any changes should be duplicated in categories.txt @category_food! */
-"category_food" = "Queviures";
+"category_food" = "Ultramarins";
 /* Search category for public transport; any changes should be duplicated in categories.txt @category_transport! */
 "category_transport" = "Transport";
 /* Search category for fuel stations; any changes should be duplicated in categories.txt @category_fuel! */
@@ -107,13 +107,13 @@
 "category_water" = "Aigua";
 /* Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! */
 "category_rv" = "Instal·lacions per a autocaravanes";
-"share_bookmarks_email_body" = "Hola!\n\nAdjunto els meus marcadors de l'aplicació CoMaps. Obriu-los si teniu l'CoMaps instal·lat. O, si no teniu l'aplicació, baixeu-la per al vostre aparell iOS o Android seguint aquest enllaç: https://www.comaps.app/download/\n\nGaudiu viatjant amb l'CoMaps!";
+"share_bookmarks_email_body" = "Hola!\n\nAdjunto els meus marcadors de l'aplicació CoMaps. Obriu-los si teniu CoMaps instal·lat. Si no teniu l'aplicació, descarregueu-la per al vostre aparell iOS o Android seguint aquest enllaç: https://www.comaps.app/download/\n\nGaudiu viatjant amb CoMaps!";
 /* message title of loading file */
-"load_kmz_title" = "S'estan carregant els marcadors";
+"load_kmz_title" = "Carregant Preferits";
 /* Kmz file successful loading */
-"load_kmz_successful" = "Els marcadors s’han carregat correctament. Els trobareu al mapa i a la pantalla de gestió de marcadors.";
+"load_kmz_successful" = "Els preferits s’han carregat correctament. Els trobareu al mapa i a la pantalla de gestió de preferits.";
 /* Kml file loading failed */
-"load_kmz_failed" = "No s'ha pogut carregar els marcadors. El fitxer pot ser malmès o defectuós.";
+"load_kmz_failed" = "No s'han pogut carregar els preferits. El fitxer pot estar corromput o ser defectuós.";
 /* resource for context menu */
 "edit" = "Edita";
 /* Warning message when doing search around current position */
@@ -144,11 +144,11 @@
 "prefs_group_route" = "Navegació";
 "pref_zoom_title" = "Botons de zoom";
 /* Settings «Map» category: «Map Language» title */
-"pref_maplanguage_title" = "Map Language";
+"pref_maplanguage_title" = "Idioma del mapa";
 /* Settings «Map» category: «Map Language» local value */
 "pref_maplanguage_local" = "Idioma Local";
 /* Settings «Map» category: «Map Appearance» title */
-"pref_mapappearance_title" = "Map Appearance";
+"pref_mapappearance_title" = "Aspecte";
 /* Settings «Map» category: «Appearance» title */
 "pref_appearance_title" = "Aspecte";
 /* Settings "Appearance" category: "Light" title, should be consistent with the pref_appearance_title translation. */
@@ -229,7 +229,7 @@
 /* Button in the About screen */
 "report_incorrect_map_bug" = "Informa o corregeix dades de mapa incorrectes";
 /* Button in the About screen */
-"volunteer" = "Fer-se voluntari";
+"volunteer" = "Fer-se voluntari i millorar CoMaps";
 /* "Social media" section header in the About screen */
 "follow_us" = "Connecta amb nosaltres";
 /* Alert text */
@@ -271,7 +271,7 @@
 /* Text for routing error dialog */
 "routing_requires_all_map" = "Per a crear una ruta, ens cal baixar i actualitzar tots els mapes des de la vostra ubicació a la destinació.";
 /* bookmark button text */
-"bookmark" = "marcador";
+"bookmark" = "Lloc";
 "save" = "Desa";
 "create" = "crea";
 /* red color */
@@ -314,7 +314,7 @@
 "dialog_routing_disclaimer_beware" = "Estigueu alerta i segur a la carretera!";
 "dialog_routing_check_gps" = "Comprova el senyal GPS";
 "dialog_routing_error_location_not_found" = "No s'ha pogut crear la ruta. No s'ha pogut identificar les coordenades GPS atuals.";
-"dialog_routing_location_turn_wifi" = "Comproveu el senya GPS. L'activació del senya Wi-Fi millorarà la precisió de la ubicació.";
+"dialog_routing_location_turn_wifi" = "Comproveu el senyal GPS. L'activació del senyal Wi-Fi millorarà la precisió de la ubicació.";
 "dialog_routing_location_turn_on" = "Activa els serveis de geolocalització";
 "dialog_routing_location_unknown_turn_on" = "No s'han pogut trobar les coordenaes GPS actuals. Activeu els serveis de geolocalització per a calcular la ruta.";
 "dialog_routing_download_files" = "Baixa els fitxers necessaris";
@@ -385,7 +385,7 @@
 "voice_explanation_before_version26" = "It's possible to pick a better voice in the system settings under *Accessibility*, *Spoken Content*, *Voices*.";
 "unknown" = "Unknown";
 /* Place page confirmation messages and time ago formatting */
-"existence_confirmed_time_ago" = "Existence confirmed %@";
+"existence_confirmed_time_ago" = "Existència confirmada %@";
 "hours_confirmed_time_ago" = "Confirmat %@";
 /* Place Page opening hours text */
 "closed_now" = "Tancat ara";
@@ -523,9 +523,9 @@
 "book_button" = "Reserva";
 "placepage_call_button" = "Truca-hi";
 "placepage_edit_bookmark_button" = "Edita el lloc desat";
-"placepage_bookmark_name_hint" = "Nom del marcador";
+"placepage_bookmark_name_hint" = "Nom del lloc";
 "placepage_personal_notes_hint" = "Notes personals (text o html)";
-"placepage_delete_bookmark_button" = "Suprimeix el marcador";
+"placepage_delete_bookmark_button" = "Suprimeix el lloc";
 "editor_edits_sent_message" = "La vostra nota s'enviarà a OpenStreetMap";
 "editor_comment_hint" = "Comentari…";
 "editor_reset_edits_message" = "Voleu descartar tots els canvis locals?";
@@ -559,14 +559,14 @@
 /* For the first routing */
 "decline" = "Ho rebutjo";
 "mobile_data_dialog" = "Voleu usar Internet mòbil per a mostrar informació detallada?";
-"mobile_data_option_always" = "Usa’l sempre";
+"mobile_data_option_always" = "Usar-ne sempre";
 "mobile_data_option_today" = "Només avui";
-"mobile_data_option_not_today" = "No l’utilitzis avui";
+"mobile_data_option_not_today" = "No utilitzar-ne avui";
 "mobile_data" = "Dades mòbils";
 /* NOTE to translators: please synchronize your translation with the English one. */
 "mobile_data_description" = "Es necessita Internet mòbil per a les notifiacions d'actualitzacions del mapa i per a mostrar informació detallada dels llocs i marcadors.";
 "mobile_data_option_never" = "Mai";
-"mobile_data_option_ask" = "Demana-ho sempre";
+"mobile_data_option_ask" = "Demanar-ho sempre";
 "traffic_update_maps_text" = "Per a mostrar les dades de trànsit, els maps han d'estar actualitzats.";
 /* "traffic" as in road congestion */
 "traffic_update_app_message" = "Per a mostrar les dades de trànsit, cal que l'aplicació estigui actualitzada.";
@@ -579,7 +579,7 @@
 "pref_alt_map_lang_handling_system_order" = "Fes servir en l'ordre del sistema";
 "pref_alt_map_lang_handling_local_only" = "Prefereix i fes servir només en ser nadiu";
 "transliteration_title" = "Transliteració a l’alfabet llatí";
-"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"transliteration_title_disabled_summary" = "Desactivat quan s'utilitza sempre l'idioma local per al mapa";
 /* Subway exits for public transport marks on the map */
 "core_exit" = "Sortida";
 /* User selected the destination by pressing Route To, but the current position is unknown. User needs to select a starting point of a route using search or by tapping on the map and then pressing "Route From". */
@@ -602,7 +602,7 @@
 "bookmark_lists_show_all" = "Mostra-ho tot";
 "bookmarks_create_new_group" = "Crea una llista";
 /* Bookmark categories screen, button that opens folder selection dialog to import KML/KMZ/GPX/KMB files */
-"bookmarks_import" = "Importa marcadors i recorreguts";
+"bookmarks_import" = "Importa preferits i recorreguts";
 "downloader_hide_screen" = "Amaga la pantalla";
 "downloader_percent" = "%@ (%@/%@)";
 "downloader_process" = "S’està baixant %@…";
@@ -624,8 +624,8 @@
 "subway_data_unavailable" = "El mapa del metro no està disponible";
 "title_error_downloading_bookmarks" = "S’ha produït un error";
 "popular_place" = "Popular";
-"export_file" = "Exporta KMZ";
-"export_file_gpx" = "Exporta GPX";
+"export_file" = "Exporta a KMZ";
+"export_file_gpx" = "Exporta a GPX";
 "delete_list" = "Suprimeix la llista";
 "hide_from_map" = "Amaga-ho en el mapa";
 "tags_loading_error_subtitle" = "S'ha produït un error en carregar les etiquetes, torneu-ho a intentar";
@@ -781,7 +781,7 @@
 /* App tip #09 */
 "app_tip_09" = "El nostre objectiu principal és crear mapes ràpids, centrats en la privadesa i fàcils d'utilitzar que us encantaran.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
-"car_used_on_the_phone_screen" = "Ara esteu utilitzant els CoMaps a la pantalla del telèfon";
+"car_used_on_the_phone_screen" = "Ara esteu utilitzant el CoMaps a la pantalla del telèfon";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
 "car_used_on_the_car_screen" = "Ara esteu utilitzant els CoMaps a la pantalla del cotxe";
 /* Displayed on the phone screen. Button to display maps on the phone screen instead of a car */
@@ -800,15 +800,15 @@
 /* Message for the bug report alert. */
 "bugreport_alert_message" = "Voleu enviar un informe d’error als desenvolupadors?\nEns refiem dels nostres usuaris, ja que l’CoMaps no recull cap informació d’errors automàticament. Gràcies per avançat per donar suport a CoMaps!";
 /* Title for the iCloud synchronization setting */
-"icloud_sync" = "iCloud Syncronization (Beta)";
+"icloud_sync" = "Sincronització iCloud (Beta)";
 /* Title for the "Enable iCloud Synchronization" alert. */
 "enable_icloud_synchronization_title" = "Activa la sincronització amb l’iCloud";
 /* Message for the "Enable iCloud Synchronization" alert. */
-"enable_icloud_synchronization_message" = "La sincronització de l’iCloud és una funcionalitat experimental en desenvolupament. Assegureu-vos que heu fet una còpia de seguretat de tots els vostres marcadors i recorreguts.";
+"enable_icloud_synchronization_message" = "La sincronització de l’iCloud és una funcionalitat experimental en desenvolupament. Assegureu-vos que heu fet una còpia de seguretat de tots els vostres preferits.";
 /* Title for the "iCloud Is Disabled" alert. */
 "icloud_disabled_title" = "L’iCloud està desactivat";
 /* Message for the "iCloud is Disabled" alert. */
-"icloud_disabled_message" = "Activeu l’iCloud a la configuració del dispositiu per utilitzar aquesta funció.";
+"icloud_disabled_message" = "Activeu l’iCloud per CoMaps a la configuració del dispositiu per utilitzar aquesta funció.";
 /* Title for the "Enable iCloud Synchronization" alert's "Enable" action button. */
 "enable" = "Activa";
 /* Title for the "Enable iCloud Synchronization" alert's "Backup" action button. */
@@ -842,19 +842,19 @@
 /* Title for the "Stop Without Saving" action for the alert when saving a track recording. */
 "continue_recording" = "Continuar enregistrant";
 /* Title for the alert when saving a track recording. */
-"track_recording_alert_title" = "Voleu desar l’enregistrament a Marcadors i recorreguts?";
+"track_recording_alert_title" = "Desar en preferits?";
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "El recorregut està buit; no hi ha res a desar";
 "edit_track" = "Edita el recorregut";
 /* Title of the general section in settings */
 "general" = "General";
 /* Title of the interface section in settings */
-"interface" = "Interface";
+"interface" = "Interfície";
 /* OpenStreetMap contribution section on the PlacePage. */
-"contribute_to_osm" = "Contribute to OpenStreetMap";
-"contribute_to_osm_add_place" = "Add Place";
-"contribute_to_osm_update_map" = "Update the Map to Contribute";
-"contribute_to_osm_update_map_description" = "You need to update the %@ map to the latest version before you can contribute to the OpenStreetMap data";
+"contribute_to_osm" = "Contribuir a OpenStreetMap";
+"contribute_to_osm_add_place" = "Afegir lloc";
+"contribute_to_osm_update_map" = "Actualitza el mapa per contribuir";
+"contribute_to_osm_update_map_description" = "Cal actualitzar el mapa %@ a la darrera versió abans de poder contribuir a OpenStreetMap.";
 "downloader_check_updates_button" = "Comprova actualitzacions";
 "downloader_check_updates_checking" = "Comprovant actualitzacions...";
 "downloader_check_updates_updated" = "Hi ha actualitzacions dels mapes!";
@@ -862,22 +862,22 @@
 "downloader_check_updates_eol" = "No hi ha més actualitzacions per a mapes en aquesta versió. Per favor, actualitza l'app!";
 "downloader_check_updates_error" = "No s'han pogut comprovar les actualitzacions";
 "editor_add_select_category_recent_subtitle" = "Usades Recentment";
-"oh_unknown" = "Opening hours unknown";
-"carplay_highway_exit" = "Exit %@";
-"capacity_disabled_yes" = "Has dedicated disabled spaces";
+"oh_unknown" = "Horari d'obertura desconegut";
+"carplay_highway_exit" = "Sortida %@";
+"capacity_disabled_yes" = "Disposa de places reservades per a persones amb discapacitat";
 "capacity_disabled_no" = "No hi ha places reservades per a persones amb discapacitat";
 "capacity_charging_yes" = "Té places amb carregadors";
 "capacity_charging_no" = "No hi ha places amb carregadors";
 "planning_route_preview" = "Vista prèvia";
-"planning_route_preview_sheet_title" = "Route Preview";
-"discard" = "Discard";
-"pref_custom_button_type" = "Customizable Button";
+"planning_route_preview_sheet_title" = "Vista prèvia de la ruta";
+"discard" = "Descarta";
+"pref_custom_button_type" = "Botó personalitzable";
 "osm" = "OpenStreetMap";
 "mode" = "Mode";
-"mode_walking" = "Walking";
-"mode_cycling" = "Cycling";
-"mode_driving" = "Driving";
-"mode_public-transport" = "Public Transport";
+"mode_walking" = "Caminar";
+"mode_cycling" = "Bicicleta";
+"mode_driving" = "Conduir";
+"mode_public-transport" = "Transport públic";
 "mode_option_traffic" = "Mostrar trànsit";
 "mode_option_transitlines" = "Mostrar línies de transport públic";
 "mode_option_comingsoon" = "Pròximament més opcions";
@@ -892,11 +892,11 @@
 "postionmode_locate" = "Cerca la meva ubicació";
 "postionmode_locating" = "Cercant la meva posició";
 "postionmode_following" = "Seguint ubicació amb el mapa orientat cap al nord";
-"record_track" = "Record Track";
-"recording_track" = "Recording Track";
+"record_track" = "Enregistra el recorregut";
+"recording_track" = "Enregistrant el recorregut";
 "bookmarks_text_placement_title" = "Mostra els noms dels preferits al mapa";
 "pref_font_size" = "Mida del text del mapa";
-"font_size" = "Font size";
+"font_size" = "Mida del text";
 "mode_options_accessibility_hint" = "Mostra opcions per a aquest mode";
 "stars_5" = "5 estrelles";
 "custom_map_server_error_scheme" = "L'adreça URL ha de començar per http:// o https://";
@@ -908,3 +908,5 @@
 "stars_3" = "3 estrelles";
 "stars_1" = "1 estrella";
 "custom_map_server_message" = "Sobreescriu el servidor de descàrrega de mapes per defecte. Deixeu en blanc per a emprar el servidor de mapes per defecte de CoMaps.";
+"category_picnic" = "Taula de pícnic";
+"category_shelter" = "Refugi";

@@ -1,14 +1,14 @@
 /* Button text (should be short) */
 "cancel" = "Nuligi";
 /* Button which interrupts country download */
-"cancel_download" = "Anuligi elŝuton";
+"cancel_download" = "Nuligi elŝuton";
 /* Button which deletes downloaded country */
 "delete" = "Forigi";
 "download_maps" = "Elŝuti mapojn";
 /* Settings/Downloader - info for country which started downloading */
 "downloading" = "Elŝutado…";
 /* Title of offline maps explanation */
-"offline_explanation_title" = "Eksterretaj mapoj";
+"offline_explanation_title" = "Senretaj mapoj";
 /* Text of offline maps explanation */
 "offline_explanation_text" = "Vi devas elŝuti mapon por vidi kaj navigi la lokon.\nElŝutu mapojn de lokoj vi volas vojaĝi.";
 /* Choose measurement on first launch alert - choose metric system button */
@@ -44,11 +44,11 @@
 /* REMOVE THIS STRING AFTER REFACTORING */
 "continue_button" = "Daŭrigi";
 /* "Add new bookmark list" dialog title */
-"add_new_set" = "Aldoni nova listo";
+"add_new_set" = "Aldoni novan liston";
 /* Add Bookmark list dialog - hint when the list name is empty */
 "bookmark_set_name" = "Nomo de listo";
 /* "Bookmark Lists" dialog title */
-"bookmark_sets" = "Favoratlistoj";
+"bookmark_sets" = "Listoj de favoratoj";
 /* Should be used in the bookmarks-only context, see bookmarks_and_tracks if tracks are also implied. */
 "bookmarks" = "Lokoj";
 /* "Bookmarks and Tracks" dialog title, also sync it with iphone/plist.txt */
@@ -62,7 +62,7 @@
 /* Measurement units title in settings activity */
 "measurement_units" = "Mezurunuoj";
 /* Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! */
-"category_eat" = "Kie por manĝi";
+"category_eat" = "Manĝejoj";
 /* Search category for grocery stores; any changes should be duplicated in categories.txt @category_food! */
 "category_food" = "Manĝvendejoj";
 /* Search category for public transport; any changes should be duplicated in categories.txt @category_transport! */
@@ -74,9 +74,9 @@
 /* Search category for malls/clothes/shoes/gifts/jewellery/sport shops; any changes should be duplicated in categories.txt @category_shopping! */
 "category_shopping" = "Vendejoj";
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
-"category_secondhand" = "Brokantvendejoj";
+"category_secondhand" = "Brokantaĵoj";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Hoteloj";
+"category_hotel" = "Loĝejoj";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Vidindaĵoj";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -84,7 +84,7 @@
 /* Search category for ATMs; any changes should be duplicated in categories.txt @category_atm! */
 "category_atm" = "Bankaŭtomatoj";
 /* Search category for nightclubs/bars; any changes should be duplicated in categories.txt @category_nightlife! */
-"category_nightlife" = "Noktokluboj";
+"category_nightlife" = "Nokta vivo";
 /* Search category for water park/disneyland/playground/toys store; any changes should be duplicated in categories.txt @category_children! */
 "category_children" = "Infanaj allogaĵoj";
 /* Search category for banks; any changes should be duplicated in categories.txt @category_bank! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Apotekoj";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Malsanulejoj";
+"category_hospital" = "Sanzorgado";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Tualetoj";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -106,7 +106,7 @@
 /* Search category for water; any changes should be duplicated in categories.txt @category_water! also used to sort bookmarks by type */
 "category_water" = "Akvo";
 /* Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! */
-"category_rv" = "Lokoj por loĝaŭtoj";
+"category_rv" = "Lokoj por kampadveturiloj";
 "share_bookmarks_email_body" = "Saluton!\n\nMi sendas miajn favoratojn. Bonvolu malfermi ilin per CoMaps. Se ĝi ne estas instalita, vi povas elŝuti ĝin ĉi tie: https://www.comaps.app/download/\n\nĜuu vojaĝadon per CoMaps!";
 /* message title of loading file */
 "load_kmz_title" = "Ŝargante favoratojn";
@@ -233,7 +233,7 @@
 /* "Social media" section header in the About screen */
 "follow_us" = "Konektiĝu kun ni";
 /* Alert text */
-"email_error_body" = "La retpoŝta aplikaĵo ne estas agordita. Bonvolu agordi ĝin aŭ kontakti nin ĉe %@";
+"email_error_body" = "La retpoŝta apo ne estas agordita. Bonvolu agordi ĝin aŭ kontakti nin ĉe %@";
 /* Alert title */
 "email_error_title" = "Eraro pri sendo de retpoŝto";
 /* Toast text when user hides UI with a long tap anywhere on the map */
@@ -310,7 +310,7 @@
 "dialog_routing_disclaimer_priority" = "— Vojkondiĉoj, trafikreguloj kaj vojsignoj ĉiam havas prioritaton super navigadaj instrukcioj;";
 "dialog_routing_disclaimer_precision" = "— La mapo eble estas malpreciza, kaj la sugestita itinero eble ne ĉiam estas la optimuma maniero atingi la celon;";
 "dialog_routing_disclaimer_recommendations" = "— Konsideru sugestitajn itinerojn nur kiel rekomendojn;";
-"dialog_routing_disclaimer_borders" = "— Estu singarda pri itineroj en landlimaj regionoj: itineroj kreitaj de nia aplikaĵo povas foje transiri landlimojn ĉe nepermesitaj lokoj.";
+"dialog_routing_disclaimer_borders" = "— Estu singarda pri itineroj en landlimaj regionoj: itineroj kreitaj de nia apo povas foje transiri landlimojn ĉe nepermesitaj lokoj.";
 "dialog_routing_disclaimer_beware" = "Bonvolu resti atentaj kaj sekuraj sur la vojoj!";
 "dialog_routing_check_gps" = "Kontrolu GPS-signalon";
 "dialog_routing_error_location_not_found" = "Ne povas krei vojon. Viaj nunaj koordinatoj ne troviĝis per GPS.";
@@ -361,7 +361,7 @@
 "p2p_from_here" = "Itinero de";
 "p2p_to_here" = "Itinero al";
 "p2p_only_from_current" = "Navigado nur disponeblas de via nuna loko.";
-"p2p_reroute_from_current" = "Ĉu vi volas plani itineron de via nuna lokon?";
+"p2p_reroute_from_current" = "Ĉu vi volas plani itineron de via nuna loko?";
 "editor_time_add" = "Aldoni horaron";
 "editor_time_delete" = "Forigi horaron";
 /* Text for allday switch. */
@@ -413,10 +413,10 @@
 "osm_profile_promt" = "Kreu OpenStreetMap-konton aŭ ensalutu por publikigi viajn mapŝanĝojn al la mondo.";
 "osm_profile_explanation" = "[OpenStreetMap.org](https://openstreetmap.org) (OSM) estas komunuma projekto por krei liberan kaj malfermitan mapon. Tiu estas Ĝi estas la ĉefa fonto de mapdatumoj en CoMaps kaj funkcias simile al Vikipedio. Vi povas aldoni aŭ redakti lokojn, kaj ili fariĝas haveblaj al milionoj da uzantoj tra la tuta mondo.\nAliĝu al la komunumo kaj helpu krei pli bonan mapon por ĉiuj!";
 "osm_profile_login" = "Ensaluti ĉe OpenStreetMap";
-"osm_profile_reauthorize_promt" = "La OpenStreetMap-konto malkonektiĝis de ĉi tiu aplikaĵo";
+"osm_profile_reauthorize_promt" = "La OpenStreetMap-konto malkonektiĝis de ĉi tiu apo";
 "osm_profile_reauthorize" = "Rekonekti kun OpenStreetMap";
-"osm_profile_remove_promt" = "Se vi ne povas aŭ ne volas rekonekti vian konton, vi povas simple forigi ĝin de ĉi tiu aplikaĵo";
-"osm_profile_remove" = "Forigi OpenStreetMap-konton el la aplikaĵo";
+"osm_profile_remove_promt" = "Se vi ne povas aŭ ne volas rekonekti vian konton, vi povas simple forigi ĝin de ĉi tiu apo";
+"osm_profile_remove" = "Forigi OpenStreetMap-konton el la apo";
 "osm_profile_register_promt" = "Ĉu vi ne havas OpenStreetMap-konton?";
 "osm_profile_register" = "Registriĝu ĉe OpenStreetMap";
 "osm_profile_verfied_changes" = "Konfirmitaj ŝanĝoj";
@@ -439,7 +439,7 @@
 "choose_street" = "Elektu straton";
 "postal_code" = "Poŝtkodo";
 "cuisine" = "Kuirarto";
-"select_cuisine" = "Elektu kuirarto";
+"select_cuisine" = "Elektu kuirarton";
 /* login text field */
 "email_or_username" = "Retpoŝtadreso aŭ uzantnomo";
 "phone" = "Telefono";
@@ -463,7 +463,7 @@
 /* The second part of the editor_edit_place_name_hint to explain that name should be entered in a local language, see https://wiki.openstreetmap.org/wiki/Key:name */
 "editor_default_language_hint" = "Kiel estas skribite en la loka lingvo";
 "editor_edit_place_category_title" = "Kategorio";
-"whatsnew_editor_message_1" = "Aldonu novajn lokojn al la mapo kaj redaktu ekzistantajn lokojn rekte en la aplikaĵo.";
+"whatsnew_editor_message_1" = "Aldonu novajn lokojn al la mapo kaj redaktu ekzistantajn lokojn rekte en la apo.";
 "dialog_incorrect_feature_position" = "Ŝanĝi lokon";
 "message_invalid_feature_position" = "Neniu objekto povas esti lokita ĉi tie";
 /* Error dialog no space */
@@ -473,12 +473,12 @@
 "downloader_of" = "%1$d el %2$d";
 "download_over_mobile_header" = "Ĉu elŝuti per poŝtelefona reto?";
 "download_over_mobile_message" = "Ĉi tio povas esti konsiderinde multekosta ĉe iuj poŝtelefonaj datumplanoj aŭ dum vagado.";
-"error_enter_correct_house_number" = "Enigu validan domnumero";
+"error_enter_correct_house_number" = "Enigu validan domnumeron";
 "editor_storey_number" = "Nombro de etaĝoj (maksimume %d)";
 /* Error message in Editor when a user tries to set the number of floors for a building higher than %d floors */
 "error_enter_correct_storey_number" = "La nombro de etaĝoj ne devas superi %d";
 "editor_zip_code" = "Poŝtkodo";
-"error_enter_correct_zip_code" = "Enigu validan poŝtkodo";
+"error_enter_correct_zip_code" = "Enigu validan poŝtkodon";
 /* Place Page title for long tap */
 "core_placepage_unknown_place" = "Mappunkto";
 /* Title for OSM note section in the editor */
@@ -490,7 +490,7 @@
 /* To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... */
 "operator" = "Funkciiganto: %@";
 "editor_category_unsuitable_title" = "Ĉu vi ne trovas taŭgan kategorion?";
-"editor_category_unsuitable_text" = "CoMaps nur povas aldoni simplajn lokojn, kaj ne urbojn, vojojn, lagojn, formojn de konstruaĵoj, ktp. Bonvolu aldoni tian aĵojn senpere al <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Vidu nian <a href=\"https://www.comaps.app/support/advanced-map-editing/\">gvidilon</a> por pli da instrukcioj.";
+"editor_category_unsuitable_text" = "CoMaps nur povas aldoni simplajn lokojn, kaj ne urbojn, vojojn, lagojn, formojn de konstruaĵoj, ktp. Bonvolu aldoni tiajn aĵojn senpere al <a href=\"https://www.openstreetmap.org\">OpenStreetMap.org</a>. Vidu nian <a href=\"https://www.comaps.app/support/advanced-map-editing/\">gvidilon</a> por pli da instrukcioj.";
 "downloader_no_downloaded_maps_title" = "Vi havas neniujn elŝutitajn mapojn";
 "downloader_no_downloaded_maps_message" = "Elŝutu mapojn por serĉi kaj navigi senrete.";
 "current_location_unknown_error_title" = "Nuna loko estas nekonata.";
@@ -500,7 +500,7 @@
 "location_services_disabled_1" = "1. Malfermu agordojn";
 "location_services_disabled_2" = "2. Frapu lokon";
 /* iOS Dialog for the case when the location permission is not granted; you might find the exact wording for your language here: https://support.apple.com/en-us/102647 (replace 'en-us' in URL with your language/region) */
-"location_services_disabled_3" = "3. Elektu Dum uzado de la aplikaĵo";
+"location_services_disabled_3" = "3. Elektu Dum uzado de la apo";
 "location_services_disabled_on_device_2" = "2. Elektu Privateco";
 "location_services_disabled_on_device_3" = "3. Elektu Lokservoj";
 "location_services_disabled_on_device_4" = "4. Enŝaltu lokservojn";
@@ -540,7 +540,7 @@
 "error_enter_correct_web" = "Enigu validan retadreson";
 "error_enter_correct_email" = "Enigu validan retpoŝtadreson";
 "refresh" = "Ĝisdatigi";
-"placepage_add_place_button" = "Aldoni loko al OpenStreetMap";
+"placepage_add_place_button" = "Aldoni lokon al OpenStreetMap";
 /* Displayed when saving some edits to the map to warn against publishing personal data */
 "editor_share_to_all_dialog_title" = "Ĉu vi volas publikigi ĝin al ĉiuj uzantoj?";
 /* Dialog before publishing the modifications to the public map. */
@@ -569,7 +569,7 @@
 "mobile_data_option_ask" = "Ĉiam demandi";
 "traffic_update_maps_text" = "Por montri trafikajn datumojn, la mapoj devas esti ĝisdatigita.";
 /* "traffic" as in road congestion */
-"traffic_update_app_message" = "Por montri trafikajn datumojn, la aplikaĵo devas esti ĝisdatigita.";
+"traffic_update_app_message" = "Por montri trafikajn datumojn, la apo devas esti ĝisdatigita.";
 /* "traffic" as in "road congestion" */
 "traffic_data_unavailable" = "Trafikaj datumoj ne disponeblas";
 "enable_logging" = "Aktivigi protokoladon";
@@ -684,7 +684,7 @@
 "dialog_routing_check_gps_carplay" = "Neniu GPS-signalo. Bonvolu iri al malferma loko";
 "dialog_routing_unable_locate_route_carplay" = "Ne eblas krei itineron.Bonvolu elekti aliajn itinerpunktojn";
 "dialog_routing_download_files_carplay" = "Por krei itineron, elŝutu la mankantajn mapojn sur vian aparaton";
-"dialog_routing_system_error_carplay" = "Eraro okazis. Bonvolu rekomenci la aplikaĵon";
+"dialog_routing_system_error_carplay" = "Eraro okazis. Bonvolu rekomenci la apon";
 "dialog_routing_rebuild_from_current_location_carplay" = "La itinero estos rekalkulita de via nuna loko";
 "dialog_routing_rebuild_for_vehicle_carplay" = "La itinero estos konvertita al aŭtoitinero";
 "not_all_shown_bookmarks_carplay" = "Ne ĉiuj favoratoj estas montrataj";
@@ -692,7 +692,7 @@
 "ok" = "Bone";
 "speedcams_alert_title_carplay_1" = "Rapidkontroliloj";
 "speedcams_alert_title_carplay_2" = "Rapidecaj avertoj";
-"download_map_carplay" = "Bonvolu elŝuti mapojn en la aplikaĵo en via poŝaparato";
+"download_map_carplay" = "Bonvolu elŝuti mapojn en la apo en via poŝaparato";
 "carplay_roundabout_exit" = "%@ elirejo";
 /* max. 10 symbols, both iOS and Android */
 "sort" = "Ordigi…";
@@ -759,13 +759,13 @@
 /* edit track screen title */
 "track_title" = "Trako";
 /* Translated CoMaps site */
-"translated_om_site_url" = "https://www.comaps.app/";
+"translated_om_site_url" = "https://www.comaps.app/eo/";
 /* App Tip #00 */
 "app_tip_00" = "Dankon por la uzo de niaj komunum-kreitaj mapoj!";
 /* App tip #01 */
 "app_tip_01" = "Per viaj donacoj kaj subteno, ni povas krei la plej bonajn mapojn en la mondo!";
 /* App tip #02 */
-"app_tip_02" = "Ĉu vi ŝatas nian aplikaĵon? Bonvolu donaci por subteni ĝian evoluigon! Ĉu ĝi ankoraŭ ne plaĉas al vi? Bonvolu diri al ni kial, kaj ni riparos ĝin!";
+"app_tip_02" = "Ĉu vi ŝatas nian apon? Bonvolu donaci por subteni ĝian evoluigon! Ĉu ĝi ankoraŭ ne plaĉas al vi? Bonvolu diri al ni kial, kaj ni riparos ĝin!";
 /* App tip #03 */
 "app_tip_03" = "Se vi konas programiston, vi povas peti lin aŭ ŝin aldoni funkcion, kiun vi bezonas.";
 /* App tip #04 */
@@ -773,13 +773,13 @@
 /* App tip #05 */
 "app_tip_05" = "Ĉu vi sciis, ke vi povas elekti vian nunan lokon sur la mapo?";
 /* App tip #06 */
-"app_tip_06" = "Vi povas helpi traduki nian aplikaĵon al vian lingvon.";
+"app_tip_06" = "Vi povas helpi traduki nian apon al vian lingvon.";
 /* App tip #07 */
-"app_tip_07" = "Nia aplikaĵo estas disvolvata de kelkaj entuziasmuloj kaj la komunumo.";
+"app_tip_07" = "Nia apo estas disvolvata de kelkaj entuziasmuloj kaj la komunumo.";
 /* App tip #08 */
 "app_tip_08" = "Vi povas facile repari kaj plibonigi la mapdatumojn.";
 /* App tip #09 */
-"app_tip_09" = "Nia ĉefa celo estas krei rapidajn, privatec-orientitajn, facile uzeblajn mapoj, kiujn vi amos.";
+"app_tip_09" = "Nia ĉefa celo estas krei rapidajn, privatec-orientitajn, facile uzeblajn mapojn, kiujn vi amos.";
 /* Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen */
 "car_used_on_the_phone_screen" = "Vi nun uzas CoMaps sur la telefonekrano";
 /* Text on the phone placeholder screen that maps are displayed on the car screen */
@@ -822,7 +822,7 @@
 /* iCloud error message: iCloud is not available */
 "icloud_synchronization_error_cloud_is_unavailable" = "Error: iCloud ne disponeblas";
 /* Title for the "Open in Another App" button on the PlacePage. */
-"open_in_app" = "Malfermi en alia aplikaĵo";
+"open_in_app" = "Malfermi en alia apo";
 /* To indicate if the place proposed self service... */
 "self_service" = "Memserva";
 /* To indicate if restaurant or other place has outdoor seating */
@@ -855,12 +855,12 @@
 "contribute_to_osm_add_place" = "Aldoni lokon";
 "contribute_to_osm_update_map" = "Ĝisdatigu tiun ĉi mapon por kontribui";
 "contribute_to_osm_update_map_description" = "Vi devas ĝisdatigi la mapon %@ antaŭ vi kontribui ŝangojn al OpenStreetMap";
-"downloader_check_updates_button" = "Eltrovi ĉu povas aktualigi";
-"downloader_check_updates_checking" = "Eltrovado de aktualigaĵoj...";
-"downloader_check_updates_updated" = "Map-aktualigaĵoj ekzistas!";
-"downloader_check_updates_no_updates" = "Map-aktualigaĵoj ne ekzistas";
-"downloader_check_updates_eol" = "Map-aktualigaĵojn ne plu disponigas por tiu ĉi versio de la apo. Bonvolu aktualigi la apon!";
-"downloader_check_updates_error" = "Eraro okazis dum eltrovado de aktualigaĵoj";
+"downloader_check_updates_button" = "Kontroli ĝisdatigojn";
+"downloader_check_updates_checking" = "Kontrolante ĝisdatigojn...";
+"downloader_check_updates_updated" = "Mapĝisdatigoj disponeblas!";
+"downloader_check_updates_no_updates" = "Neniuj ĝisdatigoj disponeblas";
+"downloader_check_updates_eol" = "Mapĝisdatigoj ne plu disponeblas por ĉi tiu versio de la apo. Bonvolu ĝisdatigi la apon!";
+"downloader_check_updates_error" = "Eraro okazis dum kontrolado de ĝisdatigoj";
 "editor_add_select_category_recent_subtitle" = "Lastatempe uzitaj";
 "oh_unknown" = "Malfermaj horoj nekonataj";
 "carplay_highway_exit" = "Elirejo %@";
@@ -908,3 +908,5 @@
 "stars_3" = "3-stela";
 "stars_1" = "1-stela";
 "custom_map_server_message" = "Superregu la defaŭltan servilon por mapelŝutado. Lasu malplena por uzi la defaŭltan servilon de CoMaps.";
+"category_picnic" = "Pikniktablo";
+"category_shelter" = "Ŝirmejoj";

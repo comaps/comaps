@@ -1009,4 +1009,6 @@
     <string name="stars_4">اربع نجوم</string>
     <string name="stars_5">خمس نجوم</string>
     <string name="internet_unavailable">لا يوجد اتصال بالإنترنت</string>
+    <string name="route_preview_next_turn">المنعطف التالي</string>
+    <string name="route_preview_cancel">إغلاق معاينة المسار</string>
 </resources>

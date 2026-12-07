@@ -894,7 +894,7 @@
 "zoom_out" = "Zoom out";
 "record_track" = "Record Track";
 "recording_track" = "Recording Track";
-"bookmarks_text_placement_title" = "Show names of favorites on map";
+"bookmarks_text_placement_title" = "Названия избранных на карте";
 "pref_font_size" = "Font size for map labels";
 "font_size" = "Font size";
 "mode_options_accessibility_hint" = "Shows options for this mode";
@@ -908,3 +908,5 @@
 "stars_3" = "3-star";
 "stars_1" = "1-star";
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

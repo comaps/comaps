@@ -650,3 +650,5 @@
 "thank_you" = "Thank You";
 "yes_available" = "Yes";
 "osm_profile_reauthorize" = "Reconnect with OpenStreetMap";
+"category_picnic" = "Picnic Table";
+"category_shelter" = "Shelter";

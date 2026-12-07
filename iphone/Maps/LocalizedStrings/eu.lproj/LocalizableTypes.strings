@@ -803,7 +803,7 @@
 /* A deep hole drilled into the earth to extract oil or gas. */
 "type.man_made.petroleum_well" = "Petrolio edo gas putzua";
 /* A tower/mast constructed to burn off excess gas. */
-"type.man_made.flare" = "Gas zuzia|Gas sugarra";
+"type.man_made.flare" = "Quemado en antorcha";
 "type.man_made.crane" = "Garabia";
 "type.man_made.wastewater_plant" = "Hondakin urak araztegia";
 "type.man_made.water_tap" = "Ura hartzea";
@@ -1500,7 +1500,7 @@
 "type.piste_type.downhill.novice.area" = "Downhill Ski Run";
 "type.piste_type.nordic" = "Ipar eski ibilbidea";
 "type.piste_type.sled" = "Sledding Piste";
-"type.piste_type.sled.area" = "Sledding Piste";
+"type.piste_type.sled.area" = "Lera-pista";
 "type.piste_type.snow_park" = "Elur parkea";
 "type.piste_type.hike" = "Elurretako Mendi Ibilbidea";
 "type.piste_type.connection" = "Pista Konexioa";
@@ -1585,4 +1585,7 @@
 "type.club.amateur_radio" = "Irrati afizionatuen kluba";
 "type.club" = "Kluba";
 "type.club.automobile" = "Automobil kluba";
-"type.boundary.hazard" = "Hazardous Area";
+"type.boundary.hazard" = "Eremu arriskutsua";
+"type.aerialway.zip_line" = "Zip Line";
+"type.highway.escape" = "Emergency Escape Lane";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

@@ -39,13 +39,13 @@
         "defaultMessage": "Kamper"
     },
     "amenity-atm|@category_atm": {
-        "defaultMessage": "pieniądze"
+        "defaultMessage": "pieniądze|gotówka|kasa"
     },
     "@category_bank": {
         "defaultMessage": "3Bank"
     },
     "@category_secondhand": {
-        "defaultMessage": "Z drugiej ręki"
+        "defaultMessage": "Z drugiej ręki|rzeczy używane|lumpeks"
     },
     "amenity-bank|@category_bank": {
         "defaultMessage": "pieniądze"
@@ -75,7 +75,7 @@
         "defaultMessage": "Sklep|Towary"
     },
     "shop-bakery|shop-pastry|@category_eat|@category_food|@shop": {
-        "defaultMessage": "4Piekarnia|Cukiernia"
+        "defaultMessage": "4Piekarnia|Cukiernia|Ciasto|Wypieki"
     },
     "shop-cosmetics|@category_shopping|@shop": {
         "defaultMessage": "4Kosmetyki"
@@ -135,7 +135,7 @@
         "defaultMessage": "Sklep pamiątkarski|prezenty|pamiątki|towary"
     },
     "shop-beauty": {
-        "defaultMessage": "Salon piękności|paznokcie|Salon kosmetyczny"
+        "defaultMessage": "Salon piękności|Salon kosmetyczny"
     },
     "shop-greengrocer|@category_food|@shop": {
         "defaultMessage": "Warzywniak|towary"
@@ -219,7 +219,7 @@
         "defaultMessage": "4Atrakcje|zwiedzanie|osobliwości miasta|Atrakcja turystyczna"
     },
     "tourism-artwork": {
-        "defaultMessage": "3Rzeźba|Dzieło sztuki"
+        "defaultMessage": "Dzieło sztuki"
     },
     "tourism-viewpoint|@category_tourism": {
         "defaultMessage": "3Punkt widokowy|widok|krajobraz"
@@ -264,7 +264,7 @@
         "defaultMessage": "5Odkrywka archeologiczna|wykopaliska"
     },
     "historic-battlefield": {
-        "defaultMessage": "Miejsce historycznej bitwy"
+        "defaultMessage": "Miejsce historycznej bitwy|Pole bitwy"
     },
     "historic-stone": {
         "defaultMessage": "Historyczny kamień"
@@ -279,7 +279,7 @@
         "defaultMessage": "Brama miejska"
     },
     "historic-citywalls|@category_tourism": {
-        "defaultMessage": "Mur miejski"
+        "defaultMessage": "Mur miejski|Mury miejskie"
     },
     "historic-fort|@category_tourism": {
         "defaultMessage": "Historyczny fort"
@@ -393,7 +393,7 @@
         "defaultMessage": "3Dyskoteka|klub nocny"
     },
     "amenity-brothel": {
-        "defaultMessage": "Burdel"
+        "defaultMessage": "Burdel|zamtuz|6Dom publiczny"
     },
     "@gambling": {
         "defaultMessage": "Hazard"
@@ -462,7 +462,7 @@
         "defaultMessage": "Psychoterapia|Psychoterapeuta"
     },
     "healthcare-sample_collection": {
-        "defaultMessage": "Punkt pobrań krwi"
+        "defaultMessage": "Punkt pobrań krwi|krew|próbka|wymaz|morfologia"
     },
     "healthcare-speech_therapist": {
         "defaultMessage": "Logopeda|Logopedia"
@@ -504,28 +504,28 @@
         "defaultMessage": "Pojemnik do recyklingu"
     },
     "recycling-batteries|@category_recycling": {
-        "defaultMessage": "Baterie"
+        "defaultMessage": "4Recykling baterii|Baterie"
     },
     "recycling-clothes|@category_recycling": {
-        "defaultMessage": "Stare ubrania|Przekaż niepotrzebne rzeczy"
+        "defaultMessage": "4Recykling ubrań|Stare ubrania|Przekaż niepotrzebne rzeczy"
     },
     "recycling-glass_bottles|@category_recycling": {
-        "defaultMessage": "Szkło"
+        "defaultMessage": "4Recykling szkła|Szkło"
     },
     "recycling-paper|@category_recycling": {
-        "defaultMessage": "Makulatura"
+        "defaultMessage": "4Recykling papieru|Makulatura"
     },
     "recycling-plastic|@category_recycling": {
-        "defaultMessage": "Śmieci z plastiku"
+        "defaultMessage": "4Recykling plastiku|Plastik|Śmieci z plastiku"
     },
     "recycling-plastic_bottles|@category_recycling": {
-        "defaultMessage": "Zbieranie plastikowych butelek"
+        "defaultMessage": "4Recykling butelek plastikowych|Butelki plastikowe|PET|Zbieranie plastikowych butelek"
     },
     "recycling-scrap_metal|@category_recycling": {
-        "defaultMessage": "Złom"
+        "defaultMessage": "4Recykling metalu|Złom"
     },
     "recycling-small_appliances|@category_recycling": {
-        "defaultMessage": "Odpady elektryczne"
+        "defaultMessage": "4Recykling elektroniki|Odpady elektryczne"
     },
     "amenity-sanitary_dump_station|@category_rv": {
         "defaultMessage": "Opróżnianie toalet kamperów|Punkt odbioru ścieków|ścieki kamperów"
@@ -1546,5 +1546,65 @@
     },
     "shop-cannabis|@shop": {
         "defaultMessage": "marihuana|3CBD"
+    },
+    "shop-health_food|@category_food|@shop": {
+        "defaultMessage": "Zdrowa żywność|produkty organiczne"
+    },
+    "shop-beauty-nails": {
+        "defaultMessage": "Paznokcie|manicure|pedicure"
+    },
+    "shop-tool_hire|@shop": {
+        "defaultMessage": "Wypożyczalnia narzędzi|narzędzia"
+    },
+    "tourism-artwork-sculpture": {
+        "defaultMessage": "Rzeźba|Dzieło sztuki"
+    },
+    "tourism-artwork-statue": {
+        "defaultMessage": "Posąg|Dzieło sztuki"
+    },
+    "tourism-artwork-painting": {
+        "defaultMessage": "Malowidło|Dzieło sztuki"
+    },
+    "amenity-planetarium|@category_tourism": {
+        "defaultMessage": "Planetarium|astronomia"
+    },
+    "amenity-boat_rental": {
+        "defaultMessage": "Wynajem łodzi|Wypożyczalnia łodzi|łódź|łódka|łódki"
+    },
+    "amenity-parking|amenity-parking_entrance|@category_parking": {
+        "defaultMessage": "Parking"
+    },
+    "recycling-cardboard|@category_recycling": {
+        "defaultMessage": "4Recykling kartonu|Karton"
+    },
+    "recycling-cans|@category_recycling": {
+        "defaultMessage": "4Recykling puszek|Puszki|Aluminium"
+    },
+    "recycling-shoes|@category_recycling": {
+        "defaultMessage": "4Recykling butów|Buty"
+    },
+    "recycling-green_waste|@category_recycling": {
+        "defaultMessage": "Odpady zielone|Liście|Odpady bio|Odpady organiczne"
+    },
+    "recycling-cartons|@category_recycling": {
+        "defaultMessage": "4Recykling kartonów na płyny|Tetrapaki"
+    },
+    "leisure-sports_centre-sport-swimming": {
+        "defaultMessage": "Basen|Pływalnia"
+    },
+    "sport-boules": {
+        "defaultMessage": "Bule|Boule"
+    },
+    "building-abandoned": {
+        "defaultMessage": "Opuszczony budynek"
+    },
+    "man_made-observatory": {
+        "defaultMessage": "Obserwatorium|astronomia"
+    },
+    "amenity-charging_station-motorcycle|@charging_station": {
+        "defaultMessage": "Stacja ładowania motocykli"
+    },
+    "amenity-charging_station-motorcar|@charging_station": {
+        "defaultMessage": "Ładowarka samochodów elektrycznych|Ładowarka elektryków|EV"
     }
 }

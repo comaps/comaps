@@ -112,7 +112,7 @@
 "type.amenity.parking.no.access" = "Stationnement privé";
 "type.amenity.parking.permissive" = "Stationnement privé";
 "type.amenity.parking.private" = "Stationnement privé";
-"type.amenity.parking.park_and_ride" = "Parking relais|Parking-relais|Parc relais|Parc-relais|P+R";
+"type.amenity.parking.park_and_ride" = "Parking relais";
 "type.amenity.parking.underground" = "Parking souterrain";
 "type.amenity.parking.underground.fee" = "Stationnement souterrain";
 "type.amenity.parking.underground.private" = "Parking privé souterrain";
@@ -475,14 +475,14 @@
 /* These translations are used for all type.highway.*.tunnel. */
 "type.highway.cycleway.tunnel" = "Tunnel";
 "type.highway.elevator" = "Ascenseur";
-"type.highway.footway" = "Chemin";
+"type.highway.footway" = "Chemin piétonnier";
 "type.highway.footway.sidewalk" = "Trottoir";
-"type.highway.footway.crossing" = "Passage pour piétons";
-"type.highway.footway.area" = "Chemin";
+"type.highway.footway.crossing" = "Passage piétons";
+"type.highway.footway.area" = "Zone piétonne";
 /* These translations are used for all type.highway.*.bridge. */
-"type.highway.footway.bridge" = "Pont";
+"type.highway.footway.bridge" = "Pont piéton";
 /* These translations are used for all type.highway.*.tunnel. */
-"type.highway.footway.tunnel" = "Tunnel";
+"type.highway.footway.tunnel" = "Tunnel piéton";
 "type.highway.ford" = "Gué";
 "type.highway.living_street" = "Zone de rencontre";
 /* These translations are used for all type.highway.*.bridge. */
@@ -1586,3 +1586,6 @@
 "type.club" = "Club";
 "type.club.automobile" = "Automobile Club";
 "type.boundary.hazard" = "Zone à risque";
+"type.aerialway.zip_line" = "Tyrolienne";
+"type.highway.escape" = "Voie d'évacuation d'urgence";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

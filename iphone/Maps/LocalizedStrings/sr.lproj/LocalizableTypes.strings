@@ -1585,4 +1585,7 @@
 "type.club.amateur_radio" = "Аматерски радио-клуб";
 "type.club" = "Клуб";
 "type.club.automobile" = "Ауто-клуб";
-"type.boundary.hazard" = "Hazardous Area";
+"type.boundary.hazard" = "Опасна зона";
+"type.aerialway.zip_line" = "Зип-лајн";
+"type.highway.escape" = "Трака за хитно заустављање";
+"type.landuse.industrial.scrap_yard" = "Scrap Yard";

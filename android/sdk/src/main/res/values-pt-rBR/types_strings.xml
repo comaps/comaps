@@ -358,7 +358,7 @@
     <!-- These translations are used for all type.highway.*.tunnel. -->
     <string name="type.highway.cycleway.tunnel">Túnel para ciclistas</string>
     <string name="type.highway.elevator">Elevador</string>
-    <string name="type.highway.footway">Caminho pedonal</string>
+    <string name="type.highway.footway">Caminho de pedestre</string>
     <string name="type.highway.footway.sidewalk">Calçada</string>
     <string name="type.highway.footway.crossing">Travessia de pedestres</string>
     <string name="type.highway.footway.area">Área de pedestres</string>
@@ -1577,4 +1577,7 @@
     <string name="type.club.veterans">Clube de veteranos</string>
     <string name="type.club.youth">Clube juvenil</string>
     <string name="type.club.youth_movement">Clube de movimento juvenil</string>
+    <string name="type.boundary.hazard">Área perigosa</string>
+    <string name="type.highway.escape">Área de escape</string>
+    <string name="type.aerialway.zip_line">Tirolesa</string>
 </resources>

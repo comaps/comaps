@@ -50,7 +50,7 @@
     <string name="type.amenity.cinema">Bioscoop</string>
     <string name="type.leisure.bowling_alley">Bowlingcentrum</string>
     <string name="type.amenity.clinic">Kliniek</string>
-    <string name="type.amenity.college">Hogeschool</string>
+    <string name="type.amenity.college">College</string>
     <string name="type.amenity.community_centre">Gemeenschapscentrum</string>
     <string name="type.amenity.compressed_air">Perslucht</string>
     <string name="type.amenity.conference_centre">Congrescentrum</string>
@@ -1589,4 +1589,6 @@
     <string name="type.club.youth">Jongerenclub</string>
     <string name="type.club.youth_movement">Jeugdbeweging</string>
     <string name="type.boundary.hazard">Gevaarlijk gebied</string>
+    <string name="type.aerialway.zip_line">Tokkelbaan</string>
+    <string name="type.highway.escape">Noodstopstrook</string>
 </resources>

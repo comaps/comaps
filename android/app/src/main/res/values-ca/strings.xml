@@ -27,7 +27,7 @@
     <!-- A dialog title, that warns a user that Precise Location is disabled and suggests to turn it on -->
     <string name="limited_accuracy">Precisió limitada</string>
     <!-- A dialog text, that warns a user that Precise Location is disabled and suggests to turn it on -->
-    <string name="precise_location_is_disabled_long_text">Per assegurar la navegació precisa, activeu la ubicació precisa en la configuració</string>
+    <string name="precise_location_is_disabled_long_text">Per assegurar una navegació precisa, activeu la ubicació precisa en la configuració</string>
     <!-- View and button titles for accessibility -->
     <string name="zoom_to_country">Mostra-ho al mapa</string>
     <!-- Message to display at the center of the screen when the country download has failed -->
@@ -101,7 +101,7 @@
     <!-- Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! -->
     <string name="category_eat">On menjar</string>
     <!-- Search category for grocery stores; any changes should be duplicated in categories.txt @category_food! -->
-    <string name="category_food">Queviures</string>
+    <string name="category_food">Ultramarins</string>
     <!-- Search category for public transport; any changes should be duplicated in categories.txt @category_transport! -->
     <string name="category_transport">Transport</string>
     <!-- Search category for fuel stations; any changes should be duplicated in categories.txt @category_fuel! -->
@@ -336,7 +336,7 @@
     <string name="dialog_routing_disclaimer_beware">Estigueu alerta i segur a la carretera!</string>
     <string name="dialog_routing_check_gps">Comprova el senyal GPS</string>
     <string name="dialog_routing_error_location_not_found">No s\'ha pogut crear la ruta. No s\'ha pogut identificar les coordenades GPS atuals.</string>
-    <string name="dialog_routing_location_turn_wifi">Comproveu el senya GPS. L\'activació del senya Wi-Fi millorarà la precisió de la ubicació.</string>
+    <string name="dialog_routing_location_turn_wifi">Comproveu el senyal GPS. L\'activació del senyal Wi-Fi millorarà la precisió de la ubicació.</string>
     <string name="dialog_routing_location_turn_on">Activa els serveis de geolocalització</string>
     <string name="dialog_routing_location_unknown_turn_on">No s\'han pogut trobar les coordenaes GPS actuals. Activeu els serveis de geolocalització per a calcular la ruta.</string>
     <string name="dialog_routing_unable_locate_route">No s\'ha pogut trobar cap ruta</string>
@@ -422,7 +422,7 @@
     <!-- Editable House Number text field (in address block). -->
     <string name="house_number">Número de la casa</string>
     <string name="details">Detalls</string>
-    <string name="social_media">Mitjans Socials</string>
+    <string name="social_media">Xarxes socials</string>
     <string name="building">Edifici</string>
     <!-- Text field to enter non-existing street name, below list of known streets around -->
     <string name="add_street">Afegeix un carrer</string>
@@ -524,14 +524,14 @@
     <!-- For the first routing -->
     <string name="decline">Ho rebutjo</string>
     <string name="mobile_data_dialog">Fer servir dades mòbils?</string>
-    <string name="mobile_data_option_always">Usa’l sempre</string>
+    <string name="mobile_data_option_always">Usar-ne sempre</string>
     <string name="mobile_data_option_today">Només avui</string>
-    <string name="mobile_data_option_not_today">No l’utilitzis avui</string>
+    <string name="mobile_data_option_not_today">No utilitzar-ne avui</string>
     <string name="mobile_data">Dades mòbils</string>
     <!-- NOTE to translators: please synchronize your translation with the English one. -->
     <string name="mobile_data_description">Calen dades mòbils per a les notificacions d\'actualitzacions del mapa, penjar edicions i enllaçar a webs de valoracions</string>
     <string name="mobile_data_option_never">Mai</string>
-    <string name="mobile_data_option_ask">Demana-ho sempre</string>
+    <string name="mobile_data_option_ask">Demanar-ho sempre</string>
     <string name="traffic_update_maps_text">Per a mostrar les dades de trànsit, els mapes han d\'estar actualitzats</string>
     <string name="increase_font_size">Augmenta la mida de lletra d\'etiquetes al mapa</string>
     <string name="traffic_update_app">Actualitzeu l’CoMaps</string>
@@ -568,7 +568,7 @@
     </plurals>
     <string name="bookmarks_create_new_group">Crea una llista</string>
     <!-- Bookmark categories screen, button that opens folder selection dialog to import KML/KMZ/GPX/KMB files -->
-    <string name="bookmarks_import">Importar preferits</string>
+    <string name="bookmarks_import">Importa preferits i recorreguts</string>
     <string name="bookmarks_error_message_share_general">No s\'ha pogut compartir a causa d\'un error de l\'aplicació</string>
     <string name="bookmarks_error_title_share_empty">Error al compartir</string>
     <string name="bookmarks_error_message_share_empty">No es pot compartir una llista buida</string>
@@ -601,8 +601,8 @@
     <string name="bookmarks_empty_list_title">Aquesta llista és buida</string>
     <string name="bookmarks_empty_list_message">Per a desar un lloc, toqueu-ne un en el mapa i després toqueu la icona d\'estrella</string>
     <string name="category_desc_more">…més</string>
-    <string name="export_file">Exporta KMZ</string>
-    <string name="export_file_gpx">Exporta GPX</string>
+    <string name="export_file">Exporta a KMZ</string>
+    <string name="export_file_gpx">Exporta a GPX</string>
     <string name="delete_list">Suprimeix la llista</string>
     <string name="speedcams_alert_title">Radars</string>
     <string name="place_description_title">Descripció del lloc</string>
@@ -747,7 +747,7 @@
     <!-- App tip #09 -->
     <string name="app_tip_09">El nostre objectiu principal és crear mapes ràpids, centrats en la privadesa i fàcils d\'utilitzar que us encantaran.</string>
     <!-- Text on the Android Auto or CarPlay placeholder screen that maps are displayed on the phone screen -->
-    <string name="car_used_on_the_phone_screen">Ara esteu utilitzant els CoMaps a la pantalla del telèfon</string>
+    <string name="car_used_on_the_phone_screen">Ara esteu utilitzant el CoMaps a la pantalla del telèfon</string>
     <!-- Text on the phone placeholder screen that maps are displayed on the car screen -->
     <string name="car_used_on_the_car_screen">Ara esteu utilitzant els CoMaps a la pantalla del cotxe</string>
     <!-- Displayed on the phone screen. Android Auto connected -->
@@ -859,7 +859,7 @@
     <string name="closed_now">Tancat ara</string>
     <string name="at">a les %s</string>
     <string name="dialog_report_error_missing_folder">La ubicació seleccionada per a la còpia de seguretat no està disponible o no s\'hi pot escriure. Si us plau, selecciona una ubicació diferent.</string>
-    <string name="dialog_report_error_with_logs">Si us plau, envia\'ns un informe d\'error:\n - \"Activa el registre\" a la configuració\n - reprodueix el problema\n - a la pantalla \"Quant a i Ajuda\" prem el botó \"Informa d’un error\" i envia-ho via email o xat\n - desactiva el registre</string>
+    <string name="dialog_report_error_with_logs">Si us plau, envia\'ns un informe d\'error:\n - Ves als paràmetres, llavors tria Avançat\n - \"Activa el registre\"\n - reprodueix el problema\n - a la pantalla \"Quant a i Ajuda\" prem el botó \"Informa d’un error\" i envia\'l via correu electrònic o xat\n - desactiva el registre</string>
     <string name="hours_confirmed_time_ago">Confirmat %s</string>
     <string name="existence_confirmed_time_ago">Existència confirmada %s</string>
     <string name="osm_note_hint">O també podeu deixar una nota a la comunitat OpenStreetMap de manera que algú pugui afegir o arreglar un lloc aquí.</string>
@@ -933,8 +933,8 @@
     <string name="pref_alt_map_lang_handling_system_order">Fes servir en l\'ordre del sistema</string>
     <string name="pref_openexternallinks_title">Obrir enllaços de tercers automàticament</string>
     <string name="pref_openexternallinks_summary">Obrir enllaços de tercers amb CoMaps per defecte</string>
-    <string name="my_position_share_email">Seguiu aquest enllaç %1$s o pegueu aquestes coordenades %2$s als vostres mapes per a veure la meua ubicació.</string>
-    <string name="bookmark_share_email_subject">Seguiu aquest enllaç %1$s o enganxeu aquestes coordenades %2$s a la teva aplicació de mapes per a veure aquesta ubicació.</string>
+    <string name="my_position_share_email">Seguiu aquest enllaç %1$s o enganxeu aquestes coordenades %2$s a la vostra aplicació de mapes per a veure la meua ubicació.</string>
+    <string name="bookmark_share_email_subject">Seguiu aquest enllaç %1$s o enganxeu aquestes coordenades %2$s a la vostra aplicació de mapes per a veure aquesta ubicació.</string>
     <string name="stop">Parada</string>
     <string name="population">Població: %s</string>
     <string name="charge_socket_type1_combo">Combo Tipus 1</string>
@@ -953,7 +953,7 @@
     <string name="pref_aa_support_summary_no">Aquesta app no ha sigut instal·lada des de Google Play, no pots fer-la servir al cotxe. Prem l\'opció per a veure més detalls a les nostres Preguntes Freqüents.</string>
     <string name="tts_toggle_enable">Activa instruccions de veu</string>
     <string name="tts_toggle_disable">Desactiva instruccions de veu</string>
-    <string name="oh_unknown">Hores d\'opertura desconegudes</string>
+    <string name="oh_unknown">Horari d\'obertura desconegut</string>
     <string name="editor_add_select_category_all_subtitle">Totes les Categories</string>
     <string name="editor_add_select_category_recent_subtitle">Usades Recentment</string>
     <string name="enable_long_tap_fullscreen">Toca i manté per amagar la interfície</string>
@@ -1006,4 +1006,11 @@
     <string name="route_preview_next_turn">Gir següent</string>
     <string name="route_preview_turn_position">%1$d de %2$d</string>
     <string name="route_preview_cancel">Tanca la vista preliminar de la ruta</string>
+    <string name="category_picnic">Taula de pícnic</string>
+    <string name="category_shelter">Refugi</string>
+    <string name="crashed">CoMaps necessita reiniciar-se</string>
+    <string name="restart">Reiniciar CoMaps ara</string>
+    <string name="send_report">Enviar l\'informe d\'error</string>
+    <string name="crash_explainer"><![CDATA[S\'ha produït un error a CoMaps. Per resoldre el problema, ens ajudaria molt si poguessis enviar un informe d\'errors als nostres desenvolupadors. Tots els informes d\'errors contenen la teva ubicació actual i l\'historial de cerca recent. L\'informe enviat per correu electrònic es gestionarà d\'acord amb les nostres <a href="https://www.comaps.app/ca/privacy/">normes de privadesa</a>.]]></string>
+    <string name="crash_enable_logging">També pots activar el registre per tal que hi hagi més informació disponible la propera vegada que es produeixi un error. Els registres romandran al dispositiu fins que decideixis enviar-los. Pots tornar a desactivar el registre a la configuració de CoMaps.</string>
 </resources>

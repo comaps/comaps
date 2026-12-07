@@ -115,7 +115,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">D’occasion</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Hôtel</string>
+    <string name="category_hotel">Hébergement</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Sites touristiques</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -131,7 +131,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Pharmacie</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Hôpital</string>
+    <string name="category_hospital">Santé</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Toilettes</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -1009,4 +1009,11 @@
     <string name="route_preview_cancel">Fermer l\'aperçu de l\'itinéraire</string>
     <string name="route_preview_previous_turn">Tour précédent</string>
     <string name="route_preview_next_turn">Tour suivant</string>
+    <string name="category_picnic">Table de pique-nique</string>
+    <string name="category_shelter">Abri</string>
+    <string name="crashed">CoMaps doit être redémarré</string>
+    <string name="restart">Redémarrer CoMaps maintenant</string>
+    <string name="send_report">Envoyer un rapport de bogue</string>
+    <string name="crash_explainer"><![CDATA[Une erreur s\'est produite dans CoMaps. Nous vous invitons à envoyer un rapport de bogue à nos développeurs afin de nous aider à résoudre ce problème. Tous les rapports de bogue contiennent votre position actuelle et l\'historique de vos recherches récentes. Le fichier journal que vous nous envoyez par e-mail sera traité conformément à notre <a href="https://www.comaps.app/privacy/">politique de confidentialité</a>.]]></string>
+    <string name="crash_enable_logging">Vous pouvez également activer la journalisation afin de disposer de plus d\'informations la prochaine fois qu\'un plantage se produira. Les fichiers journaux resteront sur votre appareil jusqu\'à ce que vous décidiez de les envoyer. Vous pouvez désactiver la journalisation dans les paramètres de CoMaps.</string>
 </resources>

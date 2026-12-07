@@ -109,7 +109,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Половна одећа</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Хотел</string>
+    <string name="category_hotel">Смештај</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Туристичка атракција</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -125,7 +125,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Апотека</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Болница</string>
+    <string name="category_hospital">Здравствене установе</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Тоалет</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -996,4 +996,10 @@
     <string name="stars_3">3 звездице</string>
     <string name="stars_4">4 звездице</string>
     <string name="stars_5">5 звездица</string>
+    <string name="route_preview_previous_turn">Претходно скретање</string>
+    <string name="route_preview_next_turn">Следеће скретање</string>
+    <string name="route_preview_turn_position">%1$d од %2$d</string>
+    <string name="route_preview_cancel">Детаљан преглед руте</string>
+    <string name="category_picnic">Сто за пикник</string>
+    <string name="category_shelter">Склониште</string>
 </resources>

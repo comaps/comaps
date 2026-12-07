@@ -109,7 +109,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">De segunda mão</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Hotel</string>
+    <string name="category_hotel">Alojamento</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Atrações</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -125,7 +125,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Farmácia</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Hospital</string>
+    <string name="category_hospital">Assistência médica</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Banheiro</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -975,4 +975,10 @@
     <string name="stars_3">3 estrelas</string>
     <string name="stars_4">4 estrelas</string>
     <string name="stars_5">5 estrelas</string>
+    <string name="route_preview_cancel">Fechar prévia da rota</string>
+    <string name="route_preview_turn_position">%1$d de %2$d</string>
+    <string name="route_preview_next_turn">Próxima curva</string>
+    <string name="route_preview_previous_turn">Curva anterior</string>
+    <string name="category_shelter">Abrigo</string>
+    <string name="category_picnic">Mesa de piquenique</string>
 </resources>
