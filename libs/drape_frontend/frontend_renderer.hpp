@@ -116,7 +116,8 @@ public:
            ModelViewChangedHandler && modelViewChangedHandler, TapEventInfoHandler && tapEventHandler,
            UserPositionChangedHandler && positionChangedHandler, ref_ptr<RequestedTiles> requestedTiles,
            OverlaysShowStatsCallback && overlaysShowStatsCallback, bool allow3dBuildings, bool trafficEnabled,
-           bool blockTapEvents, std::vector<PostprocessRenderer::Effect> && enabledEffects,
+           bool blockTapEvents, bool showNonDownloaded,
+           std::vector<PostprocessRenderer::Effect> && enabledEffects,
            OnGraphicsContextInitialized const & onGraphicsContextInitialized,
            dp::RenderInjectionHandler && renderInjectionHandler)
       : BaseRenderer::Params(apiVersion, commutator, factory, texMng, onGraphicsContextInitialized)
@@ -130,6 +131,7 @@ public:
       , m_allow3dBuildings(allow3dBuildings)
       , m_trafficEnabled(trafficEnabled)
       , m_blockTapEvents(blockTapEvents)
+      , m_showNonDownloaded(showNonDownloaded)
       , m_enabledEffects(std::move(enabledEffects))
       , m_renderInjectionHandler(std::move(renderInjectionHandler))
     {}
@@ -144,6 +146,7 @@ public:
     bool m_allow3dBuildings;
     bool m_trafficEnabled;
     bool m_blockTapEvents;
+    bool m_showNonDownloaded;
     std::vector<PostprocessRenderer::Effect> m_enabledEffects;
     dp::RenderInjectionHandler m_renderInjectionHandler;
   };
@@ -207,6 +210,10 @@ private:
   void Render2dLayer(ScreenBase const & modelView);
   void PreRender3dLayer(ScreenBase const & modelView);
   void Render3dLayer(ScreenBase const & modelView);
+  void RenderMwmBorderLayer(ScreenBase const & modelView);
+  void RenderBorderLayerGroups(ScreenBase const & modelView);
+  void RenderMwmBorderMask(ScreenBase const & modelView, uint32_t referenceValue);
+  void ResetMwmBorderMask(ScreenBase const & modelView);
   void RenderOverlayLayer(ScreenBase const & modelView);
   void RenderOverlayUnderBuildingLayer(ScreenBase const & modelView);
   void RenderUserMarksLayer(ScreenBase const & modelView, DepthLayer layerId);
@@ -347,6 +354,8 @@ private:
   drape_ptr<TransitSchemeRenderer> m_transitSchemeRenderer;
   drape_ptr<dp::Framebuffer> m_buildingsFramebuffer;
   drape_ptr<ScreenQuadRenderer> m_screenQuadRenderer;
+  // Separate quad for non-downloaded overlay to prevent conflicts with above ScreenQuad
+  drape_ptr<ScreenQuadRenderer> m_nonDownloadedOverlayQuad;
   drape_ptr<GpsTrackRenderer> m_gpsTrackRenderer;
   drape_ptr<DrapeApiRenderer> m_drapeApiRenderer;
 
