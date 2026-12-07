@@ -41,6 +41,8 @@ fi
 GENARGS+=(--skip="$SKIP")
 cd ~/comaps/tools/python
 echo "<$(date +%T)> Generating maps (extra args: ${GENARGS[@]})..."
+ulimit -n 262144
+grep 'open files' /proc/self/limits
 /tmp/venv/bin/python -m maps_generator "${GENARGS[@]}"
 
 echo "<$(date +%T)> DONE"
