@@ -103,6 +103,7 @@ import app.organicmaps.sdk.location.LocationListener;
 import app.organicmaps.sdk.location.LocationState;
 import app.organicmaps.sdk.location.SensorListener;
 import app.organicmaps.sdk.location.TrackRecorder;
+import app.organicmaps.sdk.maplayer.indoor.IndoorManager;
 import app.organicmaps.sdk.maplayer.isolines.IsolinesState;
 import app.organicmaps.sdk.routing.RouteMarkType;
 import app.organicmaps.sdk.routing.RoutingController;
@@ -1170,6 +1171,14 @@ public class MwmActivity extends BaseMwmFragmentActivity
     RoutingController.get().rebuildLastRoute();
   }
 
+  private void onIndoorLevelsChanged(@NonNull double[] levels, double activeLevel)
+  {
+    MapButtonsController controller =
+        (MapButtonsController) getSupportFragmentManager().findFragmentById(R.id.map_buttons);
+    if (controller != null)
+      controller.updateIndoorLevels(levels, activeLevel);
+  }
+
   private void onIsolinesStateChanged(@NonNull IsolinesState type)
   {
     if (type == IsolinesState.NODATA)
@@ -1254,6 +1263,8 @@ public class MwmActivity extends BaseMwmFragmentActivity
     BookmarkManager.INSTANCE.addLoadingListener(this);
     RoutingController.get().attach(this);
     MwmApplication.from(getApplicationContext()).getIsolinesManager().attach(this::onIsolinesStateChanged);
+    MwmApplication.from(getApplicationContext()).getIndoorManager().setLevelsListener(this::onIndoorLevelsChanged);
+    onIndoorLevelsChanged(IndoorManager.getViewportLevels(), IndoorManager.getActiveLevel());
     LocationState.nativeSetListener(this);
     MwmApplication.from(this).getLocationHelper().addListener(this);
     mSearchController.attach(this);
@@ -1273,6 +1284,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
       RoutingController.get().detach();
     }
     MwmApplication.from(getApplicationContext()).getIsolinesManager().detach();
+    MwmApplication.from(getApplicationContext()).getIndoorManager().removeLevelsListener();
     mSearchController.detach();
     Utils.keepScreenOn(false, getWindow());
 

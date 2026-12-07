@@ -896,6 +896,13 @@ void DrapeEngine::EnableNonDownloaded(bool enable)
                                   make_unique_dp<EnableNonDownloadedMessage>(enable), MessagePriority::Normal);
 }
 
+void DrapeEngine::SetIndoor(indoor::Active const & indoor)
+{
+  m_threadCommutator->PostMessage(ThreadsCommutator::ResourceUploadThread,
+                                  make_unique_dp<SetIndoorMessage>(indoor),
+                                  MessagePriority::Normal);
+}
+
 void DrapeEngine::SetFontScaleFactor(double scaleFactor)
 {
   VisualParams::Instance().SetFontScale(scaleFactor);

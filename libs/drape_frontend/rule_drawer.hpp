@@ -62,6 +62,8 @@ private:
   bool CheckCoastlines(FeatureType & f);
 
   bool CheckCancelled();
+  // If the active indoor complex shares ground with |f|, it shouldn't appear in 3D
+  bool FlattenedByIndoor(FeatureType & f);
 
   bool IsDiscardCustomFeature(FeatureID const & id) const;
   bool IsHiddenChristmasFeature(FeatureType & f) const;
@@ -95,5 +97,9 @@ private:
   ftypes::IsOneWayChecker const & m_isOneWay = ftypes::IsOneWayChecker::Instance();
   ftypes::IsIsolineChecker const & m_isIsoline = ftypes::IsIsolineChecker::Instance();
   ftypes::IsCoastlineChecker const & m_isCoastline = ftypes::IsCoastlineChecker::Instance();
+  bool m_flattenedByIndoor = false;
+  bool m_indoorFloor = false;
+  bool m_sinkBelowIndoor = false;
+  bool m_ignoreLayerForIndoor = false;
 };
 }  // namespace df

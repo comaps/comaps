@@ -105,6 +105,7 @@ public:
     SetAccessibilityDataHandler,
     EnableIsolines,
     EnableNonDownloaded,
+    SetIndoor,
     OnEnterBackground,
     Arrow3dRecache,
     VisualScaleChanged,

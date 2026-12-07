@@ -583,6 +583,16 @@ void BackendRenderer::AcceptMessage(ref_ptr<Message> message)
     break;
   }
 
+  case Message::Type::SetIndoor:
+  {
+    ref_ptr<SetIndoorMessage> msg = message;
+    m_readManager->SetIndoor(msg->GetIndoor());
+    m_commutator->PostMessage(ThreadsCommutator::RenderThread,
+                              make_unique_dp<SetIndoorMessage>(msg->GetIndoor()),
+                              MessagePriority::Normal);
+    break;
+  }
+
   case Message::Type::DrapeApiAddLines:
   {
     ref_ptr<DrapeApiAddLinesMessage> msg = message;
