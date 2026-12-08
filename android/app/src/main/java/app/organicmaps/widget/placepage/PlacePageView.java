@@ -121,7 +121,8 @@ public class PlacePageView extends Fragment
 
   private static final List<CoordinatesFormat> visibleCoordsFormat =
       Arrays.asList(CoordinatesFormat.LatLonDMS, CoordinatesFormat.LatLonDecimal, CoordinatesFormat.OLCFull,
-                    CoordinatesFormat.UTM, CoordinatesFormat.MGRS, CoordinatesFormat.OSMLink);
+                    CoordinatesFormat.UTM, CoordinatesFormat.MGRS, CoordinatesFormat.OSMLink,
+                    CoordinatesFormat.CoMapsLink);
   private View mFrame;
 
   // Preview.
@@ -968,7 +969,8 @@ public class PlacePageView extends Fragment
   {
     final double lat = mMapObject.getLat();
     final double lon = mMapObject.getLon();
-    String latLon = Framework.nativeFormatLatLon(lat, lon, mCoordsFormat.getId());
+    final String name = mMapObject.getName();
+    String latLon = Framework.nativeFormatLatLon(lat, lon, name, mCoordsFormat.getId());
     if (latLon == null) // Some coordinates couldn't be converted to UTM and MGRS
       latLon = "N/A";
 
@@ -1175,9 +1177,10 @@ public class PlacePageView extends Fragment
     {
       final double lat = mMapObject.getLat();
       final double lon = mMapObject.getLon();
+      final String name = mMapObject.getName();
       for (CoordinatesFormat format : visibleCoordsFormat)
       {
-        String formatted = Framework.nativeFormatLatLon(lat, lon, format.getId());
+        String formatted = Framework.nativeFormatLatLon(lat, lon, name, format.getId());
         if (formatted != null)
           items.add(formatted);
       }

@@ -2458,6 +2458,12 @@ string Framework::CodeGe0url(double lat, double lon, double zoomLevel, string co
   return ge0::GenerateShortShowMapUrl(lat, lon, zoomLevel, name);
 }
 
+// static
+string Framework::CodeHttpGe0url(double lat, double lon, double zoomLevel, string const & name)
+{
+  return ge0::GenerateHttpShowMapUrl(lat, lon, zoomLevel, name);
+}
+
 string Framework::GenerateApiBackUrl(ApiMarkPoint const & point) const
 {
   string res = m_parsedMapApi.GetGlobalBackUrl();

@@ -75,13 +75,6 @@ public class Framework
   // this class is just bridge between Java and C++ worlds, we must not create it
   private Framework() {}
 
-  public static String getHttpGe0Url(double lat, double lon, double zoomLevel, String name)
-  {
-    return nativeGetGe0Url(lat, lon, zoomLevel, name)
-        .replaceFirst(Constants.Url.SHORT_SHARE_PREFIX, Constants.Url.HTTP_SHARE_PREFIX)
-        .replaceFirst(Constants.Url.SHORT_SHARE_PREFIX_OLD, Constants.Url.HTTP_SHARE_PREFIX);
-  }
-
   /**
    * Generates Bitmap with route altitude image chart taking into account current map style.
    * @param width is width of the image.
@@ -124,13 +117,13 @@ public class Framework
                                                                                double srcLat, double srcLon,
                                                                                double north);
 
-  public static native String nativeFormatLatLon(double lat, double lon, int coordFormat);
+  public static native String nativeFormatLatLon(double lat, double lon, String name, int coordFormat);
 
   public static native String nativeFormatAltitude(double alt);
 
   public static native String nativeFormatSpeed(double speed);
 
-  public static native String nativeGetGe0Url(double lat, double lon, double zoomLevel, String name);
+  public static native String nativeGetHttpGe0Url(double lat, double lon, double zoomLevel, String name);
   public static native String nativeGetGeoUri(double lat, double lon, double zoomLevel, String name);
 
   public static native String nativeGetAddress(double lat, double lon);
