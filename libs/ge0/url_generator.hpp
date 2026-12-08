@@ -19,6 +19,17 @@ inline static int constexpr kMaxCoordBits = kMaxPointBytes * 3;
 // comaps://ZCoordba64/Name
 std::string GenerateShortShowMapUrl(double lat, double lon, double zoomLevel, std::string const & name);
 
+// Generates a comaps.at url.
+//
+// URL format:
+//
+//                   +------------------  1 byte: zoom level
+//                   |+-------+---------  9 bytes: lat,lon
+//                   ||       | +--+----  Variable number of bytes: point name
+//                   ||       | |  |
+// https://comaps.at/ZCoordba64/Name
+std::string GenerateHttpShowMapUrl(double lat, double lon, double zoomLevel, std::string const & name);
+
 // Generates a geo: uri.
 //
 // - https://datatracker.ietf.org/doc/html/rfc5870

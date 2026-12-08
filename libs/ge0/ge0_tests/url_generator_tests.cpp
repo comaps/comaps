@@ -342,6 +342,96 @@ UNIT_TEST(GenerateShortShowMapUrl_UnicodeMixedWithOtherChars)
   TEST_EQUAL("comaps://8wAAAAAAAA/Back%20in_\xe2\x98\x84%21\xd1\x8e\xd0\xbc", res, ());
 }
 
+UNIT_TEST(GenerateHttpShowMapUrl_SmokeTest)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "Name");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_NameIsEmpty)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_ZoomVerySmall)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 2, "Name");
+  TEST_EQUAL("https://comaps.at/AwAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_ZoomNegative)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, -5, "Name");
+  TEST_EQUAL("https://comaps.at/AwAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_ZoomLarge)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 20, "Name");
+  TEST_EQUAL("https://comaps.at/_wAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_ZoomVeryLarge)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 2000000000, "Name");
+  TEST_EQUAL("https://comaps.at/_wAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_FractionalZoom)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 8.25, "Name");
+  TEST_EQUAL("https://comaps.at/RwAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_FractionalZoomRoundsDown)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 8.499, "Name");
+  TEST_EQUAL("https://comaps.at/RwAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_FractionalZoomNextStep)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 8.5, "Name");
+  TEST_EQUAL("https://comaps.at/SwAAAAAAAA/Name", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_SpaceIsReplacedWithUnderscore)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "Hello World");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA/Hello_World", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_NamesAreEscaped)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "'Hello,World!%$");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA/%27Hello%2CWorld%21%25%24", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_UnderscoreIsReplacedWith_Percent_20)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "Hello_World");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA/Hello%20World", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_ControlCharsAreEscaped)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "Hello\tWorld\n");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA/Hello%09World%0A", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_Unicode)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "\xe2\x98\x84");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA/\xe2\x98\x84", res, ());
+}
+
+UNIT_TEST(GenerateHttpShowMapUrl_UnicodeMixedWithOtherChars)
+{
+  string res = GenerateHttpShowMapUrl(0, 0, 19, "Back_in \xe2\x98\x84!\xd1\x8e\xd0\xbc");
+  TEST_EQUAL("https://comaps.at/8wAAAAAAAA/Back%20in_\xe2\x98\x84%21\xd1\x8e\xd0\xbc", res, ());
+}
+
 UNIT_TEST(GenerateGeoUri_SmokeTest)
 {
   string res = GenerateGeoUri(33.8904075, 35.5066454, 16.5, "Falafel M. Sahyoun");
