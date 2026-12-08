@@ -923,7 +923,7 @@ public:
 private:
   settings::UsageStats m_usageStats;
 
-  RegionOverlayMode m_regionOverlayMode = RegionOverlayMode::Downloaded;
+  RegionOverlayMode m_regionOverlayMode = RegionOverlayMode::NonDownloaded;
 
 public:
   power_management::PowerManager & GetPowerManager() { return m_powerManager; }
