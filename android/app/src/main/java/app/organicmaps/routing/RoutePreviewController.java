@@ -44,7 +44,6 @@ public class RoutePreviewController
       return;
     }
 
-    // route step sequence numbers don't correspond to segment indexes so we must match it here
     mPreviewedTurnPosition = -1;
     for (int i = 0; i < mRoutePlan.steps.length; ++i)
     {
@@ -64,7 +63,7 @@ public class RoutePreviewController
     mMapButtonsViewModel.setRoutePreviewControlsState(new MapButtonsViewModel.RoutePreviewControlsState(
         true,
         mContext.getString(R.string.route_preview_turn_position,
-                           mRoutePlan.steps[mPreviewedTurnPosition].sequence,
+                           mRoutePlan.steps[mPreviewedTurnPosition].sequence + 1,
                            mRoutePlan.steps.length),
         mPreviewedTurnPosition > 0, mPreviewedTurnPosition + 1 < mRoutePlan.steps.length));
   }

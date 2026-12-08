@@ -555,14 +555,15 @@ public:
 
   std::string DebugPrintTurns() const;
 
-  /// \returns list of turns intended for display to the user
+  /// @returns list of turns intended for display to the user
   std::vector<RouteStepInfo> GetTurnsForDisplay(std::string const & locale) const;
+  /// @returns the RoutePlan sequence for a turn index
   std::optional<uint32_t> GetStepSequenceForTurn(uint32_t turnIndex) const;
   std::optional<uint32_t> GetNextStepSequence(uint32_t sequence, double maxDistM) const;
   std::optional<uint32_t> GetTurnIndexForStepSequence(uint32_t sequence) const;
-  /// \returns the point for at a specific turn index along the route
+  /// @returns the point for at a specific turn index along the route
   m2::PointD GetJunctionPointForTurn(uint32_t segmentIndex) const;
-  /// \returns the approach direction for the turn
+  /// @returns the approach direction for the turn
   double GetDirectionForTurn(uint32_t segmentIndex) const;
 
 private:
