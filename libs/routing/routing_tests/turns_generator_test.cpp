@@ -560,4 +560,25 @@ UNIT_TEST(TestTurnAcrossCarriageway)
                         noPriorTurn);
   TEST_EQUAL(turnWithoutPriorTurn.m_turn, CarDirection::GoStraight, ());
 }
+
+UNIT_TEST(IsExpressway_OnlyMotorwaysAndDividedTrunks)
+{
+  using ftypes::HighwayClass;
+  TEST(IsExpressway(HighwayClass::Motorway, false /* isLink */, false /* isOneWay */), ());
+  TEST(IsExpressway(HighwayClass::Motorway, false /* isLink */, true /* isOneWay */), ());
+  TEST(IsExpressway(HighwayClass::Trunk, false /* isLink */, true /* isOneWay */), ());
+  TEST(!IsExpressway(HighwayClass::Trunk, false /* isLink */, false /* isOneWay */), ());
+  TEST(!IsExpressway(HighwayClass::Primary, false /* isLink */, true /* isOneWay */), ());
+  TEST(!IsExpressway(HighwayClass::Motorway, true /* isLink */, true /* isOneWay */), ());
+}
+
+UNIT_TEST(IsExpresswayRamp_OnlyMotorwayAndTrunkLinks)
+{
+  using ftypes::HighwayClass;
+  TEST(IsExpresswayRamp(HighwayClass::Motorway, true /* isLink */), ());
+  TEST(IsExpresswayRamp(HighwayClass::Trunk, true /* isLink */), ());
+  TEST(!IsExpresswayRamp(HighwayClass::Primary, true /* isLink */), ());
+  TEST(!IsExpresswayRamp(HighwayClass::Secondary, true /* isLink */), ());
+  TEST(!IsExpresswayRamp(HighwayClass::Motorway, false /* isLink */), ());
+}
 }  // namespace turn_generator_test

@@ -30,6 +30,8 @@ struct TurnInfo
 };
 
 bool IsHighway(ftypes::HighwayClass hwClass, bool isLink);
+bool IsExpressway(ftypes::HighwayClass hwClass, bool isLink, bool isOneWay);
+bool IsExpresswayRamp(ftypes::HighwayClass hwClass, bool isLink);
 bool IsSmallRoad(ftypes::HighwayClass hwClass);
 
 // Min difference between HighwayClasses of the route segment and alternative turn segment

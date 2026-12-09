@@ -24,6 +24,18 @@ bool IsHighway(HighwayClass hwClass, bool isLink)
          !isLink;
 }
 
+bool IsExpressway(HighwayClass hwClass, bool isLink, bool isOneWay)
+{
+  if (isLink)
+    return false;
+  return hwClass == HighwayClass::Motorway || (hwClass == HighwayClass::Trunk && isOneWay);
+}
+
+bool IsExpresswayRamp(HighwayClass hwClass, bool isLink)
+{
+  return isLink && (hwClass == HighwayClass::Motorway || hwClass == HighwayClass::Trunk);
+}
+
 bool IsSmallRoad(HighwayClass hwClass)
 {
   return hwClass == HighwayClass::LivingStreet || hwClass == HighwayClass::Service ||

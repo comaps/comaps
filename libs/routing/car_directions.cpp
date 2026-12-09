@@ -240,17 +240,22 @@ CarDirection TryToGetExitDirection(TurnCandidates const & possibleTurns, TurnInf
   if (!possibleTurns.isCandidatesAngleValid)
     return CarDirection::None;
 
-  if (!IsHighway(turnInfo.m_ingoing->m_highwayClass, turnInfo.m_ingoing->m_isLink))
+  LoadedPathSegment const & ingoing = *turnInfo.m_ingoing;
+  LoadedPathSegment const & outgoing = *turnInfo.m_outgoing;
+
+  if (!IsExpressway(ingoing.m_highwayClass, ingoing.m_isLink, ingoing.m_isOneWay))
     return CarDirection::None;
 
-  if (!turnInfo.m_outgoing->m_isLink &&
-      !(IsSmallRoad(turnInfo.m_outgoing->m_highwayClass) && IsGoStraightOrSlightTurn(intermediateDirection)))
+  bool const toRamp = IsExpresswayRamp(outgoing.m_highwayClass, outgoing.m_isLink);
+  bool const toMotorwaySideRoad = ingoing.m_highwayClass == HighwayClass::Motorway &&
+                                  IsSmallRoad(outgoing.m_highwayClass) &&
+                                  IsGoStraightOrSlightTurn(intermediateDirection);
+  if (!toRamp && !toMotorwaySideRoad)
     return CarDirection::None;
 
-  // At this point it is known that the route goes form a highway to a link road or to a small road
-  // which has a slight angle with the highway.
+  // At this point it is known that the route goes from a motorway or one-way trunk,
+  // to a link road or to a small road which has a slight angle with the highway.
 
-  // Considering cases when the route goes from a highway to a link or a small road.
   // Checking all turn candidates (sorted by their angles) and looking for the road which is a
   // continuation of the ingoing segment. If the continuation is on the right hand of the route
   // it's an exit to the left. If the continuation is on the left hand of the route
