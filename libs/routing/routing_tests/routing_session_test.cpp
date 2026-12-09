@@ -634,7 +634,7 @@ UNIT_CLASS_TEST(AsyncGuiThreadTestWithRoutingSession, TestRoundaboutEntranceUses
     FollowingInfo beforeEntrance;
     m_session->GetRouteFollowingInfo(beforeEntrance);
     TEST_EQUAL(beforeEntrance.m_turn, turns::CarDirection::EnterRoundAbout, ());
-    TEST_EQUAL(beforeEntrance.m_currentStep, 1, ());
+    TEST_EQUAL(beforeEntrance.m_currentStep, 0, ());
     TEST_EQUAL(beforeEntrance.m_nextStreetName, "Sinsenkrysset", ());
     TEST_EQUAL(beforeEntrance.m_nextRoadInfo.m_name, "Ring 3", ());
     TEST_EQUAL(beforeEntrance.m_nextRoadInfo.m_ref, "150", ());
@@ -659,7 +659,7 @@ UNIT_CLASS_TEST(AsyncGuiThreadTestWithRoutingSession, TestRoundaboutEntranceUses
 
   TEST(callbackCalled, ());
   TEST_EQUAL(followingInfoInCallback.m_turn, turns::CarDirection::LeaveRoundAbout, ());
-  TEST_EQUAL(followingInfoInCallback.m_currentStep, 1, ());
+  TEST_EQUAL(followingInfoInCallback.m_currentStep, 0, ());
   TEST_EQUAL(followingInfoInCallback.m_nextRoadInfo.m_name, "Ring 3", ());
   TEST_EQUAL(followingInfoInCallback.m_nextRoadInfo.m_junctionRef, "67", ());
   TEST_EQUAL(followingInfoInCallback.m_nextRoadInfo.m_destination, "Smestad", ());
@@ -742,11 +742,11 @@ UNIT_CLASS_TEST(AsyncGuiThreadTestWithRoutingSession, TestFollowingInfoReference
 
   TEST_EQUAL(steps.size(), 3, ());
   TEST_EQUAL(steps[0].m_index, 1, ());
-  TEST_EQUAL(steps[0].m_sequence, 1, ());
+  TEST_EQUAL(steps[0].m_sequence, 0, ());
   TEST_EQUAL(steps[0].m_turn, turns::CarDirection::TurnLeft, ());
   TEST_EQUAL(steps[0].m_toRoad.m_name, "Main Street", ());
   TEST_EQUAL(steps[1].m_index, 4, ());
-  TEST_EQUAL(steps[1].m_sequence, 2, ());
+  TEST_EQUAL(steps[1].m_sequence, 1, ());
   TEST_EQUAL(steps[1].m_turn, turns::CarDirection::LeaveRoundAbout, ());
   TEST_EQUAL(steps[1].m_exitNum, 2, ());
   TEST_EQUAL(steps[1].m_toRoad.m_name, "Ring 3", ());
@@ -756,12 +756,12 @@ UNIT_CLASS_TEST(AsyncGuiThreadTestWithRoutingSession, TestFollowingInfoReference
   TEST_EQUAL(steps[1].m_toRoad.m_destination, "Smestad", ());
   TEST(steps[1].m_toRoad.m_isLink, ());
   TEST_EQUAL(steps[2].m_index, 6, ());
-  TEST_EQUAL(steps[2].m_sequence, 3, ());
+  TEST_EQUAL(steps[2].m_sequence, 2, ());
   TEST_EQUAL(steps[2].m_turn, turns::CarDirection::ReachedYourDestination, ());
 
   vector<uint32_t> const expectedFollowingTurnIndexes = {2, 3, 5, 7};
-  vector<optional<uint32_t>> const expectedCurrentSteps = {1, 2, 2, 3};
-  vector<optional<uint32_t>> const expectedNextSteps = {2, nullopt, nullopt, nullopt};
+  vector<optional<uint32_t>> const expectedCurrentSteps = {0, 1, 1, 2};
+  vector<optional<uint32_t>> const expectedNextSteps = {1, nullopt, nullopt, nullopt};
   TEST_EQUAL(followingTurnIndexes, expectedFollowingTurnIndexes, ());
   for (size_t i = 0; i < expectedFollowingTurnIndexes.size(); ++i)
   {

@@ -447,27 +447,27 @@ UNIT_TEST(RouteStepsTest)
   auto const steps = route.GetTurnsForDisplay("en");
   TEST_EQUAL(steps.size(), 3, ());
 
-  TEST_EQUAL(steps[0].m_sequence, 1, ());
+  TEST_EQUAL(steps[0].m_sequence, 0, ());
   TEST_EQUAL(steps[0].m_index, 2, ());
   TEST_EQUAL(steps[0].m_turn, turns::CarDirection::LeaveRoundAbout, ());
   TEST_EQUAL(steps[0].m_lanes, enterLanes, ());
 
-  TEST_EQUAL(steps[1].m_sequence, 2, ());
+  TEST_EQUAL(steps[1].m_sequence, 1, ());
   TEST_EQUAL(steps[1].m_index, 3, ());
   TEST_EQUAL(steps[1].m_lanes, leftLanes, ());
 
-  TEST_EQUAL(steps[2].m_sequence, 3, ());
+  TEST_EQUAL(steps[2].m_sequence, 2, ());
   TEST_EQUAL(steps[2].m_turn, turns::CarDirection::ReachedYourDestination, ());
 
-  TEST_EQUAL(route.GetStepSequenceForTurn(2), 1, ());
-  TEST_EQUAL(route.GetStepSequenceForTurn(3), 1, ());
-  TEST_EQUAL(route.GetStepSequenceForTurn(4), 2, ());
-  TEST_EQUAL(route.GetStepSequenceForTurn(5), 3, ());
+  TEST_EQUAL(route.GetStepSequenceForTurn(2), 0, ());
+  TEST_EQUAL(route.GetStepSequenceForTurn(3), 0, ());
+  TEST_EQUAL(route.GetStepSequenceForTurn(4), 1, ());
+  TEST_EQUAL(route.GetStepSequenceForTurn(5), 2, ());
   TEST(!route.GetStepSequenceForTurn(6), ());
 
-  TEST_EQUAL(route.GetNextStepSequence(1, 1e7 /* maxDistM */), 2, ());
-  TEST(!route.GetNextStepSequence(1, 1.0 /* maxDistM */), ());
-  TEST(!route.GetNextStepSequence(3, 1e7 /* maxDistM */), ());
+  TEST_EQUAL(route.GetNextStepSequence(0, 1e7 /* maxDistM */), 1, ());
+  TEST(!route.GetNextStepSequence(0, 1.0 /* maxDistM */), ());
+  TEST(!route.GetNextStepSequence(2, 1e7 /* maxDistM */), ());
 }
 
 UNIT_TEST(RouteStepsUnfoldedRoundaboutTest)
@@ -486,12 +486,13 @@ UNIT_TEST(RouteStepsUnfoldedRoundaboutTest)
 
   auto const steps = route.GetTurnsForDisplay("en");
   TEST_EQUAL(steps.size(), 3, ());
+  TEST_EQUAL(steps[0].m_sequence, 0, ());
+  TEST_EQUAL(steps[1].m_sequence, 1, ());
+  TEST_EQUAL(steps[2].m_sequence, 2, ());
   TEST_EQUAL(steps[0].m_turn, turns::CarDirection::EnterRoundAbout, ());
   TEST_EQUAL(steps[1].m_turn, turns::CarDirection::TurnLeft, ());
-  for (size_t i = 0; i < steps.size(); ++i)
-    TEST_EQUAL(steps[i].m_sequence, i + 1, ());
 
-  TEST_EQUAL(route.GetStepSequenceForTurn(2), 1, ());
-  TEST_EQUAL(route.GetStepSequenceForTurn(4), 3, ());
+  TEST_EQUAL(route.GetStepSequenceForTurn(2), 0, ());
+  TEST_EQUAL(route.GetStepSequenceForTurn(4), 2, ());
 }
 }  // namespace route_tests

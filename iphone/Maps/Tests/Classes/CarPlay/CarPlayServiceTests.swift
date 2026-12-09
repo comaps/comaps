@@ -209,9 +209,8 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testManeuverRefreshStateUsesPrimaryIdentity() {
-    let plan = makePlan([(1, .turnLeft, 0), (2, .turnLeft, 1000)])
-    let content = CarPlayManeuverContent(routeInfo: makeRouteInfo(currentStep: 1), plan: plan)
-    let nextIdenticalTurn = CarPlayManeuverContent(routeInfo: makeRouteInfo(currentStep: 2), plan: plan)
+    let content = makeManeuverContent(routeInfo: makeRouteInfo(currentStep: 0), planSteps: [0, 1])
+    let nextIdenticalTurn = makeManeuverContent(routeInfo: makeRouteInfo(currentStep: 1), planSteps: [0, 1])
     var state = CarPlayManeuverRefreshState()
 
     XCTAssertEqual(state.reason(for: content), .initial)
@@ -222,9 +221,8 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testManeuverRefreshStateIgnoresDistanceOnlyChanges() {
-    let plan = makePlan([(1, .turnLeft, 0)])
-    let far = CarPlayManeuverContent(routeInfo: makeRouteInfo(distanceToTurn: 500), plan: plan)
-    let near = CarPlayManeuverContent(routeInfo: makeRouteInfo(distanceToTurn: 20), plan: plan)
+    let far = makeManeuverContent(routeInfo: makeRouteInfo(distanceToTurn: 500), planSteps: [0])
+    let near = makeManeuverContent(routeInfo: makeRouteInfo(distanceToTurn: 20), planSteps: [0])
     var state = CarPlayManeuverRefreshState()
     state.didDisplay(far)
 
@@ -233,10 +231,12 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testManeuverRefreshStateReplacesPrimaryForNewRouteWithSameStep() {
-    let firstRoute = CarPlayManeuverContent(routeInfo: makeRouteInfo(routeID: 1),
-                                            plan: makePlan(routeID: 1, [(1, .turnLeft, 0)]))
-    let reroute = CarPlayManeuverContent(routeInfo: makeRouteInfo(routeID: 2),
-                                         plan: makePlan(routeID: 2, [(1, .turnLeft, 0)]))
+    let firstRoute = makeManeuverContent(routeInfo: makeRouteInfo(routeID: 1),
+                                         planRouteID: 1,
+                                         planSteps: [0])
+    let reroute = makeManeuverContent(routeInfo: makeRouteInfo(routeID: 2),
+                                      planRouteID: 2,
+                                      planSteps: [0])
     var state = CarPlayManeuverRefreshState()
     state.didDisplay(firstRoute)
 
@@ -244,12 +244,11 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testManeuverRefreshStateRepublishesForLaneGuidanceChanges() {
-    let plan = makePlan([(1, .turnLeft, 0)])
-    let withoutLanes = CarPlayManeuverContent(routeInfo: makeRouteInfo(), plan: plan)
-    let withLeftLane = CarPlayManeuverContent(
-      routeInfo: makeRouteInfo(lanes: [makeLane(ways: [.left], recommended: .left)]), plan: plan)
-    let withRightLane = CarPlayManeuverContent(
-      routeInfo: makeRouteInfo(lanes: [makeLane(ways: [.right], recommended: .right)]), plan: plan)
+    let withoutLanes = makeManeuverContent(routeInfo: makeRouteInfo(), planSteps: [0])
+    let withLeftLane = makeManeuverContent(
+      routeInfo: makeRouteInfo(lanes: [makeLane(ways: [.left], recommended: .left)]), planSteps: [0])
+    let withRightLane = makeManeuverContent(
+      routeInfo: makeRouteInfo(lanes: [makeLane(ways: [.right], recommended: .right)]), planSteps: [0])
     var state = CarPlayManeuverRefreshState()
 
     state.didDisplay(withoutLanes)
@@ -261,7 +260,7 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testManeuverRefreshStateResetForcesInitialPublish() {
-    let content = CarPlayManeuverContent(routeInfo: makeRouteInfo(), plan: makePlan([(1, .turnLeft, 0)]))
+    let content = makeManeuverContent(routeInfo: makeRouteInfo(), planSteps: [0])
     var state = CarPlayManeuverRefreshState()
     state.didDisplay(content)
     state.reset()
@@ -270,7 +269,7 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testManeuverRefreshStateCanForceReroute() {
-    let content = CarPlayManeuverContent(routeInfo: makeRouteInfo(), plan: makePlan([(1, .turnLeft, 0)]))
+    let content = makeManeuverContent(routeInfo: makeRouteInfo(), planSteps: [0])
     var state = CarPlayManeuverRefreshState()
     state.didDisplay(content)
 
@@ -278,17 +277,18 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testRoundaboutEntranceAndExitMapToTheSamePlannedManeuver() {
-    let plan = makePlan([(1, .turnLeft, 0), (2, .leaveRoundAbout, 1000), (3, .reachedYourDestination, 3000)])
-    let entrance = CarPlayManeuverContent(
-      routeInfo: makeRouteInfo(turnIndex: 3, carDirection: .enterRoundAbout, currentStep: 2), plan: plan)
-    let exit = CarPlayManeuverContent(
-      routeInfo: makeRouteInfo(turnIndex: 5, carDirection: .leaveRoundAbout, currentStep: 2), plan: plan)
+    let entrance = makeManeuverContent(
+      routeInfo: makeRouteInfo(turnIndex: 3, carDirection: .enterRoundAbout, currentStep: 1),
+      planSteps: [0, 1, 2])
+    let exit = makeManeuverContent(
+      routeInfo: makeRouteInfo(turnIndex: 5, carDirection: .leaveRoundAbout, currentStep: 1),
+      planSteps: [0, 1, 2])
     var state = CarPlayManeuverRefreshState()
     state.didDisplay(entrance)
 
     XCTAssertTrue(entrance.isPlannedPrimary)
-    XCTAssertEqual(entrance.primaryIdentity.step, 2)
-    XCTAssertEqual(exit.primaryIdentity.step, 2)
+    XCTAssertEqual(entrance.primaryIdentity.step, 1)
+    XCTAssertEqual(exit.primaryIdentity.step, 1)
     XCTAssertNil(state.reason(for: exit),
                  "Entering the roundabout must not replace the combined roundabout maneuver")
   }
@@ -366,30 +366,29 @@ final class CarPlayServiceTests: XCTestCase {
   }
 
   func testStepMissingFromPlanIsUnplanned() {
-    let plan = makePlan([(1, .turnLeft, 0), (3, .reachedYourDestination, 1100)])
-    let content = CarPlayManeuverContent(routeInfo: makeRouteInfo(currentStep: 2, nextStep: 3), plan: plan)
+    let content = makeManeuverContent(routeInfo: makeRouteInfo(currentStep: 1, nextStep: 2), planSteps: [0, 2])
 
     XCTAssertFalse(content.isPlannedPrimary)
-    XCTAssertEqual(content.primaryIdentity, CarPlayPrimaryManeuverIdentity(routeID: 1, step: 2))
+    XCTAssertEqual(content.primaryIdentity, CarPlayPrimaryManeuverIdentity(routeID: 1, step: 1))
     XCTAssertNil(content.secondaryStep)
   }
 
   func testSecondaryManeuverIsTheNextStepFromCore() {
-    let plan = makePlan([(1, .turnLeft, 0), (2, .turnRight, 1000), (3, .reachedYourDestination, 1400)])
-
-    let withoutNext = CarPlayManeuverContent(routeInfo: makeRouteInfo(currentStep: 1), plan: plan)
-    let withNext = CarPlayManeuverContent(routeInfo: makeRouteInfo(currentStep: 2, nextStep: 3), plan: plan)
+    let withoutNext = makeManeuverContent(routeInfo: makeRouteInfo(currentStep: 0), planSteps: [0, 1, 2])
+    let withNext = makeManeuverContent(routeInfo: makeRouteInfo(currentStep: 1, nextStep: 2),
+                                       planSteps: [0, 1, 2])
 
     XCTAssertNil(withoutNext.secondaryStep)
-    XCTAssertEqual(withNext.secondaryStep, 3)
+    XCTAssertEqual(withNext.secondaryStep, 2)
   }
 
   func testManeuverContentFallsBackToRouteInfoWithoutMatchingPlan() {
-    let otherRoutePlan = makePlan(routeID: 7, [(1, .turnLeft, 0), (2, .turnRight, 100)])
-    let content = CarPlayManeuverContent(routeInfo: makeRouteInfo(routeID: 1, nextStep: 2), plan: otherRoutePlan)
+    let content = makeManeuverContent(routeInfo: makeRouteInfo(routeID: 1, nextStep: 1),
+                                      planRouteID: 7,
+                                      planSteps: [0, 1])
 
     XCTAssertFalse(content.isPlannedPrimary)
-    XCTAssertEqual(content.primaryIdentity, CarPlayPrimaryManeuverIdentity(routeID: 1, step: 1))
+    XCTAssertEqual(content.primaryIdentity, CarPlayPrimaryManeuverIdentity(routeID: 1, step: 0))
     XCTAssertNil(content.secondaryStep)
   }
 
@@ -472,11 +471,10 @@ final class CarPlayServiceTests: XCTestCase {
     XCTAssertGreaterThanOrEqual(bounds.height / CGFloat(cgImage.height), 0.85)
   }
 
-  func testDestinationStepWithoutRoadNameUsesDestinationName() {
+  func testDestinationManeuverWithoutRoadNameUsesDestinationName() {
     let destination = CarPlayManeuverDescription(
-      step: makePlan([(6, .reachedYourDestination, 1100)]).steps[0], isLeftHandTraffic: false)
-    let turn = CarPlayManeuverDescription(
-      step: makePlan([(4, .turnLeft, 1000)]).steps[0], isLeftHandTraffic: false)
+      routeInfo: makeRouteInfo(carDirection: .reachedYourDestination, roadName: ""))
+    let turn = CarPlayManeuverDescription(routeInfo: makeRouteInfo(carDirection: .turnLeft))
 
     XCTAssertEqual(destination.fallbackInstructionVariants(destinationName: " Tante "), ["Tante"])
     XCTAssertEqual(destination.fallbackInstructionVariants(destinationName: nil), [L("pick_destination")])
@@ -955,7 +953,7 @@ final class CarPlayServiceTests: XCTestCase {
                              destinationRef: String = "",
                              destination: String = "",
                              isLink: Bool = false,
-                             currentStep: UInt32? = 1,
+                             currentStep: UInt32? = 0,
                              nextStep: UInt32? = nil) -> RouteInfo {
     return RouteInfo(routeID: routeID,
                      turnIndex: turnIndex,
@@ -985,25 +983,9 @@ final class CarPlayServiceTests: XCTestCase {
                      isLeftHandTraffic: false)
   }
 
-  private func makePlan(routeID: UInt64 = 1,
-                        _ steps: [(sequence: UInt32, direction: CarDirection, distanceFromStart: Double)])
-    -> CarPlayRoutePlan {
-    var previousDistance = 0.0
-    return CarPlayRoutePlan(routeID: routeID, steps: steps.map { step in
-      defer { previousDistance = step.distanceFromStart }
-      return CarPlayRouteStep(sequence: step.sequence,
-                              carDirection: step.direction,
-                              exitNumber: step.direction.isRoundabout ? 2 : 0,
-                              distanceFromStartMeters: step.distanceFromStart,
-                              distanceFromPreviousMeters: step.distanceFromStart - previousDistance,
-                              roadName: "Main Street",
-                              roadRef: "",
-                              junctionRef: "",
-                              destinationRef: "",
-                              destination: "",
-                              isLink: false,
-                              lanes: [])
-    })
+  private func makeManeuverContent(routeInfo: RouteInfo, planRouteID: UInt64? = 1, planSteps: [UInt32]) -> CarPlayManeuverContent {
+    let hasPlannedCurrentStep = routeInfo.currentStep.map { planSteps.contains($0) } ?? false
+    return CarPlayManeuverContent(routeInfo: routeInfo, planRouteID: planRouteID, hasPlannedCurrentStep: hasPlannedCurrentStep)
   }
 
   private func makeLane(ways: [LaneWay], recommended: LaneWay) -> LaneInfo {
