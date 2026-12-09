@@ -212,6 +212,9 @@ tools/python/maps_generator/var/etc/map_generator.ini
 tools/python/routing/etc/*.ini
 tools/unix/maps/settings.sh
 
+# Gram
+.gram/
+
 # Visual Studio
 .vs
 
@@ -221,3 +224,6 @@ tools/unix/maps/settings.sh
 
 # Zed
 .zed
+
+# Other tools
+.harper-dictionary.txt
