@@ -1866,7 +1866,8 @@ void RoutingManager::SetPreviewedTurnChangedCallback(PreviewedTurnChangedCallbac
 void RoutingManager::NotifyPreviewedTurnChanged() const
 {
   if (m_previewedTurnChangedCallback)
-    m_previewedTurnChangedCallback(m_currentPreviewedTurnIndex.has_value(), m_currentPreviewedTurnIndex.value_or(0));
+    m_previewedTurnChangedCallback(m_currentPreviewedTurnSequence.has_value(),
+                                   m_currentPreviewedTurnSequence.value_or(0));
 }
 
 TransitRouteInfo RoutingManager::GetTransitRouteInfo() const
