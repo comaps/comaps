@@ -8,7 +8,6 @@
 #import "MWMNavigationDashboardManager+Entity.h"
 #import "MWMRoutePoint+CPP.h"
 #import "MWMRoutePlan+CPP.h"
-#import "MWMRouteStepInfo+CPP.h"
 #import "MWMStorage+UI.h"
 #import "MWMTextToSpeech.h"
 #import "MapsAppDelegate.h"
@@ -219,14 +218,6 @@ char const *kRenderAltitudeImagesQueueLabel = "mapsme.mwmrouter.renderAltitudeIm
   for (auto const &text : notifications)
     [routeNotifications addObject:@(text.c_str())];
   return [routeNotifications copy];
-}
-
-+ (NSArray<MWMRouteStepInfo *> *)routeStepsForLocale:(NSString *)locale {
-  MWMRoutePlan *plan = [self routePlanForLocale:locale];
-  if (!plan)
-    return @[];
-  
-  return plan.steps;
 }
 
 + (MWMRoutePlan *)routePlanForLocale:(NSString *)locale {

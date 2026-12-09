@@ -12,6 +12,7 @@
 @property(nonatomic, readonly) NSArray * _Nonnull lanes;
 @property(nonatomic, readonly) uint32_t exitNum;
 @property(nonatomic, readonly) double distMeters;
+@property(nonatomic, readonly) double distFromStartMeters;
 @property(nonatomic, readonly) NSString * _Nonnull formattedDistance;
 @property(nonatomic, readonly) NSString * _Nonnull textualInstruction;
 @property(nonatomic, readonly) int32_t carDirection;

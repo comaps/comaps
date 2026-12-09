@@ -50,8 +50,6 @@ typedef void (^MWMImageHeightBlock)(UIImage *, NSString *, NSString *);
 + (NSArray<NSString *> *)routeNotifications;
 
 + (nullable MWMRoutePlan *)routePlanForLocale:(NSString *)locale;
-/** @todo remove when CarPlay route plans is are moved over to core */
-+ (NSArray<MWMRouteStepInfo *> *)routeStepsForLocale:(NSString *)locale;
 
 + (void)addPoint:(MWMRoutePoint *)point;
 + (void)removePoint:(MWMRoutePoint *)point;

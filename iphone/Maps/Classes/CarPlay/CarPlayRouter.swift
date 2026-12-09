@@ -220,7 +220,7 @@ enum CarPlayLaneMetadata {
 
 struct CarPlayPrimaryManeuverIdentity: Hashable {
   let routeID: UInt64
-  let step: UInt32
+  let step: UInt32?
 }
 
 struct CarPlayLaneSymbolKey: Hashable {
@@ -249,14 +249,14 @@ struct CarPlayManeuverDescription {
     isLeftHandTraffic = routeInfo.isLeftHandTraffic
   }
 
-  init(step: CarPlayRouteStep, isLeftHandTraffic: Bool) {
-    carDirection = step.carDirection
-    exitNumber = step.carDirection.isRoundabout ? step.exitNumber : 0
-    roadName = step.roadName
-    roadRef = step.roadRef
-    junctionRef = step.junctionRef
-    destinationRef = step.destinationRef
-    destination = step.destination
+  init(step: MWMRouteStepInfo, carDirection: CarDirection, isLeftHandTraffic: Bool) {
+    self.carDirection = carDirection
+    exitNumber = carDirection.isRoundabout ? Int(step.exitNum) : 0
+    roadName = step.toStreetName ?? ""
+    roadRef = step.toRef
+    junctionRef = step.toJunctionRef
+    destinationRef = step.toDestinationRef
+    destination = step.toDestination
     self.isLeftHandTraffic = isLeftHandTraffic
   }
 
@@ -289,65 +289,6 @@ enum CarPlayInstrumentClusterMetadata {
   }
 }
 
-// MARK: - Route plan
-
-struct CarPlayRouteStep {
-  let sequence: UInt32
-  let carDirection: CarDirection
-  let exitNumber: Int
-  let distanceFromStartMeters: Double
-  let distanceFromPreviousMeters: Double
-  let roadName: String
-  let roadRef: String
-  let junctionRef: String
-  let destinationRef: String
-  let destination: String
-  let isLink: Bool
-  let lanes: [LaneInfo]
-
-  var laneContent: [CarPlayLaneManeuverContent] {
-    return lanes.map(CarPlayLaneManeuverContent.init)
-  }
-}
-
-struct CarPlayRoutePlan {
-  let routeID: UInt64
-  let steps: [CarPlayRouteStep]
-
-  init(routeID: UInt64, steps: [CarPlayRouteStep]) {
-    self.routeID = routeID
-    self.steps = steps
-  }
-
-  init(routeID: UInt64, stepInfos: [MWMRouteStepInfo]) {
-    // TODO: Retrieve from core in the future (route ID, steps, distance from start)
-    var distanceFromStart = 0.0
-    let steps: [CarPlayRouteStep] = stepInfos.compactMap { info in
-      distanceFromStart += info.distMeters
-      guard let direction = CarDirection(rawValue: UInt8(truncatingIfNeeded: info.carDirection)) else {
-        return nil
-      }
-      return CarPlayRouteStep(sequence: info.sequence,
-                              carDirection: direction,
-                              exitNumber: Int(info.exitNum),
-                              distanceFromStartMeters: distanceFromStart,
-                              distanceFromPreviousMeters: info.distMeters,
-                              roadName: info.toStreetName ?? "",
-                              roadRef: info.toRef,
-                              junctionRef: info.toJunctionRef,
-                              destinationRef: info.toDestinationRef,
-                              destination: info.toDestination,
-                              isLink: info.toIsLink,
-                              lanes: info.lanes.compactMap { $0 as? LaneInfo })
-    }
-    self.init(routeID: routeID, steps: steps)
-  }
-
-  func step(withSequence sequence: UInt32) -> CarPlayRouteStep? {
-    return steps.first { $0.sequence == sequence }
-  }
-}
-
 // MARK: - Maneuver refresh state
 
 struct CarPlayManeuverContent: Equatable {
@@ -356,11 +297,12 @@ struct CarPlayManeuverContent: Equatable {
   let secondaryStep: UInt32?
   let lanes: [CarPlayLaneManeuverContent]
 
-  init(routeInfo: RouteInfo, plan: CarPlayRoutePlan?) {
+  init(routeInfo: RouteInfo, planRouteID: UInt64?, hasPlannedCurrentStep: Bool) {
     lanes = routeInfo.lanes.map(CarPlayLaneManeuverContent.init)
-    primaryIdentity = CarPlayPrimaryManeuverIdentity(routeID: routeInfo.routeID, step: routeInfo.currentStep ?? 0)
-    if let plan, plan.routeID == routeInfo.routeID,
-       let currentStep = routeInfo.currentStep, plan.step(withSequence: currentStep) != nil {
+    primaryIdentity = CarPlayPrimaryManeuverIdentity(
+      routeID: routeInfo.routeID,
+      step: routeInfo.currentStep)
+    if let planRouteID, planRouteID == routeInfo.routeID, hasPlannedCurrentStep {
       isPlannedPrimary = true
       secondaryStep = routeInfo.nextStep
     } else {
@@ -483,7 +425,7 @@ final class CarPlayRouter: NSObject {
   private var initialSpeedCamSettings: SpeedCameraManagerMode
   private var maneuverRefreshState = CarPlayManeuverRefreshState()
   private var publishedPrimaryIdentity: CarPlayPrimaryManeuverIdentity?
-  private var routePlan: CarPlayRoutePlan?
+  private var routePlan: MWMRoutePlan?
   private var plannedManeuvers: [UInt32: CPManeuver] = [:]
   private var decoratedPrimaryIdentities = Set<CarPlayPrimaryManeuverIdentity>()
   private var unplannedPrimaryManeuvers: [CarPlayPrimaryManeuverIdentity: CPManeuver] = [:]
@@ -769,30 +711,37 @@ extension CarPlayRouter {
     liveLaneGuidances = [:]
   }
 
+  private func carDirection(for value: Int32) -> CarDirection? {
+    guard let rawValue = UInt8(exactly: value) else { return nil }
+    return CarDirection(rawValue: rawValue)
+  }
+
   private func installRoutePlanIfNeeded(for routeInfo: RouteInfo) {
     guard let routeSession, routePlan?.routeID != routeInfo.routeID else { return }
     let isReroute = routePlan != nil
-    resetRoutePlan()
     let locale = NSLocale.preferredLanguages.first ?? "en"
-    let plan = CarPlayRoutePlan(routeID: routeInfo.routeID,
-                                stepInfos: MWMRouter.routeSteps(forLocale: locale))
+    guard let plan = MWMRouter.routePlan(forLocale: locale), plan.routeID == routeInfo.routeID else { return }
+    resetRoutePlan()
     routePlan = plan
 
     let metricUnits = routeInfo.turnUnits == .meters || routeInfo.turnUnits == .kilometers
     var maneuvers = [CPManeuver]()
     var laneGuidances = [AnyObject]()
     for step in plan.steps {
+      guard let direction = carDirection(for: step.carDirection) else {
+        continue
+      }
+      let lanes = step.lanes.compactMap { $0 as? LaneInfo }
+      let description = CarPlayManeuverDescription(step: step, carDirection: direction, isLeftHandTraffic: routeInfo.isLeftHandTraffic)
       let maneuver = createManeuver(
-        description: CarPlayManeuverDescription(step: step, isLeftHandTraffic: routeInfo.isLeftHandTraffic),
-        turnImageName: RoutingManager.turnImageName(carDirection: step.carDirection.rawValue, isPrimary: true),
+        description: description,
+        turnImageName: RoutingManager.turnImageName(carDirection: direction.rawValue, isPrimary: true),
         shields: nil,
-        estimates: CPTravelEstimates(distanceRemaining: displayDistance(meters: step.distanceFromPreviousMeters,
+        estimates: CPTravelEstimates(distanceRemaining: displayDistance(meters: step.distMeters,
                                                                         metric: metricUnits),
                                      timeRemaining: 0.0))
-      if #available(iOS 18.0, *), !step.lanes.isEmpty {
-        let guidance = laneGuidance(lanes: step.lanes,
-                                    description: CarPlayManeuverDescription(step: step,
-                                                                            isLeftHandTraffic: routeInfo.isLeftHandTraffic))
+      if #available(iOS 18.0, *), !lanes.isEmpty {
+        let guidance = laneGuidance(lanes: lanes, description: description)
         maneuver.linkedLaneGuidance = guidance
         plannedLaneGuidances[step.sequence] = guidance
         laneGuidances.append(guidance)
@@ -813,7 +762,10 @@ extension CarPlayRouter {
         }
       }
     }
-    let stepList = plan.steps.map { "\($0.sequence):\($0.carDirection.diagnosticName)" }.joined(separator: ",")
+    let stepList = plan.steps.compactMap { step -> String? in
+      guard let direction = self.carDirection(for: step.carDirection) else { return nil }
+      return "\(step.sequence):\(direction.diagnosticName)"
+    }.joined(separator: ",")
     LOG(.info,
         "\(CarPlayLogging.guidance) steps_installed route=\(plan.routeID) count=\(plan.steps.count) laneGuidances=\(laneGuidances.count) steps=[\(stepList)]")
     if plan.steps.isEmpty {
@@ -823,16 +775,17 @@ extension CarPlayRouter {
 
   @available(iOS 17.4, *)
   private func resumeRerouted(_ routeSession: CPNavigationSession,
-                              plan: CarPlayRoutePlan,
+                              plan: MWMRoutePlan,
                               maneuvers: [CPManeuver],
                               laneGuidances: [CPLaneGuidance],
                               routeInfo: RouteInfo) {
-    let content = CarPlayManeuverContent(routeInfo: routeInfo, plan: plan)
-    let currentManeuver = (content.isPlannedPrimary ? plannedManeuvers[content.primaryIdentity.step] : nil)
-      ?? maneuvers[0]
+    let currentStep = routeInfo.currentStep
+    let content = CarPlayManeuverContent(routeInfo: routeInfo, planRouteID: plan.routeID, hasPlannedCurrentStep: currentStep.map { plannedManeuvers[$0] != nil } ?? false)
+    let currentManeuver = (content.isPlannedPrimary ? currentStep.flatMap { plannedManeuvers[$0] } : nil) ?? maneuvers[0]
     let currentLaneGuidance: CPLaneGuidance
     if content.isPlannedPrimary,
-       let planned = plannedLaneGuidances[content.primaryIdentity.step] as? CPLaneGuidance {
+       let currentSequence = currentStep,
+       let planned = plannedLaneGuidances[currentSequence] as? CPLaneGuidance {
       currentLaneGuidance = planned
     } else {
       currentLaneGuidance = CPLaneGuidance()
@@ -865,7 +818,8 @@ extension CarPlayRouter {
   ) {
     guard routeSession != nil else { return }
     installRoutePlanIfNeeded(for: routeInfo)
-    let content = CarPlayManeuverContent(routeInfo: routeInfo, plan: routePlan)
+    let currentStep = routeInfo.currentStep
+    let content = CarPlayManeuverContent(routeInfo: routeInfo, planRouteID: routePlan?.routeID, hasPlannedCurrentStep: currentStep.map { plannedManeuvers[$0] != nil } ?? false)
     guard let reason = maneuverRefreshState.reason(for: content, forcing: forcedReason) else { return }
     updateUpcomingManeuvers(with: routeInfo, content: content, reason: reason)
   }
@@ -877,7 +831,7 @@ extension CarPlayRouter {
     let previousContent = maneuverRefreshState.displayedContent
 
     let primaryManeuver: CPManeuver
-    if content.isPlannedPrimary, let planned = plannedManeuvers[content.primaryIdentity.step] {
+    if content.isPlannedPrimary, let currentStep = content.primaryIdentity.step, let planned = plannedManeuvers[currentStep] {
       decoratePlannedPrimaryIfNeeded(planned, identity: content.primaryIdentity, routeInfo: routeInfo)
       primaryManeuver = planned
     } else {
@@ -965,8 +919,9 @@ extension CarPlayRouter {
   private func currentLaneGuidance(for routeInfo: RouteInfo, content: CarPlayManeuverContent) -> AnyObject? {
     guard #available(iOS 18.0, *), !content.lanes.isEmpty else { return nil }
     if content.isPlannedPrimary,
-       let step = routePlan?.step(withSequence: content.primaryIdentity.step),
-       step.laneContent == content.lanes,
+       let currentStep = routeInfo.currentStep,
+       let step = routePlan?.steps[Int(currentStep)],
+       step.lanes.compactMap({ $0 as? LaneInfo }).map(CarPlayLaneManeuverContent.init) == content.lanes,
        let planned = plannedLaneGuidances[step.sequence] {
       return planned
     }
@@ -1036,8 +991,13 @@ extension CarPlayRouter {
     let distanceMeters = distanceInMeters(routeInfo.distanceToTurn, units: routeInfo.turnUnits)
     if let previousIdentity = lastObservedIdentity, previousIdentity != identity {
       let sameRoute = previousIdentity.routeID == identity.routeID
-      let indexDelta = Int64(identity.step) - Int64(previousIdentity.step)
-      if sameRoute && indexDelta < 0 {
+      let indexDelta: Int64?
+      if let previousStep = previousIdentity.step, let currentStep = identity.step {
+        indexDelta = Int64(currentStep) - Int64(previousStep)
+      } else {
+        indexDelta = nil
+      }
+      if sameRoute, let indexDelta, indexDelta < 0 {
         LOG(.warning,
             "\(CarPlayLogging.guidance) invariant_failed turn_index_moved_backwards previous=\(identityDescription(previousIdentity)) current=\(identityDescription(identity))")
       }
@@ -1053,7 +1013,7 @@ extension CarPlayRouter {
   }
 
   private func routeIdentity(_ routeInfo: RouteInfo) -> CarPlayPrimaryManeuverIdentity {
-    return CarPlayPrimaryManeuverIdentity(routeID: routeInfo.routeID, step: routeInfo.currentStep ?? 0)
+    return CarPlayPrimaryManeuverIdentity(routeID: routeInfo.routeID, step: routeInfo.currentStep)
   }
 
   private func distanceInMeters(_ distance: Double, units: UnitLength) -> Double {
@@ -1097,16 +1057,17 @@ extension CarPlayRouter {
 
   private func secondaryDescription(_ content: CarPlayManeuverContent) -> String {
     guard let plan = routePlan, content.isPlannedPrimary,
-          let primary = plan.step(withSequence: content.primaryIdentity.step) else {
+          let primarySequence = content.primaryIdentity.step else {
       return "secondaryGapM=none"
     }
-    guard let secondaryStep = content.secondaryStep,
-          let secondary = plan.step(withSequence: secondaryStep) else {
-      let next = plan.steps.first { $0.sequence > primary.sequence }
-      let gap = next.map { formatMeters($0.distanceFromStartMeters - primary.distanceFromStartMeters) } ?? "none"
+    let primary = plan.steps[Int(primarySequence)]
+    guard let secondaryStep = content.secondaryStep else {
+      let nextIndex = Int(primary.sequence) + 1
+      let gap = nextIndex < plan.steps.count ? formatMeters(plan.steps[nextIndex].distFromStartMeters - primary.distFromStartMeters) : "none"
       return "secondaryGapM=\(gap) secondaryDirection=none"
     }
-    return "secondaryGapM=\(formatMeters(secondary.distanceFromStartMeters - primary.distanceFromStartMeters)) secondaryDirection=\(secondary.carDirection.diagnosticName)"
+    let secondary = plan.steps[Int(secondaryStep)]
+    return "secondaryGapM=\(formatMeters(secondary.distFromStartMeters - primary.distFromStartMeters)) secondaryDirection=\(carDirection(for: secondary.carDirection)?.diagnosticName)"
   }
 
   private func logLaneGuidanceTransition(from previousContent: CarPlayManeuverContent?,
