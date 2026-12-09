@@ -1836,23 +1836,23 @@ void RoutingManager::CancelRecommendation(Recommendation recommendation)
     m_loadRoutePointsTimestamp = chrono::steady_clock::time_point();
 }
 
-void RoutingManager::SetPreviewedTurn(uint32_t segmentIndex)
+void RoutingManager::SetPreviewedTurn(uint32_t sequence)
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ("SetPreviewedTurn"));
-  if (m_currentPreviewedTurnIndex.has_value() && *m_currentPreviewedTurnIndex == segmentIndex)
+  if (m_currentPreviewedTurnSequence == sequence)
     return;
 
-  m_currentPreviewedTurnIndex = segmentIndex;
+  m_currentPreviewedTurnSequence = sequence;
   NotifyPreviewedTurnChanged();
 }
 
 void RoutingManager::ClearPreviewedTurn()
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ("ClearPreviewedTurn"));
-  if (!m_currentPreviewedTurnIndex.has_value())
+  if (!m_currentPreviewedTurnSequence.has_value())
     return;
 
-  m_currentPreviewedTurnIndex.reset();
+  m_currentPreviewedTurnSequence.reset();
   NotifyPreviewedTurnChanged();
 }
 
@@ -1891,7 +1891,7 @@ bool RoutingManager::IsSpeedCamLimitExceeded() const
   return m_routingSession.IsSpeedCamLimitExceeded();
 }
 
-std::optional<routing::RoutePlan> RoutingManager::GetRoutePlan(std::string const & locale) const
+std::optional<routing::RoutePlan> RoutingManager::GetRoutePlan(std::optional<std::string> const & locale) const
 {
   return m_routingSession.GetRoutePlan(locale);
 }

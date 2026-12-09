@@ -39,8 +39,8 @@ public class DirectionsPreviewBottomSheet
             return v; // this shouldn't be possible if the preview button is presented
 
         mDirectionsStepViewAdapter = new DirectionsStepViewAdapter(
-            getContext(), routePlan.steps, segmentIndex -> {
-              Framework.nativePreviewTurn(segmentIndex);
+            getContext(), routePlan.steps, sequence -> {
+              Framework.nativePreviewTurn(sequence);
               dismiss();
             });
 

@@ -284,7 +284,7 @@ public class Framework
   @Nullable
   public static native RoutePlan nativeGetRoutePlan(String language);
 
-  public static native void nativePreviewTurn(int segmentIndex);
+  public static native void nativePreviewTurn(int sequence);
 
   public static native void nativeClearPreviewedTurn();
 

@@ -25,7 +25,7 @@ public class RoutePreviewController
     mMapButtonsViewModel = mapButtonsViewModel;
   }
 
-  public void onTurnPreviewChanged(boolean isPreviewing, int segmentIndex)
+  public void onTurnPreviewChanged(boolean isPreviewing, int sequence)
   {
     if (!isPreviewing)
     {
@@ -44,26 +44,18 @@ public class RoutePreviewController
       return;
     }
 
-    mPreviewedTurnPosition = -1;
-    for (int i = 0; i < mRoutePlan.steps.length; ++i)
+    if (sequence < 0 || sequence >= mRoutePlan.steps.length)
     {
-      if (mRoutePlan.steps[i].index == segmentIndex)
-      {
-        mPreviewedTurnPosition = i;
-        break;
-      }
-    }
-
-    if (mPreviewedTurnPosition < 0)
-    {
+      mPreviewedTurnPosition = -1;
       mMapButtonsViewModel.setRoutePreviewControlsState(MapButtonsViewModel.RoutePreviewControlsState.none());
       return;
     }
 
+    mPreviewedTurnPosition = sequence;
     mMapButtonsViewModel.setRoutePreviewControlsState(new MapButtonsViewModel.RoutePreviewControlsState(
         true,
         mContext.getString(R.string.route_preview_turn_position,
-                           mRoutePlan.steps[mPreviewedTurnPosition].sequence + 1,
+                           mPreviewedTurnPosition + 1,
                            mRoutePlan.steps.length),
         mPreviewedTurnPosition > 0, mPreviewedTurnPosition + 1 < mRoutePlan.steps.length));
   }
@@ -71,7 +63,7 @@ public class RoutePreviewController
   @Nullable
   public String getPreviewedTurnInstruction()
   {
-    if (mRoutePlan == null || mPreviewedTurnPosition < 0)
+    if (mRoutePlan == null || mPreviewedTurnPosition < 0 || mPreviewedTurnPosition >= mRoutePlan.steps.length)
       return null;
     return mRoutePlan.steps[mPreviewedTurnPosition].textualInstruction;
   }
@@ -96,6 +88,6 @@ public class RoutePreviewController
     if (mRoutePlan == null || position < 0 || position >= mRoutePlan.steps.length)
       return;
 
-    Framework.nativePreviewTurn(mRoutePlan.steps[position].index);
+    Framework.nativePreviewTurn(mRoutePlan.steps[position].sequence);
   }
 }

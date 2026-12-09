@@ -907,11 +907,11 @@ void CallRoutingListener(shared_ptr<jobject> listener, int errorCode, storage::C
                       jni::TScopedLocalObjectArrayRef(env, jni::ToJavaStringArray(env, absentMaps)).get());
 }
 
-void CallTurnPreviewChangedListener(shared_ptr<jobject> listener, bool isPreviewing, uint32_t segmentIndex)
+void CallTurnPreviewChangedListener(shared_ptr<jobject> listener, bool isPreviewing, uint32_t sequence)
 {
   JNIEnv * env = jni::GetEnv();
   jmethodID const methodId = jni::GetMethodID(env, *listener, "onTurnPreviewChanged", "(ZI)V");
-  env->CallVoidMethod(*listener, methodId, static_cast<jboolean>(isPreviewing), static_cast<jint>(segmentIndex));
+  env->CallVoidMethod(*listener, methodId, static_cast<jboolean>(isPreviewing), static_cast<jint>(sequence));
 }
 
 void CallRouteProgressListener(shared_ptr<jobject> listener, float progress)
@@ -1525,8 +1525,8 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetRoutingListen
   auto & rm = frm()->GetRoutingManager();
   rm.SetRouteBuildingListener([rf](routing::RouterResultCode e, storage::CountriesSet const & countries)
   { CallRoutingListener(rf, static_cast<int>(e), countries); });
-  rm.SetPreviewedTurnChangedCallback([rf](bool isPreviewing, uint32_t segmentIndex)
-  { CallTurnPreviewChangedListener(rf, isPreviewing, segmentIndex); });
+  rm.SetPreviewedTurnChangedCallback([rf](bool isPreviewing, uint32_t sequence)
+  { CallTurnPreviewChangedListener(rf, isPreviewing, sequence); });
 }
 
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetRouteProgressListener(JNIEnv * env, jclass,
@@ -1628,12 +1628,12 @@ JNIEXPORT jobject JNICALL Java_app_organicmaps_sdk_Framework_nativeGetRoutePlan(
   return ToJavaRoutePlan(env, *plan);
 }
 
-JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativePreviewTurn(JNIEnv *, jclass, jint segmentIndex)
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativePreviewTurn(JNIEnv *, jclass, jint sequence)
 {
-  if (segmentIndex < 0)
+  if (sequence < 0)
     return;
 
-  frm()->PreviewTurn(static_cast<uint32_t>(segmentIndex));
+  frm()->PreviewTurn(static_cast<uint32_t>(sequence));
 }
 
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeClearPreviewedTurn(JNIEnv *, jclass)

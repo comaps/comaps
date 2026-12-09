@@ -1705,9 +1705,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
   }
 
   @Override
-  public void onTurnPreviewChanged(boolean isPreviewing, int segmentIndex)
+  public void onTurnPreviewChanged(boolean isPreviewing, int sequence)
   {
-    mRoutePreviewController.onTurnPreviewChanged(isPreviewing, segmentIndex);
+    mRoutePreviewController.onTurnPreviewChanged(isPreviewing, sequence);
 
     if (mIsTabletLayout)
     {

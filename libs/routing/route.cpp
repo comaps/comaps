@@ -585,14 +585,15 @@ std::string Route::DebugPrintTurns() const
   return res;
 }
 
-std::vector<RouteStepInfo> Route::GetTurnsForDisplay(std::string const & locale) const
+std::vector<RouteStepInfo> Route::GetTurnsForDisplay(std::optional<std::string> const & locale) const
 {
   std::vector<RouteStepInfo> steps;
   if (!IsValid() || m_routeSegments.empty())
     return steps;
 
   turns::sound::GetTtsText getTtsText;
-  getTtsText.SetLocale(locale);
+  if (locale.has_value())
+    getTtsText.SetLocale(locale.value());
 
   double totalDistance = 0.0;
   for (size_t k = 0; k < m_stepSegIdxs.size(); ++k)
@@ -621,7 +622,11 @@ std::vector<RouteStepInfo> Route::GetTurnsForDisplay(std::string const & locale)
 
     sound::Notification notification(0, step.m_exitNum, false, true, true, step.m_turn, step.m_pedestrianTurn,
                                      measurement_utils::Units::Metric, step.m_toRoad.m_name);
-    step.m_textualInstruction = getTtsText.GetTurnNotification(notification);
+
+    if (locale.has_value())
+      step.m_textualInstruction = getTtsText.GetTurnNotification(notification);
+    else
+      step.m_textualInstruction = "";
 
     totalDistance += step.m_distMeters;
     steps.push_back(std::move(step));

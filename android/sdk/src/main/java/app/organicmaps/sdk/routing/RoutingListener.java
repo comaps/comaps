@@ -14,6 +14,6 @@ public interface RoutingListener
   @Keep
   @SuppressWarnings("unused")
   @MainThread
-  default void onTurnPreviewChanged(boolean isPreviewing, int segmentIndex)
+  default void onTurnPreviewChanged(boolean isPreviewing, int sequence)
   {}
 }

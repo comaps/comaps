@@ -555,8 +555,10 @@ public:
 
   std::string DebugPrintTurns() const;
 
+  /// @param locale the locale to generate textual instructions for, if nullopt is given then
+  ///               no textual instructions are generated
   /// @returns list of turns intended for display to the user
-  std::vector<RouteStepInfo> GetTurnsForDisplay(std::string const & locale) const;
+  std::vector<RouteStepInfo> GetTurnsForDisplay(std::optional<std::string> const & locale) const;
   /// @returns the RoutePlan sequence for a turn index
   std::optional<uint32_t> GetStepSequenceForTurn(uint32_t turnIndex) const;
   std::optional<uint32_t> GetNextStepSequence(uint32_t sequence, double maxDistM) const;

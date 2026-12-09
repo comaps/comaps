@@ -1069,15 +1069,20 @@ void Framework::SetViewportCenterAndAngle(m2::PointD const & pt, int zoomLevel, 
     m_drapeEngine->SetModelViewCenterAndAngle(pt, zoomLevel, angle, isAnim, trackVisibleViewport);
 }
 
-void Framework::PreviewTurn(uint32_t segmentIndex)
+void Framework::PreviewTurn(uint32_t sequence)
 {
   auto & routingManager = GetRoutingManager();
   if (!routingManager.IsRoutingActive() || !routingManager.IsRouteValid())
     return;
 
+  auto const plan = routingManager.GetRoutePlan(std::nullopt);
+  if (!plan || sequence >= plan->m_steps.size())
+    return;
+
+  uint32_t const segmentIndex = plan->m_steps[sequence].m_index;
   auto const point = routingManager.GetJunctionPointForUpcomingTurn(segmentIndex);
   auto const azimuth = routingManager.GetDirectionForUpcomingTurn(segmentIndex);
-  routingManager.SetPreviewedTurn(segmentIndex);
+  routingManager.SetPreviewedTurn(sequence);
 
   int const kTurnPreviewZoom = routingManager.GetCurrentRouterType() == RouterType::Vehicle ? 16 : 17;
   StopLocationFollow();

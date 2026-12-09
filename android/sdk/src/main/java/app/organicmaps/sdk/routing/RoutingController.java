@@ -65,7 +65,7 @@ public class RoutingController
     default void updateBuildProgress(@IntRange(from = 0, to = 100) int progress, Router router) {}
     default void refreshNavigationController() {}
     default void onStartRouteBuilding() {}
-    default void onTurnPreviewChanged(boolean isPreviewing, int segmentIndex) {}
+    default void onTurnPreviewChanged(boolean isPreviewing, int sequence) {}
   }
 
   private static final RoutingController sInstance = new RoutingController();
@@ -76,7 +76,7 @@ public class RoutingController
   private BuildState mBuildState = BuildState.NONE;
   private State mState = State.NONE;
   private boolean mIsPreviewingTurn;
-  private int mPreviewedTurnSegmentIndex = -1;
+  private int mPreviewedTurnSequence = -1;
   @Nullable
   private RouteMarkType mWaitingPoiPickType = null;
   private int mLastBuildProgress;
@@ -134,13 +134,13 @@ public class RoutingController
 
     @MainThread
     @Override
-    public void onTurnPreviewChanged(boolean isPreviewing, int segmentIndex)
+    public void onTurnPreviewChanged(boolean isPreviewing, int sequence)
     {
       UiThread.run(() -> {
         mIsPreviewingTurn = isPreviewing;
-        mPreviewedTurnSegmentIndex = segmentIndex;
+        mPreviewedTurnSequence = isPreviewing ? sequence : -1;
         if (mContainer != null)
-          mContainer.onTurnPreviewChanged(mIsPreviewingTurn, mPreviewedTurnSegmentIndex);
+          mContainer.onTurnPreviewChanged(mIsPreviewingTurn, mPreviewedTurnSequence);
       });
     }
   };
@@ -299,7 +299,7 @@ public class RoutingController
   public void attach(@NonNull Container container)
   {
     mContainer = container;
-    mContainer.onTurnPreviewChanged(mIsPreviewingTurn, mPreviewedTurnSegmentIndex);
+    mContainer.onTurnPreviewChanged(mIsPreviewingTurn, mPreviewedTurnSequence);
   }
 
   public boolean isPreviewingTurn()

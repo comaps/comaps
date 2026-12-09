@@ -210,7 +210,7 @@ public:
   TransitRouteInfo GetTransitRouteInfo() const;
 
   /// Returns the current route plan, if available
-  std::optional<routing::RoutePlan> GetRoutePlan(std::string const & locale) const;
+  std::optional<routing::RoutePlan> GetRoutePlan(std::optional<std::string> const & locale) const;
 
   m2::PointD GetRouteEndPoint() const { return m_routingSession.GetEndPoint(); }
   /// Returns the most situable router engine type.
@@ -342,11 +342,11 @@ public:
   void UpdatePreviewMode();
   void CancelPreviewMode();
 
-  void SetPreviewedTurn(uint32_t segmentIndex);
+  void SetPreviewedTurn(uint32_t sequence);
   void ClearPreviewedTurn();
-  bool IsPreviewingTurn() const { return m_currentPreviewedTurnIndex.has_value(); }
-  std::optional<uint32_t> GetPreviewedTurnIndex() const { return m_currentPreviewedTurnIndex; }
-  using PreviewedTurnChangedCallback = std::function<void(bool isPreviewing, uint32_t segmentIndex)>;
+  bool IsPreviewingTurn() const { return m_currentPreviewedTurnSequence.has_value(); }
+  std::optional<uint32_t> GetPreviewedTurnSequence() const { return m_currentPreviewedTurnSequence; }
+  using PreviewedTurnChangedCallback = std::function<void(bool isPreviewing, uint32_t sequence)>;
   void SetPreviewedTurnChangedCallback(PreviewedTurnChangedCallback callback);
 
   routing::RouterType GetCurrentRouterType() const { return m_currentRouterType; }
@@ -419,9 +419,9 @@ private:
   routing::RoutingSession m_routingSession;
   Delegate & m_delegate;
 
-  /// the segment index of the currently previewed turn, or no value if no turn
+  /// the RoutePlan sequence of the currently previewed turn, or no value if no turn
   /// is being previewd
-  std::optional<uint32_t> m_currentPreviewedTurnIndex;
+  std::optional<uint32_t> m_currentPreviewedTurnSequence;
   PreviewedTurnChangedCallback m_previewedTurnChangedCallback;
 
   struct RoadSpeedLimitState;

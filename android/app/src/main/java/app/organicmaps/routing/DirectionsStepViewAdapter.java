@@ -49,7 +49,7 @@ public class DirectionsStepViewAdapter extends RecyclerView.Adapter<DirectionsSt
 
         holder.mTitle.setText(info.formattedDistance.toString(mContext));
         holder.mSubtitle.setText(info.textualInstruction);
-        holder.itemView.setOnClickListener(v -> mClickListener.onDirectionStepClick(info.index));
+        holder.itemView.setOnClickListener(v -> mClickListener.onDirectionStepClick(info.sequence));
     }
 
     @Override
@@ -57,7 +57,7 @@ public class DirectionsStepViewAdapter extends RecyclerView.Adapter<DirectionsSt
 
     public interface OnDirectionStepClickListener
     {
-      void onDirectionStepClick(int segmentIndex);
+      void onDirectionStepClick(int sequence);
     }
 
     static class DirectionsStepViewHolder extends RecyclerView.ViewHolder

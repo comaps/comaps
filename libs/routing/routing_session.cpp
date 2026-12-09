@@ -996,7 +996,7 @@ void RoutingSession::CopyTraffic(traffic::AllMwmTrafficInfo & trafficColoring) c
   TrafficCache::CopyTraffic(trafficColoring);
 }
 
-std::optional<routing::RoutePlan> RoutingSession::GetRoutePlan(std::string const & locale) const
+std::optional<routing::RoutePlan> RoutingSession::GetRoutePlan(std::optional<std::string> const & locale) const
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());
   if (!m_route || !m_route->IsValid())

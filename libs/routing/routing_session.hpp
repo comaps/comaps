@@ -258,7 +258,7 @@ public:
   SpeedCameraManager const & GetSpeedCamManager() const { return m_speedCameraManager; }
 
   /// Returns the current route plan, if available
-  std::optional<routing::RoutePlan> GetRoutePlan(std::string const & locale) const;
+  std::optional<routing::RoutePlan> GetRoutePlan(std::optional<std::string> const & locale) const;
 
   std::shared_ptr<Route> GetRouteForTests() const { return m_route; }
   void SetGuidesForTests(GuidesTracks guides) { m_router->SetGuidesTracks(std::move(guides)); }
