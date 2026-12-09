@@ -1,7 +1,10 @@
 # Deploy your maps files server
 
-This doc explains how to deploy your own instance of a CoMaps server with files from official CDNs (We are working to be able to download maps files without hardcoded countries.txt file embedded in the app)
-We explain how to deploy with minimal config, but each tool has different options to change server port or choose maps files that you want to download.
+This doc explains how to deploy your own instance of a CoMaps server with files
+from official CDNs (we are working to be able to download maps files without
+hardcoded countries.txt file embedded in the app). We explain how to deploy with
+minimal configuration, but each tool has different options to change server port
+or choose maps files that you want to download.
 
 ## Deploy a server
 Our community has developed different tools to deploy easily an instance of a CoMaps server:
@@ -56,10 +59,24 @@ Prerequisites
       - OUTPUT_DIR=/maps
     volumes:
       - ./maps:/maps
-      - TZ=Europe/Madrid```
+      - TZ=Europe/Madrid
+```
 
 - Execute `docker compose up`	  
 - Go to your mobile device -> CoMaps -> settings -> Advanced -> Custom Maps server
 - Edit URL with your URL server and enjoy   
 
 You can find more details in the [FAQ article](https://www.comaps.app/support/how-can-i-host-a-custom-map-server-for-downloads/) to deploy your own HTTP maps server and find more details [here](https://www.comaps.app/support/how-can-i-set-a-custom-map-server-for-downloads/) about restrictions.
+
+## Set up a meta server
+
+By default, when a custom map server URL is not configured in the app settings,
+CoMaps will first contact the meta server under the `METASERVER_URL` address
+specified in
+[`private.h`](https://codeberg.org/comaps/comaps/src/branch/main/private.h). The
+meta server returns a JSON-encoded list of map servers to contact. When
+developing a fork of CoMaps and setting up your own map servers, you will want
+to have your own servers used by default. Point `METASERVER_URL` to a location
+that returns a JSON list of your servers. It can be a static file or a script
+inspired by [CoMaps meta
+server](https://codeberg.org/comaps/meta-php/src/commit/f3d4f3c997892139c996f5a99ff116c29ec6c200/index.php).
