@@ -1,13 +1,33 @@
 # Deploy your maps files server
 
-This doc explains how to deploy your own instance of a CoMaps server with files
-from official CDNs (we are working to be able to download maps files without
-hardcoded countries.txt file embedded in the app). We explain how to deploy with
+## Map serving infrastructure overview
+
+By default, when a custom map server is not configured, CoMaps app will first
+contact the meta server using an URL built into the app. The meta server
+responds with a list of most appropriate map servers to use, which the app then
+requests the map files from.
+
+When a custom map server is configured in the settings, the app downloads the
+map files from it directly.
+
+Some use cases for running own map server:
+
+- Distributing custom-built map files.
+- Distributing map files in a local network to devices with no Internet access.
+- Providing increased privacy by distributing the map files to end users from a
+  server under our control, so that CoMaps CDN obtains no data about the end
+  users.
+- Distributing map files to a fork of CoMaps; in this scenario you will also
+  want to set up your own meta server and have the app use it by default.
+
+## Deploy a server
+
+This section explains how to deploy your own instance of a CoMaps server with files
+from the official CDN. We explain how to deploy with
 minimal configuration, but each tool has different options to change server port
 or choose maps files that you want to download.
 
-## Deploy a server
-Our community has developed different tools to deploy easily an instance of a CoMaps server:
+Our community has developed different tools to easily deploy an instance of a CoMaps server:
 - [comaps-map-distributor](https://codeberg.org/gedankenstuecke/comaps-map-distributor)
 - [comaps-server](https://github.com/myanesp/comaps-server)
 
