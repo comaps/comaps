@@ -219,7 +219,7 @@ Configure Android Studio:
 - Open "SDK Manager" (under "More Actions" in a welcome screen or a three-dot menu in a list of recent projects screen or "Tools" top menu item in an open project).
 - Switch to "SDK Tools" tab.
 - Check "Show Package Details" checkbox.
-- Select "CMake" version **3.22.1** or higher.
+- Select "CMake" version **3.30.3** or higher.
 - Click "Apply" and wait for downloads and installation to finish.
 - In the left pane menu select "Appearance & Behavior > System Settings > Memory Settings".
 - Set "IDE max heap size" to 2048MB or more (otherwise the Studio might get stuck on "Updating indexes" when opening the project).
