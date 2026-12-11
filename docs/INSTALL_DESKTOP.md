@@ -136,6 +136,28 @@ xbps-install -S \
     python3-pip
 ```
 
+#### openSUSE Tumbleweed
+
+```bash
+sudo zypper in optipng \
+	clang \
+	qt6-network-devel \
+	qt6-widgets-devel \
+	qt6-xml-devel \
+	qt6-svg-devel \
+	qt6-opengl-devel \
+	qt6-openglwidgets-devel \
+	qt6-positioning-devel \
+	icu \
+	libicu-devel \
+	freetype2-devel \
+	harfbuzz-devel \
+	libXinerama-devel \
+	libXcursor-devel \
+	jq \
+	qt6-concurrent-devel
+```
+
 #### macOS
 
 ```bash
@@ -210,6 +232,15 @@ Besides _desktop_ there are other targets like _generator_tool_, to see a full l
 
 ```bash
 tools/unix/build_omim.sh -d help
+```
+
+Many IDEs for C++ development use the `clangd` Language Server Protocol (LSP) server.
+In order to know how to build the source files to analyze them, it needs a `compile_commands.json` file.
+To generate that file, add the `-j` parameter to `build_omim.sh` at compilation time.
+This needs to be run again when C++ source files are removed or added.
+
+```bash
+tools/unix/build_omim.sh -j -r desktop
 ```
 
 #### Build issues

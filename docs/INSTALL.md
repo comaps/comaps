@@ -74,7 +74,7 @@ sudo dnf install @development-tools cmake qt6-qtbase-devel qt6-qtsvg-devel qt6-q
   <summary><span style="font-size: 1em; font-weight: bold;">openSUSE Tumbleweed</span></summary>
 
 ```bash
-sudo zypper in optipng clang qt6-network-devel qt6-widgets-devel qt6-xml-devel qt6-svg-devel qt6-opengl-devel qt6-openglwidgets-devel qt6-positioning-devel icu libicu-devel freetype2-devel harfbuzz-devel libXinerama-devel libXcursor-devel jq
+sudo zypper in optipng clang qt6-network-devel qt6-widgets-devel qt6-xml-devel qt6-svg-devel qt6-opengl-devel qt6-openglwidgets-devel qt6-positioning-devel icu libicu-devel freetype2-devel harfbuzz-devel libXinerama-devel libXcursor-devel jq qt6-concurrent-devel
 ```
 
 </details>
@@ -288,6 +288,18 @@ To enable logging in case of crashes, after installing a debug version, run:
 ```bash
 adb shell pm grant app.organicmaps.debug android.permission.READ_LOGS
 ```
+
+### IDE setup for C++ code editing
+
+Many IDEs for C++ development use the `clangd` Language Server Protocol (LSP) server.
+In order to know how to build the source files to analyze them, it needs a `compile_commands.json` file.
+To generate that file, add the `-j` parameter to `build_omim.sh` at compilation time.
+This needs to be run again when C++ source files are removed or added.
+
+```bash
+tools/unix/build_omim.sh -j -r desktop
+```
+
 </details>
 
 <details>
