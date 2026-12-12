@@ -1089,6 +1089,16 @@ JNIEXPORT jstring JNICALL Java_app_organicmaps_sdk_Framework_nativeGetGe0Url(JNI
   return jni::ToJavaString(env, url);
 }
 
+JNIEXPORT jstring JNICALL Java_app_organicmaps_sdk_Framework_nativeGetHttpGe0Url(JNIEnv * env, jclass, jdouble lat,
+                                                                                 jdouble lon, jdouble zoomLevel,
+                                                                                 jstring name)
+{
+  ::Framework * fr = frm();
+  double const scale = (zoomLevel > 0 ? zoomLevel : fr->GetDrawScale());
+  string const url = fr->CodeHttpGe0url(lat, lon, scale, jni::ToNativeString(env, name));
+  return jni::ToJavaString(env, url);
+}
+
 JNIEXPORT jstring JNICALL Java_app_organicmaps_sdk_Framework_nativeGetGeoUri(JNIEnv * env, jclass, jdouble lat,
                                                                              jdouble lon, jdouble zoomLevel,
                                                                              jstring name)
@@ -1124,7 +1134,7 @@ JNIEXPORT jobject JNICALL Java_app_organicmaps_sdk_Framework_nativeGetDistanceAn
 }
 
 JNIEXPORT jstring JNICALL Java_app_organicmaps_sdk_Framework_nativeFormatLatLon(JNIEnv * env, jclass, jdouble lat,
-                                                                                jdouble lon, int coordsFormat)
+                                                                                jdouble lon, jstring name, int coordsFormat)
 {
   switch (static_cast<android::CoordinatesFormat>(coordsFormat))
   {
@@ -1153,6 +1163,8 @@ JNIEXPORT jstring JNICALL Java_app_organicmaps_sdk_Framework_nativeFormatLatLon(
     else
       return nullptr;
   }
+  case android::CoordinatesFormat::CoMapsLink:  // Link to comaps.at
+    return jni::ToJavaString(env, frm()->CodeHttpGe0url(lat, lon, frm()->GetDrawScale(), jni::ToNativeString(env, name)));
   }
 }
 

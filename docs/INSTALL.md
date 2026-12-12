@@ -65,7 +65,7 @@ sudo pacman -S base-devel cmake qt6-base qt6-svg qt6-positioning icu freetype2 h
   <summary><span style="font-size: 1em; font-weight: bold;">Fedora</span></summary>
 
 ```bash
-sudo dnf install @development-tools cmake qt6-qtbase qt6-qtsvg qt6-qtpositioning icu harfbuzz freetype libXrandr libXinerama libXcursor libXi optipng python3-pip ninja-build jq
+sudo dnf install @development-tools cmake qt6-qtbase-devel qt6-qtsvg-devel qt6-qtpositioning-devel libicu-devel harfbuzz-devel freetype-devel libXrandr-devel libXinerama-devel libXcursor-devel libXi-devel mesa-libGL-devel libglvnd-devel sqlite-devel optipng python3-pip ninja-build jq
 ```
 
 </details>

@@ -17,5 +17,7 @@
     android:id="@+id/tv__place_latlon"
     android:textAlignment="viewStart"
     style="@style/PlacePageMetadataText"
+    android:maxLines="1"
+    android:ellipsize="end"
     tools:text="55.747, 37.616" />
 </LinearLayout>

@@ -875,7 +875,7 @@ public class RoutingController
       }
       else
       {
-        title = Framework.nativeFormatLatLon(point.getLat(), point.getLon(), CoordinatesFormat.LatLonDecimal.getId());
+        title = Framework.nativeFormatLatLon(point.getLat(), point.getLon(), point.getName(), CoordinatesFormat.LatLonDecimal.getId());
       }
     }
     return new Pair<>(title, subtitle);

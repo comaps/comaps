@@ -2,6 +2,7 @@
 
 #include "base/assert.hpp"
 #include "base/math.hpp"
+#include "base/string_utils.hpp"
 #include "coding/url.hpp"
 
 #include <iomanip>
@@ -127,6 +128,14 @@ std::string GenerateShortShowMapUrl(double lat, double lon, double zoom, std::st
   }
 
   return urlSample;
+}
+
+std::string GenerateHttpShowMapUrl(double lat, double lon, double zoom, std::string const & name)
+{
+  std::string baseUrl = "https://comaps.at/";
+  std::string url = GenerateShortShowMapUrl(lat, lon, zoom, name);
+  strings::ReplaceFirst(url, "comaps://", baseUrl);
+  return url;
 }
 
 std::string GenerateGeoUri(double lat, double lon, double zoom, std::string const & name)

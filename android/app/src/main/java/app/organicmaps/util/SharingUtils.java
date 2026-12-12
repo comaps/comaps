@@ -122,7 +122,7 @@ public class SharingUtils
         Framework.nativeGetGeoUri(loc.getLatitude(), loc.getLongitude(), Framework.nativeGetDrawScale(), "")
             .replaceAll("\\?.*", ""); //Strip out the zoom and redundant coordinates that don't add much information and might make the link scary
     final String httpUrl =
-        Framework.getHttpGe0Url(loc.getLatitude(), loc.getLongitude(), Framework.nativeGetDrawScale(), "");
+        Framework.nativeGetHttpGe0Url(loc.getLatitude(), loc.getLongitude(), Framework.nativeGetDrawScale(), "");
     final String text = context.getString(R.string.my_position_share_email, httpUrl, geoUrl);
     intent.putExtra(Intent.EXTRA_TEXT, text);
 
@@ -138,7 +138,7 @@ public class SharingUtils
         Framework.nativeGetGeoUri(object.getLat(), object.getLon(), object.getScale(), object.getName())
             .replaceAll("\\?.*", ""); //Strip out the zoom and redundant coordinates that don't add much information and might make the link scary
     final String httpUrl =
-        Framework.getHttpGe0Url(object.getLat(), object.getLon(), object.getScale(), object.getName());
+        Framework.nativeGetHttpGe0Url(object.getLat(), object.getLon(), object.getScale(), object.getName());
 
     final String text = object.isMyPosition() ? context.getString(R.string.my_position_share_email, httpUrl, geoUrl)
         : context.getString(R.string.bookmark_share_email_subject, httpUrl, geoUrl);
@@ -157,7 +157,7 @@ public class SharingUtils
         Framework.nativeGetGeoUri(bookmark.getLat(), bookmark.getLon(), bookmark.getScale(), bookmark.getName())
             .replaceAll("\\?.*", ""); //Strip out the zoom and redundant coordinates that don't add much information and might make the link scary
     final String httpUrl =
-        Framework.getHttpGe0Url(bookmark.getLat(), bookmark.getLon(), bookmark.getScale(), bookmark.getName());
+        Framework.nativeGetHttpGe0Url(bookmark.getLat(), bookmark.getLon(), bookmark.getScale(), bookmark.getName());
     StringBuilder text = new StringBuilder();
     text.append(context.getString(R.string.bookmark_share_email_subject, httpUrl, geoUrl));
     if (!TextUtils.isEmpty(bookmark.getAddress()))
