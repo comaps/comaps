@@ -521,6 +521,8 @@ private:
   Track::TrackSelectionInfo FindTrackInTapPosition(place_page::BuildInfo const & buildInfo) const;
   UserMark const * FindUserMarkInTapPosition(place_page::BuildInfo const & buildInfo) const;
   FeatureID FindBuildingAtPoint(m2::PointD const & mercator) const;
+  // The smallest room, corridor or floor area drawn on the active floor under the point
+  FeatureID FindIndoorAreaAtPoint(m2::PointD const & mercator) const;
 
   void UpdateMinBuildingsTapZoom();
 

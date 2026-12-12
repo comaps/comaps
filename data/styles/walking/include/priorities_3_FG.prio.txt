@@ -357,7 +357,7 @@
 # highway-track-tunnel::tunnelCasing                # line::tunnelCasing z17- (also has line z15-, line::tunnelBackground z17-, pathtext z15-)
 # === 168
 
-# indoor-corridor                                   # area z18-
+# indoor-corridor                                   # area z17-
 # === 166
 
 # indoor-area                                       # area z17- (also has caption z18-)

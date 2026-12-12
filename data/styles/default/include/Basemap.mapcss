@@ -757,7 +757,7 @@ area|z17-[indoor=room],
 area|z17-[indoor=area],
 {fill-color: @indoor_area;casing-color: @indoor_wall;casing-width: 1;}
 
-area|z18-[indoor=corridor],
+area|z17-[indoor=corridor],
 {fill-color: @indoor_corridor;casing-color: @indoor_wall;casing-width: 1;}
 
 line|z17-[indoor=wall],

@@ -2376,6 +2376,39 @@ FeatureID Framework::FindBuildingAtPoint(m2::PointD const & mercator) const
   return featureId;
 }
 
+FeatureID Framework::FindIndoorAreaAtPoint(m2::PointD const & mercator) const
+{
+  auto const indoor = m_indoorManager.GetActive();
+  if (!indoor.IsOn())
+    return {};
+
+  FeatureID featureId;
+  double smallest = std::numeric_limits<double>::max();
+  constexpr int kScale = scales::GetUpperScale();
+  m2::RectD const rect = mercator::RectByCenterXYAndSizeInMeters(mercator, 1.1);
+  m_featuresFetcher.ForEachFeature(rect, [&](FeatureType & ft)
+  {
+    if (ft.GetGeomType() != feature::GeomType::Area)
+      return;
+    feature::TypesHolder const types(ft);
+    if (!ftypes::IsIndoorChecker::Instance()(types) && !ftypes::IsPlatformChecker::Instance()(types))
+      return;
+    m2::RectD const limit = ft.GetLimitRect(kScale);
+    double const size = limit.SizeX() * limit.SizeY();
+    if (size >= smallest || !limit.IsPointInside(mercator))
+      return;
+    auto const view = indoor::MakeFeatureView(ft, types, kScale, false /* withGeometry */);
+    if (!(view.m_isIndoor || indoor.DrawsAsFloor(view)) || indoor.Hides(view))
+      return;
+    if (feature::GetMinDistanceMeters(ft, mercator) == 0.0)
+    {
+      smallest = size;
+      featureId = ft.GetID();
+    }
+  }, kScale);
+  return featureId;
+}
+
 void Framework::BuildTrackPlacePage(Track::TrackSelectionInfo const & trackSelectionInfo, place_page::Info & info)
 {
   info.SetSelectedObject(df::SelectionShape::OBJECT_TRACK);
@@ -2453,7 +2486,9 @@ place_page::Info Framework::BuildPlacePageInfo(place_page::BuildInfo const & bui
   bool isBuildingSelected = false;
   if (isFeatureMatchingEnabled && !selectedFeature.IsValid())
   {
-    selectedFeature = FindBuildingAtPoint(buildInfo.m_mercator);
+    selectedFeature = FindIndoorAreaAtPoint(buildInfo.m_mercator);
+    if (!selectedFeature.IsValid())
+      selectedFeature = FindBuildingAtPoint(buildInfo.m_mercator);
     isBuildingSelected = selectedFeature.IsValid();
   }
 
