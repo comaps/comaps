@@ -6,6 +6,8 @@ import android.text.style.CharacterStyle;
 import android.text.style.ImageSpan;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import app.organicmaps.sdk.routing.CarDirection;
 import app.organicmaps.sdk.routing.RoadInfo;
 import app.organicmaps.sdk.routing.RouteStepInfo;
 import app.organicmaps.sdk.routing.RoutingInfo;
@@ -31,11 +33,11 @@ public class RoadShieldUtils
     final String destinationRef;
     final String destination;
     final boolean isLink;
-    final boolean isLeftHandTraffic;
+    final boolean isLeftExit;
 
     public RoadDescription(String street, @Nullable RoadShieldInfo shields, String name, String ref,
                            String junctionRef, String destinationRef, String destination, boolean isLink,
-                           boolean isLeftHandTraffic)
+                           boolean isLeftExit)
     {
       this.street = street;
       this.shields = shields;
@@ -45,7 +47,7 @@ public class RoadShieldUtils
       this.destinationRef = destinationRef;
       this.destination = destination;
       this.isLink = isLink;
-      this.isLeftHandTraffic = isLeftHandTraffic;
+      this.isLeftExit = isLeftExit;
     }
 
     @NonNull
@@ -53,16 +55,16 @@ public class RoadShieldUtils
     {
       final RoadInfo r = info.nextRoadInfo;
       return new RoadDescription(info.getNextRoadName(), r.shields, r.name, r.ref, r.junctionRef, r.destinationRef,
-                                 r.destination, r.isLink, info.isLeftHandTraffic);
+                                 r.destination, r.isLink, info.carDirection == CarDirection.EXIT_HIGHWAY_TO_LEFT);
     }
 
     @NonNull
-    public static RoadDescription forStep(@NonNull RouteStepInfo step, boolean isLeftHandTraffic)
+    public static RoadDescription forStep(@NonNull RouteStepInfo step)
     {
       final String name = step.toStreetName == null ? "" : step.toStreetName;
       final String street = step.toFormattedRoadName.isEmpty() ? name : step.toFormattedRoadName;
       return new RoadDescription(street, step.toRoadShields, name, step.toRef, step.toJunctionRef,
-                                 step.toDestinationRef, step.toDestination, step.toIsLink, isLeftHandTraffic);
+                                 step.toDestinationRef, step.toDestination, step.toIsLink, step.turnDirection == CarDirection.EXIT_HIGHWAY_TO_LEFT);
     }
   }
 
@@ -156,7 +158,7 @@ public class RoadShieldUtils
       {
         if (!road.junctionRef.isEmpty() && roadShields.hasJunctionRoadShields())
           insertShields(roadShieldSpanCreator, result, roadShields.junctionRoadShields, shieldTextSize, drawOutline,
-                        true, road.isLeftHandTraffic, junctionInsertPos);
+                        true, road.isLeftExit, junctionInsertPos);
 
         if (!road.destinationRef.isEmpty() && roadShields.hasTargetRoadShields())
           insertShields(roadShieldSpanCreator, result, roadShields.targetRoadShields, shieldTextSize, drawOutline,

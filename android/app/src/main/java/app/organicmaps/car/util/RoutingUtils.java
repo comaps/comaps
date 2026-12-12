@@ -121,12 +121,9 @@ public final class RoutingUtils
     final float shieldTextSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 72f,
                                                            context.getResources().getDisplayMetrics());
     builder.setCue(RoadShieldUtils.composeInstruction(RoutingUtils::createRoadShieldSpan,
-                                                      RoadShieldUtils.RoadDescription.forStep(step, info.isLeftHandTraffic),
+                                                      RoadShieldUtils.RoadDescription.forStep(step),
                                                       shieldTextSize, /* drawOutline */ false, /* multiline */ false));
-    final CarDirection direction = (step.turnDirection >= 0 && step.turnDirection < CarDirection.values().length)
-        ? CarDirection.values()[step.turnDirection]
-        : CarDirection.values()[0];
-    builder.setManeuver(RoutingHelpers.createManeuver(context, direction, step.exitNum));
+    builder.setManeuver(RoutingHelpers.createManeuver(context, step.turnDirection, step.exitNum));
 
     return builder.build();
   }

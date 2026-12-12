@@ -16,8 +16,8 @@ public final class RouteStepInfo
 {
     public final int index;
     public final int sequence;
-    public final int turnDirection;
-    public final int pedestrianDirection;
+    public final CarDirection turnDirection;
+    public final PedestrianTurnDirection pedestrianDirection;
     @Nullable
     public final String fromStreetName;
     @Nullable
@@ -43,7 +43,7 @@ public final class RouteStepInfo
     public final RoadShieldInfo toRoadShields;
     public final String textualInstruction;
 
-    private RouteStepInfo(int index, int sequence, int turnDirection, int pedestrianDirection,
+    private RouteStepInfo(int index, int sequence, int turnDirectionOrdinal, int pedestrianDirectionOrdinal,
                           @Nullable String fromStreetName, @Nullable String toStreetName,
                           @NonNull String toFormattedRoadName, @NonNull String toRef,
                           @NonNull String toJunctionRef, @NonNull String toDestinationRef,
@@ -54,8 +54,8 @@ public final class RouteStepInfo
     {
         this.index = index;
         this.sequence = sequence;
-        this.turnDirection = turnDirection;
-        this.pedestrianDirection = pedestrianDirection;
+        this.turnDirection = CarDirection.values()[turnDirectionOrdinal];
+        this.pedestrianDirection = PedestrianTurnDirection.values()[pedestrianDirectionOrdinal];
         this.fromStreetName = fromStreetName;
         this.toStreetName = toStreetName;
         this.toFormattedRoadName = toFormattedRoadName;
@@ -75,13 +75,10 @@ public final class RouteStepInfo
 
     public int getTurnDrawableRes()
     {
-        if (turnDirection > 0 && turnDirection < CarDirection.values().length)
-            return CarDirection.values()[turnDirection].getTurnRes();
+        if (turnDirection != CarDirection.NO_TURN)
+            return turnDirection.getTurnRes();
 
-        if (pedestrianDirection > 0 && pedestrianDirection < PedestrianTurnDirection.values().length)
-            return PedestrianTurnDirection.values()[pedestrianDirection].getTurnRes();
-
-        return 0;
+        return pedestrianDirection.getTurnRes();
     }
 
 }
