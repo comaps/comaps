@@ -2,7 +2,6 @@
 
 #include "geometry/parametrized_segment.hpp"
 #include "geometry/point2d.hpp"
-#include "geometry/rect_intersect.hpp"
 #include "geometry/robust_orientation.hpp"
 #include "geometry/segment2d.hpp"
 
@@ -95,17 +94,17 @@ bool TriangleIntersectsRect(m2::RectD const & rect, PointD const & a, PointD con
 {
   if (rect.IsPointInside(a) || rect.IsPointInside(b) || rect.IsPointInside(c))
     return true;
-  if (IsPointInsideTriangle(rect.Center(), a, b, c))
-    return true;
-  PointD e1 = a, e2 = b;
-  if (m2::Intersect(rect, e1, e2))
-    return true;
-  e1 = b, e2 = c;
-  if (m2::Intersect(rect, e1, e2))
-    return true;
-  e1 = c, e2 = a;
-  if (m2::Intersect(rect, e1, e2))
-    return true;
+
+  PointD const corners[] = {rect.LeftBottom(), rect.RightBottom(), rect.RightTop(), rect.LeftTop()};
+  for (auto const & corner : corners)
+    if (IsPointInsideTriangle(corner, a, b, c))
+      return true;
+
+  PointD const edges[][2] = {{a, b}, {b, c}, {c, a}};
+  for (auto const & e : edges)
+    for (size_t i = 0; i < 4; ++i)
+      if (SegmentsIntersect(e[0], e[1], corners[i], corners[(i + 1) % 4]))
+        return true;
   return false;
 }
 }  // namespace m2

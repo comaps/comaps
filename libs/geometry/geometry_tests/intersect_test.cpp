@@ -4,6 +4,7 @@
 
 #include "geometry/angles.hpp"
 #include "geometry/rect_intersect.hpp"
+#include "geometry/triangle2d.hpp"
 
 using namespace test;
 
@@ -174,4 +175,25 @@ UNIT_TEST(IntersectRect_NAN)
   m2::PointD p2(134.06976090684074165, -8.5438097219401640814);
 
   m2::Intersect(r, p1, p2);
+}
+
+UNIT_TEST(TriangleIntersectsRect_Basics)
+{
+  m2::RectD const r(0.0, 0.0, 1.0, 1.0);
+  TEST(m2::TriangleIntersectsRect(r, {0.5, 0.5}, {5.0, 5.0}, {5.0, 6.0}), ("a vertex inside"));
+  TEST(m2::TriangleIntersectsRect(r, {-10.0, -10.0}, {10.0, -10.0}, {0.0, 10.0}), ("rect inside the triangle"));
+  TEST(m2::TriangleIntersectsRect(r, {-1.0, 0.5}, {2.0, 0.4}, {2.0, 0.6}), ("an edge passing through"));
+  TEST(!m2::TriangleIntersectsRect(r, {2.0, 2.0}, {3.0, 2.0}, {2.0, 3.0}), ());
+  TEST(m2::TriangleIntersectsRect(m2::RectD(0.5, 0.5, 0.5, 0.5), {0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}), ("a point rect"));
+}
+
+// m2::Intersect divided 0 by 0 with this geometry, and hung Drape over Westfield Stratford City on ARM Release
+UNIT_TEST(TriangleIntersectsRect_CornerGrazingEdge)
+{
+  // the bottom-left rect corner (0.00461,-0.00428) barely touches line a-c
+  m2::RectD const r(-0.0046147406445151695, 60.347459616865649, -0.004282146724190472, 60.347612502780635);
+  m2::PointD const a(-0.0047649443504682587, 60.347835126130533);
+  m2::PointD const b(-0.0049044192202818415, 60.347760024277555);
+  m2::PointD const c(-0.0046040118083756632, 60.347432794775301);
+  TEST(m2::TriangleIntersectsRect(r, a, b, c), ("the rect's bottom left corner is inside the triangle"));
 }
