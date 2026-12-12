@@ -92,8 +92,8 @@ struct FeatureView
   // Only populated when geometry is actually needed
   std::vector<m2::TriangleD> m_triangles;
 
-  // Returns true when this feature names a floor, so complexes and rendering work
-  bool NamesAFloor() const { return m_isIndoor || (m_isLeveled && !m_isBuilding); }
+  // Indoor features filtered by the floor picker
+  bool BelongsToAFloor() const { return m_isIndoor || (m_isLeveled && !m_isBuilding); }
 
   // Use this instead of m_rect.Center() to decide which complex a feature belongs to
   m2::PointD Anchor() const { return m_anchor ? *m_anchor : m_rect.Center(); }

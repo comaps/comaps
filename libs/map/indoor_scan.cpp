@@ -253,12 +253,12 @@ void CollectLevels(Complex & region, ForEachFn const & forEach)
     }
 
     // The same predicate Active::Hides uses, so every floor it can hide is one the picker offers.
-    if (!f.NamesAFloor())
+    if (!f.BelongsToAFloor())
       return;
 
     auto const parsed = ParseLevels(f.m_level);
     if (parsed.empty())
-      return;  // No usable level, so it names no floor. Never assume the ground floor.
+      return;  // No usable level, so it belongs to no floor. Never assume the ground floor.
 
     if (!region.Owns(f))
       return;

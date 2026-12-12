@@ -256,7 +256,7 @@ bool Active::Hides(FeatureView const & f) const
 
   // Assume ground floor when not specified
   bool const grounded = f.m_isPoint && !f.m_isLeveled && m_complex->Contains(f.m_rect.Center());
-  if (!f.NamesAFloor() && !grounded)
+  if (!f.BelongsToAFloor() && !grounded)
     return false;
 
   // Indoor content belongs to a complex, which can grow by proximity
