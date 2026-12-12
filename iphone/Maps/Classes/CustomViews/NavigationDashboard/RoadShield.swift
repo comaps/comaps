@@ -102,11 +102,11 @@ enum RoadShieldRenderer {
                     textSize: CGFloat,
                     drawOutline: Bool,
                     isJunction: Bool,
-                    isLeftHandTraffic: Bool) -> UIImage {
+                    isLeftExit: Bool) -> UIImage {
     let displayText: String
     if isJunction {
-      let arrow = isLeftHandTraffic ? "\u{2196}" : "\u{2197}"
-      displayText = isLeftHandTraffic ? arrow + shield.text : shield.text + arrow
+      let arrow = isLeftExit ? "\u{2196}" : "\u{2197}"
+      displayText = isLeftExit ? arrow + shield.text : shield.text + arrow
     } else {
       displayText = shield.text
     }

@@ -238,6 +238,8 @@ struct CarPlayManeuverDescription {
   let destination: String
   let isLeftHandTraffic: Bool
 
+  var isLeftExit: Bool { carDirection == .exitHighwayToLeft }
+
   init(routeInfo: RouteInfo) {
     carDirection = routeInfo.carDirection
     exitNumber = routeInfo.roundExitNumber
@@ -1141,7 +1143,7 @@ extension CarPlayRouter {
       junctionRef: description.junctionRef,
       destinationRef: description.destinationRef,
       destination: description.destination,
-      isLeftHandTraffic: description.isLeftHandTraffic,
+      isLeftExit: description.isLeftExit,
       shields: shields)
     // On a roundabout, prefix each variant with the exit to take, e.g. "3rd exit, Main Street"
     // (or "3rd exit" alone when there's no road name).

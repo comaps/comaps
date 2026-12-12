@@ -693,7 +693,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "",
       destination: "",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields)
 
     XCTAssertEqual(variants.text.first, "SP246 / E 70 East Passo Xon")
@@ -730,7 +730,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "",
       destination: "",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields)
 
     XCTAssertEqual(variants.text.first, "150 / Ring 3 Storoveien")
@@ -744,7 +744,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "",
       destination: "",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields,
       textSize: 16,
       textColor: nil)
@@ -766,7 +766,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "",
       destination: "Grefsen;Sandaker",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: unexpectedRoadShields)
 
     XCTAssertEqual(variants.text, ["Grefsen / Sandaker", "Grefsen"])
@@ -780,7 +780,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "",
       destination: "Grefsen;Sandaker",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: unexpectedRoadShields,
       textSize: 16,
       textColor: nil)
@@ -799,7 +799,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "E6",
       destination: "",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields)
 
     XCTAssertEqual(variants.text, ["E6"])
@@ -814,7 +814,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "E6",
       destination: "",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields,
       textSize: 16,
       textColor: nil)
@@ -833,7 +833,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "67",
       destinationRef: "",
       destination: "Smestad",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields)
 
     XCTAssertEqual(variants.text, ["Exit 67 → Smestad", "Exit 67"])
@@ -848,7 +848,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "67",
       destinationRef: "",
       destination: "Smestad",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields,
       textSize: 16,
       textColor: nil)
@@ -868,7 +868,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "6A",
       destinationRef: "US 101 South",
       destination: "San Jose; San Francisco",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields)
 
     XCTAssertEqual(variants.text.first, "Exit 6A: US 101 South → San Jose / San Francisco")
@@ -889,7 +889,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "6A",
       destinationRef: "US 101 South",
       destination: "San Jose; San Francisco",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields,
       textSize: 16,
       textColor: nil)
@@ -905,7 +905,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "",
       destination: "",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: nil)
 
     XCTAssertEqual(variants.text.first, "CA 85 Bayshore Freeway")
@@ -922,7 +922,7 @@ final class CarPlayServiceTests: XCTestCase {
       junctionRef: "",
       destinationRef: "",
       destination: "",
-      isLeftHandTraffic: false,
+      isLeftExit: false,
       shields: shields)
 
     let prefixed = NavigationInstructionFormatter.prefixCarPlayInstructionVariants(variants, with: "3rd exit")

@@ -194,7 +194,7 @@ MWMRoadShieldInfo * MWMBuildRoadShieldInfo(routing::FollowingInfo::RoadShieldInf
 @property(copy, nonatomic, readwrite) NSString * nextDestinationRef;
 @property(copy, nonatomic, readwrite) NSString * nextDestination;
 @property(nonatomic, readwrite) BOOL nextIsLink;
-@property(nonatomic, readwrite) BOOL isLeftHandTraffic;
+@property(nonatomic, readwrite) BOOL isLeftExit;
 @property(nonatomic, readwrite) MWMRoadShieldInfo * nextRoadShields;
 @property(copy, nonatomic, readwrite) NSString * targetDistance;
 @property(copy, nonatomic, readwrite) NSString * targetUnits;
@@ -273,7 +273,7 @@ MWMRoadShieldInfo * MWMBuildRoadShieldInfo(routing::FollowingInfo::RoadShieldInf
                                                                     junctionRef:self.nextJunctionRef ?: @""
                                                                  destinationRef:self.nextDestinationRef ?: @""
                                                                     destination:self.nextDestination ?: @""
-                                                              isLeftHandTraffic:self.isLeftHandTraffic
+                                                                     isLeftExit:self.isLeftExit
                                                                         shields:self.nextRoadShields
                                                                        textSize:textSize
                                                                       textColor:textColor];
@@ -350,7 +350,7 @@ MWMRoadShieldInfo * MWMBuildRoadShieldInfo(routing::FollowingInfo::RoadShieldInf
       entity.nextDestinationRef = @(nextRoad.m_destinationRef.c_str());
       entity.nextDestination = @(nextRoad.m_destination.c_str());
       entity.nextIsLink = nextRoad.m_isLink;
-      entity.isLeftHandTraffic = info.m_isLeftHandTraffic;
+      entity.isLeftExit = turn == CarDirection::ExitHighwayToLeft;
       entity.nextRoadShields = MWMBuildRoadShieldInfo(nextRoad.m_shields);
 
       NSArray<NSString *> * variants =

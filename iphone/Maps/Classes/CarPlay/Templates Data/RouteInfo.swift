@@ -244,7 +244,7 @@ final class NavigationInstructionFormatter: NSObject {
                                          junctionRef: String,
                                          destinationRef: String,
                                          destination: String,
-                                         isLeftHandTraffic: Bool,
+                                         isLeftExit: Bool,
                                          shields: RoadShieldInfo?) -> CarPlayVariants {
     let candidates = instructionCandidates(roadName: roadName,
                                            roadRef: roadRef,
@@ -258,13 +258,13 @@ final class NavigationInstructionFormatter: NSObject {
     var hasAttachment = false
 
     for candidate in candidates {
-      let rich = render(candidate, primaryShieldOnly: false, isLeftHandTraffic: isLeftHandTraffic)
+      let rich = render(candidate, primaryShieldOnly: false, isLeftExit: isLeftExit)
       if signatures.insert(rich.signature).inserted {
         attributed.append(rich.value)
         hasAttachment = hasAttachment || rich.hasAttachment
       }
       if candidate.hasCompactVariant {
-        let compact = render(candidate, primaryShieldOnly: true, isLeftHandTraffic: isLeftHandTraffic)
+        let compact = render(candidate, primaryShieldOnly: true, isLeftExit: isLeftExit)
         if signatures.insert(compact.signature).inserted {
           attributed.append(compact.value)
           hasAttachment = hasAttachment || compact.hasAttachment
@@ -364,9 +364,9 @@ final class NavigationInstructionFormatter: NSObject {
 
   private static func render(_ candidate: InstructionCandidate,
                              primaryShieldOnly: Bool,
-                             isLeftHandTraffic: Bool) -> (value: NSAttributedString,
-                                                          signature: String,
-                                                          hasAttachment: Bool) {
+                             isLeftExit: Bool) -> (value: NSAttributedString,
+                                                   signature: String,
+                                                   hasAttachment: Bool) {
     let result = NSMutableAttributedString()
     var signature = ""
     var hasAttachment = false
@@ -392,7 +392,7 @@ final class NavigationInstructionFormatter: NSObject {
           let attachment = NSTextAttachment()
           let image = carPlayShieldImage(for: shield,
                                          isJunction: isJunction,
-                                         isLeftHandTraffic: isLeftHandTraffic)
+                                         isLeftExit: isLeftExit)
           attachment.image = image
           attachment.bounds = CGRect(origin: .zero, size: image.size)
           result.append(NSAttributedString(attachment: attachment))
@@ -411,12 +411,12 @@ final class NavigationInstructionFormatter: NSObject {
 
   private static func carPlayShieldImage(for shield: RoadShield,
                                          isJunction: Bool,
-                                         isLeftHandTraffic: Bool) -> UIImage {
+                                         isLeftExit: Bool) -> UIImage {
     let image = RoadShieldRenderer.image(for: shield,
                                          textSize: 16,
                                          drawOutline: true,
                                          isJunction: isJunction,
-                                         isLeftHandTraffic: isLeftHandTraffic)
+                                         isLeftExit: isLeftExit)
     let maximumSize = CGSize(width: 64, height: 16)
     let scale = min(1, maximumSize.width / image.size.width, maximumSize.height / image.size.height)
     guard scale < 1 else { return image }
@@ -438,7 +438,7 @@ final class NavigationInstructionFormatter: NSObject {
                                           junctionRef: String,
                                           destinationRef: String,
                                           destination: String,
-                                          isLeftHandTraffic: Bool,
+                                          isLeftExit: Bool,
                                           shields: RoadShieldInfo?,
                                           textSize: CGFloat,
                                           textColor: UIColor?) -> NSAttributedString {
@@ -462,7 +462,7 @@ final class NavigationInstructionFormatter: NSObject {
           appendText(" ")
         }
         let image = RoadShieldRenderer.image(for: shield, textSize: shieldTextSize, drawOutline: true,
-                                             isJunction: isJunction, isLeftHandTraffic: isLeftHandTraffic)
+                                             isJunction: isJunction, isLeftExit: isLeftExit)
         let attachment = NSTextAttachment()
         attachment.image = image
         // Center the shield on the font's cap-height midline (bounds.origin.y offsets the image's

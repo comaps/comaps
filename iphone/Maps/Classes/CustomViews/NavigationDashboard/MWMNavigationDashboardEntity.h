@@ -17,7 +17,7 @@
 @property(copy, nonatomic, readonly) NSString *nextDestinationRef;
 @property(copy, nonatomic, readonly) NSString *nextDestination;
 @property(nonatomic, readonly) BOOL nextIsLink;
-@property(nonatomic, readonly) BOOL isLeftHandTraffic;
+@property(nonatomic, readonly) BOOL isLeftExit;
 @property(nonatomic, readonly) MWMRoadShieldInfo *nextRoadShields;
 
 @property(copy, nonatomic, readonly) NSString *targetDistance;
