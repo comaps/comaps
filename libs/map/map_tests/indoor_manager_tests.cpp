@@ -233,6 +233,35 @@ UNIT_TEST(IndoorFilter_SkipsWrongFloorInsideActiveComplex)
   TEST(onFloor1.Hides(Room(FeatureID(), outside, "1")), ());
 }
 
+UNIT_TEST(IndoorFilter_CurvedCorridorBelongsByItsAnchor)
+{
+  auto const complex = UnitComplex();
+  m2::RectD const bentAroundTheCorner(0.5, 0.5, 3.0, 3.0);
+  auto corridor = Room(FeatureID(), bentAroundTheCorner, "1");
+  indoor::Active const onFloor0{complex, 0.0};
+  indoor::Active const onFloor1{complex, 1.0};
+
+  TEST(onFloor1.Hides(corridor), ("without an anchor the box centre falls outside"));
+  corridor.m_anchor = m2::PointD(0.8, 0.8);
+  TEST(!onFloor1.Hides(corridor), ());
+  TEST(onFloor0.Hides(corridor), ());
+}
+
+UNIT_TEST(IndoorFilter_SingleFloorComplexShowsEverything)
+{
+  auto complex = UnitComplex();
+  complex->m_levels = {0.0};
+  m2::RectD const inside(-0.1, -0.1, 0.1, 0.1);
+  indoor::Active const active{complex, 0.0};
+
+  TEST(!active.Hides(Room(FeatureID(), inside, "0")), ());
+  TEST(!active.Hides(Room(FeatureID(), inside, "")), ());
+  TEST(!active.Hides(Poi(inside, "")), ());
+
+  complex->m_levels.clear();
+  TEST(!active.Hides(Room(FeatureID(), inside, "")), ());
+}
+
 // Indoor content must never sit under a 3D building, and flattening compares actual polygons.
 UNIT_TEST(IndoorFilter_FlattensWhatSharesGroundWithTheComplex)
 {

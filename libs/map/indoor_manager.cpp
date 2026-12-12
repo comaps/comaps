@@ -25,10 +25,20 @@ IndoorManager::TaskRunnerFn PlatformRunner(Platform::Thread thread)
   return [thread](std::function<void()> && task) { GetPlatform().RunTask(thread, std::move(task)); };
 }
 
+// Complexes within two screen-sizes count as nearby
+bool StillNearby(ScreenBase const & screen, m2::RectD const & rect)
+{
+  m2::RectD around = screen.ClipRect();
+  around.Inflate(2.0 * around.SizeX(), 2.0 * around.SizeY());
+  return around.IsIntersect(rect);
+}
+
 /// Return the level closest to ground (0); prefer above-ground if there's a tie
 /// @param levels presorted list of level numbers
 double ClosestToGround(std::vector<double> const & levels)
 {
+  if (levels.empty())
+    return 0.0;
   return *std::min_element(levels.begin(), levels.end(), [](double a, double b)
   {
     double const aAbs = std::fabs(a), bAbs = std::fabs(b);
@@ -66,6 +76,9 @@ void IndoorManager::UpdateViewport(ScreenBase const & screen)
 {
   m_currentModelView = screen;
 
+  if (m_rememberedFloor && !StillNearby(screen, m_rememberedFloor->m_rect))
+    m_rememberedFloor.reset();
+
   int const zoom = df::GetDrawTileScale(screen);
   if (m_suspended || zoom < indoor::kMinZoom)
   {
@@ -98,7 +111,8 @@ void IndoorManager::Invalidate()
 std::vector<double> IndoorManager::GetViewportLevels() const
 {
   std::vector<double> result;
-  if (!m_complex)
+  // A single floor still shows its picker, so indoor mode is visible and one tap leaves it
+  if (!m_complex || m_complex->m_levels.empty())
     return result;
 
   result.reserve(m_complex->m_levels.size());
@@ -265,6 +279,13 @@ void IndoorManager::ApplyScanResult(std::optional<indoor::Complex> && complex)
 
   m_complex = complex ? std::make_shared<indoor::Complex const>(std::move(*complex)) : nullptr;
 
+  std::optional<RememberedFloor> const remembered = m_rememberedFloor;
+  bool const left = wasActive && (!m_complex || previousId != m_complex->m_id);
+  if (left && m_currentModelView && StillNearby(*m_currentModelView, previousRect))
+    m_rememberedFloor = RememberedFloor{previousId, previousRect, m_activeLevel, m_outdoors};
+  if (m_complex && m_rememberedFloor && m_rememberedFloor->m_id == m_complex->m_id)
+    m_rememberedFloor.reset();
+
   if (!m_complex)
   {
     if (!wasActive)
@@ -274,16 +295,31 @@ void IndoorManager::ApplyScanResult(std::optional<indoor::Complex> && complex)
     return;
   }
 
-  // Keep the chosen floor while the same building stays in focus.
+  // Keep the chosen floor while the same complex stays in focus.
   bool const sameComplex = wasActive && previousId == m_complex->m_id;
   auto const & levels = m_complex->m_levels;
+  auto const hasLevel = [&levels](double level)
+  { return std::find(levels.begin(), levels.end(), level) != levels.end(); };
   if (!sameComplex)
-    m_outdoors = false;
-  if (!sameComplex || std::find(levels.begin(), levels.end(), m_activeLevel) == levels.end())
+  {
+    // Returning to the remembered complex restores its floor and indoor/outdoor status
+    if (remembered && remembered->m_id == m_complex->m_id && hasLevel(remembered->m_level))
+    {
+      m_activeLevel = remembered->m_level;
+      m_outdoors = remembered->m_outdoors;
+    }
+    else
+    {
+      m_activeLevel = ClosestToGround(levels);
+      m_outdoors = false;
+    }
+  }
+  else if (!hasLevel(m_activeLevel))
+  {
     m_activeLevel = ClosestToGround(levels);
+  }
   bool const floorChanged = ApplyPendingFloor();
 
-  // The footprint too, not just the floors
   bool const sameShape =
       previousRect == m_complex->m_rect && previousTriangles == m_complex->m_triangles.size();
   if (sameComplex && sameShape && previousLevels == levels && !floorChanged)

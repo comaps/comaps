@@ -38,24 +38,35 @@ struct Candidate
   double m_area = 0.0;
   // Stacked over the ground, like a roof.
   bool m_stacked = false;
+  // Either the candidate's actual or adjusted "center"
+  m2::PointD m_anchor;
 };
 
-// Buildings whose footprint indoor rooms cover. A building:part is never a candidate.
-std::vector<Candidate> FindIndoorBuildings(m2::PointD const & center, ForEachFn const & forEach)
+// Buildings with indoor areas, and "indoor" areas outside any building (like subway stations)
+struct Candidates
 {
-  // The expensive part of a scan: in a dense city center this visits tens of thousands of
-  // features within kSearchMeters. ScanForActiveComplex only calls this when the viewport has
-  // actually left the last known complex (see its own comment), which is what keeps a
-  // continuous zoom or pan from paying this cost on every frame.
+  std::vector<Candidate> m_buildings;
+  std::vector<Candidate> m_insides;
+};
+
+// Buildings with indoor rooms inside. A building:part is never a candidate.
+Candidates FindCandidates(m2::PointD const & center, ForEachFn const & forEach)
+{
   base::Timer timer;
   std::vector<Candidate> found;
-  std::vector<m2::RectD> indoorAreas;
+  std::vector<std::pair<m2::PointD, double>> indoorAreas;
+  std::vector<Candidate> insides;
 
   forEach(mercator::RectByCenterXYAndSizeInMeters(center, kSearchMeters), [&](FeatureView const & f)
   {
-    // A station whose inside is mapped only as levelled platforms still has an inside.
+    // A transit station that's only level-tagged platforms counts as indoors
     if (f.m_isArea && (f.m_isIndoor || (f.m_isPlatform && f.m_isLeveled)))
-      indoorAreas.push_back(f.m_rect);
+    {
+      indoorAreas.emplace_back(f.Anchor(), f.m_rect.SizeX() * f.m_rect.SizeY());
+      double const area = PolygonArea(f.m_triangles);
+      if (area > 0.0)
+        insides.push_back({Complex{f.m_id, f.m_rect, f.m_triangles, {}, {}}, area, false, f.Anchor()});
+    }
 
     if (!f.m_isBuilding || !f.m_isArea || f.m_isPart)
       return;
@@ -66,29 +77,36 @@ std::vector<Candidate> FindIndoorBuildings(m2::PointD const & center, ForEachFn 
     if (area <= 0.0)
       return;
 
-    // A roof shapes the footprint but must never be a kept outline, or it hides the floor below.
+    // Higher-layer features usually aren't actually part of the building
     bool const stacked = f.m_layer > 0;
     std::vector<FeatureID> members;
     if (!stacked)
       members.push_back(f.m_id);
-    found.push_back({Complex{f.m_id, f.m_rect, f.m_triangles, {}, std::move(members)}, area, stacked});
+    found.push_back({Complex{f.m_id, f.m_rect, f.m_triangles, {}, std::move(members)}, area, stacked, f.Anchor()});
   });
 
   std::vector<Candidate> result;
   for (auto & candidate : found)
   {
     double covered = 0.0;
-    for (auto const & room : indoorAreas)
-      if (candidate.m_complex.Owns(room))
-        covered += room.SizeX() * room.SizeY();
+    for (auto const & [anchor, size] : indoorAreas)
+      if (candidate.m_complex.Contains(anchor))
+        covered += size;
 
     if (covered > 0.0 && covered >= kMinIndoorCoverage * candidate.m_area)
-      result.push_back(std::move(candidate));
+      result.push_back(candidate);
   }
+
+  // Indoor areas inside a building don't need to be their own candidate
+  std::erase_if(insides, [&found](Candidate const & inside)
+  {
+    m2::PointD const c = inside.m_anchor;
+    return std::any_of(found.begin(), found.end(), [&c](Candidate const & b) { return b.m_complex.Contains(c); });
+  });
 
   LOG(LDEBUG, ("Found", found.size(), "building candidates and", indoorAreas.size(), "indoor sub-areas in",
               timer.ElapsedSeconds() * 1000, "ms;", result.size(), "candidates passed the coverage check"));
-  return result;
+  return {std::move(result), std::move(insides)};
 }
 
 // Largest, not smallest, so a complex resolves to its shell rather than a polygon under the center.
@@ -137,6 +155,46 @@ void Glob(Complex & region, std::vector<Candidate> const & pool)
   }
 }
 
+// Complexes can form from multiple indoor areas; name it after the largest for consistency
+void Connect(Complex & region, std::vector<Candidate> const & pool)
+{
+  std::vector<bool> taken(pool.size(), false);
+  std::vector<size_t> frontier;
+  for (size_t i = 0; i < pool.size(); ++i)
+  {
+    if (pool[i].m_complex.m_id == region.m_id)
+    {
+      taken[i] = true;
+      frontier.push_back(i);
+    }
+  }
+
+  double largest = 0.0;
+  while (!frontier.empty())
+  {
+    size_t const i = frontier.back();
+    frontier.pop_back();
+    auto const & from = pool[i].m_complex;
+    if (pool[i].m_area > largest)
+    {
+      largest = pool[i].m_area;
+      region.m_id = from.m_id;
+    }
+
+    for (size_t j = 0; j < pool.size(); ++j)
+    {
+      auto const & to = pool[j].m_complex;
+      if (taken[j] || !from.m_rect.IsIntersect(to.m_rect) || !from.OverlapsPolygon(to.m_triangles))
+        continue;
+
+      taken[j] = true;
+      frontier.push_back(j);
+      region.m_rect.Add(to.m_rect);
+      region.m_triangles.insert(region.m_triangles.end(), to.m_triangles.begin(), to.m_triangles.end());
+    }
+  }
+}
+
 // An inside can reach past its outlines, e.g. a platform running beyond the building above it.
 void AbsorbIndoorGeometry(Complex & region, ForEachFn const & forEach)
 {
@@ -172,7 +230,7 @@ std::vector<double> CollectLevels(Complex const & region, ForEachFn const & forE
     if (parsed.empty())
       return;  // No usable level, so it names no floor. Never assume the ground floor.
 
-    if (!region.Owns(f.m_rect))
+    if (!region.Owns(f))
       return;
 
     for (double const level : parsed)
@@ -196,18 +254,31 @@ std::optional<Complex> ScanForActiveComplex(m2::PointD const & center, ForEachFn
   }
   else
   {
-    auto const pool = FindIndoorBuildings(center, forEach);
-    region = FindSeed(center, pool);
+    auto const candidates = FindCandidates(center, forEach);
+    region = FindSeed(center, candidates.m_buildings);
     if (region)
-      Glob(*region, pool);
+    {
+      Glob(*region, candidates.m_buildings);
+      AbsorbIndoorGeometry(*region, forEach);
+      // Do another absorb round just in case we found a new building
+      size_t const absorbed = region->m_triangles.size();
+      Glob(*region, candidates.m_buildings);
+      if (region->m_triangles.size() != absorbed)
+        AbsorbIndoorGeometry(*region, forEach);
+    }
+    else
+    {
+      // No building, so seed from indoor areas like subway stations
+      region = FindSeed(center, candidates.m_insides);
+      if (region)
+        Connect(*region, candidates.m_insides);
+    }
   }
 
   if (!region)
     return std::nullopt;
 
-  AbsorbIndoorGeometry(*region, forEach);
-
-  // A closet is not somewhere you walk around, and activating on one hides every room nearby.
+  // Reduce noise by setting a minimum complex area
   double const areaM2 = SquareMeters(PolygonArea(region->m_triangles), center);
   if (areaM2 < kMinComplexAreaM2)
   {
@@ -216,11 +287,6 @@ std::optional<Complex> ScanForActiveComplex(m2::PointD const & center, ForEachFn
   }
 
   region->m_levels = CollectLevels(*region, forEach);
-  if (region->m_levels.size() < kMinLevels)
-  {
-    LOG(LDEBUG, ("Rejected complex, found levels", region->m_levels, ", need >=", kMinLevels));
-    return std::nullopt;
-  }
 
   LOG(LDEBUG, ("Activated complex, area =", areaM2, "m2, levels =", region->m_levels));
   return region;

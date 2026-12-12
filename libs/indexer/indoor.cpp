@@ -32,6 +32,22 @@ FeatureView MakeFeatureView(FeatureType & ft, feature::TypesHolder const & types
     ft.ForEachTriangle([&f](m2::PointD const & a, m2::PointD const & b, m2::PointD const & c)
     { f.m_triangles.emplace_back(a, b, c); }, scale);
 
+  if (f.m_isArea && (f.m_isIndoor || f.m_isPlatform))
+  {
+    std::vector<m2::TriangleD> loaded;
+    if (f.m_triangles.empty())
+      ft.ForEachTriangle([&loaded](m2::PointD const & a, m2::PointD const & b, m2::PointD const & c)
+      { loaded.emplace_back(a, b, c); }, scale);
+    auto const & triangles = f.m_triangles.empty() ? loaded : f.m_triangles;
+    if (!triangles.empty() && !m2::IsPointInsideTriangles(f.m_rect.Center(), triangles))
+    {
+      auto const largest = std::max_element(triangles.begin(), triangles.end(),
+                                            [](m2::TriangleD const & a, m2::TriangleD const & b)
+      { return m2::GetTriangleArea(a.p1(), a.p2(), a.p3()) < m2::GetTriangleArea(b.p1(), b.p2(), b.p3()); });
+      f.m_anchor = (largest->p1() + largest->p2() + largest->p3()) / 3.0;
+    }
+  }
+
   return f;
 }
 
@@ -98,6 +114,11 @@ bool Complex::Owns(m2::RectD const & rect) const
   return Contains(rect.Center());
 }
 
+bool Complex::Owns(FeatureView const & f) const
+{
+  return Contains(f.Anchor());
+}
+
 bool Complex::Reaches(m2::RectD const & probe) const
 {
   if (!m_rect.IsIntersect(probe))
@@ -129,9 +150,13 @@ bool Active::Hides(FeatureView const & f) const
     return false;
 
   // Indoor content belongs to a complex, which can grow by proximity
-  bool const mine = f.m_isIndoor ? m_complex->Owns(f.m_rect) : m_complex->Reaches(f.m_rect);
+  bool const mine = f.m_isIndoor ? m_complex->Owns(f) : m_complex->Reaches(f.m_rect);
   if (!mine)
     return f.m_isIndoor;
+
+  // We won't be hiding level-tagged features when there aren't enough levels to do so
+  if (m_complex->m_levels.size() < kMinFilteredLevels)
+    return false;
 
   return !LevelsContain(f.m_level, m_level);
 }
@@ -147,7 +172,7 @@ bool Active::IgnoresLayer(FeatureView const & f) const
     return false;
 
   // Should match the logic of Hides()
-  return f.m_isIndoor ? m_complex->Owns(f.m_rect) : m_complex->Reaches(f.m_rect);
+  return f.m_isIndoor ? m_complex->Owns(f) : m_complex->Reaches(f.m_rect);
 }
 
 bool Active::Sinks(FeatureView const & f) const
@@ -241,8 +266,11 @@ std::vector<double> ParseLevels(std::string_view s)
         failed = true;
         return;
       }
-      for (double l = first; l <= last + kLevelStep / 2; l += kLevelStep)
+      // Avoid inventing half-levels
+      AppendUnique(levels, first);
+      for (double l = std::ceil(first); l < last; l += 1.0)
         AppendUnique(levels, l);
+      AppendUnique(levels, last);
       return;
     }
 

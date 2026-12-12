@@ -92,7 +92,63 @@ UNIT_TEST(IndoorScan_RoomAwayFromCenterDoesNotActivate)
   TEST(indoor::ScanForActiveComplex(faraway, Source(features), nullptr).has_value(), ());
 }
 
-UNIT_TEST(IndoorScan_SingleFloorDoesNotActivate)
+UNIT_TEST(IndoorScan_RescanKeepsTheFootprint)
+{
+  m2::PointD const c(0.0, 0.0);
+  std::vector<FeatureView> const features = {
+      MakeBuilding(1, c, 0.001),
+      MakeRoom(2, c, 0.0004, "0"),
+      MakeRoom(3, m2::PointD(0.0012, 0.0), 0.0004, "-1"),
+      MakeRoom(4, m2::PointD(0.0019, 0.0), 0.0004, "-1"),
+      MakeRoom(5, m2::PointD(0.0026, 0.0), 0.0004, "-1"),
+  };
+
+  auto const first = indoor::ScanForActiveComplex(c, Source(features), nullptr);
+  TEST(first.has_value(), ());
+  auto current = *first;
+  for (int i = 0; i < 3; ++i)
+  {
+    auto const again = indoor::ScanForActiveComplex(c, Source(features), &current);
+    TEST(again.has_value(), ());
+    TEST_EQUAL(again->m_triangles.size(), first->m_triangles.size(), ("a rescan must not creep outward"));
+    TEST_EQUAL(again->m_rect, first->m_rect, ());
+    current = *again;
+  }
+}
+
+UNIT_TEST(IndoorScan_UndergroundWithoutABuildingActivates)
+{
+  m2::PointD const c(0.0, 0.0);
+  std::vector<FeatureView> const features = {
+      MakeRoom(1, c, 0.0004, "-1"),
+      MakeRoom(2, m2::PointD(0.0008, 0.0), 0.0004, "-1"),
+      MakeRoom(3, m2::PointD(0.0016, 0.0), 0.0004, "-2"),
+      MakeRoom(4, m2::PointD(0.01, 0.0), 0.0004, "-3"),
+  };
+
+  auto const complex = indoor::ScanForActiveComplex(c, Source(features), nullptr);
+  TEST(complex.has_value(), ());
+  TEST_EQUAL(complex->m_levels, std::vector<double>({-2.0, -1.0}), ("connected passages join, a distant one does not"));
+  TEST(complex->Contains(m2::PointD(0.0016, 0.0)), ());
+  TEST(!complex->Contains(m2::PointD(0.01, 0.0)), ());
+
+  auto const fromTheOtherEnd = indoor::ScanForActiveComplex(m2::PointD(0.0016, 0.0), Source(features), nullptr);
+  TEST(fromTheOtherEnd.has_value(), ());
+  TEST_EQUAL(fromTheOtherEnd->m_id, complex->m_id, ("the same passages are the same complex"));
+}
+
+UNIT_TEST(IndoorScan_RoomInsideAnUnmappedBuildingDoesNotActivate)
+{
+  m2::PointD const c(0.0, 0.0);
+  std::vector<FeatureView> const features = {
+      MakeBuilding(1, c, 0.01),
+      MakeRoom(2, c, 0.0004, "0"),
+  };
+
+  TEST(!indoor::ScanForActiveComplex(c, Source(features), nullptr).has_value(), ());
+}
+
+UNIT_TEST(IndoorScan_SingleFloorActivates)
 {
   m2::PointD const c(0.0, 0.0);
   std::vector<FeatureView> const features = {
@@ -100,7 +156,9 @@ UNIT_TEST(IndoorScan_SingleFloorDoesNotActivate)
       MakeRoom(2, c, 0.0004, "0"),
   };
 
-  TEST(!indoor::ScanForActiveComplex(c, Source(features), nullptr).has_value(), ());
+  auto const complex = indoor::ScanForActiveComplex(c, Source(features), nullptr);
+  TEST(complex.has_value(), ());
+  TEST_EQUAL(complex->m_levels, std::vector<double>({0.0}), ());
 }
 
 UNIT_TEST(IndoorScan_UntaggedRoomsContributeNoFloor)
@@ -113,7 +171,9 @@ UNIT_TEST(IndoorScan_UntaggedRoomsContributeNoFloor)
   };
 
   // No phantom ground floor, because unparsable and absent levels name nothing.
-  TEST(!indoor::ScanForActiveComplex(c, Source(features), nullptr).has_value(), ());
+  auto const complex = indoor::ScanForActiveComplex(c, Source(features), nullptr);
+  TEST(complex.has_value(), ());
+  TEST(complex->m_levels.empty(), ());
 }
 
 UNIT_TEST(IndoorScan_RoomOutsideBuildingIsNotCounted)
@@ -386,12 +446,12 @@ UNIT_TEST(IndoorScan_PlatformsAloneMakeAStationIndoor)
   TEST_EQUAL(b->m_levels, std::vector<double>({-2.0, 0.0}), ());
 }
 
-UNIT_TEST(IndoorScan_NoBuildingMeansNoIndoorMode)
+UNIT_TEST(IndoorScan_TinyRoomsWithoutABuildingDoNotActivate)
 {
   m2::PointD const c(0.0, 0.0);
   std::vector<FeatureView> const features = {
-      MakeRoom(1, c, 0.0001, "0"),
-      MakeRoom(2, c, 0.0001, "1"),
+      MakeRoom(1, c, 0.00005, "0"),
+      MakeRoom(2, c, 0.00005, "1"),
   };
 
   TEST(!indoor::ScanForActiveComplex(c, Source(features), nullptr).has_value(), ());

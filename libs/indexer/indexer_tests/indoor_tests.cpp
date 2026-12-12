@@ -25,10 +25,12 @@ UNIT_TEST(IndoorLevel_ParseLists)
 
 UNIT_TEST(IndoorLevel_ParseRanges)
 {
-  TEST_EQUAL(indoor::ParseLevels("0-2"), Levels({0.0, 0.5, 1.0, 1.5, 2.0}), ());
-  TEST_EQUAL(indoor::ParseLevels("-2--1"), Levels({-2.0, -1.5, -1.0}), ());
-  TEST_EQUAL(indoor::ParseLevels("0.5-2"), Levels({0.5, 1.0, 1.5, 2.0}), ());
-  TEST_EQUAL(indoor::ParseLevels("0-2.5"), Levels({0.0, 0.5, 1.0, 1.5, 2.0, 2.5}), ());
+  TEST_EQUAL(indoor::ParseLevels("0-2"), Levels({0.0, 1.0, 2.0}), ());
+  TEST_EQUAL(indoor::ParseLevels("-2--1"), Levels({-2.0, -1.0}), ());
+  TEST_EQUAL(indoor::ParseLevels("0.5-2"), Levels({0.5, 1.0, 2.0}), ());
+  TEST_EQUAL(indoor::ParseLevels("0-2.5"), Levels({0.0, 1.0, 2.0, 2.5}), ());
+  TEST_EQUAL(indoor::ParseLevels("-1.5-0.5"), Levels({-1.5, -1.0, 0.0, 0.5}), ());
+  TEST_EQUAL(indoor::ParseLevels("1-1"), Levels({1.0}), ());
 }
 
 UNIT_TEST(IndoorLevel_Normalize)

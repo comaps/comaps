@@ -108,15 +108,15 @@ void CheckPlace(Place const & place)
   // A grid, so one unlucky point in a courtyard is not mistaken for broken detection.
   size_t activated = 0;
   std::shared_ptr<indoor::Complex const> building;
-  m2::PointD bestCentre;
+  m2::PointD bestCenter;
   double const kStep = 0.0004;  // ~45 m
   for (int dy = -2; dy <= 2; ++dy)
   {
     for (int dx = -2; dx <= 2; ++dx)
     {
-      auto const centre = mercator::FromLatLon(place.m_lat + dy * kStep, place.m_lon + dx * kStep);
+      auto const center = mercator::FromLatLon(place.m_lat + dy * kStep, place.m_lon + dx * kStep);
       auto probe = MakeSyncManager(frm);
-      probe.UpdateViewport(MakeScreen(centre, 18));
+      probe.UpdateViewport(MakeScreen(center, 18));
       auto const b = probe.GetComplex();
       if (!b)
         continue;
@@ -124,7 +124,7 @@ void CheckPlace(Place const & place)
       if (!building || b->m_levels.size() > building->m_levels.size())
       {
         building = b;
-        bestCentre = centre;
+        bestCenter = center;
       }
     }
   }
@@ -142,7 +142,7 @@ void CheckPlace(Place const & place)
   TEST_GREATER_OR_EQUAL(levels.size(), 2, ("a real complex has several floors"));
 
   // Every resolved floor must be reachable on the manager that actually found this building.
-  manager.UpdateViewport(MakeScreen(bestCentre, 18));
+  manager.UpdateViewport(MakeScreen(bestCenter, 18));
   for (double const level : levels)
   {
     TEST(manager.SelectLevel(level), ("SelectLevel must accept a resolved floor"));
@@ -321,18 +321,18 @@ UNIT_TEST(IndoorRealData_NothingIndoorUnder3d_BerlinHbf)
   CheckNothingIndoorUnder3d(kBerlinHbf);
 }
 
-std::optional<m2::PointD> FindActiveCentre(Framework & frm, Place const & place)
+std::optional<m2::PointD> FindActiveCenter(Framework & frm, Place const & place)
 {
   double const kStep = 0.0004;
   for (int dy = -2; dy <= 2; ++dy)
   {
     for (int dx = -2; dx <= 2; ++dx)
     {
-      auto const centre = mercator::FromLatLon(place.m_lat + dy * kStep, place.m_lon + dx * kStep);
+      auto const center = mercator::FromLatLon(place.m_lat + dy * kStep, place.m_lon + dx * kStep);
       auto probe = MakeSyncManager(frm);
-      probe.UpdateViewport(MakeScreen(centre, 18));
+      probe.UpdateViewport(MakeScreen(center, 18));
       if (probe.GetComplex())
-        return centre;
+        return center;
     }
   }
   return {};
@@ -345,8 +345,8 @@ UNIT_TEST(IndoorRealData_ToggleActiveFloorShowsOutdoors)
 
   Framework frm(FrameworkParams(false /* m_enableDiffs */));
   frm.RegisterMap(platform::LocalCountryFile::MakeForTesting(kBerlinHbf.m_country));
-  auto const centre = FindActiveCentre(frm, kBerlinHbf);
-  TEST(centre, ("Berlin Hbf must activate somewhere near the station"));
+  auto const center = FindActiveCenter(frm, kBerlinHbf);
+  TEST(center, ("Berlin Hbf must activate somewhere near the station"));
 
   auto manager = MakeSyncManager(frm);
   std::vector<double> reportedLevels;
@@ -356,7 +356,7 @@ UNIT_TEST(IndoorRealData_ToggleActiveFloorShowsOutdoors)
     reportedLevels = levels;
     reportedActive = active;
   });
-  manager.UpdateViewport(MakeScreen(*centre, 18));
+  manager.UpdateViewport(MakeScreen(*center, 18));
   TEST(manager.GetActive().IsOn(), ());
   double const ground = manager.GetActiveLevelValue();
 
@@ -365,8 +365,8 @@ UNIT_TEST(IndoorRealData_ToggleActiveFloorShowsOutdoors)
   TEST(!manager.GetActive().IsOn(), ());
   TEST(!reportedLevels.empty(), ("the picker stays so the user can go back inside"));
 
-  manager.UpdateViewport(MakeScreen(*centre, 18));
-  TEST(manager.IsOutdoors(), ("panning within the same complex keeps it outdoors"));
+  manager.UpdateViewport(MakeScreen(*center, 18));
+  TEST(manager.IsOutdoors(), ("panning within the same complex doesn't reactivate indoor mode"));
 
   auto const levels = manager.GetViewportLevels();
   double const other = levels.front() == ground ? levels.back() : levels.front();
@@ -377,6 +377,51 @@ UNIT_TEST(IndoorRealData_ToggleActiveFloorShowsOutdoors)
   TEST_EQUAL(reportedActive, other, ());
 }
 
+UNIT_TEST(IndoorRealData_PanningBackRestoresTheFloor)
+{
+  if (!HasMap(kBerlinHbf))
+    return;
+
+  Framework frm(FrameworkParams(false /* m_enableDiffs */));
+  frm.RegisterMap(platform::LocalCountryFile::MakeForTesting(kBerlinHbf.m_country));
+  auto const center = FindActiveCenter(frm, kBerlinHbf);
+  TEST(center, ("Berlin Hbf must activate somewhere near the station"));
+
+  auto manager = MakeSyncManager(frm);
+  manager.UpdateViewport(MakeScreen(*center, 18));
+  TEST(manager.GetActive().IsOn(), ());
+  double const ground = manager.GetActiveLevelValue();
+  auto const levels = manager.GetViewportLevels();
+  double const other = levels.front() == ground ? levels.back() : levels.front();
+  TEST(manager.SelectLevel(other), ());
+
+  m2::PointD const nearby = *center + m2::PointD(-0.005, 0.0);
+  manager.UpdateViewport(MakeScreen(nearby, 18));
+  TEST(!manager.IsActive(), ("the center has left the station"));
+  manager.UpdateViewport(MakeScreen(*center, 18));
+  TEST(manager.GetActive().IsOn(), ());
+  TEST_EQUAL(manager.GetActiveLevelValue(), other, ("coming back nearby restores the floor"));
+
+  TEST(manager.ToggleLevel(other), ());
+  manager.UpdateViewport(MakeScreen(nearby, 18));
+  manager.UpdateViewport(MakeScreen(*center, 18));
+  TEST(manager.IsActive(), ());
+  TEST(manager.IsOutdoors(), ("coming back nearby restores outdoors too"));
+
+  TEST(manager.SelectLevel(other), ());
+  double const screenWidth = MakeScreen(*center, 18).ClipRect().SizeX();
+  m2::PointD const offscreen = *center + m2::PointD(manager.GetComplex()->m_rect.SizeX() + 1.5 * screenWidth, 0.0);
+  manager.UpdateViewport(MakeScreen(offscreen, 18));
+  manager.UpdateViewport(MakeScreen(*center, 18));
+  TEST_EQUAL(manager.GetActiveLevelValue(), other, ("scrolled just off screen and back restores the floor"));
+
+  m2::PointD const far = *center + m2::PointD(0.1, 0.0);
+  manager.UpdateViewport(MakeScreen(far, 18));
+  manager.UpdateViewport(MakeScreen(*center, 18));
+  TEST(manager.GetActive().IsOn(), ());
+  TEST_EQUAL(manager.GetActiveLevelValue(), ground, ("scrolling far away and back the floor resets"));
+}
+
 UNIT_TEST(IndoorRealData_ShowFloorOfASelectedFeature)
 {
   if (!HasMap(kBerlinHbf))
@@ -384,11 +429,11 @@ UNIT_TEST(IndoorRealData_ShowFloorOfASelectedFeature)
 
   Framework frm(FrameworkParams(false /* m_enableDiffs */));
   frm.RegisterMap(platform::LocalCountryFile::MakeForTesting(kBerlinHbf.m_country));
-  auto const centre = FindActiveCentre(frm, kBerlinHbf);
-  TEST(centre, ());
+  auto const center = FindActiveCenter(frm, kBerlinHbf);
+  TEST(center, ());
 
   auto probe = MakeSyncManager(frm);
-  probe.UpdateViewport(MakeScreen(*centre, 18));
+  probe.UpdateViewport(MakeScreen(*center, 18));
   auto const complex = probe.GetComplex();
   TEST(complex, ());
   double const ground = probe.GetActiveLevelValue();
@@ -408,11 +453,11 @@ UNIT_TEST(IndoorRealData_ShowFloorOfASelectedFeature)
     if (complex->Contains(point))
       target = std::make_pair(point, levels.front());
   }, complex->m_rect, scales::GetUpperScale());
-  TEST(target, ("the station has leveled features off the ground floor"));
+  TEST(target, ("Hbf has level=* features above the ground floor"));
 
   auto manager = MakeSyncManager(frm);
   manager.ShowFloorOf(target->first, {target->second});
-  manager.UpdateViewport(MakeScreen(*centre, 18));
+  manager.UpdateViewport(MakeScreen(*center, 18));
   TEST_EQUAL(manager.GetActiveLevelValue(), target->second, ("a pending floor applies once its building is found"));
 
   manager.SelectLevel(ground);
