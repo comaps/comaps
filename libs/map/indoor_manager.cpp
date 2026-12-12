@@ -311,7 +311,8 @@ void IndoorManager::ApplyScanResult(std::optional<indoor::Complex> && complex)
     else
     {
       m_activeLevel = ClosestToGround(levels);
-      m_outdoors = false;
+      // Start in outdoor mode for underground complexes so panning over subways won't wipe out whole intersections
+      m_outdoors = m_complex->m_underground;
     }
   }
   else if (!hasLevel(m_activeLevel))
@@ -327,6 +328,12 @@ void IndoorManager::ApplyScanResult(std::optional<indoor::Complex> && complex)
 
   PushToDrape();
   NotifyListener();
+}
+
+indoor::Active IndoorManager::GetActive() const
+{
+  auto shadow = m_complex && m_complex->m_underground ? m_complex : nullptr;
+  return {m_outdoors ? nullptr : m_complex, m_activeLevel, std::move(shadow), m_outdoors ? m_complex : nullptr};
 }
 
 void IndoorManager::PushToDrape()

@@ -247,6 +247,57 @@ UNIT_TEST(IndoorFilter_CurvedCorridorBelongsByItsAnchor)
   TEST(onFloor0.Hides(corridor), ());
 }
 
+UNIT_TEST(IndoorFilter_CorridorCrossingACanopyOverlaps)
+{
+  indoor::Complex canopy;
+  canopy.m_rect = m2::RectD(-10.0, -1.0, 10.0, 1.0);
+  canopy.m_triangles = {m2::TriangleD({-10.0, -1.0}, {10.0, -1.0}, {10.0, 1.0}),
+                        m2::TriangleD({-10.0, -1.0}, {10.0, 1.0}, {-10.0, 1.0})};
+
+  std::vector<m2::TriangleD> const corridor = {m2::TriangleD({-1.0, -10.0}, {1.0, -10.0}, {1.0, 10.0}),
+                                               m2::TriangleD({-1.0, -10.0}, {1.0, 10.0}, {-1.0, 10.0})};
+  TEST(canopy.OverlapsPolygon(corridor), ("neither shape has a corner inside the other"));
+
+  std::vector<m2::TriangleD> const apart = {m2::TriangleD({-10.0, 2.0}, {10.0, 2.0}, {10.0, 3.0})};
+  TEST(!canopy.OverlapsPolygon(apart), ());
+}
+
+UNIT_TEST(IndoorFilter_HidesLinesCrossingTheComplex)
+{
+  auto const complex = UnitComplex();
+  indoor::Active const onFloor0{complex, 0.0};
+  indoor::Active const off;
+  indoor::FeatureView road;
+  road.m_rect = m2::RectD(-5.0, 0.0, 5.0, 0.0);
+
+  std::vector<m2::PointD> const overpass = {{-5.0, 0.0}, {5.0, 0.0}};
+  std::vector<m2::PointD> const inside = {{-0.5, 0.5}, {0.5, 0.5}};
+  std::vector<m2::PointD> const nearby = {{-5.0, 2.0}, {5.0, 2.0}};
+
+  TEST(onFloor0.Covers(road, overpass), ("an overpass with no vertex inside still crosses"));
+  TEST(onFloor0.Covers(road, inside), ());
+  TEST(!onFloor0.Covers(road, nearby), ());
+  TEST(!off.Covers(road, overpass), ());
+
+  auto corridor = road;
+  corridor.m_isLeveled = true;
+  corridor.m_level = "0";
+  TEST(!onFloor0.Covers(corridor, inside), ("leveled lines follow the floor filter instead"));
+
+  auto steps = road;
+  steps.m_isWalkway = true;
+  steps.m_isStreet = true;
+  TEST(!onFloor0.Covers(steps, overpass), ("street level walkways stay on the ground floor"));
+  TEST(indoor::Active({complex, 1.0}).Covers(steps, overpass), ());
+  steps.m_layer = 1;
+  TEST(onFloor0.Covers(steps, overpass), ("a footbridge over the complex still goes"));
+
+  auto driveway = road;
+  driveway.m_isStreet = true;
+  TEST(!onFloor0.Covers(driveway, overpass), ("so do streets, like a covered driveway"));
+  TEST(indoor::Active({complex, 1.0}).Covers(driveway, overpass), ());
+}
+
 UNIT_TEST(IndoorFilter_SingleFloorComplexShowsEverything)
 {
   auto complex = UnitComplex();
@@ -384,25 +435,71 @@ UNIT_TEST(IndoorFilter_SinksSurfaceDetailWhileBelowGround)
   TEST(!indoor::Active({complex, -2.0}).Sinks(leveled), ());
 }
 
-// Roofs and parts over the complex go, its own outlines stay, and neighbors are untouched.
-UNIT_TEST(IndoorFilter_HidesCoveringPartsAndKeepsTheOutline)
+// Buildings over the complex stay drawn beneath the floor, and neighbors are untouched
+UNIT_TEST(IndoorFilter_KeepsBuildingsBeneathTheFloor)
 {
   auto const complex = UnitComplex();
   FeatureID const outline(MwmSet::MwmId(), 7);
   complex->m_id = outline;
   complex->m_members = {outline};
-  indoor::Active const active{complex, 0.0};
+  indoor::Active const active{complex, 1.0};
 
   m2::RectD const over(-0.5, -0.5, 0.5, 0.5);
   m2::RectD const beside(5.0, 5.0, 5.5, 5.5);
 
+  auto roof = Outline(FeatureID(MwmSet::MwmId(), 9), over, false);
+  roof.m_layer = 1;
   TEST(!active.Hides(Outline(outline, over, false)), ("the complex outline stays"));
-  TEST(active.Hides(Outline(FeatureID(MwmSet::MwmId(), 8), over, true)),
-       ("a part stacked over the complex is hidden"));
-  TEST(active.Hides(Outline(FeatureID(MwmSet::MwmId(), 9), over, false)),
-       ("so is a roof mapped as its own building"));
-  TEST(!active.Hides(Outline(FeatureID(MwmSet::MwmId(), 10), beside, false)),
+  TEST(!active.Hides(roof), ("a roof mapped as its own building stays too"));
+  TEST(active.IgnoresLayer(roof), ("but beneath the floor rather than over it"));
+  TEST(!active.Hides(Outline(FeatureID(MwmSet::MwmId(), 10), beside, false)), ());
+  TEST(!active.IgnoresLayer(Outline(FeatureID(MwmSet::MwmId(), 10), beside, false)),
        ("a building beside the complex is left alone"));
-  TEST(!indoor::Active().Hides(Outline(outline, over, false)), ("indoor mode off"));
+}
+
+// A point without a level= inside the complex stands on the ground floor
+UNIT_TEST(IndoorFilter_UnleveledPointsStandOnTheGroundFloor)
+{
+  auto const complex = UnitComplex();
+  auto bench = Poi(m2::RectD(0.1, 0.1, 0.1, 0.1), "");
+  bench.m_isPoint = true;
+  auto away = bench;
+  away.m_rect = m2::RectD(5.0, 5.0, 5.0, 5.0);
+
+  TEST(!indoor::Active({complex, 0.0}).Hides(bench), ());
+  TEST(indoor::Active({complex, 1.0}).Hides(bench), ("not repeated on every floor"));
+  TEST(!indoor::Active({complex, 1.0}).Hides(away), ("outside the complex it is ordinary map content"));
+  TEST(!indoor::Active().Hides(bench), ());
+}
+
+// Outdoors, walkways off the ground hide only inside the complex under the viewport
+UNIT_TEST(IndoorFilter_HidesWalkwaysOffTheGroundInsideTheComplex)
+{
+  auto const complex = UnitComplex();
+  auto passage = Poi(m2::RectD(-0.5, 0.0, 0.5, 0.1), "-1");
+  passage.m_isWalkway = true;
+  auto stairs = passage;
+  stairs.m_level = "-1;0";
+  auto sidewalk = passage;
+  sidewalk.m_level = "0";
+  auto tunnel = passage;
+  tunnel.m_level.clear();
+  tunnel.m_isLeveled = false;
+  tunnel.m_layer = -1;
+  auto rail = passage;
+  rail.m_isWalkway = false;
+  auto underpass = passage;
+  underpass.m_rect = m2::RectD(5.0, 5.0, 5.5, 5.1);
+
+  indoor::Active const outdoors{nullptr, 0.0, nullptr, complex};
+  TEST(outdoors.Hides(passage), ());
+  TEST(outdoors.Hides(stairs), ());
+  TEST(outdoors.Hides(tunnel), ("a sunken walkway without a level counts too"));
+  TEST(!outdoors.Hides(sidewalk), ("the ground floor is the street"));
+  TEST(!outdoors.Hides(rail), ("only walkways and platforms"));
+  TEST(!outdoors.Hides(underpass), ("far from the complex it stays visible"));
+  TEST(!indoor::Active().Hides(passage), ("with no complex around nothing is hidden"));
+  TEST(!indoor::Active({complex, -1.0}).Hides(passage), ("shown on its own floor"));
+  TEST(indoor::Active({complex, 0.0}).Hides(passage), ());
 }
 }  // namespace indoor_manager_tests

@@ -65,7 +65,7 @@ public:
   bool IsOutdoors() const { return m_outdoors; }
   double GetActiveLevelValue() const { return m_activeLevel; }
   std::shared_ptr<indoor::Complex const> GetComplex() const { return m_complex; }
-  indoor::Active GetActive() const { return {m_outdoors ? nullptr : m_complex, m_activeLevel}; }
+  indoor::Active GetActive() const;
 
 private:
   void ScheduleScan(m2::PointD const & center);

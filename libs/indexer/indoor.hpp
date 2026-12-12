@@ -12,6 +12,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 class FeatureType;
@@ -41,6 +42,8 @@ double constexpr kMaxBuildingRectDeg = 0.1;
 double constexpr kMinIndoorCoverage = 0.05;
 // Below this total area, we won't bother activating indoor mode (apx the size of one house)
 double constexpr kMinComplexAreaM2 = 400.0;
+// Below this share of the footprint above ground a complex is underground (Karlsplatz 0, Berlin Hbf 0.46)
+double constexpr kMinAboveGroundCoverage = 0.25;
 // Below this many floors the picker has nothing to hide, so all indoor content draws at once
 size_t constexpr kMinFilteredLevels = 2;
 
@@ -73,7 +76,10 @@ struct FeatureView
   // A building:part, which is always inside a building rather than standalone.
   bool m_isPart = false;
   bool m_isArea = false;
+  bool m_isPoint = false;
   bool m_isIndoor = false;
+  bool m_isWalkway = false;
+  bool m_isStreet = false;
   // A transit platform. With a level=* it's considered indoor, even outside a building
   bool m_isPlatform = false;
   bool m_isLeveled = false;
@@ -108,6 +114,8 @@ struct Complex
   std::vector<double> m_levels;  // sorted, unique, normalized
   // The building outlines that comprise this complex, anything else is considered clutter
   std::vector<FeatureID> m_members;
+  // Too little of the footprint has anything above ground, so the complex opens outdoors and draws as a shadow
+  bool m_underground = false;
 
   // Check before hiding a building, since the complex's outlines still need to be visible
   bool IsMember(FeatureID const & id) const;
@@ -123,13 +131,26 @@ struct Complex
   bool Owns(FeatureView const & f) const;
   // Check if |rect| is drawn over this complex at all, regardless of ownership
   bool Reaches(m2::RectD const & rect) const;
+  // Check if a polyline enters or passes over this complex, even with no vertex inside it
+  bool CrossedBy(std::vector<m2::PointD> const & line) const;
 };
 
 // The active complex and current floor, together. Includes methods for how to draw each feature.
 struct Active
 {
+  Active() = default;
+  // Tests and callers name the complex and floor, adding a shadow or a nearby complex only when there is one
+  Active(std::shared_ptr<Complex const> complex, double level, std::shared_ptr<Complex const> shadow = nullptr,
+         std::shared_ptr<Complex const> nearby = nullptr)
+    : m_complex(std::move(complex)), m_level(level), m_shadow(std::move(shadow)), m_nearby(std::move(nearby))
+  {}
+
   std::shared_ptr<Complex const> m_complex;
   double m_level = 0.0;
+  // An underground complex, drawn as a faint footprint above the landuse and beneath its rooms
+  std::shared_ptr<Complex const> m_shadow;
+  // The complex under the viewport while indoor mode is off, whose raised and sunken walkways wait for it
+  std::shared_ptr<Complex const> m_nearby;
 
   // Check first. The methods below shouldn't fail with indoor mode off, but this is faster.
   bool IsOn() const { return m_complex != nullptr; }
@@ -143,10 +164,13 @@ struct Active
   // Check before drawing a transit platform, which needs to be rendered as a floor rather than in the background.
   bool DrawsAsFloor(FeatureView const & f) const;
 
-  // Check before applying layer=*, since the chosen indoor floor needs to take priority over layer tagging.
+  // Check before applying layer=*, since the floor and the building outlines beneath it outrank layer tagging
   bool IgnoresLayer(FeatureView const & f) const;
 
   // Check for streets, sidewalks, and landuse, which might otherwise cover underground rooms.
   bool Sinks(FeatureView const & f) const;
+
+  // Check for lines crossing the complex, hidden on every floor except street level roads and paths on the ground floor
+  bool Covers(FeatureView const & f, std::vector<m2::PointD> const & line) const;
 };
 }  // namespace indoor

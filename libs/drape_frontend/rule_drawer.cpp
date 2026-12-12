@@ -1,6 +1,8 @@
 #include "drape_frontend/rule_drawer.hpp"
 
 #include "drape_frontend/apply_feature_functors.hpp"
+#include "drape_frontend/area_shape.hpp"
+#include "drape_frontend/color_constants.hpp"
 #include "drape_frontend/engine_context.hpp"
 #include "drape_frontend/metaline_manager.hpp"
 #include "drape_frontend/stylist.hpp"
@@ -8,6 +10,7 @@
 #include "drape_frontend/traffic_renderer.hpp"
 #include "drape_frontend/visual_params.hpp"
 
+#include "indexer/classificator.hpp"
 #include "indexer/feature.hpp"
 #include "indexer/feature_algo.hpp"
 #include "indexer/feature_data.hpp"
@@ -167,6 +170,17 @@ void ExtractTrafficGeometry(FeatureType const & f, df::RoadClass const & roadCla
       }
     }
   }
+}
+
+// Returns true if |types| contains a boundary (administrative, etc)
+bool IsBoundary(feature::TypesHolder const & types)
+{
+  static uint32_t const boundary = classif().GetTypeByPath({"boundary"});
+  return std::any_of(types.begin(), types.end(), [](uint32_t t)
+  {
+    ftype::TruncValue(t, 1);
+    return t == boundary;
+  });
 }
 }  // namespace
 
@@ -368,26 +382,26 @@ void RuleDrawer::ProcessLineStyle(FeatureType & f, Stylist const & s, TInsertSha
     std::vector<m2::SharedSpline> clippedSplines;
 
     auto const metalineSpline = m_context->GetMetalineManager()->GetMetaline(f.GetID());
-    if (metalineSpline.IsNull())
-    {
-      // There is no metaline for this feature.
+    auto const & activeIndoor = m_context->GetIndoor();
+    if (
+        // There is no metaline for this feature, or
+        metalineSpline.IsNull() ||
+        // The metaline crosses an active indoor complex
+        (activeIndoor.IsOn() && activeIndoor.m_complex->CrossedBy(metalineSpline->GetPath()))
+    ) {
+      // Generate text/shields by this feature's geometry, instead of the metaline
       clippedSplines = applyGeom.GetClippedSplines();
     }
     else if (m_usedMetalines.insert(metalineSpline.Get()).second)
     {
-      // Generate additional by metaline, mark metaline spline as used.
+      // Generate text/shields by metaline, mark metaline spline as used.
       clippedSplines = m2::ClipSplineByRect(m_globalRect, metalineSpline);
     }
 
     if (!clippedSplines.empty())
     {
-      // Apply sinkBelowIndoor to a road's casing and dashes as well
       ApplyLineFeatureAdditional applyAdditional(m_context->GetTileKey(), insertShape, f, m_currentScaleGtoP,
                                                  s.GetCaptionDescription(), std::move(clippedSplines));
-      if (m_sinkBelowIndoor)
-        applyAdditional.SinkBelowIndoor();
-      if (m_ignoreLayerForIndoor)
-        applyAdditional.IgnoreLayer();
       applyAdditional.ProcessAdditionalLineRules(s.m_pathtextRule, s.m_shieldRule, m_context->GetTextureManager(),
                                                  s.m_roadShields, m_generatedRoadShields);
     }
@@ -474,7 +488,21 @@ void RuleDrawer::operator()(FeatureType & f)
     if (activeIndoor.Hides(view))
       return;
 
+    // Hide paths that intersect an active indoor complex
+    if (f.GetGeomType() == feature::GeomType::Line && !ftypes::IsIsolineChecker::Instance()(types) &&
+        !IsBoundary(types) && activeIndoor.m_complex->m_rect.IsIntersect(f.GetLimitRect(m_zoomLevel)))
+    {
+      std::vector<m2::PointD> line;
+      f.ForEachPoint([&line](m2::PointD const & p) { line.push_back(p); }, m_zoomLevel);
+      if (activeIndoor.Covers(view, line))
+        return;
+    }
+
     m_flattenedByIndoor = FlattenedByIndoor(f);
+    // Hide non-indoor areas that overlap an active indoor complex (overpasses, canopies, etc)
+    if (m_flattenedByIndoor && view.m_layer > 0 && !view.m_isIndoor && !view.m_isLeveled && !view.m_isBuilding &&
+        f.GetID() != activeIndoor.m_complex->m_id)
+      return;
     m_indoorFloor = activeIndoor.DrawsAsFloor(view);
     m_sinkBelowIndoor = activeIndoor.Sinks(view);
     m_ignoreLayerForIndoor = activeIndoor.IgnoresLayer(view);
@@ -482,6 +510,12 @@ void RuleDrawer::operator()(FeatureType & f)
   else if (ftypes::IsIndoorChecker::Instance()(types))
   {
     // Make sure indoor styles start at z17
+    return;
+  }
+  else if (activeIndoor.m_nearby && activeIndoor.m_nearby->m_rect.IsIntersect(f.GetLimitRect(m_zoomLevel)) &&
+           activeIndoor.Hides(indoor::MakeFeatureView(f, types, m_zoomLevel, false /* withGeometry */)))
+  {
+    // Walkways off the ground inside a complex wait for indoor mode
     return;
   }
 
@@ -559,6 +593,48 @@ void RuleDrawer::operator()(FeatureType & f)
     geomShapes.swap(m_mapShapes[df::GeometryType]);
     m_context->Flush(std::move(geomShapes));
   }
+}
+
+void RuleDrawer::DrawIndoorShadow()
+{
+  auto const & shadow = m_context->GetIndoor().m_shadow;
+  if (!shadow || !shadow->m_rect.IsIntersect(m_globalRect) || CheckCancelled())
+    return;
+
+  std::vector<m2::PointD> triangles;
+  auto const addClipped = [&triangles](m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3)
+  {
+    triangles.push_back(p1);
+    triangles.push_back(p2);
+    triangles.push_back(p3);
+  };
+  for (auto const & t : shadow->m_triangles)
+  {
+    // Wind every triangle the same way ApplyAreaFeature does
+    double const cross = m2::CrossProduct(t.p2() - t.p1(), t.p3() - t.p1());
+    if (cross < 0)
+      m2::ClipTriangleByRect(m_globalRect, t.p1(), t.p2(), t.p3(), addClipped);
+    else if (cross > 0)
+      m2::ClipTriangleByRect(m_globalRect, t.p1(), t.p3(), t.p2(), addClipped);
+  }
+  if (triangles.empty())
+    return;
+
+  double constexpr kIndoorShadowDepth = -10000.0;
+  // Each style sets this in drape_colors.mapcss, darker at night so it still shows
+  df::ColorConstant const kIndoorShadowColor = "IndoorShadow";
+  AreaViewParams params;
+  params.m_tileCenter = m_globalRect.Center();
+  params.m_depth = kIndoorShadowDepth;
+  params.m_color = df::GetColorConstant(kIndoorShadowColor);
+  params.m_baseGtoPScale = m_currentScaleGtoP;
+  params.m_depthFunction = dp::TestFunction::Less;
+
+  auto shape = make_unique_dp<AreaShape>(std::move(triangles), BuildingOutline(), params);
+  shape->Prepare(m_context->GetTextureManager());
+  TMapShapes shapes;
+  shapes.push_back(std::move(shape));
+  m_context->Flush(std::move(shapes));
 }
 
 #ifdef DRAW_TILE_NET

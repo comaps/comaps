@@ -61,6 +61,8 @@ colors
   TrafficArrowLight-color: #C4C4C4;
   TrafficArrowDark-color: #191919;
   TrafficOutline-color: #383838;
+  IndoorShadow-color: #000000;
+  IndoorShadow-opacity: 0.2;
   RoadShieldBlackText-color: #212121;
   RoadShieldWhiteText-color: #B7B6B6;
   RoadShieldUKYellowText-color: #B49E0E;

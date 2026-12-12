@@ -215,13 +215,43 @@ void AbsorbIndoorGeometry(Complex & region, ForEachFn const & forEach)
   }
 }
 
-// Levels of indoor content the complex owns.
-std::vector<double> CollectLevels(Complex const & region, ForEachFn const & forEach)
+// Grid-sample a complex to see how much of the area is above ground (transit hubs vs subway stations)
+bool MostlyUnderground(Complex const & region, std::vector<m2::TriangleD> const & aboveGround)
+{
+  size_t constexpr kGrid = 32;
+  size_t inside = 0, covered = 0;
+  m2::RectD const & r = region.m_rect;
+  for (size_t i = 0; i < kGrid; ++i)
+  {
+    for (size_t j = 0; j < kGrid; ++j)
+    {
+      m2::PointD const p(r.minX() + (i + 0.5) * r.SizeX() / kGrid, r.minY() + (j + 0.5) * r.SizeY() / kGrid);
+      if (!region.Contains(p))
+        continue;
+      ++inside;
+      if (std::any_of(aboveGround.begin(), aboveGround.end(),
+                      [&p](m2::TriangleD const & t) { return m2::IsPointInsideTriangle(p, t.p1(), t.p2(), t.p3()); }))
+        ++covered;
+    }
+  }
+  return inside > 0 && covered < kMinAboveGroundCoverage * inside;
+}
+
+// Levels of indoor content the complex owns, and whether it's mostly underground
+void CollectLevels(Complex & region, ForEachFn const & forEach)
 {
   std::vector<double> levels;
+  std::vector<m2::TriangleD> aboveGround;
 
   forEach(region.m_rect, [&](FeatureView const & f)
   {
+    // Assume that buildings are above-ground unless specified
+    if (f.m_isBuilding && f.m_isArea && f.m_layer >= 0 && region.IsMember(f.m_id))
+    {
+      aboveGround.insert(aboveGround.end(), f.m_triangles.begin(), f.m_triangles.end());
+      return;
+    }
+
     // The same predicate Active::Hides uses, so every floor it can hide is one the picker offers.
     if (!f.NamesAFloor())
       return;
@@ -236,10 +266,14 @@ std::vector<double> CollectLevels(Complex const & region, ForEachFn const & forE
     for (double const level : parsed)
       if (std::find(levels.begin(), levels.end(), level) == levels.end())
         levels.push_back(level);
+
+    if (f.m_isArea && parsed.back() >= 0.0)
+      aboveGround.insert(aboveGround.end(), f.m_triangles.begin(), f.m_triangles.end());
   });
 
   std::sort(levels.begin(), levels.end());
-  return levels;
+  region.m_levels = std::move(levels);
+  region.m_underground = MostlyUnderground(region, aboveGround);
 }
 }  // namespace
 
@@ -286,9 +320,10 @@ std::optional<Complex> ScanForActiveComplex(m2::PointD const & center, ForEachFn
     return std::nullopt;
   }
 
-  region->m_levels = CollectLevels(*region, forEach);
+  CollectLevels(*region, forEach);
 
-  LOG(LDEBUG, ("Activated complex, area =", areaM2, "m2, levels =", region->m_levels));
+  LOG(LDEBUG, ("Activated complex, area =", areaM2, "m2, levels =", region->m_levels, "underground =",
+               region->m_underground));
   return region;
 }
 }  // namespace indoor

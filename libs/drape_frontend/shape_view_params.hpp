@@ -6,6 +6,7 @@
 
 #include "drape/color.hpp"
 #include "drape/drape_global.hpp"
+#include "drape/graphics_context.hpp"
 #include "drape/stipple_pen_resource.hpp"
 
 #include "kml/type_utils.hpp"
@@ -77,6 +78,8 @@ struct AreaViewParams : CommonViewParams
   bool m_is3D = false;
   bool m_hatching = false;
   double m_baseGtoPScale = 1.0;
+  // Less paints each pixel once where triangles of one shape overlap, so translucent fills don't darken twice
+  dp::TestFunction m_depthFunction = dp::TestFunction::LessOrEqual;
 };
 
 struct LineViewParams : CommonViewParams

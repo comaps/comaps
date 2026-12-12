@@ -4,6 +4,9 @@
 #include "indexer/feature_meta.hpp"
 #include "indexer/ftypes_matcher.hpp"
 
+#include "geometry/robust_orientation.hpp"
+#include "geometry/segment2d.hpp"
+
 #include "base/string_utils.hpp"
 
 #include <algorithm>
@@ -13,15 +16,45 @@
 
 namespace indoor
 {
+namespace
+{
+class IsWalkwayChecker : public ftypes::BaseChecker
+{
+  IsWalkwayChecker()
+  {
+    Classificator const & c = classif();
+    for (char const * type : {"corridor", "elevator", "footway", "ladder", "path", "pedestrian", "steps"})
+      m_types.push_back(c.GetTypeByPath({"highway", type}));
+  }
+
+public:
+  DECLARE_CHECKER_INSTANCE(IsWalkwayChecker);
+};
+
+// Walkways and platforms with a level or layer other than ground (usually indoor footways)
+bool OffTheGround(FeatureView const & f)
+{
+  if (!f.m_isWalkway && !f.m_isPlatform)
+    return false;
+  if (!f.m_isLeveled)
+    return f.m_layer != 0;
+  auto const levels = ParseLevels(f.m_level);
+  return std::any_of(levels.begin(), levels.end(), [](double level) { return !LevelsEqual(level, 0.0); });
+}
+}  // namespace
+
 FeatureView MakeFeatureView(FeatureType & ft, feature::TypesHolder const & types, int scale, bool withGeometry)
 {
   FeatureView f;
   f.m_id = ft.GetID();
   f.m_isArea = ft.GetGeomType() == feature::GeomType::Area;
+  f.m_isPoint = ft.GetGeomType() == feature::GeomType::Point;
   f.m_isPart = ftypes::IsBuildingPartChecker::Instance()(types);
   f.m_isBuilding = f.m_isPart || ftypes::IsBuildingChecker::Instance()(types);
   f.m_isIndoor = ftypes::IsIndoorChecker::Instance()(types);
   f.m_isPlatform = ftypes::IsPlatformChecker::Instance()(types);
+  f.m_isWalkway = IsWalkwayChecker::Instance()(types);
+  f.m_isStreet = f.m_isWalkway || ftypes::IsWayChecker::Instance()(types);
   f.m_level = ft.GetMetadata(feature::Metadata::FMD_LEVEL);
   f.m_isLeveled = !f.m_level.empty();
   f.m_layer = ft.GetLayer();
@@ -69,6 +102,28 @@ bool Complex::ContainsPolygon(std::vector<m2::TriangleD> const & triangles) cons
   return true;
 }
 
+namespace
+{
+bool SegmentsCross(m2::PointD const & a, m2::PointD const & b, m2::PointD const & c, m2::PointD const & d)
+{
+  // Check actual crossing with OrientedS so shared walls and touching corners don't count
+  return m2::robust::OrientedS(a, b, c) * m2::robust::OrientedS(a, b, d) < 0.0 &&
+         m2::robust::OrientedS(c, d, a) * m2::robust::OrientedS(c, d, b) < 0.0;
+}
+
+// Check for crossing segments between two triangles
+bool TrianglesCross(m2::TriangleD const & x, m2::TriangleD const & y)
+{
+  m2::PointD const xs[] = {x.p1(), x.p2(), x.p3()};
+  m2::PointD const ys[] = {y.p1(), y.p2(), y.p3()};
+  for (size_t i = 0; i < 3; ++i)
+    for (size_t j = 0; j < 3; ++j)
+      if (SegmentsCross(xs[i], xs[(i + 1) % 3], ys[j], ys[(j + 1) % 3]))
+        return true;
+  return false;
+}
+}  // namespace
+
 bool Complex::OverlapsPolygon(std::vector<m2::TriangleD> const & triangles) const
 {
   if (triangles.empty())
@@ -106,6 +161,21 @@ bool Complex::OverlapsPolygon(std::vector<m2::TriangleD> const & triangles) cons
         return true;
   }
 
+  // Count shapes that cross edge to edge, like a corridor under a long platform roof
+  for (auto const & mine : m_triangles)
+  {
+    m2::RectD box;
+    box.Add(mine.p1());
+    box.Add(mine.p2());
+    box.Add(mine.p3());
+    if (!box.IsIntersect(other))
+      continue;
+
+    for (auto const & t : triangles)
+      if (TrianglesCross(mine, t))
+        return true;
+  }
+
   return false;
 }
 
@@ -136,17 +206,57 @@ bool Complex::Reaches(m2::RectD const & probe) const
   });
 }
 
+bool Complex::CrossedBy(std::vector<m2::PointD> const & line) const
+{
+  if (line.empty())
+    return false;
+
+  m2::RectD bounds;
+  for (auto const & p : line)
+    bounds.Add(p);
+  if (!m_rect.IsIntersect(bounds))
+    return false;
+
+  for (auto const & p : line)
+    if (Contains(p))
+      return true;
+
+  for (size_t i = 1; i < line.size(); ++i)
+  {
+    m2::RectD segment(line[i - 1], line[i]);
+    if (!m_rect.IsIntersect(segment))
+      continue;
+
+    for (auto const & t : m_triangles)
+    {
+      m2::RectD box;
+      box.Add(t.p1());
+      box.Add(t.p2());
+      box.Add(t.p3());
+      if (!box.IsIntersect(segment))
+        continue;
+      if (m2::SegmentsIntersect(line[i - 1], line[i], t.p1(), t.p2()) ||
+          m2::SegmentsIntersect(line[i - 1], line[i], t.p2(), t.p3()) ||
+          m2::SegmentsIntersect(line[i - 1], line[i], t.p3(), t.p1()))
+        return true;
+    }
+  }
+  return false;
+}
+
 bool Active::Hides(FeatureView const & f) const
 {
-  // Rooms and walls stay invisible until you are actually inside a building
+  // Outdoors, walkways off the ground only hide inside a complex, so far-off underpasses stay visible
   if (m_complex == nullptr)
-    return f.m_isIndoor;
+    return f.m_isIndoor || (m_nearby && OffTheGround(f) && m_nearby->Reaches(f.m_rect));
 
-  // Keep the complex's outlines, but hide roofs and building parts stacked on top
+  // Show building outlines even in indoor mode
   if (f.m_isBuilding && !f.m_isIndoor)
-    return m_complex->Owns(f.m_rect) && !m_complex->IsMember(f.m_id);
+    return false;
 
-  if (!f.NamesAFloor())
+  // Assume ground floor when not specified
+  bool const grounded = f.m_isPoint && !f.m_isLeveled && m_complex->Contains(f.m_rect.Center());
+  if (!f.NamesAFloor() && !grounded)
     return false;
 
   // Indoor content belongs to a complex, which can grow by proximity
@@ -158,6 +268,8 @@ bool Active::Hides(FeatureView const & f) const
   if (m_complex->m_levels.size() < kMinFilteredLevels)
     return false;
 
+  if (f.m_isPoint && !f.m_isLeveled)
+    return !LevelsEqual(m_level, 0.0);
   return !LevelsContain(f.m_level, m_level);
 }
 
@@ -168,8 +280,10 @@ bool Active::Flattens(std::vector<m2::TriangleD> const & triangles) const
 
 bool Active::IgnoresLayer(FeatureView const & f) const
 {
-  if (m_complex == nullptr || (!f.m_isIndoor && !f.m_isLeveled))
+  if (m_complex == nullptr || (!f.m_isIndoor && !f.m_isLeveled && !f.m_isBuilding))
     return false;
+  if (f.m_isBuilding && !f.m_isIndoor)
+    return m_complex->Reaches(f.m_rect);
 
   // Should match the logic of Hides()
   return f.m_isIndoor ? m_complex->Owns(f) : m_complex->Reaches(f.m_rect);
@@ -186,6 +300,18 @@ bool Active::Sinks(FeatureView const & f) const
     return false;
 
   return m_complex->Reaches(f.m_rect);
+}
+
+bool Active::Covers(FeatureView const & f, std::vector<m2::PointD> const & line) const
+{
+  if (m_complex == nullptr || f.m_isIndoor || f.m_isLeveled || f.m_isBuilding)
+    return false;
+  if (!m_complex->CrossedBy(line))
+    return false;
+  // Assume streets and walkways are ground floor unless specified
+  if (f.m_isStreet && f.m_layer == 0)
+    return !LevelsEqual(m_level, 0.0);
+  return true;
 }
 
 bool Active::DrawsAsFloor(FeatureView const & f) const

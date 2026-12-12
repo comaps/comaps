@@ -335,7 +335,8 @@ void ReadManager::SetIsolinesEnabled(bool isolinesEnabled)
 
 void ReadManager::SetIndoor(indoor::Active const & indoor)
 {
-  if (m_indoor.m_level != indoor.m_level || m_indoor.m_complex != indoor.m_complex)
+  if (m_indoor.m_level != indoor.m_level || m_indoor.m_complex != indoor.m_complex ||
+      m_indoor.m_shadow != indoor.m_shadow || m_indoor.m_nearby != indoor.m_nearby)
   {
     m_modeChanged = true;
     m_indoor = indoor;

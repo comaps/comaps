@@ -54,6 +54,9 @@ public:
   void DrawTileNet();
 #endif
 
+  // Draws the footprint of an underground complex the user is outdoors of
+  void DrawIndoorShadow();
+
 private:
   void ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s, TInsertShapeFn const & insertShape);
   void ProcessLineStyle(FeatureType & f, Stylist const & s, TInsertShapeFn const & insertShape);
