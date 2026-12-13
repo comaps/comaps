@@ -807,18 +807,9 @@ void FrontendRenderer::AcceptMessage(ref_ptr<Message> message)
     {
       auto const pt = msg->GetOptionalPosition();
       if (pt || m_dragBoundArea.empty())
-      {
-        int zoom = kDoNotChangeZoom;
-        if (GetCurrentZoom() < scales::GetAddNewPlaceScale())
-          zoom = scales::GetAddNewPlaceScale();
-        AddUserEvent(make_unique_dp<SetCenterEvent>(
-            pt ? *pt : m_userEventStream.GetCurrentScreen().GlobalRect().Center(), zoom, true /* isAnim */,
-            false /* trackVisibleViewport */, nullptr /* parallelAnimCreator */));
-      }
+        MoveToChoosePositionMark(pt ? *pt : m_userEventStream.GetCurrentScreen().GetOrg(), true /* applyZoom */);
       else
-      {
         PullToBoundArea(true /* randomPlace */, true /* applyZoom */);
-      }
     }
     break;
   }
@@ -1333,12 +1324,22 @@ void FrontendRenderer::PullToBoundArea(bool randomPlace, bool applyZoom)
   {
     m2::PointD const dest = randomPlace ? m2::GetRandomPointInsideTriangles(m_dragBoundArea)
                                         : m2::ProjectPointToTriangles(center, m_dragBoundArea);
-    int zoom = kDoNotChangeZoom;
-    if (applyZoom && GetCurrentZoom() < scales::GetAddNewPlaceScale())
-      zoom = scales::GetAddNewPlaceScale();
-    AddUserEvent(make_unique_dp<SetCenterEvent>(dest, zoom, true /* isAnim */, false /* trackVisibleViewport */,
-                                                nullptr /* parallelAnimCreator */));
+    MoveToChoosePositionMark(dest, applyZoom);
   }
+}
+
+void FrontendRenderer::MoveToChoosePositionMark(m2::PointD const & pt, bool applyZoom)
+{
+  ScreenBase screen;
+  m_userEventStream.GetTargetScreen(screen);
+  if (applyZoom && GetCurrentZoom() < scales::GetAddNewPlaceScale())
+    screen.SetFromParams(pt, screen.GetAngle(), GetScreenScale(scales::GetAddNewPlaceScale()));
+  else
+    screen.SetOrg(pt);
+
+  // The mark is in the center of the screen, while SetCenterEvent uses the center of the visible viewport.
+  AddUserEvent(make_unique_dp<SetAnyRectEvent>(screen.GlobalRect(), true /* isAnim */, false /* fitInViewport */,
+                                               false /* useVisibleViewport */));
 }
 
 void FrontendRenderer::ProcessSelection(ref_ptr<SelectObjectMessage> msg)

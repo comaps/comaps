@@ -303,6 +303,7 @@ private:
   std::pair<FeatureID, kml::MarkId> GetVisiblePOI(m2::RectD const & pixelRect);
 
   void PullToBoundArea(bool randomPlace, bool applyZoom);
+  void MoveToChoosePositionMark(m2::PointD const & pt, bool applyZoom);
 
   void ProcessSelection(ref_ptr<SelectObjectMessage> msg);
 
