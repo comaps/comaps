@@ -2023,5 +2023,8 @@
     },
     "landuse-industrial-scrap_yard": {
         "defaultMessage": "5Scrap Yard|scrapyard|junkyard|wrecking yard"
+    },
+    "xmas-tree": {
+        "defaultMessage": "4Christmas Tree|Xmas tree|U+1F384"
     }
 }
