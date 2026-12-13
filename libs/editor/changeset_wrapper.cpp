@@ -17,7 +17,8 @@ std::string_view constexpr kVowels = "aeiouy";
 
 std::string_view constexpr kMainTags[] = {"amenity", "shop",     "tourism",  "historic",   "craft",     "emergency",
                                           "barrier", "highway",  "office",   "leisure",    "waterway",  "natural",
-                                          "place",   "entrance", "man_made", "healthcare", "attraction"};
+                                          "place",   "entrance", "man_made", "healthcare", "attraction",
+                                          "xmas:feature"};
 
 std::string GetTypeForFeature(editor::XMLFeature const & node)
 {
@@ -36,6 +37,8 @@ std::string GetTypeForFeature(editor::XMLFeature const & node)
         return value.erase(value.size() - 1);
       else if (key == "healthcare" && value == "alternative")
         return "alternative medicine";
+      else if (key == "xmas:feature")
+        return value.insert(0, "Christmas ");  // "christmas tree"
       return value;
     }
   }
