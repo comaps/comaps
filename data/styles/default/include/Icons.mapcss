@@ -75,6 +75,7 @@ node|z16-[natural=beach],
 area|z14-[natural=bare_rock],
 node|z17-[natural=rock],
 node|z17-[natural=tree],
+node|z17-[xmas:feature=tree],
 {text: name;text-color: @poi_label;text-position: center;text-offset: 1;}
 
 node|z13-[natural=peak][!name],
@@ -216,7 +217,7 @@ node|z17-[natural=tree][name],
 node|z18-[natural=tree][!name],
 {icon-image: tree-m.svg;}
 
-node|z18-[xmas:feature=tree],
+node|z17-[xmas:feature=tree],
 {icon-image: christmas-tree-m.svg;}
 
 /* 3. TRANSPORT */

@@ -1476,6 +1476,9 @@ leisure-park-private                                # icon z14- (also has captio
 leisure-swimming_pool-private                       # icon z17- (also has caption(optional) z17-, area z13-)
 === 100
 
+xmas-tree                                           # icon z17- (also has caption(optional) z17-)
+=== 7
+
 natural-tree                                        # icon z17- (also has caption(optional) z17-)
 === 6
 
@@ -2445,9 +2448,6 @@ natural-tree                                        # icon z17- (also has captio
 # shop                                              # caption(optional) z18- (also has icon z18-)
 # === -9530
 
-xmas-tree                                           # icon z18-
-=== -9540
-
 # amenity-bbq                                       # caption(optional) z18- (also has icon z18-)
 # amenity-luggage_locker                            # caption(optional) z19- (also has icon z17-)
 # amenity-public_bookcase                           # caption(optional) z18- (also has icon z18-)
@@ -2593,6 +2593,9 @@ emergency-fire_hydrant                              # icon z19- (also has captio
 emergency-life_ring                                 # icon z19- (also has caption(optional) z19-)
 power-substation                                    # icon z17- (also has caption(optional) z18-, area z13-)
 === -9990
+
+# xmas-tree                                         # caption(optional) z17- (also has icon z17-)
+# === -9993
 
 # natural-tree                                      # caption(optional) z17- (also has icon z17-)
 # === -9994
