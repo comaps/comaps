@@ -217,7 +217,7 @@
 /* Text in menu */
 "rate_the_app" = "Valore la aplicación";
 /* Text in menu */
-"help" = "Ayuda";
+"about_and_help" = "Sobre y Ayuda";
 /* Button in the main Help dialog */
 "faq" = "Preguntas frecuentes";
 /* Button in the main menu */
