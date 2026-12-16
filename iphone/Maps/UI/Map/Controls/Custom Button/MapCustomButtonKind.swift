@@ -35,7 +35,7 @@ extension MapCustomButton {
                 case .settings:
                     return String(localized: "settings")
                 case .information:
-                    return String(localized: "help")
+                    return String(localized: "about_and_help")
             }
         }
         

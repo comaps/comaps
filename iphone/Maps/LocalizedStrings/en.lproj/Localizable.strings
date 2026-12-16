@@ -231,6 +231,8 @@
 "rate_the_app" = "Rate the app";
 /* Text in menu */
 "help" = "Help";
+/* Text in menu */
+"about_and_help" = "About & Help";
 /* Button in the main Help dialog */
 "faq" = "Frequently Asked Questions";
 /* Button in the main menu */
