@@ -419,7 +419,7 @@ void Arrow3d::Render(ref_ptr<dp::GraphicsContext> context, ref_ptr<gpu::ProgramM
   }
 
   // Render outline.
-  if (m_shadowMesh && m_enableOutline && routingMode)
+  if (m_shadowMesh && m_enableOutline)
   {
     dp::Color const outlineColor = df::GetColorConstant(df::kArrow3DOutlineColor);
     RenderArrow(context, mng, *m_shadowMesh, screen, gpu::Program::Arrow3dOutline, outlineColor, 0.0f /* dz */,
