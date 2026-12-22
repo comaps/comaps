@@ -168,6 +168,14 @@
 "pref_appearance_light" = "Light";
 /* Settings "Appearance" category: "Dark" title, should be consistent with the pref_appearance_title translation. */
 "pref_appearance_dark" = "Dark";
+/* Title of the one-time alert about the new dark map style */
+"auto_appearance_alert_title" = "New dark mode style";
+/* Message of the one-time alert about the new dark map style, "Auto" should be consistent with the auto translation */
+"auto_appearance_alert_message" = "The dark map style has been reworked for increased contrast and brightness.\n\nDark maps were previously disabled by default. Switch to Auto and CoMaps will follow your device's system setting.\n\nYou can change this later in Settings.";
+/* Button in the one-time alert about the new dark map style that sets the app and map appearance to "Auto" */
+"auto_appearance_alert_confirm" = "Switch to Auto";
+/* Button in the one-time alert about the new dark map style that leaves the appearance settings unchanged */
+"auto_appearance_alert_keep" = "Keep Current";
 /* Generic «Disabled» string */
 "disabled" = "Disabled";
 /* Generic «Off» string */

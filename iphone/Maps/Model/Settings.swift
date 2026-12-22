@@ -20,6 +20,9 @@ import Combine
     /// Key for storing the map appearance in the user defaults
     static private let userDefaultsKeyMapAppearance = "MapAppearance"
     
+    /// Key for storing if we have alerted the user to the reworked dark mode style in December 2026 release
+    static private let userDefaultsKeyHasOfferedAutoAppearance = "HasOfferedAutoAppearance"
+    
     
     /// The notification name for changing the power saving adjustments
     @objc static let changePowerSavingAdjustmentsNotificationName: Notification.Name = Notification.Name(rawValue: "ChangePowerSavingAdjustments")
@@ -503,6 +506,20 @@ import Combine
                     completionHandler?(false)
             }
         }
+    }
+    
+    /// If the user should be offered the recommended auto appearance setting, in conjunction with the December 2026 release
+    @objc static func shouldOfferAutoAppearance() -> Bool {
+        guard !UserDefaults.standard.bool(forKey: userDefaultsKeyHasOfferedAutoAppearance) else { return false }
+        
+        UserDefaults.standard.set(true, forKey: userDefaultsKeyHasOfferedAutoAppearance)
+        return !FirstSession.isFirstSession() && (mapAppearance == .light || appearance == .light)
+    }
+    
+    
+    static func switchAppearancesToAuto() {
+        appearance = .auto
+        mapAppearance = .auto
     }
     
     

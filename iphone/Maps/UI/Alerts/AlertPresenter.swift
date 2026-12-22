@@ -263,6 +263,15 @@ final class AlertPresenter: NSObject {
                         onConfirm: onTurnOff)
   }
 
+  @objc
+  func presentAutoAppearanceAlert() {
+    presentDefaultAlert(title: L("auto_appearance_alert_title"),
+                        message: L("auto_appearance_alert_message"),
+                        confirmTitle: L("auto_appearance_alert_confirm"),
+                        cancelTitle: L("auto_appearance_alert_keep"),
+                        onConfirm: { Settings.switchAppearancesToAuto() })
+  }
+
   func presentCreateBookmarkCategoryAlert(maxCharacters: Int,
                                           minCharacters: Int,
                                           onCreate: @escaping (String) -> Bool) {
