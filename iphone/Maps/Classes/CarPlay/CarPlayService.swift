@@ -234,7 +234,9 @@ final class CarPlayService: NSObject {
     // Apply the visual-scale change (and its GPU context reset) before the theme switch,
     // so the context teardown doesn't race with an in-flight route recache from the style change.
     updateMapHost()
-    ThemeManager.invalidate()
+    if !needsHostAppearanceRefresh {
+      ThemeManager.invalidate()
+    }
   }
 
   private var pendingTeardown: DispatchWorkItem?
@@ -691,6 +693,7 @@ final class CarPlayService: NSObject {
       FrameworkHelper.setCarScreenMode(false)
       CarPlayWindowScaleAdjuster.updateAppearance(toWindow: nil, isCarplayActivated: false)
     }
+    ThemeManager.invalidate()
   }
 
   @objc private func applicationDidBecomeActive() {
