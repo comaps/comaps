@@ -38,6 +38,8 @@
 		27362BB32F4240CE00BCB1FB /* MapCustomButtonKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362B9D2F4240CE00BCB1FB /* MapCustomButtonKind.swift */; };
 		27362BB42F4240CE00BCB1FB /* MapMoreButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362BA72F4240CE00BCB1FB /* MapMoreButton.swift */; };
 		27362BB82F4258B900BCB1FB /* MapModePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362BB72F4258B100BCB1FB /* MapModePicker.swift */; };
+		F1CCC634BC86143EF461A4CB /* MapFloorPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62B2131ACE77A283B37252CA /* MapFloorPicker.swift */; };
+		431C51583B94407355971A6D /* MapFloorPickerSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C5CE0A4420439FFC1201322 /* MapFloorPickerSelection.swift */; };
 		27362BBD2F4284BF00BCB1FB /* drules_proto_walking_dark.bin in Resources */ = {isa = PBXBuildFile; fileRef = 27362BB92F4284BF00BCB1FB /* drules_proto_walking_dark.bin */; };
 		27362BBE2F4284BF00BCB1FB /* drules_proto_walking_outdoor_dark.bin in Resources */ = {isa = PBXBuildFile; fileRef = 27362BBB2F4284BF00BCB1FB /* drules_proto_walking_outdoor_dark.bin */; };
 		27362BBF2F4284BF00BCB1FB /* drules_proto_walking_outdoor_light.bin in Resources */ = {isa = PBXBuildFile; fileRef = 27362BBC2F4284BF00BCB1FB /* drules_proto_walking_outdoor_light.bin */; };
@@ -784,6 +786,8 @@
 		27362BA52F4240CE00BCB1FB /* MapButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapButtonStyle.swift; sourceTree = "<group>"; };
 		27362BA72F4240CE00BCB1FB /* MapMoreButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapMoreButton.swift; sourceTree = "<group>"; };
 		27362BB72F4258B100BCB1FB /* MapModePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapModePicker.swift; sourceTree = "<group>"; };
+		62B2131ACE77A283B37252CA /* MapFloorPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapFloorPicker.swift; sourceTree = "<group>"; };
+		8C5CE0A4420439FFC1201322 /* MapFloorPickerSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapFloorPickerSelection.swift; sourceTree = "<group>"; };
 		27362BB92F4284BF00BCB1FB /* drules_proto_walking_dark.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = drules_proto_walking_dark.bin; path = ../../data/drules_proto_walking_dark.bin; sourceTree = "<group>"; };
 		27362BBA2F4284BF00BCB1FB /* drules_proto_walking_light.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = drules_proto_walking_light.bin; path = ../../data/drules_proto_walking_light.bin; sourceTree = "<group>"; };
 		27362BBB2F4284BF00BCB1FB /* drules_proto_walking_outdoor_dark.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; name = drules_proto_walking_outdoor_dark.bin; path = ../../data/drules_proto_walking_outdoor_dark.bin; sourceTree = "<group>"; };
@@ -1913,6 +1917,7 @@
 			children = (
 				27362BA72F4240CE00BCB1FB /* MapMoreButton.swift */,
 				27AFB5432F4F1D2F007A63FB /* Mode Picker */,
+				C24084829D09540A698E27D6 /* Floor Picker */,
 				2754F59E2F6167F80011B076 /* MapTrackRecordingIndicator.swift */,
 				271146C02F4C966100D982DA /* Layers Button */,
 				27362B9E2F4240CE00BCB1FB /* Custom Button */,
@@ -2044,6 +2049,15 @@
 				27AF18592E1DB64400CD41E2 /* AnnouncingSpeedTrapsWhileVoiceRouting.swift */,
 			);
 			path = "Settings Types";
+			sourceTree = "<group>";
+		};
+		C24084829D09540A698E27D6 /* Floor Picker */ = {
+			isa = PBXGroup;
+			children = (
+				62B2131ACE77A283B37252CA /* MapFloorPicker.swift */,
+				8C5CE0A4420439FFC1201322 /* MapFloorPickerSelection.swift */,
+			);
+			path = "Floor Picker";
 			sourceTree = "<group>";
 		};
 		27AFB5432F4F1D2F007A63FB /* Mode Picker */ = {
@@ -4668,6 +4682,8 @@
 				993DF10C23F6BDB100AC231A /* MWMTableViewCellRenderer.swift in Sources */,
 				27697F922E257EED00FBD913 /* ApoutOpenStreetMapView.swift in Sources */,
 				27362BB82F4258B900BCB1FB /* MapModePicker.swift in Sources */,
+				F1CCC634BC86143EF461A4CB /* MapFloorPicker.swift in Sources */,
+				431C51583B94407355971A6D /* MapFloorPickerSelection.swift in Sources */,
 				27362BAA2F4240CE00BCB1FB /* MapPositionButtonMode.swift in Sources */,
 				27362BAC2F4240CE00BCB1FB /* MainView.swift in Sources */,
 				27362BAE2F4240CE00BCB1FB /* MapZoomButtonKind.swift in Sources */,

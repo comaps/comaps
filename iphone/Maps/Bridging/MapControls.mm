@@ -125,4 +125,43 @@ static MapControls *shared = nil;
   GetFramework().SwitchMyPositionNextMode();
 }
 
++ (void)observeIndoorLevels
+{
+  GetFramework().GetIndoorManager().SetLevelsListener([](std::vector<double> const &, double)
+  {
+    [NSNotificationCenter.defaultCenter postNotificationName:MapControls.indoorLevelsNotificationName object:nil];
+  });
+}
+
++ (NSArray<NSNumber *> *)indoorLevelValues
+{
+  auto const levels = GetFramework().GetIndoorManager().GetViewportLevels();
+  NSMutableArray<NSNumber *> * result = [NSMutableArray arrayWithCapacity:levels.size()];
+  for (double const level : levels)
+    [result addObject:@(level)];
+  return result;
+}
+
++ (double)indoorActiveLevel
+{
+  return GetFramework().GetIndoorManager().GetActiveLevelValue();
+}
+
++ (BOOL)indoorIsOutside
+{
+  return GetFramework().GetIndoorManager().IsOutdoors();
+}
+
++ (void)selectIndoorLevel:(double)level
+{
+  GetFramework().GetIndoorManager().SelectLevel(level);
+}
+
++ (void)showIndoorOutside
+{
+  auto & indoor = GetFramework().GetIndoorManager();
+  if (indoor.IsActive() && !indoor.IsOutdoors())
+    indoor.ToggleLevel(indoor.GetActiveLevelValue());
+}
+
 @end

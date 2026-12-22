@@ -32,4 +32,11 @@ NS_SWIFT_NAME(MapControls)
 + (void)switchToNextPositionMode;
 + (NSString *)positionModeRawValue;
 
++ (void)observeIndoorLevels;
++ (NSArray<NSNumber *> *)indoorLevelValues;
++ (double)indoorActiveLevel;
++ (BOOL)indoorIsOutside;
++ (void)selectIndoorLevel:(double)level;
++ (void)showIndoorOutside;
+
 @end

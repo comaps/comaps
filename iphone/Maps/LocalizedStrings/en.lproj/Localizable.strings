@@ -854,6 +854,12 @@
 "postionmode_following" = "Following location with map roated towards North";
 /* Usually invisible label for the position mode button when the location is being followed and the map rotated towards the traveling direction */
 "postionmode_following-and-rotated" = "Following location with map roated towards traveling direction";
+/* Usually invisible label for a floor in the indoor floor picker, %@ is the floor number */
+"indoor_floor" = "Floor %@";
+/* Usually invisible label for the button in the indoor floor picker that shows the map outside */
+"indoor_outside" = "Outside";
+/* VoiceOver hint for the button in the indoor floor picker that shows the map outside */
+"indoor_outside_hint" = "Hides the floor plan and shows the map outside.";
 /* Usually invisible title for the zoom in button */
 "zoom_in" = "Zoom in";
 /* Usually invisible title for the zoom out button */
