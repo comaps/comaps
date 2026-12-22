@@ -210,22 +210,7 @@ struct MapModePicker: View {
                             .compositingGroup()
                     }
                 } else {
-                    if #unavailable(iOS 27, macOS 27) {
-                        RoundedRectangle(cornerRadius: 28, style: .continuous)
-                            .stroke(Color.MapButtons.border, lineWidth: 1)
-                            .background {
-                                RoundedRectangle(cornerRadius: 28, style: .continuous)
-                                    .fill(EllipticalGradient(colors: [Color.MapButtons.backgroundGlow, Color.MapButtons.background]))
-                            }
-                            .shadow(radius: 2)
-                            .foregroundStyle(Color.secondary)
-                            .compositingGroup()
-                    } else {
-                        RoundedRectangle(cornerRadius: 28, style: .continuous)
-                            .fill(Color.MapButtons.background.opacity(0.3))
-                            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                            .shadow(radius: 2)
-                    }
+                    MapControlBackground()
                 }
             }
             .padding(4)

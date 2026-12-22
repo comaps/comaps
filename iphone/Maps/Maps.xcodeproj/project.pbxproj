@@ -31,6 +31,7 @@
 		27362BAC2F4240CE00BCB1FB /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362B9B2F4240CE00BCB1FB /* MainView.swift */; };
 		27362BAE2F4240CE00BCB1FB /* MapZoomButtonKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362BA32F4240CE00BCB1FB /* MapZoomButtonKind.swift */; };
 		27362BAF2F4240CE00BCB1FB /* MapZoomButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362BA22F4240CE00BCB1FB /* MapZoomButton.swift */; };
+		E9C87C91349C1A30D1929A1D /* MapControlBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E630721C955909A95409A94 /* MapControlBackground.swift */; };
 		27362BB02F4240CE00BCB1FB /* MapButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362BA52F4240CE00BCB1FB /* MapButtonStyle.swift */; };
 		27362BB12F4240CE00BCB1FB /* MapPositionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362B9F2F4240CE00BCB1FB /* MapPositionButton.swift */; };
 		27362BB22F4240CE00BCB1FB /* MapCustomButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362B9C2F4240CE00BCB1FB /* MapCustomButton.swift */; };
@@ -779,6 +780,7 @@
 		27362BA02F4240CE00BCB1FB /* MapPositionButtonMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPositionButtonMode.swift; sourceTree = "<group>"; };
 		27362BA22F4240CE00BCB1FB /* MapZoomButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapZoomButton.swift; sourceTree = "<group>"; };
 		27362BA32F4240CE00BCB1FB /* MapZoomButtonKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapZoomButtonKind.swift; sourceTree = "<group>"; };
+		5E630721C955909A95409A94 /* MapControlBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapControlBackground.swift; sourceTree = "<group>"; };
 		27362BA52F4240CE00BCB1FB /* MapButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapButtonStyle.swift; sourceTree = "<group>"; };
 		27362BA72F4240CE00BCB1FB /* MapMoreButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapMoreButton.swift; sourceTree = "<group>"; };
 		27362BB72F4258B100BCB1FB /* MapModePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapModePicker.swift; sourceTree = "<group>"; };
@@ -1918,6 +1920,7 @@
 				27362BA12F4240CE00BCB1FB /* Position Button */,
 				27362BA42F4240CE00BCB1FB /* Zoom Buttons */,
 				27362BA52F4240CE00BCB1FB /* MapButtonStyle.swift */,
+				5E630721C955909A95409A94 /* MapControlBackground.swift */,
 			);
 			path = Controls;
 			sourceTree = "<group>";
@@ -4670,6 +4673,7 @@
 				27362BAE2F4240CE00BCB1FB /* MapZoomButtonKind.swift in Sources */,
 				27362BAF2F4240CE00BCB1FB /* MapZoomButton.swift in Sources */,
 				27362BB02F4240CE00BCB1FB /* MapButtonStyle.swift in Sources */,
+				E9C87C91349C1A30D1929A1D /* MapControlBackground.swift in Sources */,
 				27362BB12F4240CE00BCB1FB /* MapPositionButton.swift in Sources */,
 				27362BB22F4240CE00BCB1FB /* MapCustomButton.swift in Sources */,
 				27362BB32F4240CE00BCB1FB /* MapCustomButtonKind.swift in Sources */,
