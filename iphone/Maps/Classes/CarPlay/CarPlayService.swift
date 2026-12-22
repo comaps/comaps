@@ -155,6 +155,7 @@ final class CarPlayService: NSObject {
       MWMRouter.unsubscribeFromEvents()
     }
     startObservingTTS()
+    rootTemplateStyle = configuration.contentStyle == .dark ? .dark : .light
     applyRootViewController()
     if let sessionData = router?.restoredNavigationSession() {
       router?.cancelNavigationSession()
@@ -663,7 +664,7 @@ final class CarPlayService: NSObject {
     refreshMyPositionModeButton()
   }
 
-  private var needsHostAppearanceRefresh = false
+  private(set) var needsHostAppearanceRefresh = false
 
   private func applyHostAppearanceIfActive() {
     guard UIApplication.shared.applicationState != .background else {
@@ -690,6 +691,7 @@ final class CarPlayService: NSObject {
       FrameworkHelper.setCarScreenMode(false)
       CarPlayWindowScaleAdjuster.updateAppearance(toWindow: nil, isCarplayActivated: false)
     }
+    ThemeManager.invalidate()
   }
 
   @objc private func applicationDidBecomeActive() {

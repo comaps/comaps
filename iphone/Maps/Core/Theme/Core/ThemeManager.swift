@@ -13,15 +13,16 @@ final class ThemeManager: NSObject {
     updateSystemUserInterfaceStyle(theme)
 
     let actualTheme: MWMTheme = { theme in
-      let isVehicleRouting = MWMRouter.isRoutingActive() && (MWMRouter.type() == .vehicle) && MWMRouter.hasSavedRoute()
+      let isVehicleRouting = MWMRouter.isOnRoute() && (MWMRouter.type() == .vehicle)
+      let useVehicleStyle = isVehicleRouting || CarPlayService.shared.isHostingMapOnCarScreen
       switch theme {
       case .day: fallthrough
-      case .vehicleDay: return isVehicleRouting ? .vehicleDay : .day
+      case .vehicleDay: return useVehicleStyle ? .vehicleDay : .day
       case .night: fallthrough
-      case .vehicleNight: return isVehicleRouting ? .vehicleNight : .night
+      case .vehicleNight: return useVehicleStyle ? .vehicleNight : .night
       case .auto:
         let isDarkModeEnabled = UIScreen.main.traitCollection.userInterfaceStyle == .dark
-        guard isVehicleRouting else { return isDarkModeEnabled ? .night : .day }
+        guard useVehicleStyle else { return isDarkModeEnabled ? .night : .day }
         return isDarkModeEnabled ? .vehicleNight : .vehicleDay
       @unknown default:
         fatalError()
@@ -68,6 +69,7 @@ final class ThemeManager: NSObject {
   }
 
   @objc static func invalidate() {
+    guard !CarPlayService.shared.needsHostAppearanceRefresh else { return }
     instance.update(theme: SettingsBridge.theme())
   }
 
