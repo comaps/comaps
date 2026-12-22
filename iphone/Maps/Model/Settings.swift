@@ -23,6 +23,9 @@ import Combine
     /// Key for storing if we have alerted the user to the reworked dark mode style in December 2026 release
     static private let userDefaultsKeyHasOfferedAutoAppearance = "HasOfferedAutoAppearance"
     
+    /// Key for storing if we have alerted iOS 15-17 users about raising the minimum to iOS 18
+    static private let userDefaultsKeyHasShownMinimumVersionNoticeiOS18 = "HasShownMinimumVersionNoticeiOS18"
+    
     
     /// The notification name for changing the power saving adjustments
     @objc static let changePowerSavingAdjustmentsNotificationName: Notification.Name = Notification.Name(rawValue: "ChangePowerSavingAdjustments")
@@ -520,6 +523,15 @@ import Combine
     static func switchAppearancesToAuto() {
         appearance = .auto
         mapAppearance = .auto
+    }
+    
+    
+    @objc static func shouldShowMinimumVersionNotice() -> Bool {
+        if #available(iOS 18, *) { return false }
+        guard !FirstSession.isFirstSession(), !UserDefaults.standard.bool(forKey: userDefaultsKeyHasShownMinimumVersionNoticeiOS18) else { return false }
+        
+        UserDefaults.standard.set(true, forKey: userDefaultsKeyHasShownMinimumVersionNoticeiOS18)
+        return true
     }
     
     

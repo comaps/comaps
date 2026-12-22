@@ -449,8 +449,17 @@ m2::PointD ToPixelPoint(UIView * view, CGPoint pt) {
   // Otherwise PP container view is nil, or there is no animation/selection of the point.
   if (DeepLinkHandler.shared.hasPendingDeepLink)
     (void)[DeepLinkHandler.shared handleDeepLinkAndReset];
-  else if (![MWMCarPlayService shared].isCarplayActivated && [Settings shouldOfferAutoAppearance])
-    [AlertPresenter.shared presentAutoAppearanceAlert];
+  else if (![MWMCarPlayService shared].isCarplayActivated)
+  {
+    // Only display one alert per app launch
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+      if ([Settings shouldShowMinimumVersionNotice])
+        [AlertPresenter.shared presentMinimumVersionNoticeAlert];
+      else if ([Settings shouldOfferAutoAppearance])
+        [AlertPresenter.shared presentAutoAppearanceAlert];
+    });
+  }
 }
 
 - (void)viewDidLayoutSubviews {

@@ -176,6 +176,10 @@
 "auto_appearance_alert_confirm" = "Switch to Auto";
 /* Button in the one-time alert about the new dark map style that leaves the appearance settings unchanged */
 "auto_appearance_alert_keep" = "Keep Current";
+/* Title of the one-time notice that a future version will require a newer iOS version */
+"minimum_version_notice_title" = "Your iOS version will become unsupported";
+/* Message of the one-time notice that a future version will require a newer iOS version */
+"minimum_version_notice_message" = "An upcoming CoMaps release will require iOS 18 or later.\n\nThe app will continue working, but you need to update iOS to receive new versions.";
 /* Generic «Disabled» string */
 "disabled" = "Disabled";
 /* Generic «Off» string */

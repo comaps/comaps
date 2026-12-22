@@ -264,6 +264,11 @@ final class AlertPresenter: NSObject {
   }
 
   @objc
+  func presentMinimumVersionNoticeAlert() {
+    presentInfoAlert(title: L("minimum_version_notice_title"), message: L("minimum_version_notice_message"))
+  }
+
+  @objc
   func presentAutoAppearanceAlert() {
     presentDefaultAlert(title: L("auto_appearance_alert_title"),
                         message: L("auto_appearance_alert_message"),
