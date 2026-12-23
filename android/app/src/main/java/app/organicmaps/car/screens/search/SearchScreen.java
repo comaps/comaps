@@ -79,12 +79,13 @@ public class SearchScreen extends BaseMapScreen implements SearchTemplate.Search
       return;
     mQuery = searchText;
     mLocale = Language.getKeyboardLocale(getCarContext());
-    mResults = null;
+
 
     SearchEngine.INSTANCE.cancel();
 
     if (mQuery.isEmpty())
     {
+      mResults = null;
       invalidate();
       return;
     }
@@ -94,8 +95,7 @@ public class SearchScreen extends BaseMapScreen implements SearchTemplate.Search
     final double lat = hasLocation ? location.getLat() : 0;
     final double lon = hasLocation ? location.getLon() : 0;
 
-    SearchEngine.INSTANCE.search(getCarContext(), mQuery, false, System.nanoTime(), hasLocation, lat, lon);
-    invalidate();
+    SearchEngine.INSTANCE.search(getCarContext(), mQuery, false, System.nanoTime(), hasLocation, lat, lon); 
   }
 
   @Override
