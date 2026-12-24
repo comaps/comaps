@@ -102,6 +102,7 @@ public class SearchScreen extends BaseMapScreen implements SearchTemplate.Search
   public void onSearchSubmitted(@NonNull String searchText)
   {
     onSearchTextChanged(searchText);
+    invalidate();
   }
 
   @Override
