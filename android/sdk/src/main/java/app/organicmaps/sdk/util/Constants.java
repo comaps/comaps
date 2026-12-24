@@ -25,7 +25,7 @@ public final class Constants
     public static final String MAIL_BODY = "&body=";
 
     public static final String MATRIX = "https://matrix.to/#/%23comaps:matrix.org";
-    public static final String MASTODON = "https://floss.social/@comaps";
+    public static final String MASTODON = "https://en.osm.town/@CoMaps";
     public static final String LEMMY = "https://sopuli.xyz/c/CoMaps";
     public static final String BLUESKY = "https://bsky.app/profile/comaps.app";
     public static final String PIXELFED = "https://pixelfed.social/comaps";

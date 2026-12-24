@@ -48,7 +48,7 @@ enum SocialMedia: CaseIterable, Identifiable {
             case .codeberg:
                 return URL(string: "https://codeberg.org/comaps/")!
             case .mastodon:
-                return URL(string: "https://floss.social/@CoMaps")!
+                return URL(string: "https://en.osm.town/@CoMaps")!
             case .matrix:
                 return URL(string: "https://matrix.to/#/#comaps:matrix.org")!
             case .lemmy:
