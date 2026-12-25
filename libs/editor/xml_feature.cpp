@@ -669,40 +669,40 @@ void XMLFeature::SetOSMTagsForType(uint32_t type)
 
 void XMLFeature::UpdateOSMTag(std::string_view key, std::string_view value)
 {
-  if (value.empty())
-    RemoveTag(key);
+  // TODO(mgsergio): Get these alt tags from the config.
+  base::StringIL const alternativeTags[] = {{"phone", "contact:phone", "contact:mobile", "mobile"},
+                                            {"website", "contact:website", "url"},
+                                            {"fax", "contact:fax"},
+                                            {"email", "contact:email"},
+                                            {"addr:housenumber", "contact:housenumber"},
+                                            {"addr:street", "contact:street"},
+                                            {"addr:postcode", "contact:postcode"}};
 
-  else
+  // Avoid duplication for similar alternative osm tags.
+  for (auto const & alt : alternativeTags)
   {
-    // TODO(mgsergio): Get these alt tags from the config.
-    base::StringIL const alternativeTags[] = {{"phone", "contact:phone", "contact:mobile", "mobile"},
-                                              {"website", "contact:website", "url"},
-                                              {"fax", "contact:fax"},
-                                              {"email", "contact:email"},
-                                              {"addr:housenumber", "contact:housenumber"},
-                                              {"addr:street", "contact:street"},
-                                              {"addr:postcode", "contact:postcode"}};
-
-    // Avoid duplication for similar alternative osm tags.
-    for (auto const & alt : alternativeTags)
+    auto it = alt.begin();
+    ASSERT(it != alt.end(), ());
+    if (key == *it)
     {
-      auto it = alt.begin();
-      ASSERT(it != alt.end(), ());
-      if (key == *it)
+      for (auto const & tag : alt)
       {
-        for (auto const & tag : alt)
+        // Reuse already existing tag if it's present.
+        if (HasTag(tag))
         {
-          // Reuse already existing tag if it's present.
-          if (HasTag(tag))
-          {
+          if (value.empty())
+            RemoveTag(tag);
+          else
             SetTagValue(tag, value);
-            return;
-          }
+          return;
         }
       }
     }
-    SetTagValue(key, value);
   }
+  if (value.empty())
+    RemoveTag(key);
+  else
+    SetTagValue(key, value);
 }
 
 void XMLFeature::OSMBusinessReplacement(uint32_t old_type, uint32_t new_type)
