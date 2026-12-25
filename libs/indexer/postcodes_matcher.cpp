@@ -24,16 +24,20 @@ using namespace strings;
 
 namespace
 {
-// Top patterns for postcodes. See
-// search/search_quality/clusterize_postcodes.lisp for details how
-// these patterns were constructed.
+// patterns for postcodes, 'a' represents a letter and 'n' a number
 char const * const g_patterns[] = {
     "aa nnnn", "aa nnnnn", "aaa nnnn",   "aan",    "aan naa",   "aana naa",   "aann",        "aann naa",
-    "aannaa",  "aannnaa",  "aannnn",     "an naa", "ana naa",   "ana nan",    "ananan",      "ann aann",
+    "aannaa",  "aannnaa",  "aannnn",     "an naa", "ana naa",   "ana nan",    "ananan",
     "ann naa", "annnnaaa", "nn nnn",     "nnn",    "nnn nn",    "nnn nnn",    "nnn nnnn",    "nnnn",
     "nnnn aa", "nnnn nnn", "nnnnaa",     "nnnnn",  "nnnnn nnn", "nnnnn nnnn", "nnnnn nnnnn", "nnnnnn",
-    "nnnnnnn", "nnnnnnnn", "〒nnn nnnn", "annnn",  "ana aaaa",  "aannn",      "ann",         "ann anaa",
-    "ann aaan"};
+    "nnnnnnn", "nnnnnnnn", "〒nnn nnnn", "annnn",  "aannn",      "ann",
+
+    // Irish post codes
+    "ann nnnn", "ann nnna", "ann nnan", "ann nnaa", "ann nann", "ann nana", "ann naan", "ann naaa",
+    "ann annn", "ann anna", "ann anan", "ann anaa", "ann aann", "ann aana", "ann aaan", "ann aaaa",
+    "ana nnnn", "ana nnna", "ana nnan", "ana nnaa", "ana nann", "ana nana", "ana naan", "ana naaa",
+    "ana annn", "ana anna", "ana anan", "ana anaa", "ana aann", "ana aana", "ana aaan", "ana aaaa",
+};
 
 UniChar SimplifyChar(UniChar const & c)
 {
