@@ -7,3 +7,5 @@
 • Android Auto: keep keyboard open while searching
 • Improve OpenStreetMap login security
 • OpenStreetMap data as of December 25 and further weekly updates
+
+More details on comaps.app/latest
