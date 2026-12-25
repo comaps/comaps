@@ -692,7 +692,7 @@ bool EditableMapObject::ValidateName(string const & name)
   if (strings::CountChar(name) > kMaximumOsmChars)
     return false;
 
-  static std::u32string_view constexpr excludedSymbols = U"^§><*=_±√•÷×¶";
+  static std::u32string_view constexpr excludedSymbols = U"^§><=_±√•÷×¶";
 
   using Iter = utf8::unchecked::iterator<string::const_iterator>;
   for (Iter it{name.cbegin()}; it != Iter{name.cend()}; ++it)

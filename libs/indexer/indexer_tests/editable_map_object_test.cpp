@@ -205,15 +205,14 @@ UNIT_TEST(EditableMapObject_ValidateEmail)
 UNIT_TEST(EditableMapObject_ValidateName)
 {
   vector<string> correctNames = {"abc",   "абв",  "ᆺᆯㅕ", "꫞ꪺꫀꪸ",  "a b?c", "a!b.c", "a(b)c",
-                                 "a,b.c", "a$bc", "a%bc", "a#bc", "a№bc",  "c&a",   "a[bc"};
+                                 "a,b.c", "a$bc", "a%bc", "a#bc", "a№bc",  "c&a",   "a[bc",
+                                 "a*bc"};
   vector<string> incorrectNames = {"a^bc",
                                    "a~bc",
                                    "a§bc",
                                    "a>bc",
                                    "a<bc",
                                    "a{bc",
-                                   "*",
-                                   "a*bc",
                                    "a=bc",
                                    "a_bc",
                                    "a±bc",
