@@ -1,0 +1,17 @@
+• Add indoor maps: view shops and rooms inside supported buildings
+• Further improve dark mode contrast
+• Offer dark style by default (auto-mode)
+• New navigation arrow design and road shield colors
+• Add ziplines, emergency escape lanes and scrap yards
+• Favorites no longer lose their POI details
+• Reduce lag when starting to drag the map
+• Fix disappearing and drifting metro station names
+• Improve search categories and find ice rinks in search
+• Edit the name and level of subway entrances
+• Fix importing favorites with names in multiple languages
+• Fix a crash when a route doubles back on itself
+• Add Esperanto and other missing languages
+• Fix missing operator icon in the editor
+• Improve OpenStreetMap login security
+• OpenStreetMap data as of December 25 and further weekly updates
+• Support for iOS / iPadOS versions below 18 will be dropped in a future release

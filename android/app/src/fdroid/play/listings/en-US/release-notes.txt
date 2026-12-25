@@ -1,0 +1,9 @@
+• Add indoor maps: view shops and rooms inside supported buildings
+• Further improve dark mode contrast
+• New navigation arrow design and road shield colors
+• Add ziplines, emergency escape lanes and scrap yards
+• Favorites no longer lose their POI details
+• Reduce lag when starting to drag the map
+• Android Auto: keep keyboard open while searching
+• Improve OpenStreetMap login security
+• OpenStreetMap data as of December 25 and further weekly updates

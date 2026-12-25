@@ -131,8 +131,26 @@
 
 
   <releases>
-    <release version="2026.11.07" date="2026-11-07">
+    <release version="2026.12.29" date="2026-12-29">
      <url type="details">https://comaps.app/latest/</url>
+     <description><ul>
+<li>Add indoor maps: view shops and rooms inside supported buildings</li>
+<li>Further improve dark mode contrast</li>
+<li>New navigation arrow design and road shield colors</li>
+<li>Add ziplines, emergency escape lanes and scrap yards</li>
+<li>Favorites no longer lose their POI details</li>
+<li>Reduce lag when starting to drag the map</li>
+<li>Fix disappearing and drifting metro station names</li>
+<li>Improve search categories and find ice rinks in search</li>
+<li>Fix importing favorites with names in multiple languages</li>
+<li>Fix a crash when a route doubles back on itself</li>
+<li>Open geo: links on Linux</li>
+<li>Improve OpenStreetMap login security</li>
+<li>OpenStreetMap data as of December 25 and further weekly updates</li>
+     </ul></description>
+    </release>
+    <release version="2026.11.07" date="2026-11-07">
+     <url type="details">https://codeberg.org/comaps/comaps/releases/tag/v2026.11.07-16</url>
      <description><ul>
 <li>Improve dark mode contrast: more legible text and roads</li>
 <li>Add Hazardous Areas</li>
