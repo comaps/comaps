@@ -14,6 +14,7 @@ import app.organicmaps.R;
 import app.organicmaps.editor.MapLanguagesFragment;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.editor.data.Language;
+import app.organicmaps.sdk.maplayer.indoor.IndoorManager;
 import app.organicmaps.sdk.settings.MapLanguageCode;
 import app.organicmaps.sdk.util.Config;
 import app.organicmaps.sdk.util.PowerManagment;
@@ -36,6 +37,7 @@ public class MapAppearanceSettingsFragment extends BaseXmlSettingsFragment imple
     super.onViewCreated(view, savedInstanceState);
 
     init3dModePrefsCallbacks();
+    initIndoorMappingPrefsCallbacks();
     initLargeFontSizePrefsCallbacks();
     initTransliterationPrefsCallbacks();
     initAlternativeMapLanguageHandlingCallbacks();
@@ -137,6 +139,16 @@ public class MapAppearanceSettingsFragment extends BaseXmlSettingsFragment imple
       final boolean newVal = (Boolean) newValue;
       if (oldVal != newVal)
         Config.setTransliteration(newVal);
+      return true;
+    });
+  }
+
+  private void initIndoorMappingPrefsCallbacks()
+  {
+    final TwoStatePreference pref = getPreference(getString(R.string.pref_indoor_mapping));
+    pref.setChecked(IndoorManager.isEnabled());
+    pref.setOnPreferenceChangeListener((preference, newValue) -> {
+      IndoorManager.setEnabled((Boolean) newValue);
       return true;
     });
   }

@@ -201,6 +201,13 @@ PreferencesDialog::PreferencesDialog(QWidget * parent, Framework & framework)
             [&framework](int state) { framework.SetShowBookmarkLabels(state != 0); });
   }
 
+  QCheckBox * indoorMappingCheckBox = new QCheckBox("Show indoor rooms");
+  {
+    indoorMappingCheckBox->setChecked(framework.LoadIndoorMapping());
+    connect(indoorMappingCheckBox, &QCheckBox::stateChanged,
+            [&framework](int state) { framework.SetIndoorMapping(state != 0); });
+  }
+
   QButtonGroup * mapAppearanceGroup = new QButtonGroup(this);
   QGroupBox * mapAppearanceRadioBox = new QGroupBox("Map Appearance");
   {
@@ -260,6 +267,7 @@ PreferencesDialog::PreferencesDialog(QWidget * parent, Framework & framework)
   finalLayout->addWidget(alternativeMapLanguageHandlingComboBox);
   finalLayout->addWidget(mapAppearanceRadioBox);
   finalLayout->addWidget(showBookmarkLabelsCheckBox);
+  finalLayout->addWidget(indoorMappingCheckBox);
 #ifdef BUILD_DESIGNER
   finalLayout->addWidget(indexRegenCheckBox);
 #endif

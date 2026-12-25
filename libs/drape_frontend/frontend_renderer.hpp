@@ -434,6 +434,8 @@ private:
 
   bool m_forceUpdateScene;
   bool m_forceUpdateUserMarks;
+  // Request tiles again without forcing cached tiles to reload
+  bool m_refreshScene = false;
 
   drape_ptr<PostprocessRenderer> m_postprocessRenderer;
   std::vector<PostprocessRenderer::Effect> m_enabledOnStartEffects;

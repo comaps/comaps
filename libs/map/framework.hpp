@@ -3,6 +3,7 @@
 #include "map/api_mark_point.hpp"
 #include "map/bookmark_manager.hpp"
 #include "map/features_fetcher.hpp"
+#include "map/indoor_manager.hpp"
 #include "map/isolines_manager.hpp"
 #include "map/mwm_url.hpp"
 #include "map/place_page_info.hpp"
@@ -232,6 +233,7 @@ protected:
 
   TransitReadManager m_transitManager;
   IsolinesManager m_isolinesManager;
+  IndoorManager m_indoorManager;
 
   // Note. |m_routingManager| should be declared before |m_trafficManager|
   RoutingManager m_routingManager;
@@ -505,6 +507,8 @@ private:
   Track::TrackSelectionInfo FindTrackInTapPosition(place_page::BuildInfo const & buildInfo) const;
   UserMark const * FindUserMarkInTapPosition(place_page::BuildInfo const & buildInfo) const;
   FeatureID FindBuildingAtPoint(m2::PointD const & mercator) const;
+  // The line or area on the active floor closest to the point
+  FeatureID FindIndoorFeatureAtPoint(m2::PointD const & mercator) const;
 
   void UpdateMinBuildingsTapZoom();
 
@@ -863,6 +867,9 @@ public:
   void SetFontScaleFactor(double scaleFactor);
   double LoadFontScaleFactor();
 
+  bool LoadIndoorMapping();
+  void SetIndoorMapping(bool enabled);
+
   bool LoadAutoZoom();
   void AllowAutoZoom(bool allowAutoZoom);
   void SaveAutoZoom(bool allowAutoZoom);
@@ -875,6 +882,7 @@ public:
   TransitReadManager & GetTransitManager();
   IsolinesManager & GetIsolinesManager();
   IsolinesManager const & GetIsolinesManager() const;
+  IndoorManager & GetIndoorManager();
 
   bool LoadTrafficSimplifiedColors();
   void SaveTrafficSimplifiedColors(bool simplified);
@@ -927,5 +935,11 @@ public:
 
 private:
   void Refresh3dMode();
+  bool IsFollowingWhileMoving() const;
+  void UpdateIndoorSuspension();
   bool m_wasRoutingActive = false;
+  // Last reported GPS speed in m/s, negative when unknown
+  double m_lastSpeedMps = -1.0;
+  double m_lastSpeedTimestamp = 0.0;
+  bool m_indoorSuspended = false;
 };

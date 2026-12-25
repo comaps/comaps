@@ -37,8 +37,13 @@ bool IsPointStrictlyInsideTriangle(PointD const & pt, PointD const & p1, PointD 
 
 bool IsPointInsideTriangles(PointD const & pt, std::vector<TriangleD> const & v)
 {
-  return std::any_of(v.begin(), v.end(),
-                     [&pt](TriangleD const & t) { return IsPointInsideTriangle(pt, t.p1(), t.p2(), t.p3()); });
+  return std::any_of(v.begin(), v.end(), [&pt](TriangleD const & t)
+  {
+    // Reject early if the point is outside the bounding box, for speed
+    RectD box(t.p1(), t.p2());
+    box.Add(t.p3());
+    return box.IsPointInside(pt) && IsPointInsideTriangle(pt, t.p1(), t.p2(), t.p3());
+  });
 }
 
 PointD GetRandomPointInsideTriangle(TriangleD const & t)
@@ -88,5 +93,23 @@ PointD ProjectPointToTriangles(PointD const & pt, std::vector<TriangleD> const &
   }
   ParametrizedSegment<PointD> segment(v[minT].m_points[minI], v[minT].m_points[(minI + 1) % 3]);
   return segment.ClosestPointTo(pt);
+}
+
+bool TriangleIntersectsRect(m2::RectD const & rect, PointD const & a, PointD const & b, PointD const & c)
+{
+  if (rect.IsPointInside(a) || rect.IsPointInside(b) || rect.IsPointInside(c))
+    return true;
+
+  PointD const corners[] = {rect.LeftBottom(), rect.RightBottom(), rect.RightTop(), rect.LeftTop()};
+  for (auto const & corner : corners)
+    if (IsPointInsideTriangle(corner, a, b, c))
+      return true;
+
+  PointD const edges[][2] = {{a, b}, {b, c}, {c, a}};
+  for (auto const & e : edges)
+    for (size_t i = 0; i < 4; ++i)
+      if (SegmentsIntersect(e[0], e[1], corners[i], corners[(i + 1) % 4]))
+        return true;
+  return false;
 }
 }  // namespace m2

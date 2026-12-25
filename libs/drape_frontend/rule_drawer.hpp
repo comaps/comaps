@@ -1,5 +1,6 @@
 #pragma once
 
+#include "drape_frontend/apply_feature_functors.hpp"
 #include "drape_frontend/custom_features_context.hpp"
 #include "drape_frontend/map_shape.hpp"
 #include "drape_frontend/traffic_generator.hpp"
@@ -19,6 +20,11 @@
 #include "3party/ankerl/unordered_dense.h"
 
 class FeatureType;
+
+namespace feature
+{
+class TypesHolder;
+}  // namespace feature
 
 namespace df
 {
@@ -50,7 +56,24 @@ public:
   void DrawTileNet();
 #endif
 
+  // Draw underground complexes as a shadow in outdoor mode, or a backdrop in indoor mode
+  void DrawIndoorShadow();
+
 private:
+  // How indoor mode changes the way a feature is drawn
+  struct IndoorRules
+  {
+    bool m_hidden = false;
+    // Draw a room that's also something else, like a shop or building part, in its indoor style
+    bool m_useIndoorStyle = false;
+    // Overlaps the active complex, so it shouldn't appear in 3D (like a 3D building)
+    bool m_flattened = false;
+    IndoorPlacement m_placement = IndoorPlacement::Normal;
+    bool m_aboveBackdrop = false;
+  };
+
+  IndoorRules GetIndoorRules(FeatureType & f, feature::TypesHolder const & types);
+
   void ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s, TInsertShapeFn const & insertShape);
   void ProcessLineStyle(FeatureType & f, Stylist const & s, TInsertShapeFn const & insertShape);
   void ProcessPointStyle(FeatureType & f, Stylist const & s, TInsertShapeFn const & insertShape);
@@ -58,6 +81,8 @@ private:
   bool CheckCoastlines(FeatureType & f);
 
   bool CheckCancelled();
+  // If the active indoor complex overlaps `f`, it shouldn't appear in 3D
+  bool FlattenedByIndoor(FeatureType & f);
 
   bool IsDiscardCustomFeature(FeatureID const & id) const;
   bool IsHiddenChristmasFeature(FeatureType & f) const;
@@ -82,5 +107,7 @@ private:
 
   uint8_t m_zoomLevel = 0;
   bool m_wasCancelled = false;
+  // Set for each feature
+  IndoorRules m_indoorRules;
 };
 }  // namespace df

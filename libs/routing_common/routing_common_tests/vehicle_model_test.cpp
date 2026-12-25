@@ -499,6 +499,7 @@ UNIT_TEST(VehicleModel_HighwayType_Values)
   TEST(check(HighwayType::HighwayLadder, {"highway", "ladder"}), ());
   TEST(check(HighwayType::HighwayBusway, {"highway", "busway"}), ());
   TEST(check(HighwayType::RouteShuttleTrain, {"route", "shuttle_train"}), ());
+  TEST(check(HighwayType::HighwayCorridor, {"highway", "corridor"}), ());
 }
 
 }  // namespace vehicle_model_test

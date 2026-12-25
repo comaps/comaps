@@ -81,6 +81,59 @@ UNIT_CLASS_TEST(TestWithClassificator, OsmType_SkipDummy)
   TEST_EQUAL(params.m_types[0], GetType({"highway", "primary"}), ());
 }
 
+UNIT_CLASS_TEST(TestWithClassificator, OsmType_Indoor)
+{
+  {
+    Tags const tags = {{"indoor", "room"}, {"level", "1"}, {"name", "Waiting Room"}};
+
+    auto const params = GetFeatureBuilderParams(tags);
+
+    TEST(params.IsTypeExist(GetType({"indoor", "room"})), (params));
+  }
+
+  {
+    Tags const tags = {{"indoor", "corridor"}, {"level", "-2"}};
+
+    auto const params = GetFeatureBuilderParams(tags);
+
+    TEST(params.IsTypeExist(GetType({"indoor", "corridor"})), (params));
+  }
+
+  {
+    Tags const tags = {{"indoor", "door"}};
+
+    auto const params = GetFeatureBuilderParams(tags);
+
+    TEST(params.IsTypeExist(GetType({"indoor", "door"})), (params));
+  }
+
+  // room=* is a detail of indoor=room but doesn't count by itself
+  {
+    Tags const tags = {{"room", "office"}, {"name", "Office"}};
+
+    auto const params = GetFeatureBuilderParams(tags);
+
+    TEST(!params.IsTypeExist(GetType({"indoor", "room"})), (params));
+  }
+
+  // A building entrance with a level doesn't count as indoor mapping by itself
+  {
+    Tags const tags = {{"door", "yes"}, {"level", "0"}};
+
+    auto const params = GetFeatureBuilderParams(tags);
+
+    TEST(!params.IsTypeExist(GetType({"indoor", "door"})), (params));
+  }
+
+  {
+    Tags const tags = {{"highway", "corridor"}, {"level", "1"}};
+
+    auto const params = GetFeatureBuilderParams(tags);
+
+    TEST(params.IsTypeExist(GetType({"highway", "corridor"})), (params));
+  }
+}
+
 UNIT_CLASS_TEST(TestWithClassificator, OsmType_Oneway)
 {
   {

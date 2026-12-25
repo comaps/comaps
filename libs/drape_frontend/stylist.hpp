@@ -72,7 +72,7 @@ public:
 
   ftypes::RoadShieldsSetT m_roadShields;
 
-  Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang);
+  Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang, bool useIndoorStyle = true);
 
   CaptionDescription const & GetCaptionDescription() const { return m_captionDescriptor; }
 

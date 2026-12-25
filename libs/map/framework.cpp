@@ -133,6 +133,7 @@ std::string_view constexpr kOutdoorKey = "HasOutdoorLayer";
 std::string_view constexpr kTrafficSimplifiedColorsKey = "TrafficSimplifiedColors";
 std::string_view constexpr kLargeFontsSize = "LargeFontsSize";
 std::string_view constexpr kFontScaleFactor = "FontScaleFactor";
+std::string_view constexpr kIndoorMappingKey = "IndoorMapping";
 std::string_view constexpr kPreferredGraphicsAPI = "PreferredGraphicsAPI";
 std::string_view constexpr kShowDebugInfo = "DebugInfo";
 std::string_view constexpr kScreenViewport = "ScreenClipRect";
@@ -215,6 +216,10 @@ void Framework::OnLocationUpdate(GpsInfo const & info)
   GpsInfo const & rInfo = info;
 #endif
 
+  m_lastSpeedMps = rInfo.HasSpeed() ? rInfo.m_speed : -1.0;
+  m_lastSpeedTimestamp = rInfo.m_timestamp;
+  UpdateIndoorSuspension();
+
   m_routingManager.OnLocationUpdate(rInfo);
 
   bool const isRoutingActive = m_routingManager.IsRoutingActive();
@@ -258,6 +263,40 @@ void Framework::SetMyPositionModeListener(TMyPositionModeChanged && fn)
   m_myPositionListener = std::move(fn);
 }
 
+bool Framework::IsFollowingWhileMoving() const
+{
+  auto const mode = GetMyPositionMode();
+  if (mode != location::Follow && mode != location::FollowAndRotate)
+    return false;
+
+  // On foot the picker is wanted whatever the pace, so a walking route is never held back.
+  if (m_routingManager.IsRoutingActive())
+  {
+    auto const router = m_routingManager.GetCurrentRouterType();
+    if (router == routing::RouterType::Pedestrian || router == routing::RouterType::Transit)
+      return false;
+  }
+
+  // A stale speed shouldn't count (we might lose GPS indoors)
+  if (m_lastSpeedMps < 0.0 ||
+      base::Timer::LocalTime() - m_lastSpeedTimestamp > indoor::kSpeedStaleSeconds)
+    return false;
+
+  // Hysteresis, so suspend above the upper bound, resume below the lower one, and hold in between.
+  if (m_lastSpeedMps > indoor::kMaxFollowSpeedMps)
+    return true;
+  if (m_lastSpeedMps < indoor::kResumeFollowSpeedMps)
+    return false;
+  return m_indoorSuspended;
+}
+
+void Framework::UpdateIndoorSuspension()
+{
+  m_indoorSuspended = IsFollowingWhileMoving();
+  // Don't show indoor mode during car navigation
+  m_indoorManager.SetSuspended(m_indoorSuspended || IsUsingVehicleStyle());
+}
+
 EMyPositionMode Framework::GetMyPositionMode() const
 {
   return m_drapeEngine ? m_drapeEngine->GetMyPositionMode() : PendingPosition;
@@ -285,6 +324,11 @@ IsolinesManager & Framework::GetIsolinesManager()
 IsolinesManager const & Framework::GetIsolinesManager() const
 {
   return m_isolinesManager;
+}
+
+IndoorManager & Framework::GetIndoorManager()
+{
+  return m_indoorManager;
 }
 
 void Framework::OnUserPositionChanged(m2::PointD const & position, bool hasPosition)
@@ -316,6 +360,8 @@ void Framework::OnViewportChanged(ScreenBase const & screen)
   m_trafficManager.UpdateViewport(m_currentModelView);
   m_transitManager.UpdateViewport(m_currentModelView);
   m_isolinesManager.UpdateViewport(m_currentModelView);
+  UpdateIndoorSuspension();
+  m_indoorManager.UpdateViewport(m_currentModelView);
 
   if (m_viewportChangedFn != nullptr)
     m_viewportChangedFn(screen);
@@ -328,6 +374,8 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
                      [this](FeatureCallback const & fn, vector<FeatureID> const & features)
 { return m_featuresFetcher.ReadFeatures(fn, features); }, bind(&Framework::GetMwmsByRect, this, _1, false /* rough */))
   , m_isolinesManager(m_featuresFetcher.GetDataSource(), bind(&Framework::GetMwmsByRect, this, _1, false /* rough */))
+  , m_indoorManager([this](m2::RectD const & rect, std::function<void(FeatureType &)> const & fn, int scale)
+{ m_featuresFetcher.ForEachFeature(rect, fn, scale); })
   , m_routingManager(RoutingManager::Callbacks([this]() -> DataSource & { return m_featuresFetcher.GetDataSource(); },
                                                [this]() -> storage::CountryInfoGetter const &
 { return GetCountryInfoGetter(); }, [this](string const & id) -> string { return m_storage.GetParentIdFor(id); },
@@ -413,6 +461,7 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
   // m_trafficManager.SetSimplifiedColorScheme(LoadTrafficSimplifiedColors());
 
   m_isolinesManager.SetEnabled(HasContourLinesLayer());
+  m_indoorManager.SetEnabled(LoadIndoorMapping());
 
   InitTransliteration();
   LOG(LDEBUG, ("Transliterators initialized"));
@@ -466,6 +515,7 @@ void Framework::OnCountryFileDownloaded(storage::CountryId const &, storage::Loc
 
   m_transitManager.Invalidate();
   m_isolinesManager.Invalidate();
+  m_indoorManager.Invalidate();
 
   InvalidateRect(rect);
   GetSearchAPI().ClearCaches();
@@ -1638,6 +1688,7 @@ void Framework::CreateDrapeEngine(ref_ptr<dp::GraphicsContextFactory> contextFac
   m_trafficManager.SetDrapeEngine(make_ref(m_drapeEngine));
   m_transitManager.SetDrapeEngine(make_ref(m_drapeEngine));
   m_isolinesManager.SetDrapeEngine(make_ref(m_drapeEngine));
+  m_indoorManager.SetDrapeEngine(make_ref(m_drapeEngine));
   m_searchMarks.SetDrapeEngine(make_ref(m_drapeEngine));
 
   InvalidateUserMarks();
@@ -1668,6 +1719,7 @@ void Framework::OnRecoverSurface(int width, int height, bool recreateContextDepe
   m_trafficManager.OnRecoverSurface();
   m_transitManager.Invalidate();
   m_isolinesManager.Invalidate();
+  m_indoorManager.Invalidate();
 }
 
 void Framework::OnDestroySurface()
@@ -1713,6 +1765,7 @@ void Framework::DestroyDrapeEngine()
     m_trafficManager.SetDrapeEngine(nullptr);
     m_transitManager.SetDrapeEngine(nullptr);
     m_isolinesManager.SetDrapeEngine(nullptr);
+    m_indoorManager.SetDrapeEngine(nullptr);
     m_searchMarks.SetDrapeEngine(nullptr);
     GetBookmarkManager().SetDrapeEngine(nullptr);
 
@@ -1883,6 +1936,7 @@ void Framework::SetMapStyle(MapStyle mapStyle, bool const forceRerendering)
   InvalidateUserMarks();
   UpdateBookmarkLabels();
   UpdateMinBuildingsTapZoom();
+  UpdateIndoorSuspension();
 }
 
 MapStyle Framework::GetMapStyle() const
@@ -1948,6 +2002,8 @@ FeatureID Framework::GetFeatureAtPoint(m2::PointD const & mercator, FeatureMatch
   auto areaClosestDistanceToCenter = numeric_limits<double>::max();
   auto currentDistance = numeric_limits<double>::max();
 
+  auto const indoor = m_indoorManager.GetActive();
+
   indexer::ForEachFeatureAtPoint(m_featuresFetcher.GetDataSource(), [&](FeatureType & ft)
   {
     if (fullMatch.IsValid())
@@ -1958,6 +2014,11 @@ FeatureID Framework::GetFeatureAtPoint(m2::PointD const & mercator, FeatureMatch
       fullMatch = ft.GetID();
       return;
     }
+
+    // Don't select things the renderer isn't drawing on this floor.
+    if (!indoor.ShouldShow(indoor::MakeFeatureView(ft, feature::TypesHolder(ft), scales::GetUpperScale(),
+                                                   false /* withGeometry */)))
+      return;
 
     switch (ft.GetGeomType())
     {
@@ -2093,6 +2154,12 @@ void Framework::ActivateMapSelection()
   auto const & featureId = m_currentPlacePageInfo->GetID();
 
   m_searchMarks.SetSelected(featureId);
+  // A POI without a level= opens on the ground floor
+  auto levels = indoor::ParseLevels(m_currentPlacePageInfo->GetMetadata(feature::Metadata::FMD_LEVEL));
+  if (levels.empty() && m_currentPlacePageInfo->IsFeature() &&
+      m_currentPlacePageInfo->GetGeomType() == feature::GeomType::Point)
+    levels.push_back(0.0);
+  m_indoorManager.ShowFloorOf(m_currentPlacePageInfo->GetMercator(), levels);
 
   auto const selObj = m_currentPlacePageInfo->GetSelectedObject();
   CHECK_NOT_EQUAL(selObj, df::SelectionShape::OBJECT_EMPTY, ("Empty selections are impossible."));
@@ -2263,6 +2330,75 @@ FeatureID Framework::FindBuildingAtPoint(m2::PointD const & mercator) const
   return featureId;
 }
 
+FeatureID Framework::FindIndoorFeatureAtPoint(m2::PointD const & mercator) const
+{
+  auto const indoor = m_indoorManager.GetActive();
+  if (!indoor.IsOn())
+    return {};
+
+  constexpr int kScale = scales::GetUpperScale();
+  int const drawScale = GetDrawScale();
+  static uint32_t const kWallType = classif().GetTypeByPath({"indoor", "wall"});
+
+  double lineReachMeters = 0.0;
+  if (m_drapeEngine != nullptr)
+  {
+    // A half-fingertip-width reach should be good enough
+    double const reachPx = df::VisualParams::Instance().GetTouchRectRadius() / 2.0;
+    double const reachMercator = reachPx * m_currentModelView.GetScale();
+    lineReachMeters = mercator::DistanceOnEarth(mercator, mercator + m2::PointD(reachMercator, 0.0));
+  }
+
+  FeatureID lineId;
+  double nearestLine = lineReachMeters;
+  FeatureID areaId;
+  double smallestArea = std::numeric_limits<double>::max();
+  m2::RectD const rect = mercator::RectByCenterXYAndSizeInMeters(mercator, std::max(1.1, 2.0 * lineReachMeters));
+  m_featuresFetcher.ForEachFeature(rect, [&](FeatureType & ft)
+  {
+    auto const geomType = ft.GetGeomType();
+    if (geomType == feature::GeomType::Point)
+      return;
+    feature::TypesHolder const types(ft);
+    m2::RectD const limit = ft.GetLimitRect(kScale);
+    if (geomType == feature::GeomType::Line)
+    {
+      if (lineReachMeters == 0.0 || types.Has(kWallType))
+        return;
+      auto const range = feature::GetDrawableScaleRangeForRules(types, feature::RULE_LINE);
+      if (range.first < 0 || drawScale < range.first)
+        return;
+      auto const view = indoor::MakeFeatureView(ft, types, kScale, false /* withGeometry */);
+      if (!view.BelongsToAFloor() || !indoor.ShouldShow(view))
+        return;
+      double const distance = feature::GetMinDistanceMeters(ft, mercator);
+      if (distance <= nearestLine)
+      {
+        nearestLine = distance;
+        lineId = ft.GetID();
+      }
+      return;
+    }
+
+    double const size = limit.SizeX() * limit.SizeY();
+    if (size >= smallestArea || !limit.IsPointInside(mercator))
+      return;
+    if (!ftypes::IsIndoorChecker::Instance()(types) && !ftypes::IsPlatformChecker::Instance()(types))
+      return;
+    auto const view = indoor::MakeFeatureView(ft, types, kScale, false /* withGeometry */);
+    if (!(view.m_isIndoor || indoor.DrawsAsFloor(view)) || !indoor.ShouldShow(view))
+      return;
+    if (feature::GetMinDistanceMeters(ft, mercator) == 0.0)
+    {
+      smallestArea = size;
+      areaId = ft.GetID();
+    }
+  }, kScale);
+
+  // Lines take priority over areas
+  return lineId.IsValid() ? lineId : areaId;
+}
+
 void Framework::BuildTrackPlacePage(Track::TrackSelectionInfo const & trackSelectionInfo, place_page::Info & info)
 {
   info.SetSelectedObject(df::SelectionShape::OBJECT_TRACK);
@@ -2340,7 +2476,9 @@ place_page::Info Framework::BuildPlacePageInfo(place_page::BuildInfo const & bui
   bool isBuildingSelected = false;
   if (isFeatureMatchingEnabled && !selectedFeature.IsValid())
   {
-    selectedFeature = FindBuildingAtPoint(buildInfo.m_mercator);
+    selectedFeature = FindIndoorFeatureAtPoint(buildInfo.m_mercator);
+    if (!selectedFeature.IsValid())
+      selectedFeature = FindBuildingAtPoint(buildInfo.m_mercator);
     isBuildingSelected = selectedFeature.IsValid();
   }
 
@@ -2619,6 +2757,20 @@ void Framework::SetFontScaleFactor(double scaleFactor)
   m_drapeEngine->SetFontScaleFactor(scaleFactor);
 
   InvalidateRect(GetCurrentViewport());
+}
+
+bool Framework::LoadIndoorMapping()
+{
+  bool enabled;
+  if (!settings::Get(kIndoorMappingKey, enabled))
+    enabled = true;
+  return enabled;
+}
+
+void Framework::SetIndoorMapping(bool enabled)
+{
+  settings::Set(kIndoorMappingKey, enabled);
+  m_indoorManager.SetEnabled(enabled);
 }
 
 bool Framework::LoadTrafficSimplifiedColors()

@@ -270,6 +270,22 @@ public:
   DECLARE_CHECKER_INSTANCE(IsBuildingPartChecker);
 };
 
+class IsIndoorChecker : public ftypes::BaseChecker
+{
+  IsIndoorChecker();
+
+public:
+  DECLARE_CHECKER_INSTANCE(IsIndoorChecker);
+};
+
+class IsCorridorChecker : public ftypes::BaseChecker
+{
+  IsCorridorChecker();
+
+public:
+  DECLARE_CHECKER_INSTANCE(IsCorridorChecker);
+};
+
 class IsBuildingHasPartsChecker : public ftypes::BaseChecker
 {
   IsBuildingHasPartsChecker();

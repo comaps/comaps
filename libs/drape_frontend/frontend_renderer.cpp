@@ -885,6 +885,13 @@ void FrontendRenderer::AcceptMessage(ref_ptr<Message> message)
     break;
   }
 
+  case Message::Type::SetIndoor:
+  {
+    // ReadManager already reloads every tile when the indoor state changes, don't force a second reload
+    m_refreshScene = true;
+    break;
+  }
+
   case Message::Type::EnableDebugRectRendering:
   {
     ref_ptr<EnableDebugRectRenderingMessage> msg = message;
@@ -1818,7 +1825,7 @@ void FrontendRenderer::RenderFrame()
 
   m_context->EndRendering();
 
-  auto const hasForceUpdate = m_forceUpdateScene || m_forceUpdateUserMarks;
+  auto const hasForceUpdate = m_forceUpdateScene || m_forceUpdateUserMarks || m_refreshScene;
   isActiveFrame |= hasForceUpdate;
 #if defined(SCENARIO_ENABLE)
   isActiveFrame = true;
@@ -2692,7 +2699,7 @@ void FrontendRenderer::UpdateScene(ScreenBase const & modelView)
         RemoveGroups(removePredicate, m_layers[i].m_renderGroups, GetOverlayTree(static_cast<DepthLayer>(i)));
   }
 
-  if (m_forceUpdateScene || m_forceUpdateUserMarks || m_lastReadedModelView != modelView)
+  if (m_forceUpdateScene || m_forceUpdateUserMarks || m_refreshScene || m_lastReadedModelView != modelView)
   {
     EmitModelViewChanged(modelView);
     m_lastReadedModelView = modelView;
@@ -2702,6 +2709,7 @@ void FrontendRenderer::UpdateScene(ScreenBase const & modelView)
                               MessagePriority::UberHighSingleton);
     m_forceUpdateScene = false;
     m_forceUpdateUserMarks = false;
+    m_refreshScene = false;
   }
 }
 

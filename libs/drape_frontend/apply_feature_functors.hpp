@@ -17,6 +17,7 @@
 
 #include "base/buffer_vector.hpp"
 
+#include <cstdint>
 #include <functional>
 #include <vector>
 
@@ -36,6 +37,22 @@ struct BuildingOutline;
 
 using TInsertShapeFn = std::function<void(drape_ptr<MapShape> && shape)>;
 
+// Draw a backdrop above every outdoor feature but below the active floor
+double constexpr kIndoorBackdropDepth = drule::kMaxLayeredDepthFg;
+// Between indoor-level (164) and indoor-room (165)
+double constexpr kIndoorFloorDepth = 164.5;
+
+enum class IndoorPlacement : uint8_t
+{
+  Normal,
+  // Ignore layer=* tags (prevent overhangs)
+  IgnoreLayer,
+  // Draw areas like they're indoor floors (transit platforms etc)
+  Floor,
+  // Draw streets, sidewalks, landuse, etc. beneath indoor features so i.e. subway terminals are visible
+  Beneath,
+};
+
 class BaseApplyFeature
 {
 public:
@@ -44,9 +61,19 @@ public:
 
   virtual ~BaseApplyFeature() = default;
 
+  // Set `aboveBackdrop` when an underground complex is active, to draw indoor features over landuse, shadow, etc.
+  void SetIndoorPlacement(IndoorPlacement placement, bool aboveBackdrop)
+  {
+    m_indoorPlacement = placement;
+    m_aboveBackdrop = aboveBackdrop;
+  }
+
 protected:
   void FillCommonParams(CommonOverlayViewParams & p) const;
   double PriorityToDepth(int priority, drule::TypeT ruleType, double areaDepth) const;
+
+  IndoorPlacement m_indoorPlacement = IndoorPlacement::Normal;
+  bool m_aboveBackdrop = false;
 
   TInsertShapeFn m_insertShape;
   FeatureType & m_f;
@@ -83,12 +110,15 @@ class ApplyAreaFeature : public ApplyPointFeature
 
 public:
   ApplyAreaFeature(TileKey const & tileKey, TInsertShapeFn const & insertShape, FeatureType & f,
-                   double currentScaleGtoP, bool isBuilding, float minPosZ, float posZ,
+                   double currentScaleGtoP, bool isBuilding, bool generateOutline, float minPosZ, float posZ,
                    CaptionDescription const & captions);
 
   void operator()(m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3);
   bool HasGeometry() const { return !m_triangles.empty(); }
   void ProcessAreaRules(AreaRuleProto const * areaRule, AreaRuleProto const * hatchingRule);
+
+  // Returns true when `areaRule` is supposed to have a border
+  static bool NeedOutline(AreaRuleProto const * areaRule);
 
   struct Edge
   {
@@ -136,6 +166,7 @@ private:
 
   float const m_minPosZ;
   bool const m_isBuilding;
+  bool const m_generateOutline;
   double const m_currentScaleGtoP;
 };
 

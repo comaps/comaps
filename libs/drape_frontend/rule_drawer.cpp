@@ -1,6 +1,8 @@
 #include "drape_frontend/rule_drawer.hpp"
 
 #include "drape_frontend/apply_feature_functors.hpp"
+#include "drape_frontend/area_shape.hpp"
+#include "drape_frontend/color_constants.hpp"
 #include "drape_frontend/engine_context.hpp"
 #include "drape_frontend/metaline_manager.hpp"
 #include "drape_frontend/stylist.hpp"
@@ -8,6 +10,7 @@
 #include "drape_frontend/traffic_renderer.hpp"
 #include "drape_frontend/visual_params.hpp"
 
+#include "indexer/classificator.hpp"
 #include "indexer/feature.hpp"
 #include "indexer/feature_algo.hpp"
 #include "indexer/feature_data.hpp"
@@ -166,6 +169,17 @@ void ExtractTrafficGeometry(FeatureType const & f, df::RoadClass const & roadCla
     }
   }
 }
+
+// Returns true if `types` contains a boundary (administrative, etc)
+bool IsBoundary(feature::TypesHolder const & types)
+{
+  static uint32_t const boundary = classif().GetTypeByPath({"boundary"});
+  return std::any_of(types.begin(), types.end(), [](uint32_t t)
+  {
+    ftype::TruncValue(t, 1);
+    return t == boundary;
+  });
+}
 }  // namespace
 
 RuleDrawer::RuleDrawer(TCheckCancelledCallback const & checkCancelled, TIsCountryLoadedByNameFn const & isLoadedFn,
@@ -263,6 +277,7 @@ void RuleDrawer::ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s, TI
 {
   bool isBuilding = false;
   bool is3dBuilding = false;
+  bool buildings3d = false;
   bool isBuildingOutline = false;
   if (f.GetLayer() >= 0)
   {
@@ -278,7 +293,10 @@ void RuleDrawer::ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s, TI
     isBuilding = (isPart || IsBuildingChecker::Instance()(types)) && !IsBridgeOrTunnelChecker::Instance()(types);
 
     isBuildingOutline = isBuilding && hasParts && !isPart;
-    is3dBuilding = isBuilding && !isBuildingOutline && m_context->Is3dBuildingsEnabled();
+
+    // In indoor mode, only specified (active) buildings should be flattened
+    buildings3d = m_context->Is3dBuildingsEnabled() && !m_indoorRules.m_flattened;
+    is3dBuilding = isBuilding && !isBuildingOutline && buildings3d;
   }
 
   m2::PointD featureCenter;
@@ -312,12 +330,18 @@ void RuleDrawer::ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s, TI
     applyPointStyle = m_globalRect.IsPointInside(featureCenter);
   }
 
-  bool const skipTriangles = isBuildingOutline && m_context->Is3dBuildingsEnabled();
-  if (!skipTriangles && isBuilding && f.GetTrgVerticesCount(m_zoomLevel) >= 10000)
+  bool const skipTriangles = isBuildingOutline && buildings3d;
+  // Both the building path and the outline algorithm assume relatively small polygons
+  bool const tooManyVertices = f.GetTrgVerticesCount(m_zoomLevel) >= 10000;
+  if (!skipTriangles && isBuilding && tooManyVertices)
     isBuilding = false;
 
-  ApplyAreaFeature apply(m_context->GetTileKey(), insertShape, f, m_currentScaleGtoP, isBuilding,
+  bool const generateOutline =
+      !tooManyVertices && ApplyAreaFeature::NeedOutline(s.m_areaRule) &&
+      (isBuilding || ftypes::IsIndoorChecker::Instance()(feature::TypesHolder(f)));
+  ApplyAreaFeature apply(m_context->GetTileKey(), insertShape, f, m_currentScaleGtoP, isBuilding, generateOutline,
                          areaMinHeight /* minPosZ */, areaHeight /* posZ */, s.GetCaptionDescription());
+  apply.SetIndoorPlacement(m_indoorRules.m_placement, m_indoorRules.m_aboveBackdrop);
 
   if (!skipTriangles && (s.m_areaRule || s.m_hatchingRule))
   {
@@ -337,6 +361,7 @@ void RuleDrawer::ProcessAreaAndPointStyle(FeatureType & f, Stylist const & s, TI
 void RuleDrawer::ProcessLineStyle(FeatureType & f, Stylist const & s, TInsertShapeFn const & insertShape)
 {
   ApplyLineFeatureGeometry applyGeom(m_context->GetTileKey(), insertShape, f, m_currentScaleGtoP);
+  applyGeom.SetIndoorPlacement(m_indoorRules.m_placement, m_indoorRules.m_aboveBackdrop);
   f.ForEachPoint(applyGeom, m_zoomLevel);
 
   if (applyGeom.HasGeometry())
@@ -415,21 +440,98 @@ void RuleDrawer::ProcessPointStyle(FeatureType & f, Stylist const & s, TInsertSh
                           m_context->GetTextureManager());
 }
 
+bool RuleDrawer::FlattenedByIndoor(FeatureType & f)
+{
+  auto const & indoor = m_context->GetIndoor();
+  if (!indoor.IsOn() || f.GetGeomType() != feature::GeomType::Area)
+    return false;
+  if (!indoor.m_complex->m_rect.IsIntersect(f.GetLimitRect(m_zoomLevel)))
+    return false;
+
+  std::vector<m2::TriangleD> triangles;
+  f.ForEachTriangle([&triangles](m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3)
+  { triangles.emplace_back(p1, p2, p3); }, m_zoomLevel);
+  return indoor.Flattens(triangles);
+}
+
+RuleDrawer::IndoorRules RuleDrawer::GetIndoorRules(FeatureType & f, feature::TypesHolder const & types)
+{
+  IndoorRules rules;
+  auto const & activeIndoor = m_context->GetIndoor();
+
+  if (!activeIndoor.IsOn())
+  {
+    // Only corridors and nearby walkways need checking, since the Stylist already skips plain rooms in outdoor mode
+    bool const isNearby = activeIndoor.m_nearby != nullptr &&
+                          activeIndoor.m_nearby->m_rect.IsIntersect(f.GetLimitRect(m_zoomLevel));
+    if (!activeIndoor.m_enabled && ftypes::IsCorridorChecker::Instance()(types))
+      rules.m_hidden = true;
+    else if (isNearby)
+      rules.m_hidden =
+          !activeIndoor.ShouldShow(indoor::MakeFeatureView(f, types, m_zoomLevel, false /* withGeometry */));
+    return rules;
+  }
+
+  auto const view = indoor::MakeFeatureView(f, types, m_zoomLevel, false /* withGeometry */);
+  if (!activeIndoor.ShouldShow(view))
+  {
+    rules.m_hidden = true;
+    return rules;
+  }
+
+  // Hide non-indoor areas that overlap an active indoor complex (overpasses, canopies, etc)
+  bool const raised = view.m_layer > 0 && !view.m_isIndoor && !view.m_isLeveled && !view.m_isBuilding;
+  rules.m_flattened = (raised || (view.m_isBuilding && m_context->Is3dBuildingsEnabled())) && FlattenedByIndoor(f);
+  if (raised && rules.m_flattened)
+  {
+    rules.m_hidden = true;
+    return rules;
+  }
+
+  // Outside the active complex, draw a room as whatever else it is, like a shop or building part
+  rules.m_useIndoorStyle = view.m_isIndoor && activeIndoor.m_complex->Owns(view);
+  rules.m_aboveBackdrop = activeIndoor.m_shadow != nullptr;
+
+  // If a path intersects an active indoor complex, draw it beneath the complex
+  bool covered = false;
+  if (f.GetGeomType() == feature::GeomType::Line && !ftypes::IsIsolineChecker::Instance()(types) &&
+      !IsBoundary(types) && activeIndoor.m_complex->m_rect.IsIntersect(f.GetLimitRect(m_zoomLevel)))
+  {
+    std::vector<m2::PointD> line;
+    f.ForEachPoint([&line](m2::PointD const & p) { line.push_back(p); }, m_zoomLevel);
+    covered = activeIndoor.Covers(view, line);
+  }
+
+  if (activeIndoor.DrawsAsFloor(view))
+    rules.m_placement = IndoorPlacement::Floor;
+  else if (covered || activeIndoor.Sinks(view))
+    rules.m_placement = IndoorPlacement::Beneath;
+  else if (rules.m_flattened || activeIndoor.IgnoresLayer(view))
+    rules.m_placement = IndoorPlacement::IgnoreLayer;
+  return rules;
+}
+
 void RuleDrawer::operator()(FeatureType & f)
 {
   if (CheckCancelled())
     return;
 
   feature::TypesHolder const types(f);
+
+  m_indoorRules = GetIndoorRules(f, types);
+  if (m_indoorRules.m_hidden)
+    return;
+
+  bool const buildings3d = m_context->Is3dBuildingsEnabled() && !m_indoorRules.m_flattened;
   if ((!m_context->IsolinesEnabled() && ftypes::IsIsolineChecker::Instance()(types)) ||
-      (!m_context->Is3dBuildingsEnabled() && ftypes::IsBuildingPartChecker::Instance()(types) &&
-       !ftypes::IsBuildingChecker::Instance()(types)))
+      (!buildings3d && ftypes::IsBuildingPartChecker::Instance()(types) &&
+       !ftypes::IsBuildingChecker::Instance()(types) && !m_indoorRules.m_useIndoorStyle))
     return;
 
   if (ftypes::IsCoastlineChecker::Instance()(types) && !CheckCoastlines(f))
     return;
 
-  Stylist const s(f, m_zoomLevel, m_deviceLang);
+  Stylist const s(f, m_zoomLevel, m_deviceLang, m_indoorRules.m_useIndoorStyle);
 
   // No drawing rules.
   if (!s.m_symbolRule && !s.m_captionRule && !s.m_houseNumberRule && s.m_lineRules.empty() && !s.m_areaRule &&
@@ -494,6 +596,49 @@ void RuleDrawer::operator()(FeatureType & f)
     geomShapes.swap(m_mapShapes[df::GeometryType]);
     m_context->Flush(std::move(geomShapes));
   }
+}
+
+void RuleDrawer::DrawIndoorShadow()
+{
+  // Draw a translucent shadow above subway stations. Use it as an opaque backdrop in indoor mode.
+  auto const & indoor = m_context->GetIndoor();
+  auto const & shadow = indoor.m_shadow;
+  if (!shadow || !shadow->m_rect.IsIntersect(m_globalRect) || CheckCancelled())
+    return;
+
+  std::vector<m2::PointD> triangles;
+  auto const addClipped = [&triangles](m2::PointD const & p1, m2::PointD const & p2, m2::PointD const & p3)
+  {
+    triangles.push_back(p1);
+    triangles.push_back(p2);
+    triangles.push_back(p3);
+  };
+  for (auto const & t : shadow->m_triangles)
+  {
+    // Use the same triangle order as ApplyAreaFeature (back-face culling makes the shadow disappear otherwise)
+    double const cross = m2::CrossProduct(t.p2() - t.p1(), t.p3() - t.p1());
+    if (cross < 0)
+      m2::ClipTriangleByRect(m_globalRect, t.p1(), t.p2(), t.p3(), addClipped);
+    else if (cross > 0)
+      m2::ClipTriangleByRect(m_globalRect, t.p1(), t.p3(), t.p2(), addClipped);
+  }
+  if (triangles.empty())
+    return;
+
+  double constexpr kIndoorShadowDepth = -10000.0;
+  df::ColorConstant const color = indoor.IsOn() ? "IndoorUnderground" : "IndoorShadow";
+  AreaViewParams params;
+  params.m_tileCenter = m_globalRect.Center();
+  params.m_depth = indoor.IsOn() ? kIndoorBackdropDepth : kIndoorShadowDepth;
+  params.m_color = df::GetColorConstant(color);
+  params.m_baseGtoPScale = m_currentScaleGtoP;
+  params.m_depthFunction = dp::TestFunction::Less;
+
+  auto shape = make_unique_dp<AreaShape>(std::move(triangles), BuildingOutline(), params);
+  shape->Prepare(m_context->GetTextureManager());
+  TMapShapes shapes;
+  shapes.push_back(std::move(shape));
+  m_context->Flush(std::move(shapes));
 }
 
 #ifdef DRAW_TILE_NET

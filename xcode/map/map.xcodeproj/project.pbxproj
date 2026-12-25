@@ -59,6 +59,10 @@
 		6753464B1A4054E800A0A8C3 /* bookmark.hpp in Headers */ = {isa = PBXBuildFile; fileRef = 675345DC1A4054E800A0A8C3 /* bookmark.hpp */; };
 		675346641A4054E800A0A8C3 /* framework.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 675345F51A4054E800A0A8C3 /* framework.cpp */; };
 		675346651A4054E800A0A8C3 /* framework.hpp in Headers */ = {isa = PBXBuildFile; fileRef = 675345F61A4054E800A0A8C3 /* framework.hpp */; };
+		77C96DCC24E8BB7B391DAE8B /* indoor_manager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 24F1A6ED81469A1D9C73A38D /* indoor_manager.cpp */; };
+		6571E0A5AC6843E3DC9E67E7 /* indoor_manager.hpp in Headers */ = {isa = PBXBuildFile; fileRef = 62EA8931004DDD9658A8B7C7 /* indoor_manager.hpp */; };
+		BBF6393E3103DC18A6ED84D4 /* indoor_scan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F29E71E5395F09A5BFFC6BD4 /* indoor_scan.cpp */; };
+		A4817EED31E38CF25AE3740C /* indoor_scan.hpp in Headers */ = {isa = PBXBuildFile; fileRef = 3AE77F74C7D9C12B9B2EFD76 /* indoor_scan.hpp */; };
 		675346741A4054E800A0A8C3 /* mwm_url.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 675346051A4054E800A0A8C3 /* mwm_url.cpp */; };
 		675346751A4054E800A0A8C3 /* mwm_url.hpp in Headers */ = {isa = PBXBuildFile; fileRef = 675346061A4054E800A0A8C3 /* mwm_url.hpp */; };
 		6753469B1A4054E800A0A8C3 /* track.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6753462C1A4054E800A0A8C3 /* track.cpp */; };
@@ -211,6 +215,10 @@
 		675345DC1A4054E800A0A8C3 /* bookmark.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = bookmark.hpp; sourceTree = "<group>"; };
 		675345F51A4054E800A0A8C3 /* framework.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = framework.cpp; sourceTree = "<group>"; };
 		675345F61A4054E800A0A8C3 /* framework.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = framework.hpp; sourceTree = "<group>"; };
+		24F1A6ED81469A1D9C73A38D /* indoor_manager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = indoor_manager.cpp; sourceTree = "<group>"; };
+		62EA8931004DDD9658A8B7C7 /* indoor_manager.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = indoor_manager.hpp; sourceTree = "<group>"; };
+		F29E71E5395F09A5BFFC6BD4 /* indoor_scan.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = indoor_scan.cpp; sourceTree = "<group>"; };
+		3AE77F74C7D9C12B9B2EFD76 /* indoor_scan.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = indoor_scan.hpp; sourceTree = "<group>"; };
 		675346051A4054E800A0A8C3 /* mwm_url.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mwm_url.cpp; sourceTree = "<group>"; };
 		675346061A4054E800A0A8C3 /* mwm_url.hpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = mwm_url.hpp; sourceTree = "<group>"; };
 		6753462C1A4054E800A0A8C3 /* track.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = track.cpp; sourceTree = "<group>"; };
@@ -424,6 +432,10 @@
 				F6B283021C1B03320081957A /* gps_track.hpp */,
 				670E393E1C46C5C700E9C0A6 /* gps_tracker.cpp */,
 				670E393F1C46C5C700E9C0A6 /* gps_tracker.hpp */,
+				24F1A6ED81469A1D9C73A38D /* indoor_manager.cpp */,
+				62EA8931004DDD9658A8B7C7 /* indoor_manager.hpp */,
+				F29E71E5395F09A5BFFC6BD4 /* indoor_scan.cpp */,
+				3AE77F74C7D9C12B9B2EFD76 /* indoor_scan.hpp */,
 				BBB7060923E45F3300A7F29A /* isolines_manager.cpp */,
 				BBB7060A23E45F3300A7F29A /* isolines_manager.hpp */,
 				45F6EE9B1FB1C77500019892 /* mwm_tree.hpp */,
@@ -515,6 +527,8 @@
 				0831F23C200E53600034C365 /* bookmarks_search_params.hpp in Headers */,
 				6753469C1A4054E800A0A8C3 /* track.hpp in Headers */,
 				675346651A4054E800A0A8C3 /* framework.hpp in Headers */,
+				6571E0A5AC6843E3DC9E67E7 /* indoor_manager.hpp in Headers */,
+				A4817EED31E38CF25AE3740C /* indoor_scan.hpp in Headers */,
 				BBA014B120754997007402E4 /* user_mark_id_storage.hpp in Headers */,
 				674A2A381B2715FB001A525C /* osm_opening_hours.hpp in Headers */,
 				ED85D1CC2D5F4B5B00D8075D /* track_statistics.hpp in Headers */,
@@ -692,6 +706,8 @@
 				674C38621BFF3095000D603B /* user_mark.cpp in Sources */,
 				3DA5723320C195ED007BDE27 /* viewport_search_callback.cpp in Sources */,
 				675346641A4054E800A0A8C3 /* framework.cpp in Sources */,
+				77C96DCC24E8BB7B391DAE8B /* indoor_manager.cpp in Sources */,
+				BBF6393E3103DC18A6ED84D4 /* indoor_scan.cpp in Sources */,
 				3DBD7B92240D523400ED9FE8 /* elevation_info.cpp in Sources */,
 				BB1C0197241BF73C0067FD5C /* track_mark.cpp in Sources */,
 				3DEE1AE021EE03B400054A91 /* power_manager.cpp in Sources */,

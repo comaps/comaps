@@ -7,6 +7,12 @@
     android:title="@string/pref_map_3d_buildings_title"
     android:widgetLayout="@layout/preference_switch"
     app:singleLineTitle="false" />
+  <SwitchPreferenceCompat
+    android:defaultValue="true"
+    android:key="@string/pref_indoor_mapping"
+    android:title="@string/pref_indoor_mapping_title"
+    android:widgetLayout="@layout/preference_switch"
+    app:singleLineTitle="false" />
   <SeekBarPreference
     android:defaultValue="1.0"
     android:key="@string/pref_font_scale_factor"

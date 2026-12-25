@@ -7,6 +7,7 @@
 #include "indexer/feature_decl.hpp"
 #include "indexer/feature_meta.hpp"
 #include "indexer/feature_visibility.hpp"
+#include "indexer/ftypes_matcher.hpp"
 #include "indexer/scales.hpp"
 
 #include "geometry/rect2d.hpp"
@@ -163,9 +164,12 @@ void Stylist::ProcessKey(FeatureType & f, drule::Key const & key)
   }
 }
 
-Stylist::Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang)
+Stylist::Stylist(FeatureType & f, uint8_t zoomLevel, int8_t deviceLang, bool useIndoorStyle)
 {
-  feature::TypesHolder const types(f);
+  feature::TypesHolder types(f);
+  if (!useIndoorStyle)
+    types.RemoveIf([](uint32_t t) { return ftypes::IsIndoorChecker::Instance()(t); });
+
   Classificator const & cl = classif();
 
   uint32_t mainOverlayType = 0;
