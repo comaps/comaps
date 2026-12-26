@@ -5,7 +5,6 @@
 • Add ziplines, emergency escape lanes and scrap yards
 • Favorites no longer lose their POI details
 • Reduce lag when starting to drag the map
-• Fix disappearing and drifting metro station names
 • Improve search categories and find ice rinks in search
 • Edit the name and level of subway entrances
 • Fix importing favorites with names in multiple languages
