@@ -96,8 +96,8 @@ public class PlacePageController
     @Override
     public void onChanged(Integer distanceToTop)
     {
-      // This callback may be called before insets are updated when resuming the app
-      if (mCurrentWindowInsets == null)
+      // This callback may be called before insets and the background are ready when resuming the app
+      if (mCurrentWindowInsets == null || !(mPlacePage.getBackground() instanceof MaterialShapeDrawable))
         return;
       final int topInset = mCurrentWindowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
       // Only animate the status bar background if the place page can reach it
