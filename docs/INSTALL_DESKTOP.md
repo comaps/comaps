@@ -50,7 +50,8 @@ sudo apt update && sudo apt install -y \
     libxcursor-dev \
     libxi-dev \
     python3-venv \
-    zlib1g-dev
+    zlib1g-dev \
+    jq
 ```
 
 ##### Workarounds for older Ubuntu versions
