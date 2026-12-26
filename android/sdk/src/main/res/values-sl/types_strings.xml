@@ -1210,7 +1210,7 @@
     <string name="type.railway.tram.bridge">Most tramvaja</string>
     <string name="type.railway.tram.tunnel">Predor tramvaja</string>
     <string name="type.railway.tram_stop">Postaja tramvaja</string>
-    <string name="type.route">Trasa</string>
+    <string name="type.route">Pot</string>
     <string name="type.route.ferry">Trajektna povezava</string>
     <string name="type.shop">Trgovina</string>
     <string name="type.shop.alcohol">Trgovina z alkoholom</string>

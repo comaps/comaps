@@ -38,7 +38,7 @@
 /* Text in About screen */
 "about_proposition_2" = "Berfokus pada privasi dan bebas iklan";
 /* Text in About screen */
-"about_proposition_3" = "Transparent and not for profit";
+"about_proposition_3" = "Transparan dan nirlaba";
 "close" = "Tutup";
 "download" = "Unduh";
 /* REMOVE THIS STRING AFTER REFACTORING */
@@ -48,7 +48,7 @@
 /* Add Bookmark list dialog - hint when the list name is empty */
 "bookmark_set_name" = "Nama Daftar";
 /* "Bookmark Lists" dialog title */
-"bookmark_sets" = "Set Penanda";
+"bookmark_sets" = "Daftar Favorit";
 /* Should be used in the bookmarks-only context, see bookmarks_and_tracks if tracks are also implied. */
 "bookmarks" = "Tempat";
 /* "Bookmarks and Tracks" dialog title, also sync it with iphone/plist.txt */
@@ -107,13 +107,13 @@
 "category_water" = "Air";
 /* Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! */
 "category_rv" = "Fasilitas Karavan";
-"share_bookmarks_email_body" = "Hello!\n\nAttached are my bookmarks; please open them in CoMaps. If you don't have it installed you can download it here: https://www.comaps.app/download/\n\nEnjoy travelling with CoMaps!";
+"share_bookmarks_email_body" = "Halo!\n\nYang tercantum adalah tempat yang kusimpan; mohon untuk membukanya di CoMaps. Jika Anda belum memasangnya, Anda dapat mengunduhnya di sini: https://www.comaps.app/download/\n\nSelamat menikmati perjalanan dengan CoMaps!";
 /* message title of loading file */
 "load_kmz_title" = "Memuat Favorit";
 /* Kmz file successful loading */
 "load_kmz_successful" = "Favorit berhasil dimuat! Anda dapat menemukannya di peta atau di layar Pengelola Favorit.";
 /* Kml file loading failed */
-"load_kmz_failed" = "Gagal mengunggah penanda lokasi. Berkas mungkin rusak.";
+"load_kmz_failed" = "Gagal memuat favorit. Berkas mungkin rusak.";
 /* resource for context menu */
 "edit" = "Ubah";
 /* Warning message when doing search around current position */
@@ -144,7 +144,7 @@
 "prefs_group_route" = "Navigasi";
 "pref_zoom_title" = "Tombol zum";
 /* Settings «Map» category: «Map Language» title */
-"pref_maplanguage_title" = "Map Language";
+"pref_maplanguage_title" = "Bahasa Peta";
 /* Settings «Map» category: «Map Language» local value */
 "pref_maplanguage_local" = "Bahasa Lokal";
 /* Settings «Map» category: «Map Appearance» title */
@@ -156,7 +156,7 @@
 /* Settings "Appearance" category: "Dark" title, should be consistent with the pref_appearance_title translation. */
 "pref_appearance_dark" = "Gelap";
 /* Generic «Disabled» string */
-"disabled" = "Disabled";
+"disabled" = "Nonaktif";
 /* Generic «Off» string */
 "off" = "Mati";
 /* Generic «On» string */
@@ -170,7 +170,7 @@
 /* Settings «Route» category: «Tts enabled» title */
 "pref_tts_title" = "Petunjuk Suara";
 /* Settings «Route» category: «Tts enable» title */
-"pref_tts_enable_title" = "Enable Voice Instructions";
+"pref_tts_enable_title" = "Aktifkan Instruksi Suara";
 /* Settings «Route» category: «Tts announce street names» title */
 "pref_tts_street_names_title" = "Sebutkan Nama Jalan";
 /* Settings «Route» category: «Tts announce street names» description */
@@ -229,9 +229,9 @@
 /* Button in the About screen */
 "report_incorrect_map_bug" = "Melaporkan atau memperbaiki data peta yang salah";
 /* Button in the About screen */
-"volunteer" = "Untuk Menjadi Relawan";
+"volunteer" = "Jadilah relawan dan tingkatkan CoMaps";
 /* "Social media" section header in the About screen */
-"follow_us" = "Ikuti dan hubungi kami";
+"follow_us" = "Hubungi kami";
 /* Alert text */
 "email_error_body" = "Surel pelanggan belum diatur. Mohon konfigurasikan atau gunakan cara lain untuk menghubungi kami di %@";
 /* Alert title */
@@ -271,7 +271,7 @@
 /* Text for routing error dialog */
 "routing_requires_all_map" = "Untuk membuat rute, kami perlu mengunduh dan memperbarui semua peta dari lokasi Anda ke tujuan Anda.";
 /* bookmark button text */
-"bookmark" = "bookmark";
+"bookmark" = "tempat";
 "save" = "Simpan";
 "create" = "buat";
 /* red color */
@@ -378,13 +378,13 @@
 "editor_report_problem_send_button" = "Kirim";
 "autodownload" = "Unduh peta secara otomatis";
 /* Voice */
-"voice" = "Voice";
-"voice_explanation" = "It's possible to pick a better voice in the system settings under *Accessibility*, *Read & Speak*, *Voices*.";
-"voice_explanation_before_version26" = "It's possible to pick a better voice in the system settings under *Accessibility*, *Spoken Content*, *Voices*.";
-"unknown" = "Unknown";
+"voice" = "Suara";
+"voice_explanation" = "Sangat memungkinkan untuk memilih suara yang lebih baik di pengaturan sistem di bawah *Aksesibilitas*, *Baca & Bicara*, *Suara*.";
+"voice_explanation_before_version26" = "Sangat memungkinkan untuk memilih suara yang lebih baik di pengaturan sistem di bawah *Aksesibilitas*, *Konten yang Diucapkan*, *Suara*.";
+"unknown" = "Tidak diketahui";
 /* Place page confirmation messages and time ago formatting */
-"existence_confirmed_time_ago" = "Existence confirmed %@";
-"hours_confirmed_time_ago" = "Confirmed %@";
+"existence_confirmed_time_ago" = "Keberadaan dikonfirmasi %@";
+"hours_confirmed_time_ago" = "Dikonfirmasi %@";
 /* Place Page opening hours text */
 "closed_now" = "Tutup sekarang";
 /* Place Page opening hours text */
@@ -393,12 +393,12 @@
 "day_off_today" = "Tutup hari ini";
 "day_off" = "Tutup";
 "today" = "Hari ini";
-"opens_tomorrow_at" = "Opens tomorrow at %@";
-"opens_dayoftheweek_at" = "Opens %1$@ at %2$@";
-"opens_at" = "Opens at %@";
-"opens_in" = "Opens in %@";
-"closes_at" = "Closes at %@";
-"closes_in" = "Closes in %@";
+"opens_tomorrow_at" = "Buka pada besok pukul %@";
+"opens_dayoftheweek_at" = "Buka pada %1$@ pukul %2$@";
+"opens_at" = "Buka pukul %@";
+"opens_in" = "Buka dalam %@";
+"closes_at" = "Tutup pukul %@";
+"closes_in" = "Tutup dalam %@";
 "closed" = "Tutup";
 "add_opening_hours" = "Tambah jam kerja";
 /* OpenStreetMap */
@@ -521,9 +521,9 @@
 "book_button" = "Pesan";
 "placepage_call_button" = "Hubungi";
 "placepage_edit_bookmark_button" = "Ubah Tempat Tersimpan";
-"placepage_bookmark_name_hint" = "Nama Bookmark";
+"placepage_bookmark_name_hint" = "Nama Tempat";
 "placepage_personal_notes_hint" = "Catatan pribadi (teks atau html)";
-"placepage_delete_bookmark_button" = "Hapus Bookmark";
+"placepage_delete_bookmark_button" = "Hapus Tempat";
 "editor_edits_sent_message" = "Catatan Anda akan dikirim ke OpenStreetMap";
 "editor_comment_hint" = "Komentar…";
 "editor_reset_edits_message" = "Buang semua perubahan lokal?";
@@ -577,7 +577,7 @@
 "pref_alt_map_lang_handling_system_order" = "Gunakan sesuai urutan sistem";
 "pref_alt_map_lang_handling_local_only" = "Utamakan dan hanya gunakan bahasa asli";
 "transliteration_title" = "Transliterasi ke dalam bahasa Latin";
-"transliteration_title_disabled_summary" = "Disabled when always using the local language for the map";
+"transliteration_title_disabled_summary" = "Dinonaktifkan ketika selalu menggunakan bahasa lokal untuk peta";
 /* Subway exits for public transport marks on the map */
 "core_exit" = "Keluar";
 /* User selected the destination by pressing Route To, but the current position is unknown. User needs to select a starting point of a route using search or by tapping on the map and then pressing "Route From". */
@@ -621,7 +621,7 @@
 "terms_of_use" = "Ketentuan penggunaan";
 "subway_data_unavailable" = "Peta bawah tanah tidak tersedia";
 "title_error_downloading_bookmarks" = "Terjadi kesalahan";
-"popular_place" = "Popular";
+"popular_place" = "Populer";
 "export_file" = "Ekspor KMZ";
 "export_file_gpx" = "Ekspor GPX";
 "delete_list" = "Hapus daftar";
@@ -637,12 +637,12 @@
 /* Speed camera settings menu option - Never warn (about speedcams) */
 "pref_tts_speedcams_never" = "Jangan pernah peringatkan";
 "power_managment_title" = "Mode hemat daya";
-"power_managment_description" = "Saat mode otomatis dipilih, aplikasi mulai menonaktifkan fitur yang menghabiskan daya baterai, bergantung pada tingkat daya baterai saat ini";
+"power_managment_description" = "Mencoba untuk mengurangi penggunaan daya dengan harga beberapa fungsionalitas.";
 "power_managment_setting_never" = "Jangan pernah";
 "power_managment_setting_auto" = "Saat baterai lemah";
 "power_managment_setting_manual_max" = "Selalu";
 "enable_logging_warning_message" = "Aktifkan opsi ini untuk merekam dan mengirimkan log diagnostik sementara yang terperinci tentang masalah Anda secara manual kepada kami menggunakan \"Laporkan bug\" di dialog Bantuan. Log mungkin menyertakan info lokasi.";
-"driving_options_title" = "Opsi rute";
+"driving_options_title" = "Opsi pengrutean";
 /* Recommended length for CarPlay and Android Auto is around 25-27 characters */
 "avoid_tolls" = "Hindari jalan tol";
 /* Recommended length for CarPlay and Android Auto is around 25-27 characters */
@@ -747,13 +747,13 @@
 /* Autoupdate dialog on start */
 "whats_new_auto_update_button_later" = "Perbarui secara manual nanti";
 /* Delete track button on track edit screen */
-"placepage_delete_track_button" = "Delete Track";
+"placepage_delete_track_button" = "Hapus Trek";
 /* The track deletion confirmaion alert message. */
 "placepage_delete_track_confirmation_alert_message" = "Apakah Anda yakin ingin menghapus trek ini?";
 /* Placeholder for track name input on track edit screen */
-"placepage_track_name_hint" = "Track Name";
+"placepage_track_name_hint" = "Nama Trek";
 /* move track or bookmark from the list button text */
-"move" = "Move";
+"move" = "Pindah";
 /* edit track screen title */
 "track_title" = "Trek";
 /* Translated CoMaps site */
@@ -798,15 +798,15 @@
 /* Message for the bug report alert. */
 "bugreport_alert_message" = "Apakah Anda ingin mengirim laporan bug ke pengembang?\nKami mengandalkan pengguna kami karena CoMaps tidak mengumpulkan informasi kesalahan secara otomatis. Terima kasih sebelumnya karena telah mendukung CoMaps!";
 /* Title for the iCloud synchronization setting */
-"icloud_sync" = "iCloud Syncronization (Beta)";
+"icloud_sync" = "Sinkronisasi iCloud (Beta)";
 /* Title for the "Enable iCloud Synchronization" alert. */
-"enable_icloud_synchronization_title" = "Mengaktifkan Sinkronisasi iCloud";
+"enable_icloud_synchronization_title" = "Aktifkan Sinkronisasi iCloud";
 /* Message for the "Enable iCloud Synchronization" alert. */
-"enable_icloud_synchronization_message" = "Sinkronisasi iCloud adalah fitur eksperimental yang sedang dikembangkan. Pastikan Anda telah membuat cadangan semua penanda dan lagu Anda.";
+"enable_icloud_synchronization_message" = "Sinkronisasi iCloud adalah fitur eksperimental yang sedang dikembangkan. Pastikan Anda telah membuat cadangan semua favorit Anda.";
 /* Title for the "iCloud Is Disabled" alert. */
 "icloud_disabled_title" = "iCloud Dinonaktifkan";
 /* Message for the "iCloud is Disabled" alert. */
-"icloud_disabled_message" = "Aktifkan iCloud di pengaturan perangkat Anda untuk menggunakan fitur ini.";
+"icloud_disabled_message" = "Mohon aktifkan iCloud untuk CoMaps di pengaturan Akun Apple Anda untuk menggunakan fitur ini.";
 /* Title for the "Enable iCloud Synchronization" alert's "Enable" action button. */
 "enable" = "Aktifkan";
 /* Title for the "Enable iCloud Synchronization" alert's "Backup" action button. */
@@ -840,19 +840,19 @@
 /* Title for the "Stop Without Saving" action for the alert when saving a track recording. */
 "continue_recording" = "Lanjutkan Perekaman";
 /* Title for the alert when saving a track recording. */
-"track_recording_alert_title" = "Menyimpan ke penanda dan jalur?";
+"track_recording_alert_title" = "Simpan ke Favorit?";
 /* Message for the toast when saving the track recording is finished but nothing to save. */
 "track_recording_toast_nothing_to_save" = "Trek kosong - tidak ada yang disimpan";
 "edit_track" = "Ubah Trek";
 /* Title of the general section in settings */
-"general" = "General";
+"general" = "Umum";
 /* Title of the interface section in settings */
-"interface" = "Interface";
+"interface" = "Antarmuka";
 /* OpenStreetMap contribution section on the PlacePage. */
-"contribute_to_osm" = "Contribute to OpenStreetMap";
-"contribute_to_osm_add_place" = "Add Place";
-"contribute_to_osm_update_map" = "Update the Map to Contribute";
-"contribute_to_osm_update_map_description" = "You need to update the %@ map to the latest version before you can contribute to the OpenStreetMap data";
+"contribute_to_osm" = "Kontribusi ke OpenStreetMap";
+"contribute_to_osm_add_place" = "Tambah Tempat";
+"contribute_to_osm_update_map" = "Perbarui Peta untuk Berkontribusi";
+"contribute_to_osm_update_map_description" = "Anda perlu memperbarui peta %@ ke versi terbaru sebelum Anda dapat berkontribusi ke data OpenStreetMap";
 "wikimedia_commons" = "Wikimedia Commons";
 "downloader_check_updates_button" = "Periksa pembaruan";
 "downloader_check_updates_checking" = "Memeriksa pembaruan...";
@@ -862,50 +862,59 @@
 "downloader_check_updates_error" = "Kesalahan dalam memeriksa pembaruan";
 "editor_add_select_category_recent_subtitle" = "Baru Digunakan";
 "oh_unknown" = "Jam buka tidak diketahui";
-"carplay_highway_exit" = "Exit %@";
-"capacity_disabled_yes" = "Has dedicated disabled spaces";
+"carplay_highway_exit" = "Keluar %@";
+"capacity_disabled_yes" = "Memiliki tempat parkir penyandang cacat";
 "capacity_disabled_no" = "Tidak memiliki tempat parkir penyandang cacat";
 "capacity_charging_yes" = "Memiliki tempat parkir dengan pengisi daya";
 "capacity_charging_no" = "Tidak memiliki tempat parkir dengan pengisi daya";
 "planning_route_preview" = "Pratinjau";
-"planning_route_preview_sheet_title" = "Route Preview";
-"discard" = "Discard";
-"pref_custom_button_type" = "Customizable Button";
+"planning_route_preview_sheet_title" = "Pratinjau Rute";
+"discard" = "Buang";
+"pref_custom_button_type" = "Tombol yang Dapat Diubah";
 "osm" = "OpenStreetMap";
 "mode" = "Mode";
-"mode_walking" = "Walking";
-"mode_cycling" = "Cycling";
-"mode_driving" = "Driving";
-"mode_public-transport" = "Public Transport";
-"mode_option_traffic" = "Show Traffic";
-"mode_option_transitlines" = "Show Transit Lines";
-"mode_option_comingsoon" = "Options coming soon";
-"layers" = "Layers";
-"layers_option_contour-lines" = "Contour Lines";
-"layers_option_outdoor" = "Outdoor";
-"layers_option_buildings-3d" = "3D Buildings";
-"layers_power-saving" = "This layer is currently automatically disabled due to your power saving mode setting";
-"postionmode_locate" = "Find own location";
-"postionmode_locating" = "Finding own location...";
-"postionmode_following" = "Following location with map roated towards North";
-"postionmode_following-and-rotated" = "Following location with map roated towards traveling direction";
+"mode_walking" = "Berjalan Kaki";
+"mode_cycling" = "Bersepeda";
+"mode_driving" = "Berkendara";
+"mode_public-transport" = "Transportasi Umum";
+"mode_option_traffic" = "Tampilkan Lalu Lintas";
+"mode_option_transitlines" = "Tampikan Garis Transit";
+"mode_option_comingsoon" = "Opsi akan datang";
+"layers" = "Lapisan";
+"layers_option_contour-lines" = "Garis Kontur";
+"layers_option_outdoor" = "Luar Ruangan";
+"layers_option_buildings-3d" = "Bangunan 3D";
+"layers_power-saving" = "Lapisan ini sedang dinonaktifkan secara otomatis akibat pengaturan penghemat daya Anda";
+"postionmode_locate" = "Cari lokasi sendiri";
+"postionmode_locating" = "Mencari lokasi sendiri...";
+"postionmode_following" = "Mengikuti lokasi dengan peta dirotasi menghadap Utara";
+"postionmode_following-and-rotated" = "Mengikuti lokasi dengan peta dirotasi menghadap arah perjalanan";
 "zoom_in" = "Perbesar";
 "zoom_out" = "Perkecil";
-"record_track" = "Record Track";
-"recording_track" = "Recording Track";
+"record_track" = "Rekam Trek";
+"recording_track" = "Merekam Trek";
 "bookmarks_text_placement_title" = "Tampilkan nama favorit di peta";
 "pref_font_size" = "Ukuran fon untuk label peta";
-"font_size" = "Font size";
-"mode_options_accessibility_hint" = "Shows options for this mode";
+"font_size" = "Ukuran fon";
+"mode_options_accessibility_hint" = "Tampilkan opsi untuk mode ini";
 "stars_5" = "5 bintang";
-"custom_map_server_error_scheme" = "The URL must start with http:// or https://";
+"custom_map_server_error_scheme" = "URL harus diawali dengan http:// atau https://";
 "stars_4" = "4 bintang";
 "stars_2" = "2 bintang";
-"custom_map_server_map_series" = "This version of CoMaps is using map series %@.";
-"not_set" = "Not set";
-"custom_map_server" = "Custom Map Server";
+"custom_map_server_map_series" = "Versi CoMaps ini menggunakan seri peta %@.";
+"not_set" = "Belum diatur";
+"custom_map_server" = "Server Peta Khusus";
 "stars_3" = "3 bintang";
 "stars_1" = "1 bintang";
-"custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
+"custom_map_server_message" = "Ganti server unduhan peta bawaan yang digunakan untuk pengunduhan peta. Biarkan kosong untuk menggunakan server bawaan CoMaps.";
 "category_picnic" = "Meja Piknik";
 "category_shelter" = "Tempat Berlindung";
+"indoor_floor" = "Floor %@";
+"indoor_outside" = "Outside";
+"indoor_outside_hint" = "Hides the floor plan and shows the map outside.";
+"auto_appearance_alert_title" = "New dark mode style";
+"auto_appearance_alert_message" = "The dark map style has been reworked for increased contrast and brightness.\n\nDark maps were previously disabled by default. Switch to Auto and CoMaps will follow your device's system setting.\n\nYou can change this later in Settings.";
+"auto_appearance_alert_confirm" = "Switch to Auto";
+"auto_appearance_alert_keep" = "Keep Current";
+"minimum_version_notice_title" = "Your iOS version will become unsupported";
+"minimum_version_notice_message" = "An upcoming CoMaps release will require iOS 18 or later.\n\nThe app will continue working, but you need to update iOS to receive new versions.";

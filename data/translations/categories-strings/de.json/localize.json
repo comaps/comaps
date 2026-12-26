@@ -1921,5 +1921,8 @@
     },
     "club-freemasonry|@club": {
         "defaultMessage": "5Freimaurerloge|Freimaurer|Loge"
+    },
+    "leisure-picnic_table|@category_picnic": {
+        "defaultMessage": "Picknick"
     }
 }

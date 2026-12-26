@@ -60,37 +60,37 @@
         "defaultMessage": "Estudio|Estudio de grabación|Estudio de música|Estudio de televisión|Estudio de radio|Estudio cinematográfico|Productora|Productora audiovisual"
     },
     "amenity-bar|amenity-pub|@category_eat|@category_nightlife": {
-        "defaultMessage": "2Bar|2pub|taberna|bebida|beber|4cerveza|cóctel"
+        "defaultMessage": "2Bar|2pub|taberna|bebida|beber|4cerveza|cervecería|cóctel|tasca|U+1F37A|U+1F37B|U+1F376"
     },
     "amenity-cafe|@category_eat": {
-        "defaultMessage": "3Café|cafetería"
+        "defaultMessage": "3Café|cafetería|U+2615|U+1F356|U+1F357|U+1F35A|U+1F35B|U+1F35C|U+1F35D|U+1F363|U+1F366|U+1F367|U+1F368|U+1F369|U+1F370|U+1F372|U+1F374|U+1F377|U+1F60B|U+1F375"
     },
     "amenity-fast_food|@category_eat": {
         "defaultMessage": "4Comida rápida|restaurante|restaurant|3Restaurante de comida rápida|comida para llevar|comida basura|comida chatarra|comida al paso|para llevar"
     },
     "amenity-restaurant|@category_eat": {
-        "defaultMessage": "3Restaurante|3Café|restaurant|restorán"
+        "defaultMessage": "3Restaurante|3Café|restaurant|restorán|U+1F356|U+1F357|U+1F35A|U+1F35B|U+1F35C|U+1F35D|U+1F363|U+1F366|U+1F367|U+1F368|U+1F369|U+1F370|U+1F372|U+1F374|U+1F377|U+1F60B"
     },
     "@shop": {
-        "defaultMessage": "Tienda|Comercio"
+        "defaultMessage": "Tienda|Comercio|U+1F3EA|U+1F3EC"
     },
     "shop-bakery|shop-pastry|@category_eat|@category_food|@shop": {
-        "defaultMessage": "3Panadería|pan|panificadora|4pastelería|5repostería|4confitería|4bollería"
+        "defaultMessage": "3Panadería|pan|panificadora|4pastelería|pastel|5repostería|4confitería|4bollería|U+1F35E"
     },
     "shop-cannabis|@shop": {
         "defaultMessage": "Cánnabis|marihuana|mariguana|CBD"
     },
     "shop-cosmetics|@category_shopping|@shop": {
-        "defaultMessage": "4Productos cosméticos|Cosméticos|Belleza|Maquillaje"
+        "defaultMessage": "4Productos cosméticos|Tienda de cosméticos|4Cosméticos|Tienda de maquillaje|Maquillaje|Perfumería|Productos de belleza|Belleza"
     },
     "shop-convenience|@category_food|@shop": {
-        "defaultMessage": "Tienda de barrio|Tienda de conveniencia|conveniencia|chino|provisión|almacén|minimercado|colmado"
+        "defaultMessage": "Tienda de barrio|Tienda de conveniencia|conveniencia|chino|provisión|almacén|minimercado|minimarket|colmado"
     },
     "shop-deli|@category_food|@shop": {
         "defaultMessage": "delicatesen|delicatessen|deli|Tienda de productos gourmet|Tienda gourmet|Gourmet|Ultramarinos"
     },
     "shop-farm|@category_food|@shop": {
-        "defaultMessage": "Productos de granja|Tienda de granja|Provisiones de granja"
+        "defaultMessage": "Productos de granja|Tienda de granja|Provisiones de granja|Tienda de productos agrícolas"
     },
     "shop-garden_centre|@shop": {
         "defaultMessage": "4Jardinería|4Vivero|Tienda de jardinería"
@@ -1533,7 +1533,7 @@
         "defaultMessage": "Banco de alimentos|alimento|comida|voluntariado"
     },
     "amenity-fuel|@category_fuel": {
-        "defaultMessage": "3Gasolinera|4Estación de servicio|combustible|gasolina|nafta|diesel|gasóleo|U+26FD"
+        "defaultMessage": "3Gasolinera|4Estación de servicio|combustible|gasolina|gasolinería|nafta|diésel|gasóleo|U+26FD"
     },
     "shop-beauty-nails": {
         "defaultMessage": "4Salón de manicura|salón de belleza|manicure|manicur|maniquiur|pedicure|uñas"

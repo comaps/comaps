@@ -745,4 +745,5 @@
     <string name="send_report">Sendi cimraporton</string>
     <string name="crash_explainer"><![CDATA[Eraro okazis en CoMaps. Bonvolu konsideri sendi cimraporton al niaj programistoj por helpi solvi la problemon. Ĉiuj cimraportoj enhavas vian nunan lokon kaj vian lastatempan serĉhistorion. Via retpoŝte sendita protokoldosiero estos traktata laŭ nia <a href="https://www.comaps.app/eo/privacy/">privateca politiko</a>.]]></string>
     <string name="crash_enable_logging">Vi ankaŭ povas ebligi protokoladon, tiel ke pli da informoj estos disponeblaj la venontan fojon kiam okazos kraŝo. La protokoloj restos en via aparato ĝis vi elektos sendi ilin. Protokoladon eblas denove malŝalti en la agordoj de CoMaps.</string>
+    <string name="pref_indoor_mapping_title">Montri internajn spacojn</string>
 </resources>

@@ -1547,4 +1547,6 @@
     <string name="type.railway.station.subway.boston">Metro İstasyonu</string>
     <string name="type.railway.subway_entrance.boston">Metro Girişi</string>
     <string name="type.shop.tool_hire">Alet Kiralama</string>
+    <string name="type.amenity.research_institute">Araştırma Enstitüsü</string>
+    <string name="type.amenity.fast_food.cafeteria">Kafeterya</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="type.leisure.hackerspace">Hackerspace</string>
-    <string name="type.man_made.silo">Silo</string>
+    <string name="type.man_made.silo">Silos</string>
     <string name="type.addr_interpolation.even">Adresa/blok</string>
     <string name="type.addr_interpolation.odd">Adresa/blok</string>
     <string name="type.aerialway">Vučnica</string>
@@ -175,8 +175,8 @@
     <string name="type.amenity.taxi">Taksi stajalište</string>
     <string name="type.amenity.telephone">Telefon</string>
     <string name="type.amenity.theatre">Kazalište</string>
-    <string name="type.amenity.toilets">WC</string>
-    <string name="type.toilets.yes">WC</string>
+    <string name="type.amenity.toilets">Toalet</string>
+    <string name="type.toilets.yes">Toalet</string>
     <string name="type.amenity.townhall">Gradska vijećnica</string>
     <string name="type.amenity.university">Sveučilište</string>
     <string name="type.amenity.vending_machine">Automat za prodaju</string>
@@ -216,7 +216,7 @@
     <string name="type.barrier.entrance">Ulaz</string>
     <string name="type.barrier.fence">Ograda</string>
     <string name="type.barrier.guard_rail">Zaštitna ograda</string>
-    <string name="type.barrier.gate">Vrata</string>
+    <string name="type.barrier.gate">Izlaz</string>
     <string name="type.barrier.hedge">Živica</string>
     <string name="type.barrier.kissing_gate">Zakretna pješačka vrata</string>
     <string name="type.barrier.lift_gate">Podizna rampa</string>
@@ -1496,4 +1496,13 @@
     <string name="type.waterway.fuel">Benzinska stanica za plovila</string>
     <string name="type.aerialway.zip_line">Spuštanje niz sajlu</string>
     <string name="type.highway.escape">Traka za hitne slučajeve</string>
+    <string name="type.landuse.industrial.scrap_yard">Otpad</string>
+    <string name="type.indoor">Unutri</string>
+    <string name="type.indoor.area">Područje</string>
+    <string name="type.indoor.corridor">Koridor</string>
+    <string name="type.indoor.door">Vrata</string>
+    <string name="type.indoor.level">Razina</string>
+    <string name="type.indoor.room">Soba</string>
+    <string name="type.indoor.wall">Zid</string>
+    <string name="type.highway.corridor">Koridor</string>
 </resources>

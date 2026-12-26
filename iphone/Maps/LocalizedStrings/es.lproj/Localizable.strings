@@ -76,7 +76,7 @@
 /* Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! */
 "category_secondhand" = "Segunda mano";
 /* Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! */
-"category_hotel" = "Hotel";
+"category_hotel" = "Alojamiento";
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Atracciones turísticas";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
@@ -92,7 +92,7 @@
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
 "category_pharmacy" = "Farmacia";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Hospital";
+"category_hospital" = "Salud";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
 "category_toilet" = "Baño";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
@@ -271,7 +271,7 @@
 /* Text for routing error dialog */
 "routing_requires_all_map" = "Para crear una ruta es necesario descargar y actualizar todos los mapas desde su ubicación a su destino.";
 /* bookmark button text */
-"bookmark" = "favorito";
+"bookmark" = "lugar";
 "save" = "Guardar";
 "create" = "crear";
 /* red color */
@@ -523,9 +523,9 @@
 "book_button" = "Reservar";
 "placepage_call_button" = "Llamar";
 "placepage_edit_bookmark_button" = "Editar favorito";
-"placepage_bookmark_name_hint" = "Nombre del favorito";
+"placepage_bookmark_name_hint" = "Nombre del lugar";
 "placepage_personal_notes_hint" = "Notas personales (texto o html)";
-"placepage_delete_bookmark_button" = "Eliminar favorito";
+"placepage_delete_bookmark_button" = "Eliminar lugar";
 "editor_edits_sent_message" = "Su nota se enviará a OpenStreetMap";
 "editor_comment_hint" = "Comentario…";
 "editor_reset_edits_message" = "¿Descartar todos los cambios locales?";
@@ -910,3 +910,12 @@
 "custom_map_server_message" = "Sobreescribe el servidor de mapas por defecto. Déjalo en blanco para usar el servidor de CoMaps por defecto.";
 "category_picnic" = "Mesa de pícnic";
 "category_shelter" = "Refugios";
+"indoor_floor" = "Planta %@";
+"indoor_outside" = "Exterior";
+"indoor_outside_hint" = "Oculta el plano de planta y muestra el mapa del exterior.";
+"auto_appearance_alert_title" = "Nuevo estilo de modo oscuro";
+"auto_appearance_alert_message" = "El estilo de mapa oscuro ha sido rediseñado para ofrecer mayor contraste y brillo.\n\nAnteriormente, los mapas oscuros estaban desactivados por defecto. Selecciona la opción Auto y CoMaps se ajustará a la configuración del sistema de tu dispositivo.\n\nPuedes modificar este ajuste más adelante en Configuración.";
+"auto_appearance_alert_confirm" = "Cambiar a Automático";
+"auto_appearance_alert_keep" = "Mantener actual";
+"minimum_version_notice_title" = "Tu versión de iOS dejará de ser compatible";
+"minimum_version_notice_message" = "Una versión próxima de CoMaps requerirá iOS 18 o posterior.\n\nLa aplicación seguirá funcionando, pero tendrás que actualizar iOS para recibir nuevas versiones.";

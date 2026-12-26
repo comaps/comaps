@@ -1586,4 +1586,13 @@
     <string name="type.boundary.hazard">Farligt område</string>
     <string name="type.aerialway.zip_line">Zipline</string>
     <string name="type.highway.escape">Nødbremsebane</string>
+    <string name="type.landuse.industrial.scrap_yard">Skrotplads</string>
+    <string name="type.indoor.room">Rum</string>
+    <string name="type.indoor">Indendørs</string>
+    <string name="type.indoor.area">Område</string>
+    <string name="type.indoor.corridor">Passage</string>
+    <string name="type.indoor.door">Dør</string>
+    <string name="type.indoor.level">Etage</string>
+    <string name="type.highway.corridor">Passage</string>
+    <string name="type.indoor.wall">Mur</string>
 </resources>

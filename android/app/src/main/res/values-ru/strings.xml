@@ -997,4 +997,30 @@
     <string name="permission_read_navigation_description">Доступ к навигационной информации в реальном времени, включая предстоящие маневры и названия улиц</string>
     <string name="charge_socket_type1_combo">Комбинированный разъем Type 1</string>
     <string name="bookmarks_text_placement_title">Названия избранных на карте</string>
+    <string name="route_preview_next_turn">Следующий поворот</string>
+    <string name="place_reviews_title">Отзывы</string>
+    <string name="place_reviews">%1$s отзывов</string>
+    <string name="rating_stars_description">звёзды: %.1f</string>
+    <string name="reviews_by_mangrove">Отзывы из Mangrove</string>
+    <string name="add_review">Добавить отзыв в %1$s</string>
+    <string name="add_review_url_resolution_failed">Место не найдено в актуальных картах OpenStreetMap.</string>
+    <string name="add_review_url_resolution_failed_dev">Место не найдено в DEV OpenStreetMap.</string>
+    <string name="crashed">CoMaps требуется перезапуск</string>
+    <string name="restart">Перезапустить CoMaps сейчас</string>
+    <string name="crash_explainer"><![CDATA[В приложении CoMaps произошла ошибка. Пожалуйста, рассмотрите возможность отправить отчёт об ошибках нашим разработчикам, это поможет нам исправить проблему. Все отчёты об ошибках содержат вашу текущую позицию и недавние поисковые запросы. Отправленный по электронной почте отчёт об ошибках будет обработан в соответствии с нашей <a href="https://www.comaps.app/privacy/">политикой конфиденциальности</a>.]]></string>
+    <string name="crash_enable_logging">Вы также можете включить запись логов, что предоставит больше информации в случае последующей ошибки. Логи остаются на вашем устройстве, пока вы не решите отправить его нам. Запись логов можно снова выключить в настройках CoMaps.</string>
+    <string name="category_picnic">Пикник</string>
+    <string name="category_shelter">Укрытие</string>
+    <string name="route_preview_previous_turn">Предыдущий поворот</string>
+    <string name="route_preview_turn_position">%1$d из %2$d</string>
+    <string name="route_preview_cancel">Закрыть обзор маршрута</string>
+    <string name="pref_font_size">Размер шрифта на карте</string>
+    <string name="decrease_font_size">Уменьшить размер шрифта на карте</string>
+    <string name="internet_unavailable">Нет подключения к интернету</string>
+    <string name="stars_1">1 звезда</string>
+    <string name="stars_2">2 звезды</string>
+    <string name="stars_3">3 звезды</string>
+    <string name="stars_4">4 звезды</string>
+    <string name="stars_5">5 звезд</string>
+    <string name="send_report">Отправить отчёт об ошибке</string>
 </resources>

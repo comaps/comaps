@@ -1008,4 +1008,5 @@
     <string name="send_report">Foutrapport versturen</string>
     <string name="crash_explainer"><![CDATA[Er is een fout opgetreden in CoMaps. Overweeg om een foutrapport te sturen naar onze ontwikkelaars om te helpen het probleem op te lossen. Alle foutrapporten bevatten je huidige locatie en recente zoekgeschiedenis. Je logbestand wordt volgens ons <a href="https://www.comaps.app/nl/privacy/">privacybeleid</a> behandeld.]]></string>
     <string name="crash_enable_logging">Je kunt ook logboekregistratie inschakelen zodat er meer informatie beschikbaar is als zich weer een crash voordoet. Logboeken blijven op je apparaat tot je besluit om ze te versturen. Logboekregistratie kan weer uitgeschakeld worden in de instellingen van CoMaps.</string>
+    <string name="pref_indoor_mapping_title">Binnenruimtes weergeven</string>
 </resources>

@@ -1593,4 +1593,13 @@
     <string name="type.boundary.hazard">Gefahrenzone</string>
     <string name="type.highway.escape">Notfallspur</string>
     <string name="type.aerialway.zip_line">Seilrutsche</string>
+    <string name="type.landuse.industrial.scrap_yard">Schrottplatz</string>
+    <string name="type.indoor">Innenraum</string>
+    <string name="type.indoor.corridor">Gang</string>
+    <string name="type.indoor.area">Innenraumfläche</string>
+    <string name="type.indoor.door">Tür</string>
+    <string name="type.indoor.level">Etage</string>
+    <string name="type.indoor.room">Raum</string>
+    <string name="type.indoor.wall">Mauer</string>
+    <string name="type.highway.corridor">Flur</string>
 </resources>

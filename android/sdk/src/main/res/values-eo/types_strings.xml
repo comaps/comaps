@@ -1496,4 +1496,13 @@
     <string name="type.boundary.hazard">Danĝera areo</string>
     <string name="type.aerialway.zip_line">Glitkablo</string>
     <string name="type.highway.escape">Krizhaltdeklivo</string>
+    <string name="type.landuse.industrial.scrap_yard">Metalrubejo</string>
+    <string name="type.indoor.corridor">Koridoro</string>
+    <string name="type.indoor.door">Pordo</string>
+    <string name="type.indoor.level">Etaĝo</string>
+    <string name="type.highway.corridor">Koridoro</string>
+    <string name="type.indoor.wall">Muro</string>
+    <string name="type.indoor.area">Areo</string>
+    <string name="type.indoor.room">Ĉambro</string>
+    <string name="type.indoor">Interna spaco</string>
 </resources>

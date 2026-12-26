@@ -188,7 +188,7 @@
     <string name="data_version">OpenStreetMap podaci: %s</string>
     <string name="tracks_title">Rute</string>
     <string name="category_hotel">Hotel</string>
-    <string name="category_toilet">WC</string>
+    <string name="category_toilet">Toalet</string>
     <string name="track_recording">Snimanje Rute</string>
     <string name="bookmarks_import">Uvoz favorita</string>
     <plurals name="tracks">
@@ -330,7 +330,7 @@
     <string name="login_to_make_edits_visible">Kreiraj OpenStreetMap račun ili se prijavite kako biste svijetu objavili svoje izmjene na karti</string>
     <string name="downloader_of">%1$d od %2$d</string>
     <string name="download_over_mobile_header">Preuzeti putem mobilne podatkovne veze?</string>
-    <string name="download_over_mobile_message">Ovo može biti znatno skuplje s nekim tarifama ili ako ste u roamingu</string>
+    <string name="download_over_mobile_message">Ovo može biti znatno skuplje s određenim tarifama ili ako ste u roamingu.</string>
     <string name="error_enter_correct_house_number">Unesite važeći broj zgrade</string>
     <string name="editor_building_levels">Broj katova (s prizemljem, bez krova)</string>
     <string name="error_enter_correct_storey_number">Broj katova ne smije biti veći od %d</string>
@@ -381,7 +381,7 @@
     <string name="place_page_app_too_old_description">Podaci vaše trenutne karte su vrlo stari, ažurirajte aplikaciju CoMaps.</string>
     <string name="place_page_update_too_old_map">Ažurirajte regiju karte</string>
     <string name="place_page_too_old_to_edit">Uređivanje OpenStreetMapa je onemogućeno jer su podaci karte prestari.</string>
-    <string name="osm_note_hint">Ili ostavite bilješku OSM zajednici da netko drugi doda ili ispravi mjesto.</string>
+    <string name="osm_note_hint">Ili, alternativno, ostavite bilješku OSM zajednici kako bi netko drugi dopunio ili ispravio mjesto.</string>
     <string name="osm_note_toast">Bilješka će biti poslana OpenStreetMapu</string>
     <string name="editor_share_to_all_dialog_title">Želite li to poslati svim korisnicima?</string>
     <string name="editor_share_to_all_dialog_message_1">Provjerite da niste unijeli privatne ili osobne podatke.</string>
@@ -516,7 +516,7 @@
     <string name="elevation_profile_distance">Udaljenost:</string>
     <string name="isolines_toast_zooms_1_10">\"Povećajte prikaz za pregled izohipsi</string>
     <string name="download_map_title">Preuzmite osnovnu kartu svijeta</string>
-    <string name="disk_error">Nije moguće stvoriti mapu i premjestiti datoteke na internu memoriju uređaja ili SD karticu</string>
+    <string name="disk_error">Nije moguće stvoriti mapu i premjestiti datoteke na internu memoriju uređaja ili sd karticu</string>
     <string name="disk_error_title">Pogreška diska</string>
     <string name="connection_failure">Pogreška povezivanja</string>
     <string name="disconnect_usb_cable_title">Isključite USB kabel</string>
@@ -668,7 +668,7 @@
     <string name="enable_long_tap_fullscreen">Dugi dodir za skrivanje korisničkog sučelja</string>
     <string name="long_tap_disabled_toast">Za skrivanje sučelja omogući dugi dodir u postavkama</string>
     <string name="downloader_check_updates_button">Provjeri ima li ažuriranja</string>
-    <string name="downloader_check_updates_checking">Provjeravam ažuriranja</string>
+    <string name="downloader_check_updates_checking">Provjeravam ažuriranja...</string>
     <string name="downloader_check_updates_updated">Dostupna ažuriranja karte!</string>
     <string name="downloader_check_updates_no_updates">Nema dostupnih ažuriranja</string>
     <string name="downloader_check_updates_eol">Nema više ažuriranja karte za ovu verziju aplikacije. Ažuriraj aplikaciju!</string>
@@ -749,4 +749,5 @@
     <string name="send_report">Pošalji izvješće o grešci</string>
     <string name="crash_explainer"><![CDATA[Došlo je do pogreške u CoMaps. Razmislite o slanju izvješća o pogrešci našim programerima kako biste pomogli u rješavanju problema. Sva izvješća o greškama sadrže vašu trenutnu lokaciju i nedavnu povijest pretraživanja. Vaša datoteka dnevnika poslana e-poštom bit će obrađena u skladu s našim <a href="https://www.comaps.app/privacy/">privacy policy</a>.]]></string>
     <string name="crash_enable_logging">Također možete omogućiti bilježenje kako bi više informacija bilo dostupno sljedeći put kada dođe do pada. Dnevnici će ostati na vašem uređaju dok ih ne odlučite poslati. Bilježenje se može ponovno isključiti u CoMaps postavkama.</string>
+    <string name="pref_indoor_mapping_title">Prikaži unutarnje prostorije</string>
 </resources>

@@ -910,3 +910,12 @@
 "custom_map_server_message" = "Overschrijf de standaard server voor het downloaden van kaarten. Laat leeg om de standaardserver van CoMaps te gebruiken.";
 "category_picnic" = "Picknicktafel";
 "category_shelter" = "Schuilplaats";
+"indoor_floor" = "Verdieping %@";
+"indoor_outside" = "Buiten";
+"indoor_outside_hint" = "Verbergt verdiepingsplattegronden en toont de kaart buiten.";
+"auto_appearance_alert_title" = "Nieuwe stijl voor donkere modus";
+"auto_appearance_alert_message" = "De donkere kaartstijl is herontworpen met als doel meer contrast en licht.\n\nDe donkere kaartstijl was eerder standaard uitgeschakeld. Wissel naar Automatissch om CoMaps de systeeminstelling van het apparaat te laten volgen.\n\nJe kan dit later aanpassen in de instellingen.";
+"auto_appearance_alert_confirm" = "Wisselen naar Automatisch";
+"auto_appearance_alert_keep" = "Huidige stijl behouden";
+"minimum_version_notice_title" = "Jouw iOS-versie wordt binnenkort niet meer ondersteund";
+"minimum_version_notice_message" = "Een toekomstige versie van CoMaps zal iOS 18 of nieuwer vereisen.\n\nDe app zal blijven werken, maar je moet iOS updaten om nieuwe versies te krijgen.";

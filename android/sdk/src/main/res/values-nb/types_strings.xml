@@ -297,8 +297,8 @@
     <string name="type.cuisine.tea">Te</string>
     <string name="type.cuisine.thai">Thaimat</string>
     <string name="type.cuisine.turkish">Tyrkisk</string>
-    <string name="type.cuisine.vegan">Vegansk</string>
-    <string name="type.cuisine.vegetarian">Vegetarisk</string>
+    <string name="type.cuisine.vegan">Veganske valgmuligheter</string>
+    <string name="type.cuisine.vegetarian">Vegetariske valgmuligheter</string>
     <string name="type.cuisine.vietnamese">Vietnamesisk</string>
     <string name="type.emergency.assembly_point">Nødsamlingssted</string>
     <string name="type.emergency.defibrillator">Hjertestarter</string>
@@ -1270,7 +1270,7 @@
     <string name="type.amenity.parcel_locker">Pakkeboks</string>
     <string name="type.landuse.recreation_ground">Rekreasjonsområde</string>
     <string name="type.leisure.marina">Marina</string>
-    <string name="type.amenity.bicycle_parking.covered">Sykkelparkering under tak</string>
+    <string name="type.amenity.bicycle_parking.covered">Overbygd sykkelparkering</string>
     <string name="type.barrier.cycle_barrier">Sykkelbarriere</string>
     <string name="type.highway.ladder">Stige</string>
     <string name="type.barrier.guard_rail">Autovern</string>
@@ -1450,4 +1450,7 @@
     <string name="type.power.pole">Strømstolpe</string>
     <string name="type.man_made.utility_pole">Stolpe</string>
     <string name="type.organic.no">Ingen økologiske alternativer</string>
+    <string name="type.cuisine.vegetarian_only">Kun vegetarisk</string>
+    <string name="type.cuisine.vegan_only">Kun vegansk</string>
+    <string name="type.amenity.fast_food.cafeteria">Kafeteria</string>
 </resources>

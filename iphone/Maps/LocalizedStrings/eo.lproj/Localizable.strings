@@ -910,3 +910,12 @@
 "custom_map_server_message" = "Superregu la defaŭltan servilon por mapelŝutado. Lasu malplena por uzi la defaŭltan servilon de CoMaps.";
 "category_picnic" = "Pikniktablo";
 "category_shelter" = "Ŝirmejoj";
+"indoor_floor" = "Etaĝo %@";
+"indoor_outside" = "Ekstere";
+"indoor_outside_hint" = "Kaŝas la etaĝmapon kaj montras la eksteran mapon.";
+"auto_appearance_alert_title" = "Nova malhela reĝimo";
+"auto_appearance_alert_message" = "La malhela mapstilo estis reviziita por plibonigi la kontraston kaj brilecon.\n\nAntaŭe, malhelaj mapoj estis malŝaltitaj defaŭlte. Ŝanĝu al Aŭtomata kaj CoMaps sekvos la sisteman agordon de via aparato.\n\nVi povas ŝanĝi tion poste en Agordoj.";
+"auto_appearance_alert_confirm" = "Ŝanĝi al Aŭtomata";
+"auto_appearance_alert_keep" = "Konservi la nunan";
+"minimum_version_notice_title" = "Via iOS-versio baldaŭ ne plu estos subtenata";
+"minimum_version_notice_message" = "Venonta versio de CoMaps postulos iOS 18 aŭ pli novan.\n\nLa aplikaĵo plu funkcios, sed vi devos ĝisdatigi iOS por ricevi novajn versiojn.";

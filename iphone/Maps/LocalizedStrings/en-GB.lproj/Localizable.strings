@@ -172,13 +172,13 @@
 /* Settings «Route» category: «Tts enable» title */
 "pref_tts_enable_title" = "Enable Voice Instructions";
 /* Settings «Route» category: «Tts announce street names» title */
-"pref_tts_street_names_title" = "Announce Street Names";
+"pref_tts_street_names_title" = "Announce street names";
 /* Settings «Route» category: «Tts announce street names» description */
-"pref_tts_street_names_description" = "When enabled, the name of the street or exit to turn onto will be spoken aloud.";
+"pref_tts_street_names_description" = "When enabled, the name of the street or exit to turn onto will be spoken aloud";
 /* Settings «Route» category: «Tts language» title */
-"pref_tts_language_title" = "Voice Language";
+"pref_tts_language_title" = "Voice language";
 /* Settings «Route» category: «Test Voice Directions» title */
-"pref_tts_test_voice_title" = "Test Voice Directions";
+"pref_tts_test_voice_title" = "Test voice directions";
 /* Title for "Other" section in TTS settings. */
 "pref_tts_other_section_title" = "Other";
 "pref_map_auto_zoom" = "Auto zoom";
@@ -563,7 +563,7 @@
 "mobile_data_option_always" = "Use Always";
 "mobile_data_option_today" = "Only Today";
 "mobile_data_option_not_today" = "Do Not Use Today";
-"mobile_data" = "Mobile Data";
+"mobile_data" = "Mobile data";
 /* NOTE to translators: please synchronize your translation with the English one. */
 "mobile_data_description" = "Mobile data is required for map update notifications and uploading edits.";
 "mobile_data_option_never" = "Never Use";
@@ -575,7 +575,7 @@
 "traffic_data_unavailable" = "Traffic data is not available";
 "enable_logging" = "Enable logging";
 "log_file_size" = "Log file size: %@";
-"pref_alt_map_lang_handling" = "Alternative Map Languages";
+"pref_alt_map_lang_handling" = "Alternative map languages";
 "pref_alt_map_lang_handling_ignore_alternatives" = "Don't use alternatives";
 "pref_alt_map_lang_handling_system_order" = "Use in system order";
 "pref_alt_map_lang_handling_local_only" = "Prefer and only use where native";
@@ -768,7 +768,7 @@
 /* App tip #02 */
 "app_tip_02" = "Do you like our app? Please donate to support the development! Don't like it yet? Please let us know why, and we will fix it!";
 /* App tip #03 */
-"app_tip_03" = "If you know a software developer, you can ask him or her to implement a feature that you need.";
+"app_tip_03" = "If you know a software developer, you can ask them to implement a feature that you need.";
 /* App tip #04 */
 "app_tip_04" = "Tap anywhere on the map to select anything. A long tap is used to hide and show the interface.";
 /* App tip #05 */
@@ -935,3 +935,12 @@
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
 "category_picnic" = "Picnic Table";
 "category_shelter" = "Shelter";
+"indoor_floor" = "Floor %@";
+"indoor_outside" = "Outside";
+"indoor_outside_hint" = "Hides the floor plan and shows the map outside.";
+"auto_appearance_alert_title" = "New dark mode style";
+"auto_appearance_alert_message" = "The dark map style has been reworked for increased contrast and brightness.\n\nDark maps were previously disabled by default. Switch to Auto and CoMaps will follow your device's system setting.\n\nYou can change this later in Settings.";
+"auto_appearance_alert_confirm" = "Switch to Auto";
+"auto_appearance_alert_keep" = "Keep Current";
+"minimum_version_notice_title" = "Your iOS version will become unsupported";
+"minimum_version_notice_message" = "An upcoming CoMaps release will require iOS 18 or later.\n\nThe app will continue working, but you need to update iOS to receive new versions.";

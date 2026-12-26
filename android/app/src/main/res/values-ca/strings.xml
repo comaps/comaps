@@ -462,7 +462,7 @@
     <!-- Downloaded 10 **of** 20 <- it is that "of" -->
     <string name="downloader_of">%1$d/%2$d</string>
     <string name="download_over_mobile_header">Voleu baixar-ho a través d’una connexió de xarxa mòbil?</string>
-    <string name="download_over_mobile_message">Podria ser força car amb algunes tarifes, especialment amb itinerància de dades</string>
+    <string name="download_over_mobile_message">Podria ser força car amb algunes tarifes, especialment amb itinerància de dades.</string>
     <string name="error_enter_correct_house_number">Introduïu un número d’edifici vàlid</string>
     <!-- Error message in Editor when a user tries to set the number of floors for a building higher than %d floors -->
     <string name="error_enter_correct_storey_number">El nombre de plantes no pot ser superior a %d</string>
@@ -881,7 +881,7 @@
     <string name="error_invalid_number">Número invàlid</string>
     <string name="offline_explanation_text">S\'ha de descarregar un mapa per a veure i navegar aquesta àrea.\nDescarregueu mapes per a àrees on vulgueu viatjar.</string>
     <string name="list_description_empty">Edita la llista per afegir una descripció</string>
-    <string name="opens_at">Obre a %s</string>
+    <string name="opens_at">Obre a les %s</string>
     <string name="closes_at">Tanca a %s</string>
     <string name="opens_tomorrow_at">Obre demà a les %s</string>
     <string name="opens_day_at">Obre els %1$s a %2$s</string>
@@ -902,7 +902,7 @@
     <string name="unknown_power_output">desconegut</string>
     <string name="charge_socket_type2">Tipus 2 (sense cable)</string>
     <string name="charge_socket_type2_cable">Tipus 2 (amb cable)</string>
-    <string name="charge_socket_type2_combo">Tipus 2 comb.</string>
+    <string name="charge_socket_type2_combo">Tipus 2 combo</string>
     <string name="charge_socket_type1">Tipus 1</string>
     <string name="charge_socket_nacs">NACS</string>
     <string name="charge_socket_chademo">CHAdeMO</string>

@@ -1588,4 +1588,5 @@
     <string name="type.club">Klub</string>
     <string name="type.highway.escape">Nouzový únikový pruh</string>
     <string name="type.aerialway.zip_line">Lanový skluz</string>
+    <string name="type.landuse.industrial.scrap_yard">Vrakoviště</string>
 </resources>

@@ -78,7 +78,7 @@
         "defaultMessage": "inn på"
     },
     "take_exit_number": {
-        "defaultMessage": "Ta avkjøringen inn på"
+        "defaultMessage": "Ta avkjøringen"
     },
     "take_exit_number_street_verb": {
         "defaultMessage": "NULL"
@@ -316,5 +316,68 @@
     },
     "unknown_camera": {
         "defaultMessage": "Fotoboks foran"
+    },
+    "route_not_recalculating": {
+        "defaultMessage": "Du er %1$s fra ruten"
+    },
+    "in_over_3_kilometers": {
+        "defaultMessage": "Om mer enn tre kilometer"
+    },
+    "from_50_meters": {
+        "defaultMessage": "femti meter"
+    },
+    "from_100_meters": {
+        "defaultMessage": "hundre meter"
+    },
+    "from_200_meters": {
+        "defaultMessage": "to hundre meter"
+    },
+    "from_250_meters": {
+        "defaultMessage": "to hundre og femti meter"
+    },
+    "from_300_meters": {
+        "defaultMessage": "tre hundre meter"
+    },
+    "from_400_meters": {
+        "defaultMessage": "fire hundre meter"
+    },
+    "from_500_meters": {
+        "defaultMessage": "fem hundre meter"
+    },
+    "from_600_meters": {
+        "defaultMessage": "seks hundre meter"
+    },
+    "from_700_meters": {
+        "defaultMessage": "sju hundre meter"
+    },
+    "from_750_meters": {
+        "defaultMessage": "sju hundre og femti meter"
+    },
+    "from_800_meters": {
+        "defaultMessage": "åtte hundre meter"
+    },
+    "from_900_meters": {
+        "defaultMessage": "ni hundre meter"
+    },
+    "from_1_kilometer": {
+        "defaultMessage": "en kilometer"
+    },
+    "from_1_5_kilometers": {
+        "defaultMessage": "en og en halv kilometer"
+    },
+    "from_2_kilometers": {
+        "defaultMessage": "to kilometer"
+    },
+    "from_2_5_kilometers": {
+        "defaultMessage": "to og en halv kilometer"
+    },
+    "from_3_kilometers": {
+        "defaultMessage": "tre kilometer"
+    },
+    "from_over_3_kilometers": {
+        "defaultMessage": "mer enn tre kilometer"
+    },
+    "at_the_end_of_the_road": {
+        "defaultMessage": "Ved enden av veien,"
     }
 }

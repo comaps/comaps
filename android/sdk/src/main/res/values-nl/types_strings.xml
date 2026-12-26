@@ -1591,4 +1591,13 @@
     <string name="type.boundary.hazard">Gevaarlijk gebied</string>
     <string name="type.aerialway.zip_line">Tokkelbaan</string>
     <string name="type.highway.escape">Noodstopstrook</string>
+    <string name="type.landuse.industrial.scrap_yard">Schrootplaats</string>
+    <string name="type.indoor.area">Gebied</string>
+    <string name="type.indoor.door">Deur</string>
+    <string name="type.indoor.level">Verdieping</string>
+    <string name="type.indoor.wall">Muur</string>
+    <string name="type.indoor.room">Ruimte</string>
+    <string name="type.highway.corridor">Passage</string>
+    <string name="type.indoor">Binnenruimte</string>
+    <string name="type.indoor.corridor">Passage</string>
 </resources>

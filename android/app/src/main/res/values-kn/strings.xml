@@ -49,7 +49,7 @@
     <string name="maps_storage">ನಕ್ಷೆಗಳನ್ನು ಇಲ್ಲಿ ಉಳಿಸಿ</string>
     <string name="maps_storage_summary">ನಕ್ಷೆಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="maps_storage_downloaded">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ನಕ್ಷೆಗಳು</string>
-    <string name="maps_storage_free_size">%2$s ನಲ್ಲಿ %1$s ಉಚಿತ</string>
+    <string name="maps_storage_free_size">%2$s ಯಲ್ಲಿ %1$s ಖಾಲಿ ಇದೆ</string>
     <string name="move_maps">ನಕ್ಷೆಗಳನ್ನು ಸರಿಸುವುದೇ?</string>
     <string name="move_maps_error">ನಕ್ಷೆ ಫೈಲ್‌ಗಳನ್ನು ಸರಿಸುವಾಗ ದೋಷ ಉಂಟಾಗಿದೆ</string>
     <string name="wait_several_minutes">ಇದು ಹಲವಾರು ನಿಮಿಷಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದು.\nದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ…</string>
@@ -63,4 +63,15 @@
     <string name="category_shopping">ಶಾಪಿಂಗ್</string>
     <string name="category_secondhand">ಬಳಸಿದ</string>
     <string name="category_hotel">ಹೋಟೆಲ್</string>
+    <string name="category_entertainment">ಮನರಂಜನೆ</string>
+    <string name="category_bank">ಬ್ಯಾಂಕ್</string>
+    <string name="category_pharmacy">ಔಷಧಾಲಯ</string>
+    <string name="category_hospital">ಆರೋಗ್ಯ ಸೇವೆ</string>
+    <string name="category_toilet">ಶೌಚಾಲಯ</string>
+    <string name="category_post">ಅಂಚೆ</string>
+    <string name="category_police">ಆರಕ್ಷಕ</string>
+    <string name="category_recycling">ಮರುಬಳಕೆ</string>
+    <string name="category_water">ನೀರು</string>
+    <string name="description">ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="share">ಹಂಚಿಕೊಳ್ಳಿ</string>
 </resources>

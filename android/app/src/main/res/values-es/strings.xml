@@ -115,7 +115,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Segunda mano</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Hotel</string>
+    <string name="category_hotel">Alojamiento</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Atracciones turísticas</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -131,7 +131,7 @@
     <!-- Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! -->
     <string name="category_pharmacy">Farmacia</string>
     <!-- Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! -->
-    <string name="category_hospital">Hospital</string>
+    <string name="category_hospital">Salud</string>
     <!-- Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! -->
     <string name="category_toilet">Baño</string>
     <!-- Search category for post offices; any changes should be duplicated in categories.txt @category_post! -->
@@ -858,7 +858,7 @@
     <string name="backup_interval_every_week">Semanalmente</string>
     <string name="backup_interval_manual_only">Apagado (Solo manual)</string>
     <string name="panoramax">Imagen de Panoramax</string>
-    <string name="dialog_report_error_with_logs">Envíanos por favor un informe de error:\n - \"Habilita el registro\" en la configuración\n - reproduce el problema\n - en la pantalla de \"Acerca de y Ayuda\", pulsa el botón \"Informar de un fallo\" y envíalo por correo o por chat\n - deshabilita el registro</string>
+    <string name="dialog_report_error_with_logs">Por favor, envíanos un informe de error:\n - Ve a Configuración y selecciona «Opciones avanzadas»\n .- «Activar registros»\n - En la pantalla «Acerca de CoMaps», pulsa el botón «Informar de un fallo» y envíalo por correo electrónico o chat\n - Desactiva los registros</string>
     <string name="open_now">Abierto ahora</string>
     <string name="closed_now">Cerrado ahora</string>
     <string name="at">a las %s</string>
@@ -1015,4 +1015,5 @@
     <string name="send_report">Envía un reporte de fallo</string>
     <string name="crash_explainer"><![CDATA[Ocurrió un error en CoMaps. Por favor considera enviar un reporte de fallo a nuestros desarrolladores para ayudar a resolver el problema. Todos los reportes de fallos contienen tu ubicación actual y las búsquedas recientes. Tus archivos de registros enviados por email serán tratados según nuestra <a href="https://www.comaps.app/privacy/">política de privacidad</a>.]]></string>
     <string name="crash_enable_logging">También puedes habilitar el registro para que la próxima vez que ocurra un fallo pueda haber trazabilidad. Los registros se guardan en tu dispositivo local hasta que decidas enviarlos. El registro se puede apagar de nuevo en las configuraciones.</string>
+    <string name="pref_indoor_mapping_title">Mostrar estancias interiores</string>
 </resources>

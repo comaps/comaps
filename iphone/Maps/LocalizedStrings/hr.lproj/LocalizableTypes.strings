@@ -183,8 +183,8 @@
 "type.amenity.taxi" = "Taksi stajalište";
 "type.amenity.telephone" = "Telefon";
 "type.amenity.theatre" = "Kazalište";
-"type.amenity.toilets" = "WC";
-"type.toilets.yes" = "WC";
+"type.amenity.toilets" = "Toalet";
+"type.toilets.yes" = "Toalet";
 "type.amenity.townhall" = "Gradska vijećnica";
 "type.amenity.university" = "Sveučilište";
 "type.amenity.vending_machine" = "Automat za prodaju";
@@ -222,7 +222,7 @@
 "type.barrier.entrance" = "Ulaz";
 "type.barrier.fence" = "Ograda";
 "type.barrier.guard_rail" = "Zaštitna ograda";
-"type.barrier.gate" = "Vrata";
+"type.barrier.gate" = "Izlaz";
 "type.barrier.hedge" = "Živica";
 "type.barrier.kissing_gate" = "Zakretna pješačka vrata";
 "type.barrier.lift_gate" = "Podizna rampa";
@@ -774,7 +774,7 @@
 "type.man_made.pier" = "Mol";
 "type.man_made.pipeline" = "Cjevovod";
 "type.man_made.pipeline.overground" = "Nadzemni cjevovod";
-"type.man_made.silo" = "Silo";
+"type.man_made.silo" = "Silos";
 "type.man_made.storage_tank" = "Spremnik";
 "type.man_made.surveillance" = "Nadzorna kamera";
 "type.man_made.tower" = "Toranj";
@@ -1588,4 +1588,4 @@
 "type.waterway.river" = "Rijeka";
 "type.aerialway.zip_line" = "Spuštanje niz sajlu";
 "type.highway.escape" = "Traka za hitne slučajeve";
-"type.landuse.industrial.scrap_yard" = "Scrap Yard";
+"type.landuse.industrial.scrap_yard" = "Otpad";

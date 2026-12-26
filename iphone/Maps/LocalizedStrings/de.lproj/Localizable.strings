@@ -770,7 +770,7 @@
 /* App tip #02 */
 "app_tip_02" = "Gefällt dir unsere App? Bitte spende, um die Entwicklung zu unterstützen! Gefällt sie dir noch nicht? Bitte lass uns wissen warum und wir werden das Problem beheben!";
 /* App tip #03 */
-"app_tip_03" = "Wenn du eine*n Softwareentwickler*in kennst, kannst du der Person bitten, eine Funktion zu implementieren, die du benötigst.";
+"app_tip_03" = "Wenn du eine Person aus der Softwareentwicklung kennst, kannst du diese bitten, eine Funktion zu implementieren, die du benötigst.";
 /* App tip #04 */
 "app_tip_04" = "Tippe irgendwo auf der Karte, um etwas auszuwählen. Tippe lange, um die Menü-Oberfläche aus- und wieder einzublenden.";
 /* App tip #05 */
@@ -931,3 +931,12 @@
 "custom_map_server_message" = "Standardserver für Kartendownloads überschreiben. Leer lassen, um den CoMaps-Standardserver zu nutzen.";
 "category_picnic" = "Picknicktisch";
 "category_shelter" = "Unterstand";
+"indoor_floor" = "Flur %@";
+"indoor_outside" = "Außerhalb";
+"indoor_outside_hint" = "Versteckt den Flurplan und zeigt die Outdoor-Karte an.";
+"auto_appearance_alert_title" = "Neuer Dunkler-Modus-Stil";
+"auto_appearance_alert_message" = "Der dunkle Modus wurde bearbeitet für erhöhten Kontrast und erhöhte Helligkeit.\n\nDunkle Karten sind stanardmäßig deaktiviert. Wechsel zu Auto und CoMaps wird deine Systemeinstellung übernehmen.\n\nDu kannst das in den Einstellungen ändern.";
+"auto_appearance_alert_confirm" = "Wechsel zu Auto";
+"auto_appearance_alert_keep" = "Aktuelle beibehalten";
+"minimum_version_notice_title" = "Deine iOS-Version wird künftig nicht mehr unterstützt";
+"minimum_version_notice_message" = "Eine kommende CoMaps-Veröffentlichung benötigt iOS 18 oder höher.\n\nDie App wird weiter funktionieren, aber du musst iOS aktualisieren um neuere Versionen zu erhalten.";

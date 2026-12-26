@@ -3186,7 +3186,7 @@
         "defaultMessage": "Кентукки — Запад"
     },
     "US_Louisiana_Central": {
-        "defaultMessage": "Луизиана — Запад"
+        "defaultMessage": "Луизиана — Центр"
     },
     "US_Louisiana_New Orleans": {
         "defaultMessage": "Новый Орлеан"
@@ -3198,7 +3198,7 @@
         "defaultMessage": "Балтимор"
     },
     "US_Maryland_and_DC": {
-        "defaultMessage": "Запад, штат Вашингтон"
+        "defaultMessage": "Запад и город Вашингтон"
     },
     "US_Massachusetts_Boston": {
         "defaultMessage": "Бостон"
@@ -3384,7 +3384,7 @@
         "defaultMessage": "Уэйко"
     },
     "US_Texas_West": {
-        "defaultMessage": "Одесса"
+        "defaultMessage": "Эль-Пасо"
     },
     "US_United States Minor Outlying Islands": {
         "defaultMessage": "Внешние малые острова США"
@@ -3423,7 +3423,7 @@
         "defaultMessage": "Милуоки"
     },
     "US_Wisconsin_North": {
-        "defaultMessage": "Северный Висконсин"
+        "defaultMessage": "Висконсин — север"
     },
     "US_Wyoming": {
         "defaultMessage": "Вайоминг"
@@ -7656,22 +7656,22 @@
         "defaultMessage": "Новая Аквитания"
     },
     "World": {
-        "defaultMessage": "World Overview"
+        "defaultMessage": "Обзорная карта мира"
     },
     "WorldCoasts": {
-        "defaultMessage": "World Overview (Coastlines)"
+        "defaultMessage": "Обзорная карта мира (береговые линии)"
     },
     "Tanzania_Southern Highlands": {
-        "defaultMessage": "Tanzania — Southern Highlands"
+        "defaultMessage": "Танзания — южное нагорье"
     },
     "Tanzania_Coastal": {
-        "defaultMessage": "Tanzania — Coast"
+        "defaultMessage": "Танзания — побережье"
     },
     "Malaysia_East": {
-        "defaultMessage": "Malaysia — East"
+        "defaultMessage": "Малайзия — восток"
     },
     "Malaysia_West": {
-        "defaultMessage": "Malaysia — West"
+        "defaultMessage": "Малайзия — запад"
     },
     "Tanzania_Coastal Description": {
         "defaultMessage": "Morogoro, Dar es Salaam, Lindi, Mtwara, Kibaha"
@@ -7686,28 +7686,28 @@
         "defaultMessage": "Zanzibar, Pemba, Mafia, Wete, Mikoani, Mkokotoni, Koani"
     },
     "Tanzania_Offshore Islands": {
-        "defaultMessage": "Tanzania — Offshore Islands"
+        "defaultMessage": "Танзания — острова"
     },
     "China_Hainan Description": {
-        "defaultMessage": "Haikou, Sanya, Wanning"
+        "defaultMessage": "Хайкоу, Санья, Ваньнин"
     },
     "Malaysia_West Description": {
         "defaultMessage": "Kuala Lumpur, Johor Bahru, George Town, Malacca, Ipoh"
     },
     "Tanzania_Lake": {
-        "defaultMessage": "Tanzania — Lake"
+        "defaultMessage": "Танзания — озеро Виктория"
     },
     "Macau Description": {
-        "defaultMessage": "Macau, Taipa, Coloane"
+        "defaultMessage": "Макао, Тайпа, Колоан"
     },
     "Tanzania_Central": {
-        "defaultMessage": "Tanzania — Centre"
+        "defaultMessage": "Танзания — центр"
     },
     "Tanzania_Western": {
-        "defaultMessage": "Tanzania — West"
+        "defaultMessage": "Танзания — запад"
     },
     "Vietnam_South": {
-        "defaultMessage": "Vietnam — South"
+        "defaultMessage": "Вьетнам — юг"
     },
     "Vietnam_North Description": {
         "defaultMessage": "Hanoi, Hai Phong, Hue, Sa Pa"
@@ -7716,16 +7716,16 @@
         "defaultMessage": "Bukoba, Musoma, Mwanza, Shinyanga"
     },
     "Macau": {
-        "defaultMessage": "Macau"
+        "defaultMessage": "Макао"
     },
     "Tanzania_Central Description": {
         "defaultMessage": "Tabora, Singida, Dodoma"
     },
     "Hong Kong": {
-        "defaultMessage": "Hong Kong"
+        "defaultMessage": "Гонконг"
     },
     "China_Hainan": {
-        "defaultMessage": "Hainan"
+        "defaultMessage": "Хайнань"
     },
     "Vietnam_South Description": {
         "defaultMessage": "Ho Chi Minh City, Da Nang, Can Tho, Nha Trang"
@@ -7734,15 +7734,15 @@
         "defaultMessage": "Songea, Iringa, Mbeya, Sumbawanga"
     },
     "Tanzania_Northern": {
-        "defaultMessage": "Tanzania — North"
+        "defaultMessage": "Танзания — север"
     },
     "Hong Kong Description": {
-        "defaultMessage": "Hong Kong, Kowloon, Tsuen Wan"
+        "defaultMessage": "Гонконг, Коулун, Чхюньвань"
     },
     "Malaysia_East Description": {
         "defaultMessage": "Kota Kinabalu, Kuching, Sandakan"
     },
     "Vietnam_North": {
-        "defaultMessage": "Vietnam — North"
+        "defaultMessage": "Вьетнам — север"
     }
 }

@@ -36,7 +36,7 @@
     <string name="sort_bookmarks">Sort Favourites</string>
     <string name="bookmarks_export">Export all Favourites</string>
     <string name="track_recording_alert_title">Save to Favourites?</string>
-    <string name="pref_backup_title">Backup Favourites</string>
+    <string name="pref_backup_title">Backup favourites</string>
     <string name="pref_backup_now_summary_empty_lists">No Favourites to backup</string>
     <string name="bookmark_color">Colour for Favourite</string>
     <string name="choose_color">Choose Colour</string>
@@ -134,18 +134,18 @@
     <string name="prefs_group_route">Navigation</string>
     <string name="pref_zoom_title">Zoom buttons</string>
     <string name="pref_zoom_summary">Display on the map</string>
-    <string name="pref_map_style_title">Night Mode</string>
+    <string name="pref_map_style_title">Night mode</string>
     <string name="off">Off</string>
     <string name="on">On</string>
     <string name="auto">Auto</string>
     <string name="pref_map_3d_title">Perspective view</string>
     <string name="pref_map_3d_buildings_title">3D buildings</string>
     <string name="pref_map_3d_buildings_disabled_summary">3D buildings are disabled in power saving mode</string>
-    <string name="pref_tts_enable_title">Voice Instructions</string>
-    <string name="pref_tts_street_names_title">Announce Street Names</string>
-    <string name="pref_tts_street_names_description">When enabled, the name of the street or exit to turn onto will be spoken aloud.</string>
-    <string name="pref_tts_language_title">Voice Language</string>
-    <string name="pref_tts_test_voice_title">Test Voice Directions</string>
+    <string name="pref_tts_enable_title">Voice instructions</string>
+    <string name="pref_tts_street_names_title">Announce street names</string>
+    <string name="pref_tts_street_names_description">When enabled, the name of the street or exit to turn onto will be spoken aloud</string>
+    <string name="pref_tts_language_title">Voice language</string>
+    <string name="pref_tts_test_voice_title">Test voice directions</string>
     <string name="prefs_group_data_management_summary">Map storage, backup favourites</string>
     <string name="bookmarks_text_placement_title">Show names of favourites on map</string>
     <string name="sort_categories">Sort Favourite Lists</string>
@@ -156,7 +156,7 @@
     <string name="common_check_internet_connection_dialog">Please make sure your device is connected to the internet</string>
     <string name="download_over_mobile_header">Download over mobile data?</string>
     <string name="mobile_data_dialog">Use mobile data?</string>
-    <string name="mobile_data">Mobile Data</string>
+    <string name="mobile_data">Mobile data</string>
     <string name="mobile_data_description">Mobile data is required for map update notifications, uploading edits and linking to review websites</string>
     <string name="category_rv">RV Facilities</string>
     <string name="pref_about_summary">Report issues, get help, donate\nVersion: v%1$s</string>
@@ -169,4 +169,7 @@
     <string name="route_preview_cancel">Close route preview</string>
     <string name="route_preview_turn_position">%1$d of %2$d</string>
     <string name="route_preview_next_turn">Next turn</string>
+    <string name="pref_alt_map_lang_handling">Alternative map languages</string>
+    <string name="isolines_activation_error_dialog">Activating contour lines requires downloading map data for this area</string>
+    <string name="app_tip_03">If you know a software developer, you can ask them to implement a feature that you need.</string>
 </resources>

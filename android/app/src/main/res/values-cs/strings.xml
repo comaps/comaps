@@ -1005,4 +1005,6 @@
     <string name="crashed">Aplikace CoMaps se potřebuje restartovat</string>
     <string name="restart">Restartovat CoMaps</string>
     <string name="send_report">Odeslat hlášení o chybě</string>
+    <string name="crash_explainer"><![CDATA[V aplikaci CoMaps došlo k chybě. Zvažte prosím odeslání hlášení o chybě našim vývojářům pro pomoc s vyřešením chyby. Všechna hlášení o chybách obsahují vaši aktuální polohu a několik posledních vyhledávání. S vámi zaslaným souborem s protokolem bude nakládáno v souladu s našimi <a href="https://www.comaps.app/cs/privacy/">zásadami ochrany osobních údajů</a>.]]></string>
+    <string name="crash_enable_logging">Můžete také povolit protokolování, aby bylo při příštím pádu dostupných více informací. Protokoly zůstanou na vašem zařízení, dokud se je nerozhodnete odeslat. Protokolování lze opět vypnout v nastavení CoMaps.</string>
 </resources>

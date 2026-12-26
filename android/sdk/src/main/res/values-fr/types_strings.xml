@@ -1591,4 +1591,13 @@
     <string name="type.boundary.hazard">Zone à risque</string>
     <string name="type.highway.escape">Voie d\'évacuation d\'urgence</string>
     <string name="type.aerialway.zip_line">Tyrolienne</string>
+    <string name="type.landuse.industrial.scrap_yard">Casse automobile</string>
+    <string name="type.indoor">En intérieur</string>
+    <string name="type.indoor.area">Zone</string>
+    <string name="type.indoor.corridor">Couloir</string>
+    <string name="type.indoor.door">Porte</string>
+    <string name="type.indoor.level">Niveau</string>
+    <string name="type.indoor.room">Pièce</string>
+    <string name="type.indoor.wall">Mur</string>
+    <string name="type.highway.corridor">Couloir</string>
 </resources>

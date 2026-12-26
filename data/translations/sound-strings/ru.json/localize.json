@@ -316,5 +316,140 @@
     },
     "unknown_camera": {
         "defaultMessage": "Впереди камера"
+    },
+    "in_over_3_kilometers": {
+        "defaultMessage": "Через более чем три километра"
+    },
+    "route_not_recalculating": {
+        "defaultMessage": "Вы в %1$s от маршрута"
+    },
+    "from_50_meters": {
+        "defaultMessage": "пятидесяти метрах"
+    },
+    "from_100_meters": {
+        "defaultMessage": "ста метрах"
+    },
+    "from_200_meters": {
+        "defaultMessage": "двухста метрах"
+    },
+    "from_250_meters": {
+        "defaultMessage": "двухста пятидесяти метрах"
+    },
+    "from_300_meters": {
+        "defaultMessage": "трёхста метрах"
+    },
+    "from_400_meters": {
+        "defaultMessage": "четырёхста метрах"
+    },
+    "from_500_meters": {
+        "defaultMessage": "пятиста метрах"
+    },
+    "from_600_meters": {
+        "defaultMessage": "шестиста метрах"
+    },
+    "from_700_meters": {
+        "defaultMessage": "семиста метрах"
+    },
+    "from_750_meters": {
+        "defaultMessage": "семиста пятидесяти метрах"
+    },
+    "from_800_meters": {
+        "defaultMessage": "восьмиста метрах"
+    },
+    "from_900_meters": {
+        "defaultMessage": "девятиста метрах"
+    },
+    "from_1_kilometer": {
+        "defaultMessage": "одном километре"
+    },
+    "from_1_5_kilometers": {
+        "defaultMessage": "полутора километрах"
+    },
+    "from_2_kilometers": {
+        "defaultMessage": "двух километрах"
+    },
+    "from_2_5_kilometers": {
+        "defaultMessage": "двух с половиной километрах"
+    },
+    "from_3_kilometers": {
+        "defaultMessage": "трех километрах"
+    },
+    "from_over_3_kilometers": {
+        "defaultMessage": "более чем трех километрах"
+    },
+    "at_the_end_of_the_road": {
+        "defaultMessage": "В конце дороги"
+    },
+    "in_over_2_miles": {
+        "defaultMessage": "Через более чем две мили"
+    },
+    "from_50_feet": {
+        "defaultMessage": "пятидесяти футах"
+    },
+    "from_100_feet": {
+        "defaultMessage": "ста футах"
+    },
+    "from_200_feet": {
+        "defaultMessage": "двухста футах"
+    },
+    "from_300_feet": {
+        "defaultMessage": "трёхста футах"
+    },
+    "from_400_feet": {
+        "defaultMessage": "четырёхста футах"
+    },
+    "from_500_feet": {
+        "defaultMessage": "пятиста футах"
+    },
+    "from_600_feet": {
+        "defaultMessage": "шестиста футах"
+    },
+    "from_700_feet": {
+        "defaultMessage": "семиста футах"
+    },
+    "from_800_feet": {
+        "defaultMessage": "восьмиста футах"
+    },
+    "from_900_feet": {
+        "defaultMessage": "девятиста футах"
+    },
+    "from_1000_feet": {
+        "defaultMessage": "тысяче футов"
+    },
+    "from_1500_feet": {
+        "defaultMessage": "полутора тысячах футов"
+    },
+    "from_2000_feet": {
+        "defaultMessage": "двух тысячах футов"
+    },
+    "from_2500_feet": {
+        "defaultMessage": "двух тысячах пятиста футов"
+    },
+    "from_3000_feet": {
+        "defaultMessage": "трех тысячах футов"
+    },
+    "from_3500_feet": {
+        "defaultMessage": "трех тысячах пятиста футов"
+    },
+    "from_4000_feet": {
+        "defaultMessage": "четырех тысячах футов"
+    },
+    "from_4500_feet": {
+        "defaultMessage": "пяти с половиной тысячах футов"
+    },
+    "from_5000_feet": {
+        "defaultMessage": "пяти тысячах футов"
+    },
+    "from_1_mile": {
+        "defaultMessage": "одной миле"
+    },
+    "from_1_5_miles": {
+        "defaultMessage": "полутора милях"
+    },
+    "from_2_miles": {
+        "defaultMessage": "двух милях"
+    },
+    "from_over_2_miles": {
+        "defaultMessage": "более чем двух милях"
     }
 }

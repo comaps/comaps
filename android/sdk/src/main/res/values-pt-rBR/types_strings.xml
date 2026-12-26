@@ -1580,4 +1580,5 @@
     <string name="type.boundary.hazard">Área perigosa</string>
     <string name="type.highway.escape">Área de escape</string>
     <string name="type.aerialway.zip_line">Tirolesa</string>
+    <string name="type.landuse.industrial.scrap_yard">Ferro-velho</string>
 </resources>

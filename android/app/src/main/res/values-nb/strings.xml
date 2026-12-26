@@ -115,7 +115,7 @@
     <!-- Search category for second_hand/charity/antique/auction shops; any changes should be duplicated in categories.txt @category_secondhand! -->
     <string name="category_secondhand">Brukt</string>
     <!-- Search category for places to stay; any changes should be duplicated in categories.txt @category_hotel! -->
-    <string name="category_hotel">Hotell</string>
+    <string name="category_hotel">Overnatting</string>
     <!-- Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! -->
     <string name="category_tourism">Severdigheter</string>
     <!-- Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! -->
@@ -524,13 +524,13 @@
     <string name="accept">Godta</string>
     <!-- For the first routing -->
     <string name="decline">Avvis</string>
-    <string name="mobile_data_dialog">Bruke mobilt Internett til å vise detaljert informasjon?</string>
+    <string name="mobile_data_dialog">Bruke mobildata?</string>
     <string name="mobile_data_option_always">Bruk alltid</string>
     <string name="mobile_data_option_today">Bare i dag</string>
     <string name="mobile_data_option_not_today">Ikke bruk i dag</string>
     <string name="mobile_data">Mobilt Internett</string>
     <!-- NOTE to translators: please synchronize your translation with the English one. -->
-    <string name="mobile_data_description">Mobilt Internett kreves for kartoppdateringsvarslinger og laste opp redigeringer</string>
+    <string name="mobile_data_description">Det kreves mobilt internett for å motta varsler om kartoppdateringer, laste opp redigeringer og opprette lenker til anmeldelsessider</string>
     <string name="mobile_data_option_never">Aldri bruk</string>
     <string name="mobile_data_option_ask">Alltid spør</string>
     <string name="traffic_update_maps_text">For å vise trafikkdata må kartene være oppdaterte</string>
@@ -628,7 +628,7 @@
     <string name="avoid_motorways">Unngå motorveier</string>
     <string name="unable_to_calc_alert_title">Kan ikke beregne rute</string>
     <string name="unable_to_calc_alert_subtitle">Kan ikke finne en rute. Dette kan skyldes dine rutealternativer eller ufullstendige OpenStreetMap-data. Endre dine rutealternativer og prøv igjen.</string>
-    <string name="define_to_avoid_btn">Velg veier som skal unngås</string>
+    <string name="define_to_avoid_btn">Velg rutingsalternativer</string>
     <string name="change_driving_options_btn">Rutingalternativer aktivert</string>
     <string name="toll_road">Bompengevei</string>
     <string name="unpaved_road">Uasfaltert vei</string>
@@ -949,4 +949,24 @@
     <string name="sort_categories">Sorter favorittlister</string>
     <string name="by_recently_used">Etter nylig brukt</string>
     <string name="by_custom">Etter egendefinert rekkefølge</string>
+    <string name="internet_unavailable">Ingen internettforbindelse</string>
+    <string name="category_picnic">Piknikbord</string>
+    <string name="category_shelter">Ly</string>
+    <string name="send_report">Send feilrapport</string>
+    <string name="route_preview_turn_position">%1$d av %2$d</string>
+    <string name="decrease_font_size">Reduser størrelsen på kartpåskrifter</string>
+    <string name="pref_font_size">Skriftstørrelse på kartpåskrifter</string>
+    <string name="prefs_group_map_appearance">Kartutseende</string>
+    <string name="prefs_group_interface">Brukerflate</string>
+    <string name="search_in_all_lists">Søk i alle lister</string>
+    <string name="planning_route_preview">Forhåndsvisning</string>
+    <string name="prefs_group_privacy_summary">Søkehistorikk</string>
+    <string name="prefs_group_map_appearance_summary">Kartspråk, kartpåskriftstørrelse, 2D/3D-bygninger</string>
+    <string name="prefs_group_interface_summary">Nattmodus, knapper, språk</string>
+    <string name="prefs_group_data_management">Datahåndtering</string>
+    <string name="prefs_group_data_management_summary">Kartlagring, sikkerhetskopiering av favoritter</string>
+    <string name="prefs_group_route_summary">Enheter, taleveiledninger, rutingalternativer</string>
+    <string name="prefs_group_advanced_summary">Aktiver logging</string>
+    <string name="prefs_group_power_summary">Skjerm-tidsavbrudd, mobildata</string>
+    <string name="bookmarks_text_placement_title">Vis navnene på favorittene på kartet</string>
 </resources>

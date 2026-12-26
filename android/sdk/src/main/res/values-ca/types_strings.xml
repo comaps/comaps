@@ -156,7 +156,7 @@
     <string name="type.amenity.shelter.basic_hut">Cabana bivac</string>
     <!-- A traditional 3-walled shelter (one side open), suitable for overnight camping. -->
     <string name="type.amenity.shelter.lean_to">Cobert de bivac</string>
-    <string name="type.amenity.public_bath">Bany públic</string>
+    <string name="type.amenity.public_bath">Banys comunitaris</string>
     <string name="type.amenity.shower">Dutxa</string>
     <string name="type.amenity.stripclub">Club de striptease</string>
     <string name="type.amenity.taxi">Parada de taxis</string>
@@ -1012,7 +1012,7 @@
     <string name="type.cuisine.savory_pancakes">Pancakes salats</string>
     <string name="type.cuisine.seafood">Productes del mar</string>
     <string name="type.cuisine.soba">Fideus soba</string>
-    <string name="type.cuisine.steak_house">Steak House</string>
+    <string name="type.cuisine.steak_house">Braseria</string>
     <string name="type.cuisine.sushi">Sushi</string>
     <string name="type.cuisine.tapas">Tapes</string>
     <string name="type.cuisine.thai">Tailandès</string>
@@ -1126,14 +1126,14 @@
     <string name="type.amenity.hydrant">Hidrant de Reg</string>
     <string name="type.historic.castle.castrum">Castrum (Fort Romà)</string>
     <string name="type.historic.castle.kremlin">Kremlin</string>
-    <string name="type.historic.memorial">Memorial</string>
+    <string name="type.historic.memorial">Monument</string>
     <string name="type.historic.memorial.stolperstein">Llambordes de Memòria (Stolperstein)</string>
     <string name="type.historic.pillory">Picota</string>
     <string name="type.historic.ship">Vaixell</string>
     <string name="type.historic.tomb">Tomba</string>
     <string name="type.historic.wayside_cross">Creu de camí</string>
     <string name="type.historic.wayside_shrine">Oratori</string>
-    <string name="type.landuse.allotments">Assignació</string>
+    <string name="type.landuse.allotments">Hort recreatiu</string>
     <string name="type.landuse.basin">Safareig</string>
     <string name="type.landuse.brownfield">Terreny Industrial Abandonat</string>
     <string name="type.landuse.religious">Terreny Religiós</string>
@@ -1155,7 +1155,7 @@
     <string name="type.leisure">Oci</string>
     <string name="type.leisure.bandstand">Pavelló de Música</string>
     <string name="type.leisure.common">Terra Pública</string>
-    <string name="type.leisure.escape_game">Escape Room</string>
+    <string name="type.leisure.escape_game">Joc d\'escapada</string>
     <string name="type.leisure.fitness_centre">Centre d\'exercici</string>
     <string name="type.leisure.fitness_station">Estació d\'exercici</string>
     <string name="type.leisure.dance">Sala de Ball</string>
@@ -1166,7 +1166,7 @@
     <string name="type.leisure.nature_reserve">Reserva Natural</string>
     <string name="type.leisure.firepit">Foguera</string>
     <string name="type.leisure.picnic_table">Taula de Pícnic</string>
-    <string name="type.leisure.pitch">Camp d\'Esports</string>
+    <string name="type.leisure.pitch">Camp d\'esports</string>
     <string name="type.leisure.recreation_ground">Camp de Recreació</string>
     <string name="type.leisure.sauna">Sauna</string>
     <string name="type.leisure.slipway">Grada Nàutica</string>
@@ -1213,7 +1213,7 @@
     <string name="type.shop.alcohol">Botiga de licors</string>
     <string name="type.shop.optician">Òptica</string>
     <string name="type.shop.nutrition_supplements">Botiga de suplements nutricionals</string>
-    <string name="type.shop.shoes">Botiga de sabates</string>
+    <string name="type.shop.shoes">Sabateria</string>
     <string name="type.shop.greengrocer">Fruiteria</string>
     <string name="type.shop.hairdresser">Perruqueria</string>
     <string name="type.shop.electronics">Botiga d\'aparells electrònics</string>
@@ -1287,7 +1287,7 @@
     <string name="type.shop.hardware">Ferreteria</string>
     <string name="type.shop.laundry">Bugaderia</string>
     <string name="type.place.isolated_dwelling">Habitatge aïllat</string>
-    <string name="type.place.locality">Localitat</string>
+    <string name="type.place.locality">Localitat deshabitada</string>
     <string name="type.shop.garden_centre">Centre de jardineria</string>
     <string name="type.tourism.information.guidepost">Post de direccions</string>
     <string name="type.leisure.sports_centre.sport.boules">Centre d\'esports</string>
@@ -1296,12 +1296,12 @@
     <string name="type.leisure.sports_centre.sport.table_tennis">Centre esportiu</string>
     <string name="type.leisure.sports_centre.sport.tennis">Centre esportiu</string>
     <string name="type.place.village">Poble</string>
-    <string name="type.place.hamlet">Poblet</string>
+    <string name="type.place.hamlet">Llogaret</string>
     <string name="type.leisure.sports_centre.sport.volleyball">Voleibol</string>
     <string name="type.leisure.sports_centre.sport.yoga">Centre de Yoga</string>
     <string name="type.leisure.fitness_centre.sport.yoga">Estudi de Yoga</string>
     <string name="type.man_made.breakwater">Trencaaigües</string>
-    <string name="type.man_made.cairn">Cairn</string>
+    <string name="type.man_made.cairn">Pedró</string>
     <string name="type.man_made.chimney">Eiximenera</string>
     <string name="type.place.town">Municipi</string>
     <string name="type.shop.kitchen">Botiga de cuina</string>
@@ -1342,7 +1342,7 @@
     <string name="type.public_transport.platform">Via</string>
     <string name="type.place.state">Estat</string>
     <string name="type.power.line.underground">Línia elèctrica subterrània</string>
-    <string name="type.railway.turntable">Railway Turntable</string>
+    <string name="type.railway.turntable">Plataforma giratòria ferroviària</string>
     <string name="type.railway.station.subway.qingdao">Estació del metro</string>
     <string name="type.route">Ruta</string>
     <string name="type.shop.coffee">Botiga de productes de café</string>
@@ -1422,7 +1422,7 @@
     <string name="type.shop.car_parts">Botiga de peces de recanvi de cotxe</string>
     <string name="type.shop.chemist">Parafarmàcia</string>
     <string name="type.shop.pawnbroker">Casa d\'empenyorament</string>
-    <string name="type.shop.boutique">Boutique</string>
+    <string name="type.shop.boutique">Botiga</string>
     <string name="type.shop.dairy">Botiga de làctics</string>
     <string name="type.shop.fishing">Botiga d\'objectes de pesca</string>
     <string name="type.shop.interior_decoration">Botiga de decoració d\'interiors</string>
@@ -1444,7 +1444,7 @@
     <string name="type.leisure.resort">Complex turístic</string>
     <string name="type.traffic_calming.bump">Ressalt</string>
     <string name="type.tourism.motel">Motel</string>
-    <string name="type.route.ferry">Ferry</string>
+    <string name="type.route.ferry">Ferri</string>
     <string name="type.sport.boules">Esport de boles</string>
     <string name="type.aerialway.j.bar">Teleesquí</string>
     <string name="type.amenity.give_box">Caixa de donacions</string>
@@ -1457,7 +1457,7 @@
     <string name="type.amenity.tool_library">Biblioteca d\'eines</string>
     <string name="type.barrier.bus_trap">Trampa d\'autobusos</string>
     <string name="type.shop.tool_hire">Lloguer d\'eines i maquinària</string>
-    <string name="type.amenity.fast_food.cafeteria">Cafeteria</string>
+    <string name="type.amenity.fast_food.cafeteria">Menjador</string>
     <string name="type.amenity.research_institute">Institut de recerca</string>
     <string name="type.club">Club</string>
     <string name="type.club.computer">Club d\'Informàtica</string>
@@ -1532,4 +1532,5 @@
     <string name="type.aerialway.rope_tow">Telecorda</string>
     <string name="type.aerialway.t.bar">Telesquí d\'àncora</string>
     <string name="type.piste_type.downhill.advanced">Pista d\'esquí alpí de nivell avançat</string>
+    <string name="type.landuse.industrial.scrap_yard">Desballestament</string>
 </resources>

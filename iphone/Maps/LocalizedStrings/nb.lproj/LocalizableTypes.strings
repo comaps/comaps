@@ -26,7 +26,7 @@
 "type.amenity.bench" = "Benk";
 "type.amenity.bench.backless" = "Uten rygg";
 "type.amenity.bicycle_parking" = "Sykkelparkering";
-"type.amenity.bicycle_parking.covered" = "Sykkelparkering under tak";
+"type.amenity.bicycle_parking.covered" = "Overbygd sykkelparkering";
 "type.amenity.boat_rental" = "Båtutleie";
 "type.amenity.bicycle_rental" = "Sykkelutleie";
 "type.amenity.bicycle_repair_station" = "Sykkelreparasjonsstasjon";
@@ -366,8 +366,8 @@
 "type.cuisine.tea" = "Te";
 "type.cuisine.thai" = "Thaimat";
 "type.cuisine.turkish" = "Tyrkisk";
-"type.cuisine.vegan" = "Vegansk";
-"type.cuisine.vegetarian" = "Vegetarisk";
+"type.cuisine.vegan" = "Veganske valgmuligheter";
+"type.cuisine.vegetarian" = "Vegetariske valgmuligheter";
 "type.cuisine.vietnamese" = "Vietnamesisk";
 "type.emergency" = "Nødstilfelle";
 "type.emergency.access_point" = "Redningsmøtepunkt";
@@ -1551,12 +1551,12 @@
 "type.second_hand.yes" = "Second-hand options";
 "type.second_hand.only" = "Second-hand only";
 "type.shop.games" = "Game Shop";
-"type.amenity.fast_food.cafeteria" = "Cafeteria";
+"type.amenity.fast_food.cafeteria" = "Kafeteria";
 "type.shop.swimming_pool" = "Swimming Pool Shop";
 "type.amenity.music_venue" = "Music Venue";
-"type.cuisine.vegetarian_only" = "Vegetarian Only";
+"type.cuisine.vegetarian_only" = "Kun vegetarisk";
 "type.amenity.research_institute" = "Research Institute";
-"type.cuisine.vegan_only" = "Vegan Only";
+"type.cuisine.vegan_only" = "Kun vegansk";
 "type.club.history" = "History Club";
 "type.club.model_railway" = "Model Railway Club";
 "type.club.youth" = "Youth Club";

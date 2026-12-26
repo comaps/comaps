@@ -160,13 +160,12 @@
     <string name="type.leisure.garden">Garden</string>
     <string name="type.shop.tyres">Tire Shop</string>
     <string name="type.leisure.sports_centre.sport.four_square">Sports Center</string>
-    <string name="type.shop.swimming_pool">Магазин товаров для бассейнов</string>
+    <string name="type.shop.swimming_pool">Swimming Pool Store</string>
     <string name="type.shop.tobacco">Магазин курительных принадлежностей</string>
     <string name="type.shop.trade">Торговые поставки</string>
     <string name="type.shop.watches">Магазин часов</string>
     <string name="type.shop.wholesale">Оптовый магазин</string>
     <string name="type.shop.lighting">Магазин осветительных приборов</string>
-    <string name="type.disusedbusiness">Пустующие коммерческие помещения</string>
     <string name="type.sport">Спорт</string>
     <string name="type.sport.multi">Различные виды спорта</string>
     <string name="type.sport.9pin">Боулинг</string>
@@ -244,4 +243,6 @@
     <string name="type.tourism.information.visitor_centre">Visitor Centre</string>
     <string name="type.amenity.ranger_station">Ranger Station</string>
     <string name="type.amenity.fast_food.cafeteria">Cafeteria</string>
+    <string name="type.aeroway">Letecká infrastruktura</string>
+    <string name="type.cuisine.kebab">Kebab</string>
 </resources>

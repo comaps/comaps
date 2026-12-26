@@ -316,5 +316,23 @@
     },
     "unknown_camera": {
         "defaultMessage": "Diawasi kamera"
+    },
+    "route_not_recalculating": {
+        "defaultMessage": "Anda berada sejauh %1$s dari rute"
+    },
+    "in_over_3_kilometers": {
+        "defaultMessage": "Setelah lebih dari tiga kilometer"
+    },
+    "from_50_meters": {
+        "defaultMessage": "lima puluh meter"
+    },
+    "from_100_meters": {
+        "defaultMessage": "seratus meter"
+    },
+    "from_200_meters": {
+        "defaultMessage": "dua ratus meter"
+    },
+    "from_250_meters": {
+        "defaultMessage": "dua ratus lima puluh meter"
     }
 }

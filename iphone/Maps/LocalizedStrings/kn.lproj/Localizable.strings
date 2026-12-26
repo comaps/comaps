@@ -80,7 +80,7 @@
 /* Search category sight seeings and touristic attractions; any changes should be duplicated in categories.txt @category_tourism! */
 "category_tourism" = "Sights";
 /* Search category for entertainment; any changes should be duplicated in categories.txt @category_entertainment! */
-"category_entertainment" = "Entertainment";
+"category_entertainment" = "ಮನರಂಜನೆ";
 /* Search category for ATMs; any changes should be duplicated in categories.txt @category_atm! */
 "category_atm" = "ATM";
 /* Search category for nightclubs/bars; any changes should be duplicated in categories.txt @category_nightlife! */
@@ -88,23 +88,23 @@
 /* Search category for water park/disneyland/playground/toys store; any changes should be duplicated in categories.txt @category_children! */
 "category_children" = "Family holiday";
 /* Search category for banks; any changes should be duplicated in categories.txt @category_bank! */
-"category_bank" = "Bank";
+"category_bank" = "ಬ್ಯಾಂಕ್";
 /* Search category for pharmacies; any changes should be duplicated in categories.txt @category_pharmacy! */
-"category_pharmacy" = "Pharmacy";
+"category_pharmacy" = "ಔಷಧಾಲಯ";
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
-"category_hospital" = "Hospital";
+"category_hospital" = "ಆರೋಗ್ಯ ಸೇವೆ";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
-"category_toilet" = "Toilet";
+"category_toilet" = "ಶೌಚಾಲಯ";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
-"category_post" = "Post";
+"category_post" = "ಅಂಚೆ";
 /* Search category for police; any changes should be duplicated in categories.txt @category_police! */
-"category_police" = "Police";
+"category_police" = "ಆರಕ್ಷಕ";
 /* Search category for WiFi access; any changes should be duplicated in categories.txt @category_wifi! */
 "category_wifi" = "WiFi";
 /* Search category for recycling; any changes should be duplicated in categories.txt @category_recycling! */
-"category_recycling" = "Recycling";
+"category_recycling" = "ಮರುಬಳಕೆ";
 /* Search category for water; any changes should be duplicated in categories.txt @category_water! also used to sort bookmarks by type */
-"category_water" = "Water";
+"category_water" = "ನೀರು";
 /* Search category for RV facilities; any changes should be duplicated in categories.txt @category_rv! */
 "category_rv" = "RV Facilities";
 "share_bookmarks_email_body" = "Hello!\n\nAttached are my saved places; please open them in CoMaps. If you don't have it installed you can download it here: https://www.comaps.app/download/\n\nEnjoy travelling with CoMaps!";
@@ -910,3 +910,12 @@
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
 "category_picnic" = "Picnic Table";
 "category_shelter" = "Shelter";
+"indoor_floor" = "Floor %@";
+"indoor_outside" = "Outside";
+"indoor_outside_hint" = "Hides the floor plan and shows the map outside.";
+"auto_appearance_alert_title" = "New dark mode style";
+"auto_appearance_alert_message" = "The dark map style has been reworked for increased contrast and brightness.\n\nDark maps were previously disabled by default. Switch to Auto and CoMaps will follow your device's system setting.\n\nYou can change this later in Settings.";
+"auto_appearance_alert_confirm" = "Switch to Auto";
+"auto_appearance_alert_keep" = "Keep Current";
+"minimum_version_notice_title" = "Your iOS version will become unsupported";
+"minimum_version_notice_message" = "An upcoming CoMaps release will require iOS 18 or later.\n\nThe app will continue working, but you need to update iOS to receive new versions.";

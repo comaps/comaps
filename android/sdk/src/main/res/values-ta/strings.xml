@@ -12,7 +12,7 @@
     <string name="weeks_ago">%s வாரங்களுக்கு முன்பு</string>
     <string name="months_ago">%s மாதங்களுக்கு முன்பு</string>
     <string name="years_ago">%s ஆண்டுகளுக்கு முன்பு</string>
-    <string name="km">கி.மீ</string>
+    <string name="km">கி.மீ.</string>
     <string name="postal_code">குறியீடு</string>
     <string name="core_placepage_unknown_place">வரைபட புள்ளி</string>
     <string name="core_exit">வெளியேறு</string>

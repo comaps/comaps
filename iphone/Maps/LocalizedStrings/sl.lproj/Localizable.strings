@@ -10,7 +10,7 @@
 /* Title of offline maps explanation */
 "offline_explanation_title" = "Zemljevidi brez povezave";
 /* Text of offline maps explanation */
-"offline_explanation_text" = "Zemljevid morate prenesti, da siga lahko ogledujete in se po njem usmerjate.\nPrenesite zemljevide za območja, kjer nameravate potovati.";
+"offline_explanation_text" = "Zemljevid morate prenesti, da si ga lahko ogledujete in se po njem usmerjate.\nPrenesite zemljevide za območja, kjer nameravate potovati.";
 /* Choose measurement on first launch alert - choose metric system button */
 "kilometres" = "Kilometri";
 /* Leave Review dialog - Review button */
@@ -909,4 +909,13 @@
 "stars_1" = "1-zvezdično";
 "custom_map_server_message" = "Prepiše privzeti strežnik za prenos zemljevida. Pustite prazno, če želite uporabiti privzeti zemljevidni strežnik CoMaps.";
 "category_picnic" = "Picnic Table";
-"category_shelter" = "Shelter";
+"category_shelter" = "Zavetje";
+"indoor_floor" = "Floor %@";
+"indoor_outside" = "Outside";
+"indoor_outside_hint" = "Hides the floor plan and shows the map outside.";
+"auto_appearance_alert_title" = "New dark mode style";
+"auto_appearance_alert_message" = "The dark map style has been reworked for increased contrast and brightness.\n\nDark maps were previously disabled by default. Switch to Auto and CoMaps will follow your device's system setting.\n\nYou can change this later in Settings.";
+"auto_appearance_alert_confirm" = "Switch to Auto";
+"auto_appearance_alert_keep" = "Keep Current";
+"minimum_version_notice_title" = "Your iOS version will become unsupported";
+"minimum_version_notice_message" = "An upcoming CoMaps release will require iOS 18 or later.\n\nThe app will continue working, but you need to update iOS to receive new versions.";

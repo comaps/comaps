@@ -1,0 +1,28 @@
+Một ứng dụng bản đồ miễn phí & mã nguồn mở do cộng đồng vận hành, dựa trên dữ liệu OpenStreetMap và được củng cố bởi cam kết về tính minh bạch, quyền riêng tư và phi lợi nhuận.
+
+‣ Đơn giản và tinh tế: Các tính năng thiết yếu, dễ sử dụng và hoạt động trơn tru.
+‣ Tập trung vào chế độ ngoại tuyến: Lập kế hoạch và điều hướng chuyến đi bên ngoài mà không cần kết nối mạng di động, tìm kiếm các điểm dừng trong khi đi bộ đường dài, v.v. Tất cả các chức năng của ứng dụng đều được thiết kế để hoạt động ngoại tuyến.
+‣ Tôn trọng quyền riêng tư: Ứng dụng được thiết kế chú trọng đến quyền riêng tư - không định danh cá nhân, không theo dõi và không thu thập thông tin cá nhân. Không quảng cáo.
+‣ Tiết kiệm pin và dung lượng lưu trữ: Không làm hao pin như các ứng dụng điều hướng khác. Bản đồ nhỏ gọn tiết kiệm dung lượng quý giá trên điện thoại của bạn.
+‣ Miễn phí và xây dựng bởi cộng đồng: Những người như bạn đã giúp xây dựng ứng dụng bằng cách thêm địa điểm vào OpenStreetMap, kiểm thử và đưa ra phản hồi về các tính năng, cũng như đóng góp kỹ năng phát triển và tài chính của mình.
+‣ Quyết định và tài chính mở, minh bạch và phi lợi nhuận, hoàn toàn mã nguồn mở.
+
+Các tính năng chính:
+• Cho phép tải xuống bản đồ chi tiết chứa các địa điểm không có trong nhiều bản đồ thương mại
+• Chế độ ngoài trời với các tuyến đường đi bộ, khu cắm trại, nguồn nước, đỉnh núi, đường đồng mức, v.v. được làm nổi bật
+• Đường đi bộ và đường dành cho xe đạp
+• Các điểm quan tâm như nhà hàng, trạm xăng, khách sạn, cửa hàng, danh lam thắng cảnh và nhiều nơi khác
+• Tìm kiếm theo tên, địa chỉ hoặc theo danh mục điểm quan tâm
+• Điều hướng với thông báo bằng giọng nói cho đi bộ, đạp xe hoặc lái xe
+• Ghi nhớ các địa điểm yêu thích chỉ với một chạm
+• Đồng bộ hóa iCloud cho các dấu trang và lộ trình
+• Các bài viết Wikipedia ngoại tuyến
+• Lớp bản đồ giao thông tàu điện ngầm và chỉ đường
+• Ghi lại lộ trình
+• Xuất và nhập dấu trang và lộ trình dưới định dạng KML, KMZ, GPX
+• Chế độ tối để sử dụng vào ban đêm
+• Cải thiện dữ liệu bản đồ cho mọi người thông qua trình chỉnh sửa cơ bản tích hợp
+• Hỗ trợ CarPlay
+
+Tự do ở đây
+Khám phá hành trình của bạn, điều hướng thế giới với quyền riêng tư và cộng đồng ở vị trí hàng đầu!

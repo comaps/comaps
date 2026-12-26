@@ -1551,11 +1551,11 @@
 "type.second_hand.yes" = "Second-hand options";
 "type.second_hand.only" = "Second-hand only";
 "type.shop.games" = "Game Shop";
-"type.amenity.fast_food.cafeteria" = "Cafeteria";
+"type.amenity.fast_food.cafeteria" = "Kafeterya";
 "type.shop.swimming_pool" = "Swimming Pool Shop";
 "type.amenity.music_venue" = "Music Venue";
 "type.cuisine.vegetarian_only" = "Vegetarian Only";
-"type.amenity.research_institute" = "Research Institute";
+"type.amenity.research_institute" = "Araştırma Enstitüsü";
 "type.cuisine.vegan_only" = "Vegan Only";
 "type.club.history" = "History Club";
 "type.club.model_railway" = "Model Railway Club";

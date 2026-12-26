@@ -730,7 +730,7 @@
     <!-- App tip #02 -->
     <string name="app_tip_02">Gefällt dir unsere App? Bitte spende, um die Entwicklung zu unterstützen! Gefällt sie dir noch nicht? Bitte lass uns wissen warum und wir werden das Problem beheben!</string>
     <!-- App tip #03 -->
-    <string name="app_tip_03">Wenn du eine*n Softwareentwickler*in kennst, kannst du der Person bitten, eine Funktion zu implementieren, die du benötigst.</string>
+    <string name="app_tip_03">Wenn du eine Person aus der Softwareentwicklung kennst, kannst du diese bitten, eine Funktion zu implementieren, die du benötigst.</string>
     <!-- App tip #04 -->
     <string name="app_tip_04">Tippe irgendwo auf der Karte, um etwas auszuwählen. Tippe lange, um die Menü-Oberfläche aus- und wieder einzublenden.</string>
     <!-- App tip #05 -->
@@ -1003,4 +1003,10 @@
     <string name="route_preview_next_turn">Nächster Richtungswechsel</string>
     <string name="category_picnic">Picknicktisch</string>
     <string name="category_shelter">Unterstand</string>
+    <string name="crashed">CoMaps muss neugestartet werden</string>
+    <string name="restart">CoMaps jetzt neustarten</string>
+    <string name="send_report">Fehlerbericht senden</string>
+    <string name="crash_explainer"><![CDATA[Ein Fehler ist in CoMaps aufgetreten. Bitte überlege einen Fehlerbericht zu unseren Entwickler*innen zu senden um dabei zu helfen den Fehler zu beheben. Alle Fehlerberichte enthalten deinen aktuellen Standort und die vergangene Suchhistorie. Deine via E-Mail gesendete Protokolldatei wird unter Vorgabe unserer <a href="https://www.comaps.app/privacy/">Datenschutzerklärung</a> bearbeitet.]]></string>
+    <string name="crash_enable_logging">Du kannst die Protokollierung aktivieren so dass mehr Information beim nächsten App-Absturz verfügbar ist. Die Protokolle bleiben auf deinem Geräte solange bis du dich entscheidest diese uns zu senden. Protokollierung kann in den CoMaps-Einstellungen wieder deaktiviert werden.</string>
+    <string name="pref_indoor_mapping_title">Innenräume anzeigen</string>
 </resources>

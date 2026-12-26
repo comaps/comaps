@@ -910,3 +910,12 @@
 "custom_map_server_message" = "Remplacer le serveur de téléchargement de cartes par défaut utilisé pour le téléchargement des cartes. Laisser ce champ vide pour utiliser le serveur de cartes CoMaps par défaut.";
 "category_picnic" = "Table de pique-nique";
 "category_shelter" = "Abri";
+"indoor_floor" = "Étage %@";
+"indoor_outside" = "À l'extérieur";
+"indoor_outside_hint" = "Masque le plan d'étage et affiche la carte extérieure.";
+"auto_appearance_alert_title" = "Nouveau style de mode sombre";
+"auto_appearance_alert_message" = "Le style « Dark Map » a été repensé pour offrir un contraste et une luminosité accrus.\n\nAuparavant, le mode « Dark Map » était désactivé par défaut. Sélectionnez « Automatique » et CoMaps s'adaptera aux paramètres système de votre appareil.\n\nVous pourrez modifier ce paramètre ultérieurement dans les Paramètres.";
+"auto_appearance_alert_confirm" = "Passer en mode « Automatique »";
+"auto_appearance_alert_keep" = "Restez informé";
+"minimum_version_notice_title" = "Votre version d'iOS ne sera plus prise en charge";
+"minimum_version_notice_message" = "Une prochaine mise à jour de CoMaps nécessitera iOS 18 ou une version ultérieure.\n\nL'application continuera de fonctionner, mais vous devrez mettre à jour iOS pour pouvoir bénéficier des nouvelles versions.";

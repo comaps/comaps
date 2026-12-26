@@ -38,7 +38,7 @@
 /* Text in About screen */
 "about_proposition_2" = "Usmjereno na privatnost i bez oglasa";
 /* Text in About screen */
-"about_proposition_3" = "Transparento i ne za novce.";
+"about_proposition_3" = "Transparentno i ne za profit";
 "close" = "Zatvori";
 "download" = "Preuzmi";
 /* REMOVE THIS STRING AFTER REFACTORING */
@@ -94,7 +94,7 @@
 /* Search category for hospitals; any changes should be duplicated in categories.txt @category_hospital! */
 "category_hospital" = "Hospital";
 /* Search category for toilets; any changes should be duplicated in categories.txt @category_toilet! */
-"category_toilet" = "WC";
+"category_toilet" = "Toalet";
 /* Search category for post offices; any changes should be duplicated in categories.txt @category_post! */
 "category_post" = "Poštanski ured";
 /* Search category for police; any changes should be duplicated in categories.txt @category_police! */
@@ -380,10 +380,10 @@
 "editor_report_problem_send_button" = "Pošalji";
 "autodownload" = "Automatsko preuzimanje karata";
 /* Voice */
-"voice" = "Voice";
-"voice_explanation" = "It's possible to pick a better voice in the system settings under *Accessibility*, *Read & Speak*, *Voices*.";
-"voice_explanation_before_version26" = "It's possible to pick a better voice in the system settings under *Accessibility*, *Spoken Content*, *Voices*.";
-"unknown" = "Unknown";
+"voice" = "Glas";
+"voice_explanation" = "Moguće je odabrati bolji glas u postavkama sustava pod *Pristupačnost*, *Čitaj i govori*, *Glasovi*.";
+"voice_explanation_before_version26" = "Moguće je odabrati bolji glas u postavkama sustava pod *Pristupačnost*, *Govorni sadržaj*, *Glasovi*.";
+"unknown" = "Nepoznato";
 /* Place page confirmation messages and time ago formatting */
 "existence_confirmed_time_ago" = "Existence confirmed %@";
 "hours_confirmed_time_ago" = "Confirmed %@";
@@ -856,7 +856,7 @@
 "contribute_to_osm_update_map" = "Update the Map to Contribute";
 "contribute_to_osm_update_map_description" = "You need to update the %@ map to the latest version before you can contribute to the OpenStreetMap data";
 "downloader_check_updates_button" = "Provjeri ima li ažuriranja";
-"downloader_check_updates_checking" = "Provjeravam ažuriranja";
+"downloader_check_updates_checking" = "Provjeravam ažuriranja...";
 "downloader_check_updates_updated" = "Dostupna ažuriranja karte!";
 "downloader_check_updates_no_updates" = "Nema dostupnih ažuriranja";
 "downloader_check_updates_eol" = "Nema više ažuriranja karte za ovu verziju aplikacije. Ažuriraj aplikaciju!";
@@ -890,7 +890,7 @@
 "postionmode_locating" = "Finding own location...";
 "postionmode_following" = "Following location with map roated towards North";
 "postionmode_following-and-rotated" = "Following location with map roated towards traveling direction";
-"zoom_in" = "Zoom in";
+"zoom_in" = "Uvećaj";
 "zoom_out" = "Zoom out";
 "record_track" = "Record Track";
 "recording_track" = "Recording Track";
@@ -910,3 +910,12 @@
 "custom_map_server_message" = "Override the default map download server used for map downloads. Leave empty to use the default CoMaps map server.";
 "category_picnic" = "Stol za piknik";
 "category_shelter" = "Sklonište";
+"indoor_floor" = "Floor %@";
+"indoor_outside" = "Outside";
+"indoor_outside_hint" = "Hides the floor plan and shows the map outside.";
+"auto_appearance_alert_title" = "New dark mode style";
+"auto_appearance_alert_message" = "The dark map style has been reworked for increased contrast and brightness.\n\nDark maps were previously disabled by default. Switch to Auto and CoMaps will follow your device's system setting.\n\nYou can change this later in Settings.";
+"auto_appearance_alert_confirm" = "Switch to Auto";
+"auto_appearance_alert_keep" = "Keep Current";
+"minimum_version_notice_title" = "Your iOS version will become unsupported";
+"minimum_version_notice_message" = "An upcoming CoMaps release will require iOS 18 or later.\n\nThe app will continue working, but you need to update iOS to receive new versions.";

@@ -1589,4 +1589,7 @@
     <string name="type.club.youth">Noorteklubi</string>
     <string name="type.club.youth_movement">Noorteliikumine</string>
     <string name="type.cuisine.vegan_only">Ainult täistaimetoit</string>
+    <string name="type.landuse.industrial.scrap_yard">Vanametalli kogumiskoht</string>
+    <string name="type.aerialway.zip_line">Trosslaskumine</string>
+    <string name="type.highway.escape">Pidurdusrada hädaolukorras</string>
 </resources>

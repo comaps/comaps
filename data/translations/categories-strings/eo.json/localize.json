@@ -1990,5 +1990,8 @@
     },
     "leisure-ice_rink": {
         "defaultMessage": "5Glitkurejo|4Sketejo|Glitkurado|Sketkurado"
+    },
+    "landuse-industrial-scrap_yard": {
+        "defaultMessage": "7Metalrubejo"
     }
 }

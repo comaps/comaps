@@ -585,7 +585,7 @@
     </plurals>
     <!-- Settings privacy group in settings screen -->
     <string name="prefs_group_privacy">Privaatsus</string>
-    <string name="privacy_policy">Privaatsuspoliitika</string>
+    <string name="privacy_policy">Andmekaitsepõhimõtted</string>
     <string name="terms_of_use">Kasutustingimused</string>
     <string name="button_layer_traffic">Liiklus</string>
     <string name="subway">Metroo</string>

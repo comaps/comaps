@@ -27,8 +27,12 @@
     <string name="days_ago">%s ದಿನಗಳ ಹಿಂದೆ</string>
     <string name="week_ago">%s ವಾರದ ಹಿಂದೆ</string>
     <string name="weeks_ago">%s ವಾರಗಳ ಹಿಂದೆ</string>
-    <string name="month_ago">%s ತಿಂಗಳುಗಳು ಹಿಂದೆ</string>
-    <string name="months_ago">%s ತಿಂಗಳ ಹಿಂದೆ</string>
+    <string name="month_ago">%s ತಿಂಗಳ ಹಿಂದೆ</string>
+    <string name="months_ago">%s ತಿಂಗಳುಗಳು ಹಿಂದೆ</string>
     <string name="year_ago">%s ವರ್ಷದ ಹಿಂದೆ</string>
     <string name="years_ago">%s ವರ್ಷಗಳ ಹಿಂದೆ</string>
+    <string name="accessibility_map_action_expand_label">ಸ್ಪರ್ಶದಿಂದ ಅನ್ವೇಷಿಸಿ</string>
+    <string name="accessibility_map_action_collapse_label">ಸ್ಪರ್ಶಾನ್ವೇಷಣೆಯನ್ನು ಕೊನೆಗೊಳಿಸಿ</string>
+    <string name="accessibility_map_content_description_collapsed">ನಕ್ಷೆ. ಒಂದು ಬೆರಳಿನಿಂದ ಮೇಲಕ್ಕೆ ಅಥವಾ ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಮತ್ತು ಸ್ಪರ್ಶದ ಮೂಲಕ ಅನ್ವೇಷಿಸಲು ಮಾಡಲು ವಿಸ್ತರಿಸಿ.</string>
+    <string name="accessibility_map_content_description_expanded">ನಕ್ಷೆ. ಸ್ಪರ್ಶದ ಮೂಲಕ ಎಕ್ಸ್‌ಪ್ಲೋರ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಹಿಡಿದುಕೊಳ್ಳಿ. ನಿಮ್ಮ ಬೆರಳು ಅಲ್ಲಿಗೆ ತಲುಪಿದಾಗ ಸ್ಥಳಗಳನ್ನು ಓದಲಾಗುತ್ತದೆ. ನಿಲ್ಲಿಸಲು, ಒಂದು ಬೆರಳಿನಿಂದ ಮೇಲಕ್ಕೆ ಅಥವಾ ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಮತ್ತು ವಜಾಗೊಳಿಸಿ.</string>
 </resources>

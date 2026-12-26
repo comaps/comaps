@@ -996,4 +996,5 @@
     <string name="send_report">Send fejlrapport</string>
     <string name="crash_explainer"><![CDATA[Der er sket en fejl i CoMaps. Overvej at sende en fejlrapport til vores udviklere for at hjælpe med at løse problemet. Alle fejlrapporter indeholder din aktuelle placering og seneste søgehistorik. Din e-mailede logfil vil blive behandlet i overensstemmelse med vores <a href="https://www.comaps.app/da/privacy/">privatlivspolitik</a>.]]></string>
     <string name="crash_enable_logging">Du kan også aktivere logføring, så der er flere oplysninger til rådighed, næste gang der opstår et nedbrud. Logfilerne forbliver på din enhed, indtil du vælger at sende dem. Logføring kan deaktiveres igen i CoMaps indstillingerne.</string>
+    <string name="pref_indoor_mapping_title">Vis indendørs rum</string>
 </resources>

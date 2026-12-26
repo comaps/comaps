@@ -1990,5 +1990,8 @@
     },
     "leisure-ice_rink": {
         "defaultMessage": "Skøjtebane|Skøjte|Hurtigløb på skøjter|Speedskating|Skøjtearena"
+    },
+    "landuse-industrial-scrap_yard": {
+        "defaultMessage": "5Skrotplads"
     }
 }

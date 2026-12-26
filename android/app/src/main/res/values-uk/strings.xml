@@ -954,4 +954,25 @@
     <string name="tts_toggle_enable">Дозволити голосові інструкції</string>
     <string name="tts_toggle_disable">Вимкнути голосові інструкції</string>
     <string name="enable_long_tap_fullscreen">Довге натискання ховає інтерфейс</string>
+    <string name="prefs_group_interface">Інтерфейс</string>
+    <string name="prefs_group_interface_summary">Нічний режим, кнопки, мова</string>
+    <string name="long_tap_disabled_toast">Щоб ховати інтерфейс увімкніть довге натискання в налаштуваннях</string>
+    <string name="pref_about_summary">Повідомити проблему, отримати допомогу, задонатити\nВерсія: v%1$s</string>
+    <string name="prefs_group_map_appearance_summary">Мова мапи, розмір написів, 2D/3D-будівлі</string>
+    <string name="prefs_group_advanced_summary">Дозволити логування</string>
+    <string name="pref_font_size">Розмір шрифту для написів на мапі</string>
+    <string name="decrease_font_size">Зменшити розмір шрифту написів мапи</string>
+    <string name="prefs_group_privacy_summary">Історія пошуку</string>
+    <string name="internet_unavailable">Нема з’єднання з Інтернетом</string>
+    <string name="stars_1">1 зірка</string>
+    <string name="stars_2">2 зірки</string>
+    <string name="stars_3">3 зірки</string>
+    <string name="stars_4">4 зірки</string>
+    <string name="stars_5">5 зірок</string>
+    <string name="crashed">CoMaps потрібно перезапустити</string>
+    <string name="restart">Перезапустити CoMaps зараз</string>
+    <string name="send_report">Надіслати звіт про ваду</string>
+    <string name="planning_route_preview">Попередній вигляд</string>
+    <string name="prefs_group_power_summary">Час очікування екрану, мобільні дані</string>
+    <string name="search_in_all_lists">Пошук у всіх списках</string>
 </resources>

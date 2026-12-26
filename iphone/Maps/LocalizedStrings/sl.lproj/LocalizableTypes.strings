@@ -1240,7 +1240,7 @@
 "type.railway.tram.bridge" = "Most tramvaja";
 "type.railway.tram.tunnel" = "Predor tramvaja";
 "type.railway.tram_stop" = "Postaja tramvaja";
-"type.route" = "Trasa";
+"type.route" = "Pot";
 "type.route.ferry" = "Trajektna povezava";
 "type.shop" = "Trgovina";
 "type.shop.alcohol" = "Trgovina z alkoholom";

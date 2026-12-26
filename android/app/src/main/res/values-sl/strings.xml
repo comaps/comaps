@@ -531,7 +531,7 @@
     <string name="car_used_on_the_phone_screen">CoMaps zdaj uporabljate na zaslonu telefona</string>
     <string name="error_invalid_number">Neveljavno število</string>
     <string name="offline_explanation_title">Zemljevidi brez povezave</string>
-    <string name="offline_explanation_text">Zemljevid morate prenesti, da siga lahko ogledujete in se po njem usmerjate.\nPrenesite zemljevide za območja, kjer nameravate potovati.</string>
+    <string name="offline_explanation_text">Zemljevid morate prenesti, da si ga lahko ogledujete in se po njem usmerjate.\nPrenesite zemljevide za območja, kjer nameravate potovati.</string>
     <string name="google_play_services">Googleovo združeno zaznavanje položaja</string>
     <string name="create">Ustvari</string>
     <string name="editor_place_doesnt_exist_description">Opišite, kako to mesto izgleda sedaj, da pošljete obvestilo skupnosti OpenStreetMap</string>
@@ -742,4 +742,5 @@
     <string name="stars_3">3-zvezdično</string>
     <string name="stars_4">4-zvezdično</string>
     <string name="stars_5">5-zvezdično</string>
+    <string name="category_shelter">Zavetje</string>
 </resources>

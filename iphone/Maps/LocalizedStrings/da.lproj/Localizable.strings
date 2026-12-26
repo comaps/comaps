@@ -910,3 +910,12 @@
 "custom_map_server_message" = "Tilsidesæt den som standard anvendte server til download af kort. Lad feltet være tomt for at bruge CoMaps' standardserver.";
 "category_picnic" = "Picnicbord";
 "category_shelter" = "Ly";
+"indoor_floor" = "Etage %@";
+"indoor_outside" = "Udendørs";
+"indoor_outside_hint" = "Skjuler etageplanen og viser kortet udenfor.";
+"auto_appearance_alert_title" = "Ny stil for mørk tilstand";
+"auto_appearance_alert_message" = "Den mørke kortstil er blevet tilpasset for at give større kontrast og lysstyrke.\n\nMørke kort var tidligere slået fra som standard. Skift til Auto og CoMaps vil følge din enheds systemindstilling.\n\nDu kan ændre dette senere under Indstillinger.";
+"auto_appearance_alert_confirm" = "Skift til Auto";
+"auto_appearance_alert_keep" = "Behold nuværende stil";
+"minimum_version_notice_title" = "Din iOS-version understøttes snart ikke længere";
+"minimum_version_notice_message" = "En kommende CoMaps-version vil kræve iOS 18 eller nyere.\n\nAppen vil fortsat virke, men iOS skal opdateres for at modtage nye versioner.";

@@ -1588,4 +1588,4 @@
 "type.boundary.hazard" = "Zone à risque";
 "type.aerialway.zip_line" = "Tyrolienne";
 "type.highway.escape" = "Voie d'évacuation d'urgence";
-"type.landuse.industrial.scrap_yard" = "Scrap Yard";
+"type.landuse.industrial.scrap_yard" = "Casse automobile";

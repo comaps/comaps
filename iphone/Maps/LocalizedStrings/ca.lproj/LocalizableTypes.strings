@@ -177,7 +177,7 @@
 "type.amenity.shelter.basic_hut" = "Cabana bivac";
 /* A traditional 3-walled shelter (one side open), suitable for overnight camping. */
 "type.amenity.shelter.lean_to" = "Cobert de bivac";
-"type.amenity.public_bath" = "Bany públic";
+"type.amenity.public_bath" = "Banys comunitaris";
 "type.amenity.shower" = "Dutxa";
 "type.amenity.stripclub" = "Club de striptease";
 "type.amenity.taxi" = "Parada de taxis";
@@ -360,7 +360,7 @@
 "type.cuisine.seafood" = "Productes del mar";
 "type.cuisine.soba" = "Fideus soba";
 "type.cuisine.spanish" = "Espanyola";
-"type.cuisine.steak_house" = "Steak House";
+"type.cuisine.steak_house" = "Braseria";
 "type.cuisine.sushi" = "Sushi";
 "type.cuisine.tapas" = "Tapes";
 "type.cuisine.tea" = "Te";
@@ -643,7 +643,7 @@
 "type.historic.fort" = "Fort";
 "type.historic.gallows" = "Forca";
 "type.historic.locomotive" = "Locomotora històrica";
-"type.historic.memorial" = "Memorial";
+"type.historic.memorial" = "Monument";
 "type.historic.memorial.cross" = "Creu commemorativa";
 "type.historic.memorial.plaque" = "Placa commemorativa";
 "type.historic.memorial.sculpture" = "Escultura";
@@ -670,7 +670,7 @@
 "type.junction.circular" = "Rotonda";
 "type.junction.roundabout" = "Rotonda";
 "type.landuse" = "Ús del sòl";
-"type.landuse.allotments" = "Assignació";
+"type.landuse.allotments" = "Hort recreatiu";
 "type.landuse.basin" = "Safareig";
 "type.landuse.brownfield" = "Terreny Industrial Abandonat";
 /* In most (European) countries, сemeteries are usually independent of places of worship (e.g. military cemeteries), while grave yards are usually the yard of a place of worship. */
@@ -712,7 +712,7 @@
 "type.leisure.bandstand" = "Pavelló de Música";
 "type.leisure.common" = "Terra Pública";
 "type.leisure.dog_park" = "Parc caní";
-"type.leisure.escape_game" = "Escape Room";
+"type.leisure.escape_game" = "Joc d'escapada";
 "type.leisure.fitness_centre" = "Centre d'exercici";
 "type.leisure.fitness_station" = "Estació d'exercici";
 "type.leisure.dance" = "Sala de Ball";
@@ -732,7 +732,7 @@
 "type.leisure.park.permissive" = "Parc";
 "type.leisure.park.private" = "Parc privat";
 "type.leisure.picnic_table" = "Taula de Pícnic";
-"type.leisure.pitch" = "Camp d'Esports";
+"type.leisure.pitch" = "Camp d'esports";
 "type.leisure.playground" = "Zona de jocs";
 "type.leisure.recreation_ground" = "Camp de Recreació";
 "type.leisure.sauna" = "Sauna";
@@ -780,7 +780,7 @@
 "type.leisure.beach_resort" = "Complex turístic platger";
 "type.man_made" = "Artificial";
 "type.man_made.breakwater" = "Trencaaigües";
-"type.man_made.cairn" = "Cairn";
+"type.man_made.cairn" = "Pedró";
 "type.man_made.chimney" = "Eiximenera";
 "type.man_made.cutline" = "Línia de tall forestal";
 "type.man_made.survey_point" = "Punt geodèsic";
@@ -898,11 +898,11 @@
 "type.place.country" = "País";
 "type.place.county" = "Comtat";
 "type.place.farm" = "Granja";
-"type.place.hamlet" = "Poblet";
+"type.place.hamlet" = "Llogaret";
 "type.place.island" = "Illa";
 "type.place.islet" = "Illot";
 "type.place.isolated_dwelling" = "Habitatge aïllat";
-"type.place.locality" = "Localitat";
+"type.place.locality" = "Localitat deshabitada";
 /* Named part of a city or town, bigger than place=neighbourhood and smaller than place=suburb (Wiki: https://wiki.openstreetmap.org/wiki/Tag:place%3Dquarter) */
 "type.place.quarter" = "Barri";
 /* Named part of a city, town or suburb, smaller than place=quarter (Wiki: https://wiki.openstreetmap.org/wiki/Neighbourhood) */
@@ -973,7 +973,7 @@
 "type.railway.rail.highspeed" = "Ferrocarril d’alta velocitat";
 "type.railway.rail.tourism" = "Ferrocarril turístic";
 "type.railway.rail.main" = "Ferrocarril";
-"type.railway.turntable" = "Railway Turntable";
+"type.railway.turntable" = "Plataforma giratòria ferroviària";
 /* Includes ordinary railway=rail w/o more specific usage= and service= tags. */
 "type.railway.rail.branch" = "Ferrocarril secundari";
 /* Non-passenger utility tracks: industrial, military, test. */
@@ -1241,7 +1241,7 @@
 "type.railway.tram.tunnel" = "Túnel tramviari";
 "type.railway.tram_stop" = "Parada de tramvia";
 "type.route" = "Ruta";
-"type.route.ferry" = "Ferry";
+"type.route.ferry" = "Ferri";
 "type.shop" = "Botiga";
 "type.shop.alcohol" = "Botiga de licors";
 "type.shop.bakery" = "Forn de pa";
@@ -1321,7 +1321,7 @@
 "type.shop.rental.bicycle" = "Botiga de lloguer de bicicletes";
 "type.shop.seafood" = "Peixateria";
 "type.shop.second_hand" = "Botiga de segona mà";
-"type.shop.shoes" = "Botiga de sabates";
+"type.shop.shoes" = "Sabateria";
 "type.shop.sports" = "Botiga esportiva";
 "type.shop.stationery" = "Papereria";
 "type.shop.supermarket" = "Supermercat";
@@ -1345,7 +1345,7 @@
 "type.shop.baby_goods" = "Botiga d'articles per a bebés";
 "type.shop.bag" = "Botiga de bosses";
 "type.shop.bed" = "Botiga de llits";
-"type.shop.boutique" = "Boutique";
+"type.shop.boutique" = "Botiga";
 "type.shop.charity" = "Botiga de caritat";
 "type.shop.cheese" = "Botiga de formatges";
 "type.shop.craft" = "Botiga de materials per a manualitats";
@@ -1549,7 +1549,7 @@
 "type.second_hand.yes" = "Opcions de segona mà";
 "type.second_hand.only" = "Només segona mà";
 "type.shop.games" = "Botiga de videojocs";
-"type.amenity.fast_food.cafeteria" = "Cafeteria";
+"type.amenity.fast_food.cafeteria" = "Menjador";
 "type.shop.swimming_pool" = "Botiga de piscines";
 "type.amenity.music_venue" = "Sala de concerts";
 "type.cuisine.vegetarian_only" = "Només vegetarià";
@@ -1587,4 +1587,4 @@
 "type.aerialway.zip_line" = "Tirolina";
 "type.highway.escape" = "Zona de frenada d'emergència";
 "type.piste_type.downhill.advanced" = "Pista d'esquí alpí de nivell avançat";
-"type.landuse.industrial.scrap_yard" = "Scrap Yard";
+"type.landuse.industrial.scrap_yard" = "Desballestament";

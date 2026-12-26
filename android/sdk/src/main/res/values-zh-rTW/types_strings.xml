@@ -1310,4 +1310,8 @@
     <string name="type.railway.subway_entrance.izmir">伊茲密爾地鐵出口</string>
     <string name="type.railway.subway_entrance.kazan">喀山地鐵出口</string>
     <string name="type.railway.subway_entrance.santiago">聖地牙哥地鐵出口</string>
+    <string name="type.indoor.door">門</string>
+    <string name="type.indoor.level">階梯</string>
+    <string name="type.indoor.room">房間</string>
+    <string name="type.indoor.wall">走道</string>
 </resources>

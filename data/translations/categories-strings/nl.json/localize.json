@@ -645,7 +645,7 @@
         "defaultMessage": "Speeltuin|speelplaats"
     },
     "leisure-sports_centre": {
-        "defaultMessage": "4Sportcentrum|sportcomplex|sport|sporten"
+        "defaultMessage": "4Sportcentrum|5Sportcomplex|5Sportpark|Sport|Sporten"
     },
     "leisure-golf_course": {
         "defaultMessage": "4Golfbaan|golf"
@@ -1993,5 +1993,8 @@
     },
     "leisure-ice_rink": {
         "defaultMessage": "3IJsbaan|IJsstadion|6Schaatsbaan|400 meter ijsbaan|400 meter schaatsbaan|Schaatsen|Kunstijsbaan|Langebaanschaatsen"
+    },
+    "landuse-industrial-scrap_yard": {
+        "defaultMessage": "7Schrootplaats"
     }
 }
