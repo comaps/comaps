@@ -272,6 +272,13 @@
 "type.building.garage" = "Garage";
 "type.building.train_station" = "Station Building";
 "type.building.warehouse" = "Warehouse";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
 "type.cemetery.grave" = "Grave";
 "type.club" = "Club";
 "type.club.allotments" = "Allotment Association";
@@ -512,6 +519,7 @@
 "type.highway.construction.living_street" = "Road Under Construction";
 "type.highway.construction.road" = "Road Under Construction";
 "type.highway.construction.track" = "Road Under Construction";
+"type.highway.corridor" = "Corridor";
 "type.highway.cycleway" = "Cycle Path";
 /* These translations are used for all type.highway.*.bridge. */
 "type.highway.cycleway.bridge" = "Bridge";
