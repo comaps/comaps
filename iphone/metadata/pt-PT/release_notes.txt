@@ -1,0 +1,16 @@
+• Adicionar mapas interiores: visualizar lojas e divisões no interior de edifícios compatíveis
+• Melhorar ainda mais o contraste do modo escuro
+• Oferecer o estilo escuro por predefinição (modo automático)
+• Novo design das setas de navegação e novas cores dos símbolos rodoviários
+• Adicionar tirolesas, vias de evacuação de emergência e parques de sucata
+• Os favoritos já não perdem os detalhes dos POI
+• Reduzir o atraso ao começar a arrastar o mapa
+• Melhorar as categorias de pesquisa e permitir encontrar pistas de gelo na pesquisa
+• Editar o nome e o nível das entradas do metro
+• Corrigir a importação de favoritos com nomes em vários idiomas
+• Corrigir uma falha quando um percurso dá meia-volta sobre si próprio
+• Adicionar o esperanto e outros idiomas em falta
+• Corrigir a falta do ícone do operador no editor
+• Melhorar a segurança do início de sessão no OpenStreetMap
+• Dados do OpenStreetMap à data de 25 de dezembro e futuras atualizações semanais
+• O suporte para versões do iOS/iPadOS anteriores à 18 será descontinuado numa versão futura

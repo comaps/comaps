@@ -1,0 +1,16 @@
+• Mapas de interiores en edificios compatibles: consulta tiendas y estancias
+• Mejor contraste en modo oscuro
+• Modo oscuro por defecto (modo automático)
+• Nueva flecha de navegación y colores de indicadores de carretera
+• Añadidas tirolinas, vías de escape de emergencia y desguaces
+• Los Favoritos conservan los detalles de sus puntos de interés (PDI)
+• Menor retardo al arrastrar el mapa
+• Mejores categorías de búsqueda, con pistas de hielo incluidas
+• Nombre y nivel de las entradas al metro ahora editables
+• Corregido un error al importar favoritos con nombres en varios idiomas
+• Corregido un fallo en rutas que volvían sobre sí mismas
+• Añadidos el esperanto y otros idiomas que faltaban
+• Corregida la ausencia del icono del operador en el editor
+• Inicio de sesión en OpenStreetMap más seguro
+• Datos de OSM a 25 de diciembre, con actualizaciones semanales
+• Una futura versión dejará de ser compatible con iOS/iPadOS anteriores a la 18

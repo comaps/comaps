@@ -1,0 +1,16 @@
+• Indendørskort tilføjet: se butikker og rum i understøttede bygninger
+• Kontrasten i mørk tilstand yderligere forbedret
+• Mørk tilstand tilbydes som standard (følger systemindstillingen)
+• Ny positionspil og vejskiltfarver
+• Tilføjet ziplines, nødbremsebaner og skrotpladser
+• Favoritter mister ikke længere oplysninger om interessepunkter
+• Reduceret forsinkelsen, når man begynder at trække i kortet
+• Søgekategorierne forbedret og tilføjet skøjtebaner til søgningen
+• Gjort navn og etage redigerbare for metroindgange
+• Løst fejl ved import af favoritter med navne på flere sprog
+• Løst nedbrud når en rute kommer tilbage til sig selv
+• Tilføjet esperanto og andre manglende sprog
+• Tilføjet manglende ikon for operatør i editoren
+• Forbedret sikkerheden ved OpenStreetMap-login
+• OpenStreetMap-data pr. 25. december og yderligere ugentlige opdateringer
+• Understøttelse af iOS/iPadOS-versioner under 18 vil ophøre i en fremtidig version

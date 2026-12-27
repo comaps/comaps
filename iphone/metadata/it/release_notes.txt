@@ -1,0 +1,16 @@
+• Aggiunte mappe interne: visualizza negozi e stanze all'interno degli edifici supportati
+• Migliorato ulteriormente il contrasto della modalità scura
+• Stile scuro offerto per impostazione predefinita (modalità automatica)
+• Nuovo design della freccia di navigazione e nuovi colori per i cartelli stradali
+• Aggiunte zipline, corsie di emergenza e demolitori
+• I preferiti non perdono più i dettagli dei POI
+• Ridotto il ritardo all'inizio del trascinamento della mappa
+• Migliorate le categorie di ricerca e aggiunte le piste di pattinaggio su ghiaccio nella ricerca
+• Modifica del nome e del livello degli ingressi della metropolitana
+• Corretto l'importazione dei preferiti con nomi in più lingue
+• Corretto un crash quando un percorso torna su se stesso
+• Aggiunti l'esperanto e altre lingue mancanti
+• Corretta l'icona dell'operatore mancante nell'editor
+• Migliorata la sicurezza del login su OpenStreetMap
+• Dati OpenStreetMap al 25 dicembre e ulteriori aggiornamenti settimanali
+• Il supporto per iOS / iPadOS versioni inferiori alla 18 verrà rimosso in una versione futura

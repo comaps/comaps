@@ -1,0 +1,11 @@
+• Mapas de interiores: lojas e divisões em edifícios compatíveis
+• Mais contraste no modo escuro
+• Novas setas de navegação e cores dos símbolos rodoviários
+• Tirolesas, vias de evacuação de emergência e parques de sucata
+• Favoritos mantêm os detalhes dos POI
+• Arrastar o mapa começa mais depressa
+• Android Auto: manter o teclado na pesquisa
+• Login mais seguro no OpenStreetMap
+• Dados do OpenStreetMap à data de 25 de dezembro e futuras atualizações semanais
+
+Mais detalhes em comaps.app/latest

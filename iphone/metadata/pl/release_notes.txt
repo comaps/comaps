@@ -1,0 +1,16 @@
+• Mapy wnętrz: sklepy i pomieszczenia w niektórych budynkach
+• Dalsza poprawa kontrastu w trybie ciemnym
+• Możliwość wyboru trybu ciemnego jako domyślnego (tryb auto)
+• Nowy wygląd strzałki nawigacji i kolory oznaczeń dróg
+• Dodane tyrolki, drogi ewakuacyjne i złomowiska
+• Ulubione miejsca zachowują informacje POI
+• Zmniejszone opóźnienie przy przesuwaniu mapy
+• Poprawione kategorie wyszukiwania, wyszukiwanie lodowisk
+• Edycja nazwy i poziomu wejść do metra
+• Naprawiony import ulubionych z nazwami w różnych językach
+• Naprawiony błąd gdy trasa powraca sama po sobie
+• Dodane esperanto i inne brakujące języki
+• Naprawiona brakująca ikona operatora
+• Poprawa bezpieczeństwa logowania do OpenStreetMap
+• Dane OpenStreetMap z 25 grudnia a potem aktualizacje co tydzień
+• Wersje iOS / iPadOS poniżej 18 przestaną być wspierane w jednej z nadchodzących wersji aplikacji

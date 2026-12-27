@@ -1,0 +1,10 @@
+• Ajout de la cartographie d'intérieur pour certains bâtiments
+• Amélioration du contraste en mode sombre
+• Ajout des tyroliennes, voies de détresse et casses
+• Les favoris conservent les informations du point d'intérêt
+• Améliorations de performance
+• Le clavier reste ouvert lors de la recherche dans Android Auto
+• Amélioration de la sécurité de la connexion
+• Données OSM du 25 décembre et mises à jour hebdomadaires
+
+Plus de détails sur comaps.app/latest

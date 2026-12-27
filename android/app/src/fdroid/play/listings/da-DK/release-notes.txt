@@ -1,0 +1,10 @@
+• Indendørskort tilføjet: se butikker og rum i understøttede bygninger
+• Kontrasten i mørk tilstand yderligere forbedret
+• Ny positionspil og farver på vejskilte
+• Tilføjet ziplines, nødbremsebaner og skrotpladser
+• Favoritter mister ikke længere oplysninger om interessepunkter
+• Reduceret forsinkelsen, når man begynder at trække i kortet
+• Android Auto: tastatur forbliver åbent under søgning
+• Forbedret sikkerheden ved OpenStreetMap-login
+
+Flere detaljer på comaps.app/latest

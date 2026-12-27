@@ -1,0 +1,11 @@
+• Mapy wnętrz: pomieszczenia w niektórych budynkach
+• Dalsza poprawa kontrastu w trybie ciemnym
+• Nowy wygląd strzałki nawigacji i kolory oznaczeń dróg
+• Dodane tyrolki, drogi ewakuacyjne i złomowiska
+• Ulubione miejsca zachowują informacje POI
+• Zmniejszone opóźnienie przy przesuwaniu mapy
+• Android Auto: pokazuj klawiaturę podczas wyszukiwania
+• Poprawa bezpieczeństwa logowania do OpenStreetMap
+• Dane OpenStreetMap z 25 grudnia, aktualizacje co tydzień
+
+Więcej na comaps.app/latest

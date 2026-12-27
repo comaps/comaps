@@ -1,0 +1,16 @@
+• Ajout de la cartographie d'intérieur pour certains bâtiments
+• Amélioration du contraste en mode sombre
+• Mode sombre automatique par défaut
+• Nouvelle flèche de navigation et nouveau design des numéros de routes
+• Ajout des tyroliennes, des voies de détresse et des casses
+• Les favoris gardent les informations du point d'intérêt
+• Amélioration de la réactivité de la carte
+• Amélioration des catégories et ajout des patinoires dans la recherche
+• Édition du nom et de l'étage des entrées de métro
+• Correction de l'import des favoris avec des noms en plusieurs langues
+• Correction d'un plantage quand un guidage fait une boucle
+• Ajout de l'espéranto et d'autres langues
+• Ajout de l'icône manquante pour l'exploitant dans l'éditeur
+• Amélioration de la sécurité de la connexion
+• Données OSM du 25 décembre et mises à jour hebdomadaires
+• La compatibilité avec les versions iOS / iPadOS antérieures à 18 sera retirée prochainement

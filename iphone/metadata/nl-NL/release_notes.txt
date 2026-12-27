@@ -1,0 +1,16 @@
+• Binnenkaarten toegevoegd: bekijk winkels en ruimtes in ondersteunde gebouwen
+• Contrast donkere modus verder verbeterd
+• Donkere modus wordt standaard aangeboden (volgt systeeminstelling)
+• Nieuwe positiepijl en weglabelkleuren
+• Tokkelbanen, noodstopstroken en schrootplaatsen toegevoegd
+• Favorieten verliezen niet langer de details van het interessepunt
+• Vertraging bij het starten met slepen van de kaart verminderd
+• Zoekcategorieën verbeterd en ijsbanen vindbaar gemaakt via zoekopdracht
+• Naam en verdieping van metro-ingangen bewerkbaar gemaakt
+• Fout opgelost bij het importeren van favorieten met namen in verschillende talen
+• Crash verholpen wanneer een route bij zichzelf terugkomt
+• Esperanto en andere ontbrekende talen toegevoegd
+• Ontbrekend pictogram voor exploitant toegevoegd in de editor
+• Beveiliging van OpenStreetMap-login verbeterd
+• OpenStreetMap-gegevens per 25 december, verder wekelijkse updates
+• Ondersteuning voor iOS/iPadOS-versies lager dan 18 zal vervallen in een toekomstige versie

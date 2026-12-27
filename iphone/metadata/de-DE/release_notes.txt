@@ -1,0 +1,16 @@
+• Hinzufügung Indoor Karten: Shops und Räume in gemappten Gebäuden
+• Kontrast Verbesserungen im Dunkelmodus
+• Dunkelmodus wird nun als Default angeboten
+• Neuer Navigationspfeil und neue Routenschildfarben
+• Hinzufügung Flying-Fox, Notbremsspur und Schrottplätze
+• Favoriten verlieren nicht mehr die POI Details
+• Lag beim ziehen der Karte reduziert
+• Verbesserte Suchkategorien und nun neu Eisplätze in der Suche.
+• Bearbeitung von Namen von U-Bahn Eingängen
+• Importieren von Favoriten mit Namen in mehreren Sprachen repariert.
+• Crash repariert: Wenn eine Route zurrück am selben Stück routet.
+• Hinzufügen Esperanto und andere fehlende Sprachen
+• Fehlendes Operator Icon im Editor hinzugefügt
+• Verbesserte OpenStreetMap Login-Sicherheit
+• OpenStreetMap Daten vom 25. Dezember und weitere wöchentliche Updates
+• Support für iOS / iPadOS unter Version 18 werden in naher Zukunft aufgegeben

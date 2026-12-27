@@ -1,0 +1,11 @@
+• Hinzufügung Indoor Karten: Shops und Räume in gemappten Gebäuden
+• Kontrast Verbesserungen im Dunkelmodus
+• Neuer Navigationspfeil und neue Routenschildfarben
+• Hinzufügung Flying-Fox, Notbremsspur und Schrottplätze
+• Favoriten verlieren nicht mehr die POI Details
+• Lag beim ziehen der Karte reduziert
+• Android Auto: halte Tastatur offen beim Suchen
+• Verbesserte OpenStreetMap Login-Sicherheit
+• OpenStreetMap Daten vom 25. Dezember und wöchentliche Updates
+
+Weitere details: comaps.app/latest

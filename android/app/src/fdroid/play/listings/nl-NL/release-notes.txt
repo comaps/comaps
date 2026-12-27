@@ -1,0 +1,10 @@
+• Binnenkaarten toegevoegd: bekijk winkels en ruimtes in ondersteunde gebouwen
+• Contrast donkere modus verder verbeterd
+• Nieuwe positiepijl en weglabelkleuren
+• Tokkelbanen, noodstopstroken en schrootplaatsen toegevoegd
+• Favorieten verliezen niet langer de details van het interessepunt
+• Vertraging bij het starten met slepen van de kaart verminderd
+• Android Auto: toetsenbord open houden tijdens het zoeken
+• Beveiliging van OpenStreetMap-login verbeterd
+
+Meer details op comaps.app/latest

@@ -1,0 +1,11 @@
+• Mapas de interiores en edificios compatibles
+• Mejor contraste en modo oscuro
+• Nueva flecha de navegación y colores de indicadores de carretera
+• Añadidas tirolinas, vías de escape de emergencia y desguaces
+• Los Favoritos conservan los detalles de sus PDI
+• Menor retardo al arrastrar el mapa
+• Android Auto: el teclado sigue abierto al buscar
+• Inicio de sesión en OpenStreetMap más seguro
+• Datos de OSM a 25 de diciembre, con actualizaciones semanales
+
+Más detalles en comaps.app/latest

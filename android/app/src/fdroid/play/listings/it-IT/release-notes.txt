@@ -1,0 +1,9 @@
+• Aggiunte mappe interne: visualizza negozi e stanze all'interno degli edifici supportati
+• Migliorato il contrasto in modalità scura
+• Nuovo design della freccia di navigazione e nuovi colori per i cartelli stradali
+• Aggiunte zipline, corsie di emergenza e demolitori
+• I preferiti non perdono più i dettagli dei POI
+• Ridotto il ritardo all'inizio del trascinamento della mappa
+• Android Auto: la tastiera resta aperta durante la ricerca
+
+Maggiori dettagli su comaps.app/latest
