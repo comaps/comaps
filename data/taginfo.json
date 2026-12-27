@@ -1,7 +1,7 @@
 {
     "data_format": 1,
     "data_url": "https://codeberg.org/comaps/comaps/raw/branch/main/data/taginfo.json",
-    "data_updated": "20261111T133357Z",
+    "data_updated": "20261227T181219Z",
     "project": {
         "name": "CoMaps",
         "description": "CoMaps is a community-focused privacy navigation iOS & Android app for travelers - drivers, hikers, and cyclists.",
@@ -2192,6 +2192,18 @@
             "key": "landuse",
             "value": "industrial",
             "icon_url": "https://codeberg.org/comaps/comaps/raw/branch/main/data/styles/default/light/symbols/mine-m.svg"
+        },
+        {
+            "description": "landuse=industrial + industrial=scrap_yard",
+            "key": "industrial",
+            "value": "scrap_yard",
+            "icon_url": "https://codeberg.org/comaps/comaps/raw/branch/main/data/styles/default/light/symbols/scrap_yard-m.svg"
+        },
+        {
+            "description": "landuse=industrial + industrial=scrap_yard",
+            "key": "landuse",
+            "value": "industrial",
+            "icon_url": "https://codeberg.org/comaps/comaps/raw/branch/main/data/styles/default/light/symbols/scrap_yard-m.svg"
         },
         {
             "description": "landuse=landfill",
@@ -4645,7 +4657,7 @@
             "description": "shop=tattoo",
             "key": "shop",
             "value": "tattoo",
-            "icon_url": "https://codeberg.org/comaps/comaps/raw/branch/main/data/styles/default/light/symbols/craft-m.svg"
+            "icon_url": "https://codeberg.org/comaps/comaps/raw/branch/main/data/styles/default/light/symbols/tattoo-m.svg"
         },
         {
             "description": "shop=telecommunication",
@@ -5209,336 +5221,336 @@
             "icon_url": "https://codeberg.org/comaps/comaps/raw/branch/main/data/styles/default/light/symbols/christmas-tree-m.svg"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #82A3B7, fill-color: (dark): #273137",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #82A3B7, fill-color: (dark): #3E5664",
             "key": "aerodrome",
             "value": "international"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #82A3B7, fill-color: (dark): #273137",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #82A3B7, fill-color: (dark): #3E5664",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #8BABBE, fill-color: (dark): #293339",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #8BABBE, fill-color: (dark): #3C5361",
             "key": "aerodrome",
             "value": "international"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #8BABBE, fill-color: (dark): #293339",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #8BABBE, fill-color: (dark): #3C5361",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #90B1C4, fill-color: (dark): #2B353A",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #90B1C4, fill-color: (dark): #3A525F",
             "key": "aerodrome",
             "value": "international"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #90B1C4, fill-color: (dark): #2B353A",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #90B1C4, fill-color: (dark): #3A525F",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #92B4C7, fill-color: (dark): #2C363B",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #92B4C7, fill-color: (dark): #39515E",
             "key": "aerodrome",
             "value": "international"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #92B4C7, fill-color: (dark): #2C363B",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #92B4C7, fill-color: (dark): #39515E",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #94B6C9, fill-color: (dark): #2C363C",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #94B6C9, fill-color: (dark): #38505E",
             "key": "aerodrome",
             "value": "international"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #94B6C9, fill-color: (dark): #2C363C",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #94B6C9, fill-color: (dark): #38505E",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #96B9CC, fill-color: (dark): #2D373D",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #96B9CC, fill-color: (dark): #37505D",
             "key": "aerodrome",
             "value": "international"
         },
         {
-            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #96B9CC, fill-color: (dark): #2D373D",
+            "description": "aeroway=aerodrome + aerodrome=international | fill-color: (light): #96B9CC, fill-color: (dark): #37505D",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome | fill-color: (light): #82A3B7, fill-color: (dark): #273137",
+            "description": "aeroway=aerodrome | fill-color: (light): #82A3B7, fill-color: (dark): #3E5664",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome | fill-color: (light): #8BABBE, fill-color: (dark): #293339",
+            "description": "aeroway=aerodrome | fill-color: (light): #8BABBE, fill-color: (dark): #3C5361",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome | fill-color: (light): #90B1C4, fill-color: (dark): #2B353A",
+            "description": "aeroway=aerodrome | fill-color: (light): #90B1C4, fill-color: (dark): #3A525F",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome | fill-color: (light): #92B4C7, fill-color: (dark): #2C363B",
+            "description": "aeroway=aerodrome | fill-color: (light): #92B4C7, fill-color: (dark): #39515E",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome | fill-color: (light): #94B6C9, fill-color: (dark): #2C363C",
+            "description": "aeroway=aerodrome | fill-color: (light): #94B6C9, fill-color: (dark): #38505E",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=aerodrome | fill-color: (light): #96B9CC, fill-color: (dark): #2D373D",
+            "description": "aeroway=aerodrome | fill-color: (light): #96B9CC, fill-color: (dark): #37505D",
             "key": "aeroway",
             "value": "aerodrome"
         },
         {
-            "description": "aeroway=terminal | fill-color: (light): #D0D1CC, fill-color: (dark): #2A2A29, casing-color: (light): #9B9A8F, casing-color: (dark): #1F1F1D",
+            "description": "aeroway=terminal | fill-color: (light): #D0D1CC, fill-color: (dark): #4B4B48, casing-color: (light): #9B9A8F, casing-color: (dark): #44433C",
             "key": "aeroway",
             "value": "terminal"
         },
         {
-            "description": "aeroway=terminal | fill-color: (light): #D5D6D2, fill-color: (dark): #2B2B2A, casing-color: (light): #A1A096, casing-color: (dark): #20201E",
+            "description": "aeroway=terminal | fill-color: (light): #D5D6D2, fill-color: (dark): #484846, casing-color: (light): #A1A096, casing-color: (dark): #403F39",
             "key": "aeroway",
             "value": "terminal"
         },
         {
-            "description": "amenity=bicycle_parking | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=bicycle_parking | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "bicycle_parking"
         },
         {
-            "description": "amenity=car_pooling | fill-color: (light): #EBF0EF, fill-color: (dark): #1E1F1F",
+            "description": "amenity=car_pooling | fill-color: (light): #EBF0EF, fill-color: (dark): #313433",
             "key": "amenity",
             "value": "car_pooling"
         },
         {
-            "description": "amenity=car_wash | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=car_wash | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "car_wash"
         },
         {
-            "description": "amenity=charging_station + motorcar=* | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=charging_station + motorcar=* | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "charging_station"
         },
         {
-            "description": "amenity=charging_station + motorcar=* | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=charging_station + motorcar=* | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "motorcar"
         },
         {
-            "description": "amenity=charging_station | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=charging_station | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "charging_station"
         },
         {
-            "description": "amenity=childcare | fill-color: (light): #F5DFBC, fill-color: (dark): #1D1A16",
+            "description": "amenity=childcare | fill-color: (light): #F5DFBC, fill-color: (dark): #3E311A",
             "key": "amenity",
             "value": "childcare"
         },
         {
-            "description": "amenity=clinic | fill-color: (light): #FFDAD6, fill-color: (dark): #1E1A19",
+            "description": "amenity=clinic | fill-color: (light): #FFDAD6, fill-color: (dark): #442E2B",
             "key": "amenity",
             "value": "clinic"
         },
         {
-            "description": "amenity=college | fill-color: (light): #F5DFBC, fill-color: (dark): #1D1A16",
+            "description": "amenity=college | fill-color: (light): #F5DFBC, fill-color: (dark): #3E311A",
             "key": "amenity",
             "value": "college"
         },
         {
-            "description": "amenity=courthouse | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=courthouse | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "courthouse"
         },
         {
-            "description": "amenity=doctors | fill-color: (light): #FFDAD6, fill-color: (dark): #1E1A19",
+            "description": "amenity=doctors | fill-color: (light): #FFDAD6, fill-color: (dark): #442E2B",
             "key": "amenity",
             "value": "doctors"
         },
         {
-            "description": "amenity=fire_station | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=fire_station | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "fire_station"
         },
         {
-            "description": "amenity=fountain | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "amenity=fountain | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "amenity",
             "value": "fountain"
         },
         {
-            "description": "amenity=fuel | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=fuel | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "fuel"
         },
         {
-            "description": "amenity=grave_yard | fill-color: (light): #BECC76, fill-color: (dark): #262918",
+            "description": "amenity=grave_yard | fill-color: (light): #BECC76, fill-color: (dark): #343819",
             "key": "amenity",
             "value": "grave_yard"
         },
         {
-            "description": "amenity=grave_yard | fill-color: (light): #C0CE7B, fill-color: (dark): #252818",
+            "description": "amenity=grave_yard | fill-color: (light): #C0CE7B, fill-color: (dark): #333819",
             "key": "amenity",
             "value": "grave_yard"
         },
         {
-            "description": "amenity=grave_yard | fill-color: (light): #C3CF7F, fill-color: (dark): #242718",
+            "description": "amenity=grave_yard | fill-color: (light): #C3CF7F, fill-color: (dark): #323719",
             "key": "amenity",
             "value": "grave_yard"
         },
         {
-            "description": "amenity=grave_yard | fill-color: (light): #C7D184, fill-color: (dark): #242617",
+            "description": "amenity=grave_yard | fill-color: (light): #C7D184, fill-color: (dark): #323519",
             "key": "amenity",
             "value": "grave_yard"
         },
         {
-            "description": "amenity=grave_yard | fill-color: (light): #C9D189, fill-color: (dark): #232617",
+            "description": "amenity=grave_yard | fill-color: (light): #C9D189, fill-color: (dark): #31341A",
             "key": "amenity",
             "value": "grave_yard"
         },
         {
-            "description": "amenity=hospital | fill-color: (light): #FFDAD6, fill-color: (dark): #1E1A19",
+            "description": "amenity=hospital | fill-color: (light): #FFDAD6, fill-color: (dark): #442E2B",
             "key": "amenity",
             "value": "hospital"
         },
         {
-            "description": "amenity=kindergarten | fill-color: (light): #F5DFBC, fill-color: (dark): #1D1A16",
+            "description": "amenity=kindergarten | fill-color: (light): #F5DFBC, fill-color: (dark): #3E311A",
             "key": "amenity",
             "value": "kindergarten"
         },
         {
-            "description": "amenity=marketplace | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=marketplace | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "marketplace"
         },
         {
-            "description": "amenity=motorcycle_parking | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=motorcycle_parking | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "motorcycle_parking"
         },
         {
-            "description": "amenity=parking | fill-color: (light): #EBF0EF, fill-color: (dark): #1E1F1F",
+            "description": "amenity=parking | fill-color: (light): #EBF0EF, fill-color: (dark): #313433",
             "key": "amenity",
             "value": "parking"
         },
         {
-            "description": "amenity=place_of_worship | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=place_of_worship | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "place_of_worship"
         },
         {
-            "description": "amenity=police | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=police | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "police"
         },
         {
-            "description": "amenity=prison | fill-color: (light): #727272, fill-color: (dark): #7f7f7f",
+            "description": "amenity=prison | fill-color: (light): #727272, fill-color: (dark): #5C5C5C",
             "key": "amenity",
             "value": "prison"
         },
         {
-            "description": "amenity=ranger_station | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=ranger_station | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "ranger_station"
         },
         {
-            "description": "amenity=recycling + recycling_type=centre | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=recycling + recycling_type=centre | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "recycling"
         },
         {
-            "description": "amenity=recycling + recycling_type=centre | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=recycling + recycling_type=centre | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "recycling_type",
             "value": "centre"
         },
         {
-            "description": "amenity=school | fill-color: (light): #F5DFBC, fill-color: (dark): #1D1A16",
+            "description": "amenity=school | fill-color: (light): #F5DFBC, fill-color: (dark): #3E311A",
             "key": "amenity",
             "value": "school"
         },
         {
-            "description": "amenity=social_facility | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=social_facility | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "social_facility"
         },
         {
-            "description": "amenity=stage | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=stage | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "stage"
         },
         {
-            "description": "amenity=university | fill-color: (light): #F5DFBC, fill-color: (dark): #1D1A16",
+            "description": "amenity=university | fill-color: (light): #F5DFBC, fill-color: (dark): #3E311A",
             "key": "amenity",
             "value": "university"
         },
         {
-            "description": "amenity=vehicle_inspection | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "amenity=vehicle_inspection | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "amenity",
             "value": "vehicle_inspection"
         },
         {
-            "description": "amenity=waste_transfer_station | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "amenity=waste_transfer_station | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "amenity",
             "value": "waste_transfer_station"
         },
         {
-            "description": "area:highway=footway | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "area:highway=footway | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "area:highway",
             "value": "footway"
         },
         {
-            "description": "area:highway=living_street | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "area:highway=living_street | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "area:highway",
             "value": "living_street"
         },
         {
-            "description": "area:highway=pedestrian | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "area:highway=pedestrian | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "area:highway",
             "value": "pedestrian"
         },
         {
-            "description": "barrier=city_wall | color: (light): #AEAD9E, color: (dark): #232320",
+            "description": "barrier=city_wall | color: (light): #AEAD9E, color: (dark): #393830",
             "key": "barrier",
             "value": "city_wall"
         },
         {
-            "description": "barrier=ditch | color: (light): #8C5826, color: (dark): #273137",
+            "description": "barrier=ditch | color: (light): #8C5826, color: (dark): #805C3C",
             "key": "barrier",
             "value": "ditch"
         },
         {
-            "description": "barrier=fence | color: (light): #888888, color: (dark): #292929",
+            "description": "barrier=fence | color: (light): #888888, color: (dark): #4D4D4D",
             "key": "barrier",
             "value": "fence"
         },
         {
-            "description": "barrier=guard_rail | color: (light): #888888, color: (dark): #292929",
+            "description": "barrier=guard_rail | color: (light): #888888, color: (dark): #4D4D4D",
             "key": "barrier",
             "value": "guard_rail"
         },
         {
-            "description": "barrier=hedge | color: (light): #95A852, color: (dark): #2C3218",
+            "description": "barrier=hedge | color: (light): #95A852, color: (dark): #3B460C",
             "key": "barrier",
             "value": "hedge"
         },
         {
-            "description": "barrier=retaining_wall | color: (light): #888888, color: (dark): #292929",
+            "description": "barrier=retaining_wall | color: (light): #888888, color: (dark): #4D4D4D",
             "key": "barrier",
             "value": "retaining_wall"
         },
         {
-            "description": "barrier=wall | color: (light): #888888, color: (dark): #292929",
+            "description": "barrier=wall | color: (light): #888888, color: (dark): #4D4D4D",
             "key": "barrier",
             "value": "wall"
         },
         {
-            "description": "barrier=yes | color: (light): #888888, color: (dark): #292929",
+            "description": "barrier=yes | color: (light): #888888, color: (dark): #4D4D4D",
             "key": "barrier",
             "value": "yes"
         },
@@ -5553,1034 +5565,1059 @@
             "value": "aboriginal_lands"
         },
         {
-            "description": "boundary=administrative + admin_level=3 | color: (light): #73726B, color: (dark): #666666",
+            "description": "boundary=administrative + admin_level=3 | color: (light): #73726B, color: (dark): #5D5C58",
             "key": "admin_level",
             "value": "3"
         },
         {
-            "description": "boundary=administrative + admin_level=3 | color: (light): #73726B, color: (dark): #666666",
+            "description": "boundary=administrative + admin_level=3 | color: (light): #73726B, color: (dark): #5D5C58",
             "key": "boundary",
             "value": "administrative"
         },
         {
-            "description": "boundary=administrative + admin_level=4 | color: (light): #73726B, color: (dark): #666666",
+            "description": "boundary=administrative + admin_level=4 | color: (light): #73726B, color: (dark): #5D5C58",
             "key": "admin_level",
             "value": "4"
         },
         {
-            "description": "boundary=administrative + admin_level=4 | color: (light): #73726B, color: (dark): #666666",
+            "description": "boundary=administrative + admin_level=4 | color: (light): #73726B, color: (dark): #5D5C58",
             "key": "boundary",
             "value": "administrative"
         },
         {
-            "description": "boundary=administrative | color: (light): #63635C, color: (dark): #555555",
+            "description": "boundary=administrative | color: (light): #63635C, color: (dark): #676762",
             "key": "boundary",
             "value": "administrative"
         },
         {
-            "description": "boundary=hazard | fill-color: (light): #DE2D28, fill-color: (dark): #B71C1C",
+            "description": "boundary=hazard | fill-color: (light): #DE2D28, fill-color: (dark): #DE2D28",
             "key": "boundary",
             "value": "hazard"
         },
         {
-            "description": "boundary=national_park | color: (light): #7B8F35, color: (dark): #705020",
+            "description": "boundary=national_park | color: (light): #7B8F35, color: (dark): #52611C",
             "key": "boundary",
             "value": "national_park"
         },
         {
-            "description": "boundary=national_park | fill-color: (light): #7B8F35, fill-color: (dark): #705020",
+            "description": "boundary=national_park | fill-color: (light): #7B8F35, fill-color: (dark): #52611C",
             "key": "boundary",
             "value": "national_park"
         },
         {
-            "description": "boundary=protected_area + protect_class=1 | color: (light): #7B8F35, color: (dark): #705020",
+            "description": "boundary=protected_area + protect_class=1 | color: (light): #7B8F35, color: (dark): #52611C",
             "key": "boundary",
             "value": "protected_area"
         },
         {
-            "description": "boundary=protected_area + protect_class=1 | color: (light): #7B8F35, color: (dark): #705020",
+            "description": "boundary=protected_area + protect_class=1 | color: (light): #7B8F35, color: (dark): #52611C",
             "key": "protect_class",
             "value": "1"
         },
         {
-            "description": "boundary=protected_area + protect_class=1 | fill-color: (light): #7B8F35, fill-color: (dark): #705020",
+            "description": "boundary=protected_area + protect_class=1 | fill-color: (light): #7B8F35, fill-color: (dark): #52611C",
             "key": "boundary",
             "value": "protected_area"
         },
         {
-            "description": "boundary=protected_area + protect_class=1 | fill-color: (light): #7B8F35, fill-color: (dark): #705020",
+            "description": "boundary=protected_area + protect_class=1 | fill-color: (light): #7B8F35, fill-color: (dark): #52611C",
             "key": "protect_class",
             "value": "1"
         },
         {
-            "description": "building:part=* | fill-color: (light): #D0D1CC, fill-color: (dark): #2A2A29, casing-color: (light): #9B9A8F, casing-color: (dark): #1F1F1D",
+            "description": "building:part=* | fill-color: (light): #D0D1CC, fill-color: (dark): #4B4B48, casing-color: (light): #9B9A8F, casing-color: (dark): #44433C",
             "key": "building:part"
         },
         {
-            "description": "building:part=* | fill-color: (light): #D5D6D2, fill-color: (dark): #2B2B2A, casing-color: (light): #A1A096, casing-color: (dark): #20201E",
+            "description": "building:part=* | fill-color: (light): #D5D6D2, fill-color: (dark): #484846, casing-color: (light): #A1A096, casing-color: (dark): #403F39",
             "key": "building:part"
         },
         {
-            "description": "building=* | fill-color: (light): #D0D1CC, fill-color: (dark): #2A2A29, casing-color: (light): #9B9A8F, casing-color: (dark): #1F1F1D",
+            "description": "building=* | fill-color: (light): #D0D1CC, fill-color: (dark): #4B4B48, casing-color: (light): #9B9A8F, casing-color: (dark): #44433C",
             "key": "building"
         },
         {
-            "description": "building=* | fill-color: (light): #D5D6D2, fill-color: (dark): #2B2B2A",
+            "description": "building=* | fill-color: (light): #D5D6D2, fill-color: (dark): #484846",
             "key": "building"
         },
         {
-            "description": "building=* | fill-color: (light): #D5D6D2, fill-color: (dark): #2B2B2A, casing-color: (light): #A1A096, casing-color: (dark): #20201E",
+            "description": "building=* | fill-color: (light): #D5D6D2, fill-color: (dark): #484846, casing-color: (light): #A1A096, casing-color: (dark): #403F39",
             "key": "building"
         },
         {
-            "description": "emergency=mountain_rescue | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "emergency=mountain_rescue | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "emergency",
             "value": "mountain_rescue"
         },
         {
-            "description": "highway=footway + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "highway=footway + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "area"
         },
         {
-            "description": "highway=footway + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "highway=footway + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "highway",
             "value": "footway"
         },
         {
-            "description": "highway=pedestrian + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "highway=pedestrian + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "area"
         },
         {
-            "description": "highway=pedestrian + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "highway=pedestrian + area=* | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "highway",
             "value": "pedestrian"
         },
         {
-            "description": "highway=pedestrian + place=square | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "highway=pedestrian + place=square | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "highway",
             "value": "pedestrian"
         },
         {
-            "description": "highway=pedestrian + place=square | fill-color: (light): #FCF3E6, fill-color: (dark): #32312E",
+            "description": "highway=pedestrian + place=square | fill-color: (light): #FCF3E6, fill-color: (dark): #37322A",
             "key": "place",
             "value": "square"
         },
         {
-            "description": "highway=rest_area | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "highway=rest_area | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "highway",
             "value": "rest_area"
         },
         {
-            "description": "highway=services | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "highway=services | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "highway",
             "value": "services"
         },
         {
-            "description": "historic=citywalls | color: (light): #AEAD9E, color: (dark): #232320",
+            "description": "historic=citywalls | color: (light): #AEAD9E, color: (dark): #393830",
             "key": "historic",
             "value": "citywalls"
         },
         {
-            "description": "landuse=allotments | fill-color: (light): #D5D395, fill-color: (dark): #2B2A1E",
+            "description": "indoor=area | fill-color: (light): #DFE4D8, fill-color: (dark): #242721, casing-color: (light): #8C897F, casing-color: (dark): #5C5A53",
+            "key": "indoor",
+            "value": "area"
+        },
+        {
+            "description": "indoor=corridor | fill-color: (light): #D0D8C8, fill-color: (dark): #2E322B, casing-color: (light): #8C897F, casing-color: (dark): #5C5A53",
+            "key": "indoor",
+            "value": "corridor"
+        },
+        {
+            "description": "indoor=level | fill-color: (light): #DFE4D8, fill-color: (dark): #242721, casing-color: (light): #1A1816, casing-color: (dark): #B8B6AC",
+            "key": "indoor",
+            "value": "level"
+        },
+        {
+            "description": "indoor=room | fill-color: (light): #F5EFE2, fill-color: (dark): #2A2823, casing-color: (light): #8C897F, casing-color: (dark): #5C5A53",
+            "key": "indoor",
+            "value": "room"
+        },
+        {
+            "description": "indoor=wall | color: (light): #8C897F, color: (dark): #5C5A53",
+            "key": "indoor",
+            "value": "wall"
+        },
+        {
+            "description": "landuse=allotments | fill-color: (light): #D5D395, fill-color: (dark): #31301A",
             "key": "landuse",
             "value": "allotments"
         },
         {
-            "description": "landuse=allotments | fill-color: (light): #D6D498, fill-color: (dark): #2A291D",
+            "description": "landuse=allotments | fill-color: (light): #D6D498, fill-color: (dark): #30301A",
             "key": "landuse",
             "value": "allotments"
         },
         {
-            "description": "landuse=allotments | fill-color: (light): #D8D59B, fill-color: (dark): #29281D",
+            "description": "landuse=allotments | fill-color: (light): #D8D59B, fill-color: (dark): #302F1A",
             "key": "landuse",
             "value": "allotments"
         },
         {
-            "description": "landuse=basin | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "landuse=basin | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "landuse",
             "value": "basin"
         },
         {
-            "description": "landuse=cemetery | fill-color: (light): #BECC76, fill-color: (dark): #262918",
+            "description": "landuse=cemetery | fill-color: (light): #BECC76, fill-color: (dark): #343819",
             "key": "landuse",
             "value": "cemetery"
         },
         {
-            "description": "landuse=cemetery | fill-color: (light): #C0CE7B, fill-color: (dark): #252818",
+            "description": "landuse=cemetery | fill-color: (light): #C0CE7B, fill-color: (dark): #333819",
             "key": "landuse",
             "value": "cemetery"
         },
         {
-            "description": "landuse=cemetery | fill-color: (light): #C3CF7F, fill-color: (dark): #242718",
+            "description": "landuse=cemetery | fill-color: (light): #C3CF7F, fill-color: (dark): #323719",
             "key": "landuse",
             "value": "cemetery"
         },
         {
-            "description": "landuse=cemetery | fill-color: (light): #C7D184, fill-color: (dark): #242617",
+            "description": "landuse=cemetery | fill-color: (light): #C7D184, fill-color: (dark): #323519",
             "key": "landuse",
             "value": "cemetery"
         },
         {
-            "description": "landuse=cemetery | fill-color: (light): #C9D189, fill-color: (dark): #232617",
+            "description": "landuse=cemetery | fill-color: (light): #C9D189, fill-color: (dark): #31341A",
             "key": "landuse",
             "value": "cemetery"
         },
         {
-            "description": "landuse=construction | fill-color: (light): #E4E3E6, fill-color: (dark): #050505",
+            "description": "landuse=construction | fill-color: (light): #E4E3E6, fill-color: (dark): #343335",
             "key": "landuse",
             "value": "construction"
         },
         {
-            "description": "landuse=education | fill-color: (light): #F5DFBC, fill-color: (dark): #1D1A16",
+            "description": "landuse=education | fill-color: (light): #F5DFBC, fill-color: (dark): #3E311A",
             "key": "landuse",
             "value": "education"
         },
         {
-            "description": "landuse=farmland | fill-color: (light): #E3DEAC, fill-color: (dark): #1D1C12",
+            "description": "landuse=farmland | fill-color: (light): #E3DEAC, fill-color: (dark): #3F3B18",
             "key": "landuse",
             "value": "farmland"
         },
         {
-            "description": "landuse=farmyard | fill-color: (light): #E6D6AF, fill-color: (dark): #2E2B23",
+            "description": "landuse=farmyard | fill-color: (light): #E6D6AF, fill-color: (dark): #44391F",
             "key": "landuse",
             "value": "farmyard"
         },
         {
-            "description": "landuse=flowerbed | fill-color: (light): #BECC76, fill-color: (dark): #262918",
+            "description": "landuse=flowerbed | fill-color: (light): #BECC76, fill-color: (dark): #343819",
             "key": "landuse",
             "value": "flowerbed"
         },
         {
-            "description": "landuse=forest | fill-color: (light): #A2BA4E, fill-color: (dark): #202510",
+            "description": "landuse=forest | fill-color: (light): #A2BA4E, fill-color: (dark): #38411A",
             "key": "landuse",
             "value": "forest"
         },
         {
-            "description": "landuse=forest | fill-color: (light): #A6BD55, fill-color: (dark): #1F2410",
+            "description": "landuse=forest | fill-color: (light): #A6BD55, fill-color: (dark): #37401A",
             "key": "landuse",
             "value": "forest"
         },
         {
-            "description": "landuse=forest | fill-color: (light): #AABF5C, fill-color: (dark): #1F2310",
+            "description": "landuse=forest | fill-color: (light): #AABF5C, fill-color: (dark): #373F1A",
             "key": "landuse",
             "value": "forest"
         },
         {
-            "description": "landuse=forest | fill-color: (light): #AFC162, fill-color: (dark): #1F2211",
+            "description": "landuse=forest | fill-color: (light): #AFC162, fill-color: (dark): #373D1A",
             "key": "landuse",
             "value": "forest"
         },
         {
-            "description": "landuse=forest | fill-color: (light): #B3C369, fill-color: (dark): #1F2311",
+            "description": "landuse=forest | fill-color: (light): #B3C369, fill-color: (dark): #363C1B",
             "key": "landuse",
             "value": "forest"
         },
         {
-            "description": "landuse=garages | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "landuse=garages | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "landuse",
             "value": "garages"
         },
         {
-            "description": "landuse=grass | fill-color: (light): #C4D181, fill-color: (dark): #272A1A",
+            "description": "landuse=grass | fill-color: (light): #C4D181, fill-color: (dark): #323619",
             "key": "landuse",
             "value": "grass"
         },
         {
-            "description": "landuse=grass | fill-color: (light): #C6D285, fill-color: (dark): #26291A",
+            "description": "landuse=grass | fill-color: (light): #C6D285, fill-color: (dark): #313519",
             "key": "landuse",
             "value": "grass"
         },
         {
-            "description": "landuse=grass | fill-color: (light): #C9D48A, fill-color: (dark): #252819",
+            "description": "landuse=grass | fill-color: (light): #C9D48A, fill-color: (dark): #303419",
             "key": "landuse",
             "value": "grass"
         },
         {
-            "description": "landuse=grass | fill-color: (light): #CCD58E, fill-color: (dark): #252719",
+            "description": "landuse=grass | fill-color: (light): #CCD58E, fill-color: (dark): #303319",
             "key": "landuse",
             "value": "grass"
         },
         {
-            "description": "landuse=industrial | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "landuse=industrial | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "landuse",
             "value": "industrial"
         },
         {
-            "description": "landuse=landfill | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "landuse=landfill | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "landuse",
             "value": "landfill"
         },
         {
-            "description": "landuse=meadow | fill-color: (light): #C4D181, fill-color: (dark): #272A1A",
+            "description": "landuse=meadow | fill-color: (light): #C4D181, fill-color: (dark): #323619",
             "key": "landuse",
             "value": "meadow"
         },
         {
-            "description": "landuse=meadow | fill-color: (light): #C6D285, fill-color: (dark): #26291A",
+            "description": "landuse=meadow | fill-color: (light): #C6D285, fill-color: (dark): #313519",
             "key": "landuse",
             "value": "meadow"
         },
         {
-            "description": "landuse=meadow | fill-color: (light): #C9D48A, fill-color: (dark): #252819",
+            "description": "landuse=meadow | fill-color: (light): #C9D48A, fill-color: (dark): #303419",
             "key": "landuse",
             "value": "meadow"
         },
         {
-            "description": "landuse=meadow | fill-color: (light): #CCD58E, fill-color: (dark): #252719",
+            "description": "landuse=meadow | fill-color: (light): #CCD58E, fill-color: (dark): #303319",
             "key": "landuse",
             "value": "meadow"
         },
         {
-            "description": "landuse=military + military=danger_area | fill-color: (light): #DE2D28, fill-color: (dark): #B71C1C",
+            "description": "landuse=military + military=danger_area | fill-color: (light): #DE2D28, fill-color: (dark): #DE2D28",
             "key": "landuse",
             "value": "military"
         },
         {
-            "description": "landuse=military + military=danger_area | fill-color: (light): #DE2D28, fill-color: (dark): #B71C1C",
+            "description": "landuse=military + military=danger_area | fill-color: (light): #DE2D28, fill-color: (dark): #DE2D28",
             "key": "military",
             "value": "danger_area"
         },
         {
-            "description": "landuse=military | fill-color: (light): #DE2D28, fill-color: (dark): #B71C1C",
+            "description": "landuse=military | fill-color: (light): #DE2D28, fill-color: (dark): #DE2D28",
             "key": "landuse",
             "value": "military"
         },
         {
-            "description": "landuse=orchard | fill-color: (light): #D5D395, fill-color: (dark): #2B2A1E",
+            "description": "landuse=orchard | fill-color: (light): #D5D395, fill-color: (dark): #31301A",
             "key": "landuse",
             "value": "orchard"
         },
         {
-            "description": "landuse=orchard | fill-color: (light): #D6D498, fill-color: (dark): #2A291D",
+            "description": "landuse=orchard | fill-color: (light): #D6D498, fill-color: (dark): #30301A",
             "key": "landuse",
             "value": "orchard"
         },
         {
-            "description": "landuse=orchard | fill-color: (light): #D8D59B, fill-color: (dark): #29281D",
+            "description": "landuse=orchard | fill-color: (light): #D8D59B, fill-color: (dark): #302F1A",
             "key": "landuse",
             "value": "orchard"
         },
         {
-            "description": "landuse=plant_nursery | fill-color: (light): #D5D395, fill-color: (dark): #2B2A1E",
+            "description": "landuse=plant_nursery | fill-color: (light): #D5D395, fill-color: (dark): #31301A",
             "key": "landuse",
             "value": "plant_nursery"
         },
         {
-            "description": "landuse=plant_nursery | fill-color: (light): #D6D498, fill-color: (dark): #2A291D",
+            "description": "landuse=plant_nursery | fill-color: (light): #D6D498, fill-color: (dark): #30301A",
             "key": "landuse",
             "value": "plant_nursery"
         },
         {
-            "description": "landuse=plant_nursery | fill-color: (light): #D8D59B, fill-color: (dark): #29281D",
+            "description": "landuse=plant_nursery | fill-color: (light): #D8D59B, fill-color: (dark): #302F1A",
             "key": "landuse",
             "value": "plant_nursery"
         },
         {
-            "description": "landuse=quarry | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "landuse=quarry | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "landuse",
             "value": "quarry"
         },
         {
-            "description": "landuse=railway | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "landuse=railway | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "landuse",
             "value": "railway"
         },
         {
-            "description": "landuse=recreation_ground | fill-color: (light): #C4D181, fill-color: (dark): #272A1A",
+            "description": "landuse=recreation_ground | fill-color: (light): #C4D181, fill-color: (dark): #323619",
             "key": "landuse",
             "value": "recreation_ground"
         },
         {
-            "description": "landuse=recreation_ground | fill-color: (light): #C6D285, fill-color: (dark): #26291A",
+            "description": "landuse=recreation_ground | fill-color: (light): #C6D285, fill-color: (dark): #313519",
             "key": "landuse",
             "value": "recreation_ground"
         },
         {
-            "description": "landuse=recreation_ground | fill-color: (light): #C9D48A, fill-color: (dark): #252819",
+            "description": "landuse=recreation_ground | fill-color: (light): #C9D48A, fill-color: (dark): #303419",
             "key": "landuse",
             "value": "recreation_ground"
         },
         {
-            "description": "landuse=religious | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "landuse=religious | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "landuse",
             "value": "religious"
         },
         {
-            "description": "landuse=reservoir | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "landuse=reservoir | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "landuse",
             "value": "reservoir"
         },
         {
-            "description": "landuse=retail | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "landuse=retail | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "landuse",
             "value": "retail"
         },
         {
-            "description": "landuse=salt_pond | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "landuse=salt_pond | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "landuse",
             "value": "salt_pond"
         },
         {
-            "description": "landuse=village_green | fill-color: (light): #C4D181, fill-color: (dark): #272A1A",
+            "description": "landuse=village_green | fill-color: (light): #C4D181, fill-color: (dark): #323619",
             "key": "landuse",
             "value": "village_green"
         },
         {
-            "description": "landuse=village_green | fill-color: (light): #C6D285, fill-color: (dark): #26291A",
+            "description": "landuse=village_green | fill-color: (light): #C6D285, fill-color: (dark): #313519",
             "key": "landuse",
             "value": "village_green"
         },
         {
-            "description": "landuse=village_green | fill-color: (light): #C9D48A, fill-color: (dark): #252819",
+            "description": "landuse=village_green | fill-color: (light): #C9D48A, fill-color: (dark): #303419",
             "key": "landuse",
             "value": "village_green"
         },
         {
-            "description": "landuse=vineyard | fill-color: (light): #D5D395, fill-color: (dark): #2B2A1E",
+            "description": "landuse=vineyard | fill-color: (light): #D5D395, fill-color: (dark): #31301A",
             "key": "landuse",
             "value": "vineyard"
         },
         {
-            "description": "landuse=vineyard | fill-color: (light): #D6D498, fill-color: (dark): #2A291D",
+            "description": "landuse=vineyard | fill-color: (light): #D6D498, fill-color: (dark): #30301A",
             "key": "landuse",
             "value": "vineyard"
         },
         {
-            "description": "landuse=vineyard | fill-color: (light): #D8D59B, fill-color: (dark): #29281D",
+            "description": "landuse=vineyard | fill-color: (light): #D8D59B, fill-color: (dark): #302F1A",
             "key": "landuse",
             "value": "vineyard"
         },
         {
-            "description": "leisure=beach_resort | fill-color: (light): #FADDA0, fill-color: (dark): #322C20",
+            "description": "leisure=beach_resort | fill-color: (light): #FADDA0, fill-color: (dark): #4A3706",
             "key": "leisure",
             "value": "beach_resort"
         },
         {
-            "description": "leisure=dog_park | fill-color: (light): #B9C96F, fill-color: (dark): #252816",
+            "description": "leisure=dog_park | fill-color: (light): #B9C96F, fill-color: (dark): #343A19",
             "key": "leisure",
             "value": "dog_park"
         },
         {
-            "description": "leisure=fitness_centre + sport=yoga | fill-color: (light): #F5EED3, fill-color: (dark): #31302A",
+            "description": "leisure=fitness_centre + sport=yoga | fill-color: (light): #F5EED3, fill-color: (dark): #312D1C",
             "key": "leisure",
             "value": "fitness_centre"
         },
         {
-            "description": "leisure=fitness_centre + sport=yoga | fill-color: (light): #F5EED3, fill-color: (dark): #31302A",
+            "description": "leisure=fitness_centre + sport=yoga | fill-color: (light): #F5EED3, fill-color: (dark): #312D1C",
             "key": "sport",
             "value": "yoga"
         },
         {
-            "description": "leisure=fitness_station | fill-color: (light): #D4E796, fill-color: (dark): #2A2E1E",
+            "description": "leisure=fitness_station | fill-color: (light): #D4E796, fill-color: (dark): #3C4605",
             "key": "leisure",
             "value": "fitness_station"
         },
         {
-            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CA, fill-color: (dark): #171614",
+            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CA, fill-color: (dark): #332E1D",
             "key": "garden:type",
             "value": "residential"
         },
         {
-            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CA, fill-color: (dark): #171614",
+            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CA, fill-color: (dark): #332E1D",
             "key": "leisure",
             "value": "garden"
         },
         {
-            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CB, fill-color: (dark): #171614",
+            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CB, fill-color: (dark): #332E1D",
             "key": "garden:type",
             "value": "residential"
         },
         {
-            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CB, fill-color: (dark): #171614",
+            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EDE5CB, fill-color: (dark): #332E1D",
             "key": "leisure",
             "value": "garden"
         },
         {
-            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EEE6CB, fill-color: (dark): #171614",
+            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EEE6CB, fill-color: (dark): #322D1C",
             "key": "garden:type",
             "value": "residential"
         },
         {
-            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EEE6CB, fill-color: (dark): #171614",
+            "description": "leisure=garden + garden:type=residential | fill-color: (light): #EEE6CB, fill-color: (dark): #322D1C",
             "key": "leisure",
             "value": "garden"
         },
         {
-            "description": "leisure=garden | fill-color: (light): #D5D395, fill-color: (dark): #2B2A1E",
+            "description": "leisure=garden | fill-color: (light): #D5D395, fill-color: (dark): #31301A",
             "key": "leisure",
             "value": "garden"
         },
         {
-            "description": "leisure=garden | fill-color: (light): #D6D498, fill-color: (dark): #2A291D",
+            "description": "leisure=garden | fill-color: (light): #D6D498, fill-color: (dark): #30301A",
             "key": "leisure",
             "value": "garden"
         },
         {
-            "description": "leisure=garden | fill-color: (light): #D8D59B, fill-color: (dark): #29281D",
+            "description": "leisure=garden | fill-color: (light): #D8D59B, fill-color: (dark): #302F1A",
             "key": "leisure",
             "value": "garden"
         },
         {
-            "description": "leisure=golf_course | fill-color: (light): #B9C96F, fill-color: (dark): #252816",
+            "description": "leisure=golf_course | fill-color: (light): #B9C96F, fill-color: (dark): #343A19",
             "key": "leisure",
             "value": "golf_course"
         },
         {
-            "description": "leisure=golf_course | fill-color: (light): #BBCB73, fill-color: (dark): #242716",
+            "description": "leisure=golf_course | fill-color: (light): #BBCB73, fill-color: (dark): #343919",
             "key": "leisure",
             "value": "golf_course"
         },
         {
-            "description": "leisure=golf_course | fill-color: (light): #BECC78, fill-color: (dark): #232616",
+            "description": "leisure=golf_course | fill-color: (light): #BECC78, fill-color: (dark): #33381A",
             "key": "leisure",
             "value": "golf_course"
         },
         {
-            "description": "leisure=marina | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "leisure=marina | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "leisure",
             "value": "marina"
         },
         {
-            "description": "leisure=miniature_golf | fill-color: (light): #D4E796, fill-color: (dark): #2A2E1E",
+            "description": "leisure=miniature_golf | fill-color: (light): #D4E796, fill-color: (dark): #3C4605",
             "key": "leisure",
             "value": "miniature_golf"
         },
         {
-            "description": "leisure=nature_reserve | fill-color: (light): #7B8F35, fill-color: (dark): #705020",
+            "description": "leisure=nature_reserve | fill-color: (light): #7B8F35, fill-color: (dark): #52611C",
             "key": "leisure",
             "value": "nature_reserve"
         },
         {
-            "description": "leisure=park | fill-color: (light): #D5DB8F, fill-color: (dark): #2B2C1D",
+            "description": "leisure=park | fill-color: (light): #D5DB8F, fill-color: (dark): #2F3116",
             "key": "leisure",
             "value": "park"
         },
         {
-            "description": "leisure=park | fill-color: (light): #D6DC93, fill-color: (dark): #2A2B1D",
+            "description": "leisure=park | fill-color: (light): #D6DC93, fill-color: (dark): #2F3116",
             "key": "leisure",
             "value": "park"
         },
         {
-            "description": "leisure=park | fill-color: (light): #D8DC97, fill-color: (dark): #29281C",
+            "description": "leisure=park | fill-color: (light): #D8DC97, fill-color: (dark): #2E2F17",
             "key": "leisure",
             "value": "park"
         },
         {
-            "description": "leisure=park | fill-color: (light): #D8DD96, fill-color: (dark): #292A1C",
+            "description": "leisure=park | fill-color: (light): #D8DD96, fill-color: (dark): #2E3016",
             "key": "leisure",
             "value": "park"
         },
         {
-            "description": "leisure=park | fill-color: (light): #DBDD9D, fill-color: (dark): #27281B",
+            "description": "leisure=park | fill-color: (light): #DBDD9D, fill-color: (dark): #2E2E17",
             "key": "leisure",
             "value": "park"
         },
         {
-            "description": "leisure=pitch | fill-color: (light): #D4E796, fill-color: (dark): #2A2E1E",
+            "description": "leisure=pitch | fill-color: (light): #D4E796, fill-color: (dark): #3C4605",
             "key": "leisure",
             "value": "pitch"
         },
         {
-            "description": "leisure=playground | fill-color: (light): #E4E7A2, fill-color: (dark): #2E2E20",
+            "description": "leisure=playground | fill-color: (light): #E4E7A2, fill-color: (dark): #3F3F0A",
             "key": "leisure",
             "value": "playground"
         },
         {
-            "description": "leisure=resort | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "leisure=resort | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "leisure",
             "value": "resort"
         },
         {
-            "description": "leisure=sports_centre | fill-color: (light): #F5EED3, fill-color: (dark): #31302A",
+            "description": "leisure=sports_centre | fill-color: (light): #F5EED3, fill-color: (dark): #312D1C",
             "key": "leisure",
             "value": "sports_centre"
         },
         {
-            "description": "leisure=stadium | fill-color: (light): #E8E8C3, fill-color: (dark): #2E2E27",
+            "description": "leisure=stadium | fill-color: (light): #E8E8C3, fill-color: (dark): #35341C",
             "key": "leisure",
             "value": "stadium"
         },
         {
-            "description": "leisure=swimming_pool | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "leisure=swimming_pool | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "leisure",
             "value": "swimming_pool"
         },
         {
-            "description": "leisure=water_park | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "leisure=water_park | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "leisure",
             "value": "water_park"
         },
         {
-            "description": "man_made=breakwater | color: (light): #F5E8D6, color: (dark): #101010",
+            "description": "man_made=breakwater | color: (light): #F5E8D6, color: (dark): #181715",
             "key": "man_made",
             "value": "breakwater"
         },
         {
-            "description": "man_made=breakwater | color: (light): #F5EADA, color: (dark): #101010",
+            "description": "man_made=breakwater | color: (light): #F5EADA, color: (dark): #181715",
             "key": "man_made",
             "value": "breakwater"
         },
         {
-            "description": "man_made=breakwater | fill-color: (light): #F5E8D6, fill-color: (dark): #101010",
+            "description": "man_made=breakwater | fill-color: (light): #F5E8D6, fill-color: (dark): #181715",
             "key": "man_made",
             "value": "breakwater"
         },
         {
-            "description": "man_made=breakwater | fill-color: (light): #F5EADA, fill-color: (dark): #101010",
+            "description": "man_made=breakwater | fill-color: (light): #F5EADA, fill-color: (dark): #181715",
             "key": "man_made",
             "value": "breakwater"
         },
         {
-            "description": "man_made=bridge | fill-color: (light): #FCF1DE, fill-color: (dark): #2C2C1A",
+            "description": "man_made=bridge | fill-color: (light): #FCF1DE, fill-color: (dark): #362F24",
             "key": "man_made",
             "value": "bridge"
         },
         {
-            "description": "man_made=cutline | color: (light): #C4D181, color: (dark): #272A1A",
+            "description": "man_made=cutline | color: (light): #C4D181, color: (dark): #323619",
             "key": "man_made",
             "value": "cutline"
         },
         {
-            "description": "man_made=embankment | color: (light): #A1A096, color: (dark): #20201E",
+            "description": "man_made=embankment | color: (light): #A1A096, color: (dark): #403F39",
             "key": "man_made",
             "value": "embankment"
         },
         {
-            "description": "man_made=pier | color: (light): #F5E8D6, color: (dark): #101010",
+            "description": "man_made=pier | color: (light): #F5E8D6, color: (dark): #181715",
             "key": "man_made",
             "value": "pier"
         },
         {
-            "description": "man_made=pier | color: (light): #F5EADA, color: (dark): #101010",
+            "description": "man_made=pier | color: (light): #F5EADA, color: (dark): #181715",
             "key": "man_made",
             "value": "pier"
         },
         {
-            "description": "man_made=pier | fill-color: (light): #F5E8D6, fill-color: (dark): #101010",
+            "description": "man_made=pier | fill-color: (light): #F5E8D6, fill-color: (dark): #181715",
             "key": "man_made",
             "value": "pier"
         },
         {
-            "description": "man_made=pier | fill-color: (light): #F5EADA, fill-color: (dark): #101010",
+            "description": "man_made=pier | fill-color: (light): #F5EADA, fill-color: (dark): #181715",
             "key": "man_made",
             "value": "pier"
         },
         {
-            "description": "man_made=wastewater_plant | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "man_made=wastewater_plant | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "man_made",
             "value": "wastewater_plant"
         },
         {
-            "description": "man_made=works | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "man_made=works | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "man_made",
             "value": "works"
         },
         {
-            "description": "natural=bare_rock | fill-color: (light): #D9D2BF, fill-color: (dark): #2B2A26",
+            "description": "natural=bare_rock | fill-color: (light): #D9D2BF, fill-color: (dark): #413C30",
             "key": "natural",
             "value": "bare_rock"
         },
         {
-            "description": "natural=beach | fill-color: (light): #FADDA0, fill-color: (dark): #322C20",
+            "description": "natural=beach | fill-color: (light): #FADDA0, fill-color: (dark): #4A3706",
             "key": "natural",
             "value": "beach"
         },
         {
-            "description": "natural=cliff | color: (light): #8C5826, color: (dark): #273137",
+            "description": "natural=cliff | color: (light): #8C5826, color: (dark): #805C3C",
             "key": "natural",
             "value": "cliff"
         },
         {
-            "description": "natural=coastline | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "natural=coastline | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "natural",
             "value": "coastline"
         },
         {
-            "description": "natural=desert | fill-color: (light): #F4E5C8, fill-color: (dark): #211E18",
+            "description": "natural=desert | fill-color: (light): #F4E5C8, fill-color: (dark): #352C19",
             "key": "natural",
             "value": "desert"
         },
         {
-            "description": "natural=earth_bank | color: (light): #8C5826, color: (dark): #273137",
+            "description": "natural=earth_bank | color: (light): #8C5826, color: (dark): #805C3C",
             "key": "natural",
             "value": "earth_bank"
         },
         {
-            "description": "natural=glacier | fill-color: (light): #FFFFFF, fill-color: (dark): #333333",
+            "description": "natural=glacier | fill-color: (light): #FFFFFF, fill-color: (dark): #455A71",
             "key": "natural",
             "value": "glacier"
         },
         {
-            "description": "natural=grassland | fill-color: (light): #C4D181, fill-color: (dark): #272A1A",
+            "description": "natural=grassland | fill-color: (light): #C4D181, fill-color: (dark): #323619",
             "key": "natural",
             "value": "grassland"
         },
         {
-            "description": "natural=grassland | fill-color: (light): #C6D285, fill-color: (dark): #26291A",
+            "description": "natural=grassland | fill-color: (light): #C6D285, fill-color: (dark): #313519",
             "key": "natural",
             "value": "grassland"
         },
         {
-            "description": "natural=grassland | fill-color: (light): #C9D48A, fill-color: (dark): #252819",
+            "description": "natural=grassland | fill-color: (light): #C9D48A, fill-color: (dark): #303419",
             "key": "natural",
             "value": "grassland"
         },
         {
-            "description": "natural=grassland | fill-color: (light): #CCD58E, fill-color: (dark): #252719",
+            "description": "natural=grassland | fill-color: (light): #CCD58E, fill-color: (dark): #303319",
             "key": "natural",
             "value": "grassland"
         },
         {
-            "description": "natural=heath | fill-color: (light): #CED797, fill-color: (dark): #292B1E",
+            "description": "natural=heath | fill-color: (light): #CED797, fill-color: (dark): #2E311B",
             "key": "natural",
             "value": "heath"
         },
         {
-            "description": "natural=heath | fill-color: (light): #CFD89A, fill-color: (dark): #282A1D",
+            "description": "natural=heath | fill-color: (light): #CFD89A, fill-color: (dark): #2E311B",
             "key": "natural",
             "value": "heath"
         },
         {
-            "description": "natural=heath | fill-color: (light): #D2D99E, fill-color: (dark): #27291D",
+            "description": "natural=heath | fill-color: (light): #D2D99E, fill-color: (dark): #2D301B",
             "key": "natural",
             "value": "heath"
         },
         {
-            "description": "natural=heath | fill-color: (light): #D4DAA0, fill-color: (dark): #27281D",
+            "description": "natural=heath | fill-color: (light): #D4DAA0, fill-color: (dark): #2D2F1A",
             "key": "natural",
             "value": "heath"
         },
         {
-            "description": "natural=land | fill-color: (light): #F5E8D6, fill-color: (dark): #101010",
+            "description": "natural=land | fill-color: (light): #F5E8D6, fill-color: (dark): #181715",
             "key": "natural",
             "value": "land"
         },
         {
-            "description": "natural=land | fill-color: (light): #F5EADA, fill-color: (dark): #101010",
+            "description": "natural=land | fill-color: (light): #F5EADA, fill-color: (dark): #181715",
             "key": "natural",
             "value": "land"
         },
         {
-            "description": "natural=sand | fill-color: (light): #F4E5C8, fill-color: (dark): #211E18",
+            "description": "natural=sand | fill-color: (light): #F4E5C8, fill-color: (dark): #352C19",
             "key": "natural",
             "value": "sand"
         },
         {
-            "description": "natural=sand | fill-color: (light): #F7E4C3, fill-color: (dark): #312d24",
+            "description": "natural=sand | fill-color: (light): #F7E4C3, fill-color: (dark): #392E18",
             "key": "natural",
             "value": "sand"
         },
         {
-            "description": "natural=scree | fill-color: (light): #CCC7BA, fill-color: (dark): #292825",
+            "description": "natural=scree | fill-color: (light): #CCC7BA, fill-color: (dark): #454239",
             "key": "natural",
             "value": "scree"
         },
         {
-            "description": "natural=scrub | fill-color: (light): #ACC261, fill-color: (dark): #222713",
+            "description": "natural=scrub | fill-color: (light): #ACC261, fill-color: (dark): #363E1A",
             "key": "natural",
             "value": "scrub"
         },
         {
-            "description": "natural=scrub | fill-color: (light): #AFC467, fill-color: (dark): #212613",
+            "description": "natural=scrub | fill-color: (light): #AFC467, fill-color: (dark): #353D1B",
             "key": "natural",
             "value": "scrub"
         },
         {
-            "description": "natural=scrub | fill-color: (light): #B3C66D, fill-color: (dark): #212513",
+            "description": "natural=scrub | fill-color: (light): #B3C66D, fill-color: (dark): #353B1B",
             "key": "natural",
             "value": "scrub"
         },
         {
-            "description": "natural=scrub | fill-color: (light): #B7C873, fill-color: (dark): #212413",
+            "description": "natural=scrub | fill-color: (light): #B7C873, fill-color: (dark): #343A1B",
             "key": "natural",
             "value": "scrub"
         },
         {
-            "description": "natural=shingle | fill-color: (light): #CCC7BA, fill-color: (dark): #292825",
+            "description": "natural=shingle | fill-color: (light): #CCC7BA, fill-color: (dark): #454239",
             "key": "natural",
             "value": "shingle"
         },
         {
-            "description": "natural=strait | color: (light): #89CDDC, color: (dark): #304054",
+            "description": "natural=strait | color: (light): #89CDDC, color: (dark): #19546B",
             "key": "natural",
             "value": "strait"
         },
         {
-            "description": "natural=tree_row | color: (light): #A2BA4E, color: (dark): #202510",
+            "description": "natural=tree_row | color: (light): #A2BA4E, color: (dark): #38411A",
             "key": "natural",
             "value": "tree_row"
         },
         {
-            "description": "natural=water + tunnel=* | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "natural=water + tunnel=* | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "natural",
             "value": "water"
         },
         {
-            "description": "natural=water + tunnel=* | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "natural=water + tunnel=* | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "tunnel"
         },
         {
-            "description": "natural=water + water=ditch | fill-color: (light): #8FCDD3, fill-color: (dark): #364D4F",
+            "description": "natural=water + water=ditch | fill-color: (light): #8FCDD3, fill-color: (dark): #105667",
             "key": "natural",
             "value": "water"
         },
         {
-            "description": "natural=water + water=ditch | fill-color: (light): #8FCDD3, fill-color: (dark): #364D4F",
+            "description": "natural=water + water=ditch | fill-color: (light): #8FCDD3, fill-color: (dark): #105667",
             "key": "water",
             "value": "ditch"
         },
         {
-            "description": "natural=water + water=drain | fill-color: (light): #8FCDD3, fill-color: (dark): #364D4F",
+            "description": "natural=water + water=drain | fill-color: (light): #8FCDD3, fill-color: (dark): #105667",
             "key": "natural",
             "value": "water"
         },
         {
-            "description": "natural=water + water=drain | fill-color: (light): #8FCDD3, fill-color: (dark): #364D4F",
+            "description": "natural=water + water=drain | fill-color: (light): #8FCDD3, fill-color: (dark): #105667",
             "key": "water",
             "value": "drain"
         },
         {
-            "description": "natural=water + water=wastewater | fill-color: (light): #8FCDD3, fill-color: (dark): #364D4F",
+            "description": "natural=water + water=wastewater | fill-color: (light): #8FCDD3, fill-color: (dark): #105667",
             "key": "natural",
             "value": "water"
         },
         {
-            "description": "natural=water + water=wastewater | fill-color: (light): #8FCDD3, fill-color: (dark): #364D4F",
+            "description": "natural=water + water=wastewater | fill-color: (light): #8FCDD3, fill-color: (dark): #105667",
             "key": "water",
             "value": "wastewater"
         },
         {
-            "description": "natural=water | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "natural=water | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "natural",
             "value": "water"
         },
         {
-            "description": "natural=wetland + wetland=bog | fill-color: (light): #B8DDC0, fill-color: (dark): #455348",
+            "description": "natural=wetland + wetland=bog | fill-color: (light): #B8DDC0, fill-color: (dark): #2E4734",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=bog | fill-color: (light): #B8DDC0, fill-color: (dark): #455348",
+            "description": "natural=wetland + wetland=bog | fill-color: (light): #B8DDC0, fill-color: (dark): #2E4734",
             "key": "wetland",
             "value": "bog"
         },
         {
-            "description": "natural=wetland + wetland=fen | fill-color: (light): #B6DEC5, fill-color: (dark): #45544B",
+            "description": "natural=wetland + wetland=fen | fill-color: (light): #B6DEC5, fill-color: (dark): #2B4737",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=fen | fill-color: (light): #B6DEC5, fill-color: (dark): #45544B",
+            "description": "natural=wetland + wetland=fen | fill-color: (light): #B6DEC5, fill-color: (dark): #2B4737",
             "key": "wetland",
             "value": "fen"
         },
         {
-            "description": "natural=wetland + wetland=mangrove | fill-color: (light): #A2D4B0, fill-color: (dark): #3E5143",
+            "description": "natural=wetland + wetland=mangrove | fill-color: (light): #A2D4B0, fill-color: (dark): #2B4F37",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=mangrove | fill-color: (light): #A2D4B0, fill-color: (dark): #3E5143",
+            "description": "natural=wetland + wetland=mangrove | fill-color: (light): #A2D4B0, fill-color: (dark): #2B4F37",
             "key": "wetland",
             "value": "mangrove"
         },
         {
-            "description": "natural=wetland + wetland=marsh | fill-color: (light): #ABDDC2, fill-color: (dark): #41544A",
+            "description": "natural=wetland + wetland=marsh | fill-color: (light): #ABDDC2, fill-color: (dark): #274A39",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=marsh | fill-color: (light): #ABDDC2, fill-color: (dark): #41544A",
+            "description": "natural=wetland + wetland=marsh | fill-color: (light): #ABDDC2, fill-color: (dark): #274A39",
             "key": "wetland",
             "value": "marsh"
         },
         {
-            "description": "natural=wetland + wetland=reedbed | fill-color: (light): #C3E0D1, fill-color: (dark): #4A5550",
+            "description": "natural=wetland + wetland=reedbed | fill-color: (light): #C3E0D1, fill-color: (dark): #2E4138",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=reedbed | fill-color: (light): #C3E0D1, fill-color: (dark): #4A5550",
+            "description": "natural=wetland + wetland=reedbed | fill-color: (light): #C3E0D1, fill-color: (dark): #2E4138",
             "key": "wetland",
             "value": "reedbed"
         },
         {
-            "description": "natural=wetland + wetland=saltmarsh + tidal=yes | fill-color: (light): #A0DAD1, fill-color: (dark): #3D5350",
+            "description": "natural=wetland + wetland=saltmarsh + tidal=yes | fill-color: (light): #A0DAD1, fill-color: (dark): #214C46",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=saltmarsh + tidal=yes | fill-color: (light): #A0DAD1, fill-color: (dark): #3D5350",
+            "description": "natural=wetland + wetland=saltmarsh + tidal=yes | fill-color: (light): #A0DAD1, fill-color: (dark): #214C46",
             "key": "tidal",
             "value": "yes"
         },
         {
-            "description": "natural=wetland + wetland=saltmarsh + tidal=yes | fill-color: (light): #A0DAD1, fill-color: (dark): #3D5350",
+            "description": "natural=wetland + wetland=saltmarsh + tidal=yes | fill-color: (light): #A0DAD1, fill-color: (dark): #214C46",
             "key": "wetland",
             "value": "saltmarsh"
         },
         {
-            "description": "natural=wetland + wetland=saltmarsh | fill-color: (light): #AADEC4, fill-color: (dark): #41544B",
+            "description": "natural=wetland + wetland=saltmarsh | fill-color: (light): #AADEC4, fill-color: (dark): #264A3A",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=saltmarsh | fill-color: (light): #AADEC4, fill-color: (dark): #41544B",
+            "description": "natural=wetland + wetland=saltmarsh | fill-color: (light): #AADEC4, fill-color: (dark): #264A3A",
             "key": "wetland",
             "value": "saltmarsh"
         },
         {
-            "description": "natural=wetland + wetland=swamp | fill-color: (light): #A1D4B7, fill-color: (dark): #3D5045",
+            "description": "natural=wetland + wetland=swamp | fill-color: (light): #A1D4B7, fill-color: (dark): #2A4E3B",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=swamp | fill-color: (light): #A1D4B7, fill-color: (dark): #3D5045",
+            "description": "natural=wetland + wetland=swamp | fill-color: (light): #A1D4B7, fill-color: (dark): #2A4E3B",
             "key": "wetland",
             "value": "swamp"
         },
         {
-            "description": "natural=wetland + wetland=tidalflat | fill-color: (light): #9FD2DB, fill-color: (dark): #3C5053",
+            "description": "natural=wetland + wetland=tidalflat | fill-color: (light): #9FD2DB, fill-color: (dark): #274C52",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "natural=wetland + wetland=tidalflat | fill-color: (light): #9FD2DB, fill-color: (dark): #3C5053",
+            "description": "natural=wetland + wetland=tidalflat | fill-color: (light): #9FD2DB, fill-color: (dark): #274C52",
             "key": "wetland",
             "value": "tidalflat"
         },
         {
-            "description": "natural=wetland | fill-color: (light): #ABDDC2, fill-color: (dark): #41544A",
+            "description": "natural=wetland | fill-color: (light): #ABDDC2, fill-color: (dark): #274A39",
             "key": "natural",
             "value": "wetland"
         },
         {
-            "description": "office=diplomatic | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "office=diplomatic | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "office",
             "value": "diplomatic"
         },
         {
-            "description": "piste:type=snow_park | fill-color: (light): #C47AFF, fill-color: (dark): #623D7F",
+            "description": "piste:type=snow_park | fill-color: (light): #C47AFF, fill-color: (dark): #C47AFF",
             "key": "piste:type",
             "value": "snow_park"
         },
         {
-            "description": "place=islet | fill-color: (light): #F5E8D6, fill-color: (dark): #101010",
+            "description": "place=islet | fill-color: (light): #F5E8D6, fill-color: (dark): #181715",
             "key": "place",
             "value": "islet"
         },
         {
-            "description": "place=islet | fill-color: (light): #F5EADA, fill-color: (dark): #101010",
+            "description": "place=islet | fill-color: (light): #F5EADA, fill-color: (dark): #181715",
             "key": "place",
             "value": "islet"
         },
         {
-            "description": "power=generator | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "power=generator | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "power",
             "value": "generator"
         },
         {
-            "description": "power=plant | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "power=plant | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "power",
             "value": "plant"
         },
         {
-            "description": "power=substation | fill-color: (light): #E8E8E8, fill-color: (dark): #050505",
+            "description": "power=substation | fill-color: (light): #E8E8E8, fill-color: (dark): #313131",
             "key": "power",
             "value": "substation"
         },
         {
-            "description": "public_transport=platform | fill-color: (light): #ECE3D6, fill-color: (dark): #232220",
+            "description": "public_transport=platform | fill-color: (light): #ECE3D6, fill-color: (dark): #322D25",
             "key": "public_transport",
             "value": "platform"
         },
         {
-            "description": "railway=platform | fill-color: (light): #ECE3D6, fill-color: (dark): #232220",
+            "description": "railway=platform | fill-color: (light): #ECE3D6, fill-color: (dark): #322D25",
             "key": "railway",
             "value": "platform"
         },
         {
-            "description": "tourism=camp_site | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "tourism=camp_site | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "tourism",
             "value": "camp_site"
         },
         {
-            "description": "tourism=information + information=office | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "tourism=information + information=office | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "information",
             "value": "office"
         },
         {
-            "description": "tourism=information + information=office | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "tourism=information + information=office | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "tourism",
             "value": "information"
         },
         {
-            "description": "tourism=information + information=visitor_centre | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "tourism=information + information=visitor_centre | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "information",
             "value": "visitor_centre"
         },
         {
-            "description": "tourism=information + information=visitor_centre | fill-color: (light): #E8E1D5, fill-color: (dark): #1B1A19",
+            "description": "tourism=information + information=visitor_centre | fill-color: (light): #E8E1D5, fill-color: (dark): #343029",
             "key": "tourism",
             "value": "information"
         },
         {
-            "description": "waterway=canal | color: (light): #89CDDC, color: (dark): #304054",
+            "description": "waterway=canal | color: (light): #89CDDC, color: (dark): #19546B",
             "key": "waterway",
             "value": "canal"
         },
         {
-            "description": "waterway=dam | color: (light): #D0D1CC, color: (dark): #2A2A29",
+            "description": "waterway=dam | color: (light): #D0D1CC, color: (dark): #4B4B48",
             "key": "waterway",
             "value": "dam"
         },
         {
-            "description": "waterway=dam | fill-color: (light): #D0D1CC, fill-color: (dark): #2A2A29, casing-color: (light): #9B9A8F, casing-color: (dark): #1F1F1D",
+            "description": "waterway=dam | fill-color: (light): #D0D1CC, fill-color: (dark): #4B4B48, casing-color: (light): #9B9A8F, casing-color: (dark): #44433C",
             "key": "waterway",
             "value": "dam"
         },
         {
-            "description": "waterway=dam | fill-color: (light): #D5D6D2, fill-color: (dark): #2B2B2A",
+            "description": "waterway=dam | fill-color: (light): #D5D6D2, fill-color: (dark): #484846",
             "key": "waterway",
             "value": "dam"
         },
         {
-            "description": "waterway=dam | fill-color: (light): #D5D6D2, fill-color: (dark): #2B2B2A, casing-color: (light): #A1A096, casing-color: (dark): #20201E",
+            "description": "waterway=dam | fill-color: (light): #D5D6D2, fill-color: (dark): #484846, casing-color: (light): #A1A096, casing-color: (dark): #403F39",
             "key": "waterway",
             "value": "dam"
         },
         {
-            "description": "waterway=ditch | color: (light): #8FCDD3, color: (dark): #364D4F",
+            "description": "waterway=ditch | color: (light): #8FCDD3, color: (dark): #105667",
             "key": "waterway",
             "value": "ditch"
         },
         {
-            "description": "waterway=dock | fill-color: (light): #89CDDC, fill-color: (dark): #304054",
+            "description": "waterway=dock | fill-color: (light): #89CDDC, fill-color: (dark): #19546B",
             "key": "waterway",
             "value": "dock"
         },
         {
-            "description": "waterway=drain | color: (light): #8FCDD3, color: (dark): #364D4F",
+            "description": "waterway=drain | color: (light): #8FCDD3, color: (dark): #105667",
             "key": "waterway",
             "value": "drain"
         },
         {
-            "description": "waterway=fish_pass | color: (light): #89CDDC, color: (dark): #304054",
+            "description": "waterway=fish_pass | color: (light): #89CDDC, color: (dark): #19546B",
             "key": "waterway",
             "value": "fish_pass"
         },
         {
-            "description": "waterway=river | color: (light): #89CDDC, color: (dark): #304054",
+            "description": "waterway=river | color: (light): #89CDDC, color: (dark): #19546B",
             "key": "waterway",
             "value": "river"
         },
         {
-            "description": "waterway=stream | color: (light): #89CDDC, color: (dark): #304054",
+            "description": "waterway=stream | color: (light): #89CDDC, color: (dark): #19546B",
             "key": "waterway",
             "value": "stream"
         },
         {
-            "description": "waterway=weir | color: (light): #D0D1CC, color: (dark): #2A2A29",
+            "description": "waterway=weir | color: (light): #D0D1CC, color: (dark): #4B4B48",
             "key": "waterway",
             "value": "weir"
         },
@@ -6686,6 +6723,11 @@
         {
             "key": "aerialway",
             "value": "t-bar"
+        },
+        {
+            "description": "Zip Line",
+            "key": "aerialway",
+            "value": "zip_line"
         },
         {
             "key": "aerodrome:type",
@@ -7890,6 +7932,11 @@
             "value": "cycleway"
         },
         {
+            "description": "Emergency Escape Lane",
+            "key": "highway",
+            "value": "escape"
+        },
+        {
             "description": "Living Street",
             "key": "highway",
             "value": "living_street"
@@ -8019,6 +8066,15 @@
             "description": "Hotel",
             "key": "hotel",
             "value": "yes"
+        },
+        {
+            "key": "indoor",
+            "value": "door"
+        },
+        {
+            "description": "Scrap Yard",
+            "key": "industrial",
+            "value": "auto_wrecker"
         },
         {
             "key": "intermittent",
@@ -11129,6 +11185,11 @@
             "description": "Taken into account for routing",
             "key": "highway",
             "value": "bridleway"
+        },
+        {
+            "description": "Taken into account for routing",
+            "key": "highway",
+            "value": "corridor"
         },
         {
             "description": "Taken into account for routing",
