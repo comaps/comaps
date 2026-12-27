@@ -10,6 +10,7 @@ public class FeatureCategoryActivity
     extends BaseMwmFragmentActivity implements FeatureCategoryFragment.FeatureCategoryListener
 {
   public static final String EXTRA_FEATURE_CATEGORY = "FeatureCategory";
+  public static final String EXTRA_BUSINESS_REPLACEMENT = "BusinessReplacement";
 
   @Override
   protected Class<? extends Fragment> getFragmentClass()
@@ -20,7 +21,13 @@ public class FeatureCategoryActivity
   @Override
   public void onFeatureCategorySelected(FeatureCategory category)
   {
-    Editor.createMapObject(category);
+    boolean isBusinessReplacement = getIntent().getBooleanExtra(EXTRA_BUSINESS_REPLACEMENT, false);
+
+    if (isBusinessReplacement)
+      Editor.replaceBusiness(category);
+    else
+      Editor.createMapObject(category);
+
     final Intent intent = new Intent(this, EditorActivity.class);
     intent.putExtra(EXTRA_FEATURE_CATEGORY, category);
     intent.putExtra(EditorActivity.EXTRA_NEW_OBJECT, true);

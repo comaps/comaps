@@ -106,7 +106,7 @@ vector<MapObject::MetadataID> EditableMapObject::GetEditableProperties() const
   return props;
 }
 
-bool EditableMapObject::CanMarkPlaceAsDisused() const
+bool EditableMapObject::IsCustomerFacingBusiness(bool includeDisusedBusiness) const
 {
   if (GetEditingLifecycle() == EditingLifecycle::CREATED)
     return false;
@@ -147,7 +147,20 @@ bool EditableMapObject::CanMarkPlaceAsDisused() const
     if (mainTypeStr.starts_with(typePrefix))
       return true;
 
+  if (includeDisusedBusiness && mainTypeStr == "disusedbusiness")
+    return true;
+
   return false;
+}
+
+bool EditableMapObject::CanMarkPlaceAsDisused() const
+{
+  return IsCustomerFacingBusiness(false /* includeDisusedBusiness */);
+}
+
+bool EditableMapObject::CanReplaceBusiness() const
+{
+  return IsCustomerFacingBusiness(true /* includeDisusedBusiness */);
 }
 
 NamesDataSource EditableMapObject::GetNamesDataSource()
@@ -741,12 +754,11 @@ void EditableMapObject::MarkAsCreated(uint32_t type, feature::GeomType geomType,
   m_journal.MarkAsCreated(type, geomType, std::move(mercator));
 }
 
-void EditableMapObject::MarkAsDisused()
+void EditableMapObject::ReplaceBusiness(uint32_t const new_type)
 {
   auto types = GetTypes();
   types.SortBySpec();
   uint32_t old_type = *types.begin();
-  uint32_t new_type = classif().GetTypeByReadableObjectName("disusedbusiness");
   ApplyBusinessReplacement(new_type);
   m_journal.AddBusinessReplacement(old_type, new_type);
 }

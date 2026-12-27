@@ -745,9 +745,8 @@ void XMLFeature::OSMBusinessReplacement(uint32_t old_type, uint32_t new_type)
   }
   else
   {
-    // Add new category tag
-    ASSERT_FAIL("Only marking places as 'disused' is implemented yet. Wrong new_type: " +
-                classif().GetReadableObjectName(new_type));
+    // Add new category tag for business replacement
+    SetOSMTagsForType(new_type);
   }
 }
 

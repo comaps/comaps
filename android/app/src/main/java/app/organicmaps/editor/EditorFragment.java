@@ -4,6 +4,7 @@ import static android.view.View.INVISIBLE;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
@@ -154,6 +155,7 @@ public class EditorFragment extends BaseMwmFragment implements View.OnClickListe
   private final Map<Metadata.MetadataType, View> mDetailsBlocks = new HashMap<>();
   private final Map<Metadata.MetadataType, View> mSocialMediaBlocks = new HashMap<>();
   private MaterialButton mReset;
+  private MaterialButton mReplaced;
   private MaterialButton mDisused;
 
   private EditorHostFragment mParent;
@@ -853,6 +855,8 @@ public class EditorFragment extends BaseMwmFragment implements View.OnClickListe
     osmInfo.setMovementMethod(LinkMovementMethod.getInstance());
     mReset = view.findViewById(R.id.reset);
     mReset.setOnClickListener(this);
+    mReplaced = view.findViewById(R.id.replaced);
+    mReplaced.setOnClickListener(this);
     mDisused = view.findViewById(R.id.disused);
     mDisused.setOnClickListener(this);
 
@@ -924,6 +928,8 @@ public class EditorFragment extends BaseMwmFragment implements View.OnClickListe
       reset();
     else if (id == R.id.disused)
       placeDisused();
+    else if (id == R.id.replaced)
+      businessReplaced();
     else if (id == R.id.block_outdoor_seating)
       mOutdoorSeating.toggle();
   }
@@ -970,10 +976,12 @@ public class EditorFragment extends BaseMwmFragment implements View.OnClickListe
     {
       UiUtils.hide(mReset);
       UiUtils.hide(mDisused);
+      UiUtils.hide(mReplaced);
       return;
     }
 
     mDisused.setVisibility(Editor.nativeCanMarkPlaceAsDisused() ? View.VISIBLE : View.GONE);
+    mReplaced.setVisibility(Editor.nativeCanReplaceBusiness() ? View.VISIBLE : View.GONE);
 
     if (Editor.nativeAreSomeFeatureChangesUploaded())
     {
@@ -1059,6 +1067,14 @@ public class EditorFragment extends BaseMwmFragment implements View.OnClickListe
                            })
         .setNegativeButton(android.R.string.cancel, null)
         .show();
+  }
+
+  private void businessReplaced()
+  {
+    final Intent intent = new Intent(requireContext(), FeatureCategoryActivity.class);
+    intent.putExtra(FeatureCategoryActivity.EXTRA_BUSINESS_REPLACEMENT, true);
+    startActivity(intent);
+    requireActivity().finish();
   }
 
   private void commitPlaceDoesntExist(@NonNull String text)

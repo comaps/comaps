@@ -283,6 +283,12 @@ JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_editor_Editor_nativeCanMarkP
   return g_editableMapObject.CanMarkPlaceAsDisused();
 }
 
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_editor_Editor_nativeCanReplaceBusiness(JNIEnv * env,
+                                                                                              jclass clazz)
+{
+  return g_editableMapObject.CanReplaceBusiness();
+}
+
 JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_editor_Editor_nativeIsPointType(JNIEnv * env, jclass clazz)
 {
   return g_editableMapObject.IsPointType();
@@ -444,6 +450,14 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_editor_Editor_nativeMarkPlaceAsD
 {
   g_framework->NativeFramework()->MarkPlaceAsDisused(g_editableMapObject);
 }
+
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_editor_Editor_nativeReplaceBusiness(JNIEnv * env, jclass,
+                                                                                    jstring new_type_str)
+{
+  auto const new_type = classif().GetTypeByReadableObjectName(jni::ToNativeString(env, new_type_str));
+  g_framework->NativeFramework()->ReplaceBusiness(new_type, g_editableMapObject);
+}
+
 
 JNIEXPORT jobjectArray JNICALL Java_app_organicmaps_sdk_editor_Editor_nativeGetAllCreatableFeatureTypes(JNIEnv * env,
                                                                                                         jclass clazz,

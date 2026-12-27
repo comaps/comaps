@@ -76,7 +76,9 @@ public:
   /// All store/load/valid operations will be via MetadataEntryIFace interface instead of switch-case.
   std::vector<MetadataID> GetEditableProperties() const;
 
+  bool IsCustomerFacingBusiness(bool includeDisusedBusiness = false) const;
   bool CanMarkPlaceAsDisused() const;
+  bool CanReplaceBusiness() const;
 
   /// See comment for NamesDataSource class.
   NamesDataSource GetNamesDataSource();
@@ -141,7 +143,7 @@ public:
   void SetJournal(EditJournal && editJournal);
   EditingLifecycle GetEditingLifecycle() const;
   void MarkAsCreated(uint32_t type, feature::GeomType geomType, m2::PointD mercator);
-  void MarkAsDisused();
+  void ReplaceBusiness(uint32_t const new_type);
   void ClearJournal();
   void ApplyEditsFromJournal(EditJournal const & journal);
   void ApplyJournalEntry(JournalEntry const & entry);

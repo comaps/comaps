@@ -3667,9 +3667,19 @@ void Framework::DeleteFeature(FeatureID const & fid)
 
 void Framework::MarkPlaceAsDisused(osm::EditableMapObject emo)
 {
-  emo.MarkAsDisused();
+  uint32_t new_type = classif().GetTypeByReadableObjectName("disusedbusiness");
+  emo.ReplaceBusiness(new_type);
   osm::Editor::Instance().SaveEditedFeature(emo);
   UpdatePlacePageInfoForCurrentSelection();
+}
+
+void Framework::ReplaceBusiness(uint32_t const new_type, osm::EditableMapObject & emo)
+{
+  emo.ReplaceBusiness(new_type);
+
+  // Update editable properties for new featureType
+  auto const & editor = osm::Editor::Instance();
+  emo.SetEditableProperties(editor.GetEditablePropertiesForTypes(emo.GetTypes()));
 }
 
 osm::NewFeatureCategories Framework::GetEditorCategories() const

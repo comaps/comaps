@@ -440,6 +440,16 @@
         app:strokeColor="@color/base_red"
         android:text="@string/editor_business_vacant_button"/>
     <com.google.android.material.button.MaterialButton
+      android:id="@+id/replaced"
+      style="@style/MwmWidget.M3.Button.Secondary"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center"
+      android:layout_marginBottom="@dimen/margin_quarter"
+      android:textColor="@color/base_red"
+      app:strokeColor="@color/base_red"
+      android:text="@string/editor_replace_business_button"/>
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/reset"
         style="@style/MwmWidget.M3.Button.Secondary"
         android:layout_width="match_parent"

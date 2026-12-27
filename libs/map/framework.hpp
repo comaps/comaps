@@ -911,6 +911,7 @@ public:
   osm::Editor::SaveResult SaveEditedMapObject(osm::EditableMapObject emo);
   void DeleteFeature(FeatureID const & fid);
   void MarkPlaceAsDisused(osm::EditableMapObject emo);
+  void ReplaceBusiness(uint32_t const new_type, osm::EditableMapObject & emo);
   osm::NewFeatureCategories GetEditorCategories() const;
   bool RollBackChanges(FeatureID const & fid);
   void CreateNote(osm::MapObject const & mapObject, osm::Editor::NoteProblemType const type, std::string const & note);

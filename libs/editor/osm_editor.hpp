@@ -154,6 +154,7 @@ public:
   bool RollBackChanges(FeatureID const & fid);
 
   EditableProperties GetEditableProperties(FeatureType & feature) const;
+  EditableProperties GetEditablePropertiesForTypes(feature::TypesHolder const & types) const;
 
   bool HaveMapEditsOrNotesToUpload() const;
   bool HaveMapEditsToUpload(MwmId const & mwmId) const;
@@ -218,7 +219,6 @@ private:
   bool RemoveFeature(FeatureID const & fid);
 
   FeatureID GenerateNewFeatureId(FeaturesContainer const & features, MwmId const & id) const;
-  EditableProperties GetEditablePropertiesForTypes(feature::TypesHolder const & types) const;
 
   bool FillFeatureInfo(FeatureStatus status, editor::XMLFeature const & xml, FeatureID const & fid,
                        FeatureTypeInfo & fti) const;

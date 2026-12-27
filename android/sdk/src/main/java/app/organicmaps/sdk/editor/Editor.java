@@ -105,6 +105,7 @@ public final class Editor
   public static native boolean nativeIsAddressEditable();
   public static native boolean nativeIsNameEditable();
   public static native boolean nativeCanMarkPlaceAsDisused();
+  public static native boolean nativeCanReplaceBusiness();
   public static native boolean nativeIsPointType();
   public static native boolean nativeIsBuilding();
 
@@ -174,6 +175,13 @@ public final class Editor
   public static native void nativePlaceDoesNotExist(@NonNull String comment);
   public static native void nativeRollbackMapObject();
   public static native void nativeMarkPlaceAsDisused();
+
+  public static void replaceBusiness(FeatureCategory new_category)
+  {
+    nativeReplaceBusiness(new_category.getType());
+  }
+
+  public static native void nativeReplaceBusiness(@NonNull String new_type_str);
   public static native void nativeCreateStandaloneNote(double lat, double lon, String text);
 
   /**

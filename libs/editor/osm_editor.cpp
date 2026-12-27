@@ -1225,7 +1225,10 @@ void Editor::UpdateXMLFeatureTags(editor::XMLFeature & feature, std::list<Journa
     {
       BusinessReplacementData const & businessReplacementData = std::get<BusinessReplacementData>(entry.data);
       feature.OSMBusinessReplacement(businessReplacementData.old_type, businessReplacementData.new_type);
-      changeset.AddChangesetTag("info:place_marked_as_disused", "yes");
+      if (classif().GetReadableObjectName(businessReplacementData.new_type) == "disusedbusiness")
+        changeset.AddChangesetTag("info:place_marked_as_disused", "yes");
+      else
+        changeset.AddChangesetTag("info:business_replaced", "yes");
       break;
     }
     }

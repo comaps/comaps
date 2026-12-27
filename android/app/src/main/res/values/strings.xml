@@ -590,6 +590,8 @@
     <string name="editor_mark_business_vacant_title">Mark business as vacant</string>
     <!-- Description in confirmation dialog before marking business as vacant -->
     <string name="editor_mark_business_vacant_description">Use this if the business has moved out and the space is empty and ready for a new tenant.</string>
+    <!-- Button in the editor to replace a business -->
+    <string name="editor_replace_business_button">Replaced by new business</string>
     <!-- Submit change to OSM in the editor -->
     <string name="editor_submit">Submit</string>
     <!-- Phone number error message -->
