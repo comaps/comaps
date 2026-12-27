@@ -106,10 +106,11 @@ android {
         versionCode = rootProject.ext.get("versionCode") as Int
         versionName = rootProject.ext.get("versionName") as String
         applicationId = appId
-        minSdk = providers.gradleProperty("propMinSdkVersion").get().toInt()
-        targetSdk = providers.gradleProperty("propTargetSdkVersion").get().toInt()
         base.archivesName = "${appName.replace(" ", "")}-${defaultConfig.versionCode!!}"
         ndk.debugSymbolLevel = "full"
+        minSdk = providers.gradleProperty("propMinSdkVersion").get().toInt()
+        targetSdk = providers.gradleProperty("propTargetSdkVersion").get().toInt()
+        buildConfigField("int", "NEXT_MIN_SDK", providers.gradleProperty("propNextMinSdkVersion").get())
         buildConfigField("String", "REVIEW_URL", "\"\"")
         buildConfigField("String", "SUPPORT_MAIL", "\"android@comaps.app\"") // Customized in flavors.
         // Non-release variants append this git identifier to the About page version.

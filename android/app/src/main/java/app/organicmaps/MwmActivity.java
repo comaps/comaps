@@ -550,6 +550,10 @@ public class MwmActivity extends BaseMwmFragmentActivity
     initViews(isLaunchByDeepLink);
     updateViewsInsets();
 
+    // Show a notice if the app is running in a deprecated configuration.
+    // If an intent triggers a dialog, that will overwrite the deprecation notice in onRenderingInitializationFinished.
+    showDeprecationNotice();
+
     if (getIntent().getBooleanExtra(EXTRA_UPDATE_THEME, false))
       ThemeSwitcher.INSTANCE.restart(mMapController.isRenderingActive());
 
@@ -2010,6 +2014,33 @@ public class MwmActivity extends BaseMwmFragmentActivity
     if (mLocationErrorDialog != null && mLocationErrorDialog.isShowing())
       mLocationErrorDialog.dismiss();
     mLocationErrorDialog = null;
+  }
+
+  /**
+   * Warn the user if they are running an old Android version.
+   */
+  private void showDeprecationNotice()
+  {
+    // Device is running a recent enough version.
+    if (Build.VERSION.SDK_INT >= BuildConfig.NEXT_MIN_SDK)
+      return;
+
+    // User already acknowledged this deprecation, skip reminder.
+    if (Config.getDeprecationAcceptedSdk() >= BuildConfig.NEXT_MIN_SDK)
+      return;
+
+    dismissAlertDialog();
+    mAlertDialog = new MaterialAlertDialogBuilder(this)
+                       .setTitle(R.string.deprecation_title)
+                       .setMessage(R.string.deprecation_message)
+                       .setCancelable(false)
+                       .setNegativeButton(R.string.deprecation_remind, null)
+                       .setPositiveButton(R.string.deprecation_accept,
+                                          (dlg, which) -> {
+                                            Config.setDeprecationAcceptedSdk(BuildConfig.NEXT_MIN_SDK);
+                                          })
+                       .setOnDismissListener(dialog -> mAlertDialog = null)
+                       .show();
   }
 
   /**

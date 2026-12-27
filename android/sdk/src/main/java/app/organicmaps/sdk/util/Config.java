@@ -34,6 +34,7 @@ public final class Config
   private static final String KEY_DOWNLOADER_AUTO = "AutoDownloadEnabled";
   private static final String KEY_PREF_ZOOM_BUTTONS = "ZoomButtonsEnabled";
   private static final String KEY_PREF_USE_GS = "UseGoogleServices";
+  private static final String KEY_PREF_DEPRECATION_ACCEPTED = "AndroidSdkDeprecationAccepted";
 
   private static final String KEY_MISC_DISCLAIMER_ACCEPTED = "IsDisclaimerApproved";
   private static final String KEY_MISC_TTS_MESSAGE_DELIVERED = "TtsMessageDelivered";
@@ -222,6 +223,16 @@ public final class Config
   public static void setUseGoogleService(boolean use)
   {
     setBool(KEY_PREF_USE_GS, use);
+  }
+
+  public static int getDeprecationAcceptedSdk()
+  {
+    return getInt(KEY_PREF_DEPRECATION_ACCEPTED, 0);
+  }
+
+  public static void setDeprecationAcceptedSdk(int acceptedForSdk)
+  {
+    setInt(KEY_PREF_DEPRECATION_ACCEPTED, acceptedForSdk);
   }
 
   public static boolean isRoutingDisclaimerAccepted()

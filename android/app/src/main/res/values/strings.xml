@@ -1086,4 +1086,8 @@
     <string name="send_report">Send bug report</string>
     <string name="crash_explainer"><![CDATA[An error occurred in CoMaps. Please consider sending a bug report to our developers to help resolve the issue. All bug reports contain your current location and recent search history. Your emailed log file will be handled according to our <a href="https://www.comaps.app/privacy/">privacy policy</a>.]]></string>
     <string name="crash_enable_logging">You can also enable logging so that more information is available next time a crash occurs. Logs will remain on your device until you choose to send them. Logging can be turned back off in CoMaps Settings.</string>
+    <string name="deprecation_title">Your Android version will become unsupported</string>
+    <string name="deprecation_message">An upcoming CoMaps release will require Android 7 or later.\n\nThe app will continue working, but you need to update Android to receive new versions.\n\nIf your device no longer receives official Android updates, you may be able to install an unofficial update ("custom ROM") to extend the lifetime of your hardware.</string>
+    <string name="deprecation_accept">Dismiss forever</string>
+    <string name="deprecation_remind">Remind me later</string>
 </resources>
