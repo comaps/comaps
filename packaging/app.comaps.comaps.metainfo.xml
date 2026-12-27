@@ -131,7 +131,7 @@
 
 
   <releases>
-    <release version="2026.12.29" date="2026-12-29">
+    <release version="2026.12.27" date="2026-12-27">
      <url type="details">https://comaps.app/latest/</url>
      <description><ul>
 <li>Add indoor maps: view shops and rooms inside supported buildings</li>
