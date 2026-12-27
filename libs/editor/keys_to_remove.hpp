@@ -5,7 +5,9 @@
 // Keys that should be removed when a place in OSM is replaced, copied from
 // https://github.com/mnalis/StreetComplete-taginfo-categorize/blob/master/sc_to_remove.txt
 
-// Changes to the list: don't remove 'wheelchair' and addresses in the 'contact:' style; do not re-add 'check_date'.
+// Changes to the list:
+// -don't remove 'wheelchair' and addresses in the 'contact:' style
+// -remove 'check_date:opening_hours'
 
 inline constexpr std::string_view kKeysToRemove[] = {
     "shop_?[1-9]?(:.*)?",
@@ -96,6 +98,8 @@ inline constexpr std::string_view kKeysToRemove[] = {
     "not:.*",
     "damage",
     "created_by",
+    "check_date",
+    "check_date:opening_hours",
     "opening_date",
     "last_checked",
     "checked_exists:date",
