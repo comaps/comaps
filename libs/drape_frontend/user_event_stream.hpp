@@ -162,7 +162,7 @@ class SetCenterEvent : public UserEvent
 {
 public:
   SetCenterEvent(m2::PointD const & center, int zoom, bool isAnim, bool trackVisibleViewport,
-                 TAnimationCreator const & parallelAnimCreator)
+                 TAnimationCreator const & parallelAnimCreator, bool centerAtCrosshairs = false)
     : m_center(center)
     , m_zoom(zoom)
     , m_scaleFactor(0.0)
@@ -171,6 +171,7 @@ public:
     , m_isAnim(isAnim)
     , m_trackVisibleViewport(trackVisibleViewport)
     , m_parallelAnimCreator(parallelAnimCreator)
+    , m_centerAtCrosshairs(centerAtCrosshairs)
   {}
 
   SetCenterEvent(m2::PointD const & center, int zoom, double angle, bool isAnim, bool trackVisibleViewport,
@@ -207,6 +208,7 @@ public:
   bool IsAnim() const { return m_isAnim; }
   bool TrackVisibleViewport() const { return m_trackVisibleViewport; }
   TAnimationCreator const & GetParallelAnimCreator() const { return m_parallelAnimCreator; }
+  bool CenterAtCrosshairs() const { return m_centerAtCrosshairs; }
 
 private:
   m2::PointD m_center;   // center point in mercator
@@ -218,6 +220,7 @@ private:
   bool m_isAnim;
   bool m_trackVisibleViewport;
   TAnimationCreator m_parallelAnimCreator;
+  bool m_centerAtCrosshairs = false;
 };
 
 class SetRectEvent : public UserEvent

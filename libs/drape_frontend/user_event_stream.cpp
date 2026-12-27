@@ -427,12 +427,15 @@ bool UserEventStream::OnSetCenter(ref_ptr<SetCenterEvent> centerEvent)
   }
 
   ScreenBase screen = GetCurrentScreen();
+  auto const targetPixel = centerEvent->CenterAtCrosshairs()
+                           ? screen.PixelRectIn3d().Center()
+                           : m_visibleViewport.Center();
 
   if (zoom != kDoNotChangeZoom)
   {
     double const angle = centerEvent->HasAngle() ? centerEvent->GetAngle() : screen.GetAngle();
     screen.SetFromParams(center, angle, GetScreenScale(zoom));
-    screen.MatchGandP3d(center, m_visibleViewport.Center());
+    screen.MatchGandP3d(center, targetPixel);
   }
   else if (scaleFactor > 0.0)
   {
@@ -444,7 +447,7 @@ bool UserEventStream::OnSetCenter(ref_ptr<SetCenterEvent> centerEvent)
     GetTargetScreen(screen);
     if (centerEvent->HasAngle())
       screen.SetAngle(centerEvent->GetAngle());
-    screen.MatchGandP3d(center, m_visibleViewport.Center());
+    screen.MatchGandP3d(center, targetPixel);
   }
 
   ShrinkAndScaleInto(screen, df::GetWorldRect());
