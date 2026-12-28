@@ -102,6 +102,14 @@ _VENV_PIP_PYTHON=python3
 if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" ]]; then
   _VENV_PIP_PYTHON=python
 fi
+
+if ! "$_VENV_PIP_PYTHON" -m pip install -q "$_VENV_PROTOBUF_SPEC"; then
+  if ! "$_VENV_PIP_PYTHON" -m ensurepip; then
+    echo "ERROR: failed to install pip into the venv" >&2
+    _venv_cleanup
+    return 1 2>/dev/null || true
+  fi
+fi
 if ! "$_VENV_PIP_PYTHON" -m pip install -q "$_VENV_PROTOBUF_SPEC"; then
   echo "ERROR: failed to install $_VENV_PROTOBUF_SPEC into the venv" >&2
   _venv_cleanup
