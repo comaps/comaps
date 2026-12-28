@@ -1589,3 +1589,11 @@
 "type.aerialway.zip_line" = "Zip Line";
 "type.highway.escape" = "Emergency Escape Lane";
 "type.landuse.industrial.scrap_yard" = "Збір металобрухту";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
+"type.highway.corridor" = "Corridor";

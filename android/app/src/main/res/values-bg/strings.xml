@@ -78,7 +78,7 @@
     <!-- Add Bookmark dialog/Bookmark list; Bookmarks dialog/Bookmark list cell. -->
     <string name="list">Списък</string>
     <!-- Settings button in system menu -->
-    <string name="settings">Настройки</string>
+    <string name="settings">Отвори настройки</string>
     <!-- Header of settings activity where user defines storage path -->
     <string name="maps_storage">Запаметяване на карти в</string>
     <!-- Detailed description of Maps Storage settings button -->

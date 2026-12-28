@@ -1016,7 +1016,7 @@
     <string name="type.cuisine.sushi">Sushi</string>
     <string name="type.cuisine.tapas">Tapes</string>
     <string name="type.cuisine.thai">Tailandès</string>
-    <string name="type.cuisine.vegan">Vegana</string>
+    <string name="type.cuisine.vegan">Opcions veganes</string>
     <string name="type.cuisine.vegetarian">Vegetariana</string>
     <string name="type.emergency.fire_hydrant">Boca d\'incendis</string>
     <string name="type.entrance">Entrada</string>
@@ -1533,4 +1533,12 @@
     <string name="type.aerialway.t.bar">Telesquí d\'àncora</string>
     <string name="type.piste_type.downhill.advanced">Pista d\'esquí alpí de nivell avançat</string>
     <string name="type.landuse.industrial.scrap_yard">Desballestament</string>
+    <string name="type.indoor">Interior</string>
+    <string name="type.indoor.area">Àrea</string>
+    <string name="type.indoor.corridor">Corredor</string>
+    <string name="type.indoor.door">Porta</string>
+    <string name="type.indoor.level">Nivell</string>
+    <string name="type.indoor.room">Habitació</string>
+    <string name="type.indoor.wall">Paret</string>
+    <string name="type.highway.corridor">Corredor</string>
 </resources>

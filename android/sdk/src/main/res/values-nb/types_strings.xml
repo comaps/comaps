@@ -189,7 +189,7 @@
     <string name="type.building.has_parts">Bygning</string>
     <string name="type.building_part">Bygning</string>
     <string name="type.building.garage">Garasje</string>
-    <string name="type.building.train_station">Stasjonsbygningen</string>
+    <string name="type.building.train_station">Stasjonsbygning</string>
     <string name="type.cemetery.grave">Grav</string>
     <string name="type.craft">Håndverk</string>
     <string name="type.craft.beekeeper">Birøkter</string>
@@ -1453,4 +1453,12 @@
     <string name="type.cuisine.vegetarian_only">Kun vegetarisk</string>
     <string name="type.cuisine.vegan_only">Kun vegansk</string>
     <string name="type.amenity.fast_food.cafeteria">Kafeteria</string>
+    <string name="type.indoor">Innendørs</string>
+    <string name="type.indoor.area">Område</string>
+    <string name="type.indoor.door">Dør</string>
+    <string name="type.indoor.room">Rom</string>
+    <string name="type.indoor.wall">Vegg</string>
+    <string name="type.indoor.level">Etasje</string>
+    <string name="type.indoor.corridor">Gang</string>
+    <string name="type.building.abandoned">Forlatt bygning</string>
 </resources>

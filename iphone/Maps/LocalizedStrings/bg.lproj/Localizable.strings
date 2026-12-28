@@ -58,7 +58,7 @@
 /* Editor title above street and house number, duplicates [type.building.address] in types_strings.txt */
 "address" = "Адрес";
 /* Settings button in system menu */
-"settings" = "Настройки";
+"settings" = "Отвори настройки";
 /* Measurement units title in settings activity */
 "measurement_units" = "Мерни единици";
 /* Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! */

@@ -101,7 +101,7 @@
     <!-- Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! -->
     <string name="category_eat">On menjar</string>
     <!-- Search category for grocery stores; any changes should be duplicated in categories.txt @category_food! -->
-    <string name="category_food">Ultramarins</string>
+    <string name="category_food">Queviures</string>
     <!-- Search category for public transport; any changes should be duplicated in categories.txt @category_transport! -->
     <string name="category_transport">Transport</string>
     <!-- Search category for fuel stations; any changes should be duplicated in categories.txt @category_fuel! -->
@@ -529,7 +529,7 @@
     <string name="mobile_data_option_not_today">No utilitzar-ne avui</string>
     <string name="mobile_data">Dades mòbils</string>
     <!-- NOTE to translators: please synchronize your translation with the English one. -->
-    <string name="mobile_data_description">Calen dades mòbils per a les notificacions d\'actualitzacions del mapa, penjar edicions i enllaçar a webs de valoracions</string>
+    <string name="mobile_data_description">Calen dades mòbils per a les notificacions d\'actualitzacions del mapa, penjar edicions i enllaçar a webs de ressenyes</string>
     <string name="mobile_data_option_never">Mai</string>
     <string name="mobile_data_option_ask">Demanar-ho sempre</string>
     <string name="traffic_update_maps_text">Per a mostrar les dades de trànsit, els mapes han d\'estar actualitzats</string>
@@ -1013,4 +1013,5 @@
     <string name="send_report">Enviar l\'informe d\'error</string>
     <string name="crash_explainer"><![CDATA[S\'ha produït un error a CoMaps. Per resoldre el problema, ens ajudaria molt si poguessis enviar un informe d\'errors als nostres desenvolupadors. Tots els informes d\'errors contenen la teva ubicació actual i l\'historial de cerca recent. L\'informe enviat per correu electrònic es gestionarà d\'acord amb les nostres <a href="https://www.comaps.app/ca/privacy/">normes de privadesa</a>.]]></string>
     <string name="crash_enable_logging">També pots activar el registre per tal que hi hagi més informació disponible la propera vegada que es produeixi un error. Els registres romandran al dispositiu fins que decideixis enviar-los. Pots tornar a desactivar el registre a la configuració de CoMaps.</string>
+    <string name="pref_indoor_mapping_title">Mostra habitacions d\'interior</string>
 </resources>

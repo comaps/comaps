@@ -60,7 +60,7 @@
 /* Settings button in system menu */
 "settings" = "Instellingen";
 /* Measurement units title in settings activity */
-"measurement_units" = "Eenheid van afstand";
+"measurement_units" = "Afstandseenheid";
 /* Search category for cafes, bars, restaurants; any changes should be duplicated in categories.txt @category_eat! */
 "category_eat" = "Eetgelegenheden";
 /* Search category for grocery stores; any changes should be duplicated in categories.txt @category_food! */
@@ -633,7 +633,7 @@
 "speedcams_alert_title" = "Flitspalen";
 "place_description_title" = "Plaatsbeschrijving";
 /* "Speed cameras" settings menu option (should be short! no more than 47-50 chars) to warn a driver if there is a risk of exceeding the speed limit */
-"pref_tts_speedcams_auto" = "Waarschuw bij overschrijden snelheidslimiet";
+"pref_tts_speedcams_auto" = "Waarschuwen bij overschrijden maximumsnelheid";
 /* Speed camera settings menu option - Always warn (about speedcams) */
 "pref_tts_speedcams_always" = "Waarschuw altijd";
 /* Speed camera settings menu option - Never warn (about speedcams) */

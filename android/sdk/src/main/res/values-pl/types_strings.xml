@@ -1574,4 +1574,12 @@
     <string name="type.cuisine.vegan_only">Tylko produkty wegańskie</string>
     <string name="type.cuisine.vegetarian_only">Tylko produkty wegetariańskie</string>
     <string name="type.shop.games">Sklep z grami planszowymi</string>
+    <string name="type.amenity.music_venue">Miejsce koncertów</string>
+    <string name="type.indoor">Wewnątrz</string>
+    <string name="type.indoor.area">Obszar</string>
+    <string name="type.indoor.corridor">Korytarz</string>
+    <string name="type.indoor.door">Drzwi</string>
+    <string name="type.indoor.level">Poziom</string>
+    <string name="type.indoor.room">Pokój / Pomieszczenie</string>
+    <string name="type.indoor.wall">Ściana</string>
 </resources>

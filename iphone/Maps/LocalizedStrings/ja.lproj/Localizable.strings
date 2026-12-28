@@ -10,7 +10,7 @@
 /* Title of offline maps explanation */
 "offline_explanation_title" = "Offline Maps";
 /* Text of offline maps explanation */
-"offline_explanation_text" = "A map needs to be downloaded to view and navigate the area.\nDownload maps for areas you want to travel.";
+"offline_explanation_text" = "そのエリアを表示あるいは移動するには、マップをダウンロードする必要があります。.\n訪れたいエリアのマップをダウンロードしてください。";
 /* Choose measurement on first launch alert - choose metric system button */
 "kilometres" = "キロメートル";
 /* Leave Review dialog - Review button */
@@ -388,7 +388,7 @@
 "existence_confirmed_time_ago" = "Existence confirmed %@";
 "hours_confirmed_time_ago" = "Confirmed %@";
 /* Place Page opening hours text */
-"closed_now" = "現在閉店";
+"closed_now" = "営業時間外";
 /* Place Page opening hours text */
 "daily" = "毎日";
 "twentyfour_seven" = "昼と夜";
@@ -533,7 +533,7 @@
 "editor_remove_place_message" = "追加された場所を削除しますか？";
 "editor_remove_place_button" = "削除";
 "editor_place_doesnt_exist" = "場所が存在しません";
-"editor_place_doesnt_exist_description" = "Describe what the place looks like now to send an error note to the OpenStreetMap community";
+"editor_place_doesnt_exist_description" = "OpenStreetMapコミュニティーに誤りを報告するメモを送るため、この場所が現在どうなっているかを説明してください";
 "text_more_button" = "…続き";
 /* Phone number error message */
 "error_enter_correct_phone" = "正しい電話番号を入力してください";
@@ -602,7 +602,7 @@
 "bookmark_lists_show_all" = "すべて表示";
 "bookmarks_create_new_group" = "新しいリストを作成する";
 /* Bookmark categories screen, button that opens folder selection dialog to import KML/KMZ/GPX/KMB files */
-"bookmarks_import" = "ブックマークとトラックをインポートする";
+"bookmarks_import" = "お気に入りとトラックをインポートする";
 "downloader_hide_screen" = "画面を非表示";
 "downloader_percent" = "%@ (%@ / %@)";
 "downloader_process" = "%@ をダウンロードしています…";
@@ -649,9 +649,9 @@
 "avoid_tolls" = "有料道路を避ける";
 /* Recommended length for CarPlay and Android Auto is around 25-27 characters */
 "avoid_unpaved" = "未舗装道路を使わない";
-"avoid_paved" = "Avoid paved roads";
+"avoid_paved" = "舗装路を使わない";
 /* Recommended length for CarPlay and Android Auto is around 25-27 characters */
-"avoid_steps" = "Avoid stairs";
+"avoid_steps" = "階段を避ける";
 "avoid_ferry" = "フェリーを利用しない";
 "avoid_motorways" = "高速道路を避ける";
 "unable_to_calc_alert_title" = "ルートを計算できません";
@@ -894,8 +894,8 @@
 "zoom_out" = "Zoom out";
 "record_track" = "Record Track";
 "recording_track" = "Recording Track";
-"bookmarks_text_placement_title" = "Show names of favorites on map";
-"pref_font_size" = "Font size for map labels";
+"bookmarks_text_placement_title" = "マップ上にお気に入りの名前を表示する";
+"pref_font_size" = "地図上のフォントサイズ";
 "font_size" = "Font size";
 "mode_options_accessibility_hint" = "Shows options for this mode";
 "stars_5" = "5-star";

@@ -1589,3 +1589,11 @@
 "type.aerialway.zip_line" = "Glitkablo";
 "type.highway.escape" = "Krizhaltdeklivo";
 "type.landuse.industrial.scrap_yard" = "Metalrubejo";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
+"type.highway.corridor" = "Corridor";

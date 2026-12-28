@@ -341,7 +341,7 @@
     <string name="type.cuisine.tea">Té</string>
     <string name="type.cuisine.thai">Tailandesa</string>
     <string name="type.cuisine.turkish">Turca</string>
-    <string name="type.cuisine.vegan">Vegana</string>
+    <string name="type.cuisine.vegan">Opciones veganas</string>
     <string name="type.cuisine.vegetarian">Opciones para vegetarianos</string>
     <string name="type.cuisine.vietnamese">Vietnamita</string>
     <string name="type.emergency">Emergencia</string>
@@ -1592,4 +1592,11 @@
     <string name="type.highway.escape">Rampa de frenado</string>
     <string name="type.aeroway.gate">Puerta de embarque</string>
     <string name="type.club.surf_life_saving">Socorristas voluntarios de surf</string>
+    <string name="type.indoor">Interior</string>
+    <string name="type.indoor.area">Área</string>
+    <string name="type.indoor.corridor">Corredor</string>
+    <string name="type.indoor.door">Puerta</string>
+    <string name="type.indoor.level">Nivel</string>
+    <string name="type.indoor.room">Habitación</string>
+    <string name="type.indoor.wall">Pared</string>
 </resources>

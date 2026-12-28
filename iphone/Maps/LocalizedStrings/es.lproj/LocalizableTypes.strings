@@ -365,7 +365,7 @@
 "type.cuisine.tea" = "Té";
 "type.cuisine.thai" = "Tailandesa";
 "type.cuisine.turkish" = "Turca";
-"type.cuisine.vegan" = "Vegana";
+"type.cuisine.vegan" = "Opciones veganas";
 "type.cuisine.vegetarian" = "Opciones para vegetarianos";
 "type.cuisine.vietnamese" = "Vietnamita";
 "type.emergency" = "Emergencia";
@@ -1589,3 +1589,11 @@
 "type.aerialway.zip_line" = "Tirolina";
 "type.highway.escape" = "Rampa de frenado";
 "type.landuse.industrial.scrap_yard" = "Scrap Yard";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
+"type.highway.corridor" = "Corridor";

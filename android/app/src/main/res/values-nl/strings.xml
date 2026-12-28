@@ -96,7 +96,7 @@
     <!-- Ask user to wait several minutes (some long process in modal dialog). -->
     <string name="wait_several_minutes">Dit kan enkele minuten duren. \nEven geduld…</string>
     <!-- Measurement units title in settings activity -->
-    <string name="measurement_units">Eenheid van afstand</string>
+    <string name="measurement_units">Afstandseenheid</string>
     <!-- Detailed description of Measurement Units settings button -->
     <string name="measurement_units_summary">Kies tussen kilometers en mijlen</string>
     <!-- SECTION: Search categories -->
@@ -605,7 +605,7 @@
     <!-- this text will be shown in application notification preferences opposite checkbox which enable/disable downloader notifications. Devices on Android 8+ are affected. -->
     <string name="notification_channel_downloader">Kaartdownloader</string>
     <!-- "Speed cameras" settings menu option (should be short! no more than 47-50 chars) to warn a driver if there is a risk of exceeding the speed limit -->
-    <string name="pref_tts_speedcams_auto">Waarschuw bij overschrijden snelheidslimiet</string>
+    <string name="pref_tts_speedcams_auto">Waarschuwen bij overschrijden maximumsnelheid</string>
     <!-- Speed camera settings menu option - Always warn (about speedcams) -->
     <string name="pref_tts_speedcams_always">Waarschuw altijd</string>
     <!-- Speed camera settings menu option - Never warn (about speedcams) -->
@@ -912,7 +912,7 @@
     <string name="pref_maplanguage_local">Plaatselijke taal</string>
     <string name="location_privacy_info">Apps ontvangen locatiegegevens van de locatiedienst van je besturingssysteem, die deze gegevens kan delen met Google en/of de leverancier van je apparaat. Gebruik een privacyvriendelijk Android-besturingssysteem om dit te voorkomen.</string>
     <string name="location_privacy">Privacy van locatie</string>
-    <string name="pref_speedlimit_title">Snelheidslimieten tonen</string>
+    <string name="pref_speedlimit_title">Maximumsnelheid weergeven</string>
     <string name="rooms">%s kamers</string>
     <string name="mb_downloaded">%1$d MB / %2$d MB</string>
     <string name="invalid_route">Ongeldige route</string>
@@ -964,7 +964,7 @@
     <string name="capacity_charging_no">Geen plaatsen met laders</string>
     <string name="prefs_group_route_summary">Eenheden, gesproken aanwijzingen, route-instellingen</string>
     <string name="prefs_group_privacy_summary">Zoekgeschiedenis</string>
-    <string name="prefs_group_power_summary">Scherm-time-out, mobiele gegevens</string>
+    <string name="prefs_group_power_summary">Schermuitschakeling, mobiel internet</string>
     <string name="permission_read_navigation_label">CoMaps-navigatiegegevens lezen</string>
     <string name="permission_read_navigation_description">lees live navigatie-informatie, zoals aankomende bochten of de naam van de weg waarop je je bevindt</string>
     <string name="prefs_group_map_appearance">Kaartuiterlijk</string>

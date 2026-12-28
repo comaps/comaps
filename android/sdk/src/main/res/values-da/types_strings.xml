@@ -1594,5 +1594,5 @@
     <string name="type.indoor.door">Dør</string>
     <string name="type.indoor.level">Etage</string>
     <string name="type.highway.corridor">Passage</string>
-    <string name="type.indoor.wall">Mur</string>
+    <string name="type.indoor.wall">Væg</string>
 </resources>

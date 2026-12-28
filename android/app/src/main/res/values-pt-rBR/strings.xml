@@ -986,4 +986,5 @@
     <string name="send_report">Enviar relatório de erro</string>
     <string name="crash_explainer"><![CDATA[Ocorreu um erro no CoMaps. Considere enviar um relatório de erro aos nossos desenvolvedores para ajudar a solucionar o problema. Todos os relatórios de erro contêm sua localização atual e seu histórico de pesquisas recentes. O arquivo de registro enviado por e-mail será tratado de acordo com nossa <a href="https://www.comaps.app/pt-BR/privacy/">política de privacidade</a>.]]></string>
     <string name="crash_enable_logging">Você também pode ativar os registros de execução para que mais informações fiquem disponíveis na próxima vez que ocorrer uma falha. Os registros permanecerão no seu dispositivo até que você decida enviá-los. Os registros de execução podem ser desativados novamente nas configurações do CoMaps.</string>
+    <string name="pref_indoor_mapping_title">Mostrar salas internas</string>
 </resources>

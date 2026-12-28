@@ -1496,3 +1496,11 @@
 "type.landuse.brownfield" = "Brownfield";
 "type.place.city" = "City";
 "type.amenity.parking_entrance.permissive" = "Parking Entrance";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
+"type.highway.corridor" = "Corridor";

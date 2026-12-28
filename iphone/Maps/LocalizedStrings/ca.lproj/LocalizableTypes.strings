@@ -366,7 +366,7 @@
 "type.cuisine.tea" = "Te";
 "type.cuisine.thai" = "Tailandès";
 "type.cuisine.turkish" = "Turca";
-"type.cuisine.vegan" = "Vegana";
+"type.cuisine.vegan" = "Opcions veganes";
 "type.cuisine.vegetarian" = "Vegetariana";
 "type.cuisine.vietnamese" = "Vietnamita";
 "type.emergency" = "Emergències";
@@ -1588,3 +1588,11 @@
 "type.highway.escape" = "Zona de frenada d'emergència";
 "type.piste_type.downhill.advanced" = "Pista d'esquí alpí de nivell avançat";
 "type.landuse.industrial.scrap_yard" = "Desballestament";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
+"type.highway.corridor" = "Corridor";

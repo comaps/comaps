@@ -1581,4 +1581,12 @@
     <string name="type.highway.escape">Área de escape</string>
     <string name="type.aerialway.zip_line">Tirolesa</string>
     <string name="type.landuse.industrial.scrap_yard">Ferro-velho</string>
+    <string name="type.indoor">Interior</string>
+    <string name="type.indoor.area">Área</string>
+    <string name="type.indoor.corridor">Corredor</string>
+    <string name="type.indoor.door">Porta</string>
+    <string name="type.indoor.level">Andar</string>
+    <string name="type.indoor.room">Sala</string>
+    <string name="type.indoor.wall">Parede</string>
+    <string name="type.highway.corridor">Corredor</string>
 </resources>

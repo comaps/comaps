@@ -562,11 +562,11 @@
     <string name="bookmark_lists_hide_all">すべて非表示</string>
     <string name="bookmark_lists_show_all">すべて表示</string>
     <plurals name="bookmarks_places">
-        <item quantity="other">%d個のブックマーク</item>
+        <item quantity="other">%d個のお気に入り</item>
     </plurals>
     <string name="bookmarks_create_new_group">新しいリストを作成する</string>
     <!-- Bookmark categories screen, button that opens folder selection dialog to import KML/KMZ/GPX/KMB files -->
-    <string name="bookmarks_import">ブックマークとトラックをインポートする</string>
+    <string name="bookmarks_import">お気に入りとトラックをインポートする</string>
     <string name="bookmarks_error_message_share_general">エラーのため共有できません</string>
     <string name="bookmarks_error_title_share_empty">共有エラー</string>
     <string name="bookmarks_error_message_share_empty">空のリストは共有できません</string>
@@ -646,7 +646,7 @@
     <!-- max. 10 symbols, both iOS and Android -->
     <string name="sort">並べ替え…</string>
     <!-- Android, title, max 20-22 symbols -->
-    <string name="sort_bookmarks">ブックマークの並べ替え</string>
+    <string name="sort_bookmarks">お気に入りの並べ替え</string>
     <!-- Android -->
     <string name="by_default">デフォルトで</string>
     <!-- Android -->
@@ -794,7 +794,7 @@
     <!-- Title for the "Stop Without Saving" action for the alert when saving a track recording. -->
     <string name="continue_recording">録画を続ける</string>
     <!-- Title for the alert when saving a track recording. -->
-    <string name="track_recording_alert_title">ブックマークとトラックに保存しますか？</string>
+    <string name="track_recording_alert_title">お気に入りとトラックに保存しますか？</string>
     <!-- Message for the toast when saving the track recording is finished but nothing to save. -->
     <string name="track_recording_toast_nothing_to_save">ルートが空です - 保存するものがありません</string>
     <!-- Error message when there are no File Manager apps installed to select a folder when importing Bookmarks and Tracks -->
@@ -818,7 +818,7 @@
     <string name="pref_left_button_disable">無効にする</string>
     <string name="vehicle">車両</string>
     <string name="pedestrian">歩行者</string>
-    <string name="bookmark_color">ブックマークの色</string>
+    <string name="bookmark_color">お気に入りの色</string>
     <string name="editor_building_levels">階数（一階を含む、屋根を除く）</string>
     <string name="editor_level">階数（0は一階）</string>
     <string name="error_enter_correct_level">有効な階数を入力してください</string>
@@ -827,7 +827,7 @@
     <string name="ruler">ルーラー</string>
     <string name="clear">クリア</string>
     <string name="panoramax">Panoramax 写真</string>
-    <string name="pref_backup_title">ブックマークとバックアップのバックアップ</string>
+    <string name="pref_backup_title">お気に入りのバックアップ</string>
     <string name="downloader_check_updates_button">アップデートを確認</string>
     <string name="downloader_check_updates_updated">アップデートが利用可能</string>
     <string name="downloader_check_updates_no_updates">すでに最新版です</string>
@@ -860,4 +860,53 @@
     <string name="download_resources_custom_url_summary_none">未設定</string>
     <string name="closes_at">%sに閉店</string>
     <string name="opens_at">%sに開店</string>
+    <string name="editor_place_doesnt_exist_description">OpenStreetMapコミュニティーに誤りを報告するメモを送るため、この場所が現在どうなっているかを説明してください</string>
+    <string name="place_page_map_too_old_title">マップデータが古くなっています</string>
+    <string name="place_page_map_too_old_description">現在のマップデータはかなり古くなっているため、マップをアップデートしてください。</string>
+    <string name="place_page_app_too_old_description">現在のマップデータはかなり古くなっているため、CoMpasアプリをアップデートしてください。</string>
+    <string name="place_page_update_too_old_map">マップ領域をアップデート</string>
+    <string name="place_page_too_old_to_edit">マップデータが古すぎるため、OpenStreetMapの編集機能は利用できません。</string>
+    <string name="osm_note_hint">または、OpenStreetMapコミュニティーにメモを残して、ほかの人にこの場所の追加や修正をしてもらうこともできます。</string>
+    <string name="osm_note_toast">メモはOpenStreetMapに送信されます</string>
+    <string name="pref_font_size">地図上のフォントサイズ</string>
+    <string name="decrease_font_size">地図上のフォントサイズを小さくする</string>
+    <string name="prefs_speed_cameras_information">自動速度違反取締装置の警告が法律で禁止されている国では、この警告機能は無効になります。</string>
+    <string name="power_management">電力管理</string>
+    <string name="prefs_group_power_summary">画面自動消灯、モバイルデータ</string>
+    <string name="bookmarks_text_placement_title">マップ上にお気に入りの名前を表示する</string>
+    <string name="avoid_steps">階段を避ける</string>
+    <string name="avoid_paved">舗装路を使わない</string>
+    <string name="population">人口：%s</string>
+    <string name="sort_categories">リストの並べ替え</string>
+    <string name="pref_backup_summary">デバイス内のフォルダーに自動的にバックアップする</string>
+    <string name="pref_backup_now_title">今すぐバックアップ</string>
+    <string name="pref_backup_now_summary">直ちにバックアップを作成してください</string>
+    <string name="pref_backup_now_summary_progress">バックアップ中…</string>
+    <string name="pref_backup_now_summary_ok">バックアップが正常に完了しました</string>
+    <string name="pref_backup_now_summary_empty_lists">お気に入りがありません</string>
+    <string name="pref_backup_now_summary_failed">バックアップに失敗しました</string>
+    <string name="pref_backup_now_summary_folder_unavailable">バックアップフォルダーが利用できません</string>
+    <string name="pref_backup_status_summary_success">前回の正常なバックアップ</string>
+    <string name="pref_backup_location_title">バックアップ場所</string>
+    <string name="pref_backup_location_summary_initial">まずフォルダーを選択し、権限を付与してください</string>
+    <string name="pref_backup_history_title">保持するバックアップの数</string>
+    <string name="pref_backup_interval_title">自動バックアップ</string>
+    <string name="backup_interval_every_day">毎日</string>
+    <string name="backup_interval_every_week">毎週</string>
+    <string name="backup_interval_manual_only">オフ(手動のみ)</string>
+    <string name="dialog_report_error_missing_folder">選択されたバックアップ先は利用できないか、書き込みができません。別の場所を選択してください。</string>
+    <string name="dialog_report_error_with_logs">エラーレポートをお送りください:\n - 「設定」から「高度な設定」を選択します\n - 「ログを有効化」を有効にします\n - 問題を再現させます\n - 「CoMapsについて」画面の「バグを報告」ボタンをタップし、メールまたはチャットで送信します\n - 「ログを有効化」を無効に戻します</string>
+    <string name="closed_now">営業時間外</string>
+    <string name="open_now">営業中</string>
+    <string name="delete_track_dialog_title">%sを削除しますか?</string>
+    <string name="share_track">トラックを共有</string>
+    <string name="pref_indoor_mapping_title">室内の部屋を表示する</string>
+    <string name="location_privacy_info">アプリはOSの位置情報サービスから位置情報を受け取りますが、このサービスによって、お使いの端末の位置情報がGoogleや端末メーカーと共有される場合があります。これを避けるには、プライバシー保護を重視したAndroid OSを使用してください。</string>
+    <string name="offline_explanation_text">そのエリアを表示あるいは移動するには、マップをダウンロードする必要があります。.\n訪れたいエリアのマップをダウンロードしてください。</string>
+    <string name="pref_aa_support_summary_yes">アプリはGoogle Playからインストールされており、車内で利用できます。</string>
+    <string name="pref_aa_support_summary_no">このアプリはGoogle Playからインストールされていないため、車内で利用できません。詳細は「CoMapsについて」画面の「よくある質問」(FAQ)をご確認ください。</string>
+    <string name="pref_enable_auto_reroute_description">この機能を有効にすると、設定したルートから外れた際に、新しいルートが自動的に作成されます。</string>
+    <string name="permission_read_navigation_description">次の曲がり角や現在通っている道路名など、リアルタイムのナビゲーション情報を読み取る</string>
+    <string name="crash_explainer"><![CDATA[CoMapsでエラーが発生しました。問題解決のため、開発チームへのバグ報告の送信をご検討ください。バグ報告には、現在地と最近の検索履歴が含まれます。メールでお送りいただいたログファイルは、当社の<a href="https://www.comaps.app/privacy/">プライバシーポリシー</a>に従って取り扱われます。]]></string>
+    <string name="crash_enable_logging">ログを有効化しておくと、次回クラッシュが発生した際により多くの情報を確認できるようになります。ログは、送信を選択するまでデバイス上に保存されます。有効化したログは、CoMapsの設定からいつでも無効にできます。</string>
 </resources>

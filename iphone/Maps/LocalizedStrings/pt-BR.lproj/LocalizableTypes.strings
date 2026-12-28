@@ -1589,3 +1589,11 @@
 "type.aerialway.zip_line" = "Tirolesa";
 "type.highway.escape" = "Área de escape";
 "type.landuse.industrial.scrap_yard" = "Ferro-velho";
+"type.indoor" = "Interior";
+"type.indoor.area" = "Área";
+"type.indoor.corridor" = "Corredor";
+"type.indoor.door" = "Porta";
+"type.indoor.level" = "Andar";
+"type.indoor.room" = "Sala";
+"type.indoor.wall" = "Parede";
+"type.highway.corridor" = "Corredor";

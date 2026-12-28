@@ -1553,7 +1553,7 @@
 "type.shop.games" = "Sklep z grami planszowymi";
 "type.amenity.fast_food.cafeteria" = "Kafeteria";
 "type.shop.swimming_pool" = "Swimming Pool Shop";
-"type.amenity.music_venue" = "Music Venue";
+"type.amenity.music_venue" = "Miejsce koncertów";
 "type.cuisine.vegetarian_only" = "Tylko produkty wegetariańskie";
 "type.amenity.research_institute" = "Instytut badawczy";
 "type.cuisine.vegan_only" = "Tylko produkty wegańskie";
@@ -1589,3 +1589,11 @@
 "type.aerialway.zip_line" = "Zip Line";
 "type.highway.escape" = "Emergency Escape Lane";
 "type.landuse.industrial.scrap_yard" = "Scrap Yard";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
+"type.highway.corridor" = "Corridor";

@@ -1589,3 +1589,11 @@
 "type.aerialway.zip_line" = "Trosslaskumine";
 "type.highway.escape" = "Pidurdusrada hädaolukorras";
 "type.landuse.industrial.scrap_yard" = "Vanametalli kogumiskoht";
+"type.indoor" = "Indoor";
+"type.indoor.area" = "Area";
+"type.indoor.corridor" = "Corridor";
+"type.indoor.door" = "Door";
+"type.indoor.level" = "Level";
+"type.indoor.room" = "Room";
+"type.indoor.wall" = "Wall";
+"type.highway.corridor" = "Corridor";
