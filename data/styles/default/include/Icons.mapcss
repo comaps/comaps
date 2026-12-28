@@ -2095,6 +2095,7 @@ node|z18-[shop=swimming_pool],
 node|z18-[shop=collector],
 node|z18-[shop=wholesale],
 node|z18-[shop=tobacco],
+node|z18-[shop=pet_grooming],
 node|z16-[waterway=fuel],
 {text: name; text-color: @poi_label; text-offset: 1; font-size: 10;}
 
@@ -2449,6 +2450,8 @@ node|z18-[shop=bookmaker],
 {icon-image: lottery-m.svg;}
 node|z18-[shop=wholesale],
 {icon-image: wholesale-m.svg;}
+node|z18-[shop=pet_grooming],
+{icon-image: pet_grooming-m.svg}
 node|z18-[shop=tobacco],
 {icon-image: tobacco-m.svg;icon-min-distance: 24;}
 
