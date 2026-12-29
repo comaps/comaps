@@ -49,30 +49,6 @@ android {
                 targets += "organicmaps"
             }
         }
-
-        // Use, for example, -Parm32 Gradle parameter to build only for armeabi-v7a.
-        ndk {
-            abiFilters.clear()
-            if (project.hasProperty("arm32") || project.hasProperty("armeabi-v7a")) {
-                abiFilters.add("armeabi-v7a")
-            }
-            if (project.hasProperty("arm64") || project.hasProperty("arm64-v8a")) {
-                abiFilters.add("arm64-v8a")
-            }
-            if (project.hasProperty("x86")) {
-                abiFilters.add("x86")
-            }
-            if (project.hasProperty("x86_64") || project.hasProperty("x64")) {
-                abiFilters.add("x86_64")
-            }
-            if (abiFilters.isEmpty()) {
-                abiFilters.add("armeabi-v7a")
-                abiFilters.add("arm64-v8a")
-                // For the emulator, Chromebooks and some Intel Atom devices.
-                abiFilters.add("x86_64")
-            }
-            println("Building for $abiFilters architectures.")
-        }
     }
 
     buildTypes {
