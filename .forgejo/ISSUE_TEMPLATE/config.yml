@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: 🐞 CoMaps.at Bug Report
+    url: https://codeberg.org/comaps/webapp/issues/new/choose
+    about: For issues related to the webapp
   - name: Translations
     url: https://codeberg.org/comaps/comaps/src/branch/main/docs/TRANSLATIONS.md
     about: Translate CoMaps into your language
