@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.location.Location;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -303,6 +304,8 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
                                                });
     mShowOnMapFab = root.findViewById(R.id.show_on_map_fab);
     mShowOnMapFab.setOnClickListener(v -> showAllResultsOnMap());
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1)
+      mShowOnMapFab.setAccessibilityTraversalAfter(R.id.clear);
     mOpenContactPicker = root.findViewById(R.id.open_contact_picker);
     mOpenContactPicker.setOnClickListener(v -> {
       if (Utils.openContactPicker().resolveActivity(getContext().getPackageManager()) != null) {
