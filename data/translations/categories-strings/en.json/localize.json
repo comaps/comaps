@@ -761,6 +761,9 @@
     "leisure-sports_centre-sport-swimming": {
         "defaultMessage": "4Swimming Centre"
     },
+    "amenity-dive_centre": {
+        "defaultMessage": "4Dive Centre"
+    },
     "leisure-golf_course": {
         "defaultMessage": "4Golf Course|golf|U+26F3"
     },

@@ -971,6 +971,7 @@ railway-platform                                    # caption z16- (also has are
 leisure-sports_centre-sport-swimming                # icon z15- (also has caption(optional) z15-, area z13-)
 === 1620
 
+amenity-dive_centre                                 # icon z16- (also has caption(optional) z16-, area z13-)
 leisure-fitness_centre-sport-yoga                   # icon z16- (also has caption(optional) z17-, area z16-)
 leisure-sports_centre-sport-american_football       # icon z16- (also has caption(optional) z16-, area z13-)
 leisure-sports_centre-sport-archery                 # icon z16- (also has caption(optional) z16-, area z13-)
@@ -997,7 +998,6 @@ leisure-sports_centre-sport-multi                   # icon z16- (also has captio
 leisure-sports_centre-sport-padel                   # icon z16- (also has caption(optional) z16-, area z13-)
 leisure-sports_centre-sport-pelota                  # icon z16- (also has caption(optional) z16-, area z13-)
 leisure-sports_centre-sport-pickleball              # icon z16- (also has caption(optional) z16-, area z13-)
-leisure-sports_centre-sport-scuba_diving            # icon z16- (also has caption(optional) z16-, area z13-)
 leisure-sports_centre-sport-shooting                # icon z16- (also has caption(optional) z16-, area z13-)
 leisure-sports_centre-sport-skateboard              # icon z16- (also has caption(optional) z16-, area z13-)
 leisure-sports_centre-sport-skiing                  # icon z16- (also has caption(optional) z16-, area z13-)
@@ -2114,6 +2114,7 @@ natural-tree                                        # icon z17- (also has captio
 # leisure-sports_centre-sport-swimming              # caption(optional) z15- (also has icon z15-, area z13-)
 # === -8380
 
+# amenity-dive_centre                               # caption(optional) z16- (also has icon z16-, area z13-)
 # leisure-fitness_centre-sport-yoga                 # caption(optional) z17- (also has icon z16-, area z16-)
 # leisure-sports_centre-sport-american_football     # caption(optional) z16- (also has icon z16-, area z13-)
 # leisure-sports_centre-sport-archery               # caption(optional) z16- (also has icon z16-, area z13-)
@@ -2140,7 +2141,6 @@ natural-tree                                        # icon z17- (also has captio
 # leisure-sports_centre-sport-padel                 # caption(optional) z16- (also has icon z16-, area z13-)
 # leisure-sports_centre-sport-pelota                # caption(optional) z16- (also has icon z16-, area z13-)
 # leisure-sports_centre-sport-pickleball            # caption(optional) z16- (also has icon z16-, area z13-)
-# leisure-sports_centre-sport-scuba_diving          # caption(optional) z16- (also has icon z16-, area z13-)
 # leisure-sports_centre-sport-shooting              # caption(optional) z16- (also has icon z16-, area z13-)
 # leisure-sports_centre-sport-skateboard            # caption(optional) z16- (also has icon z16-, area z13-)
 # leisure-sports_centre-sport-skiing                # caption(optional) z16- (also has icon z16-, area z13-)

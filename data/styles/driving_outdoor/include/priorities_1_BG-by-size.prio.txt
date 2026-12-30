@@ -46,6 +46,7 @@
 # leisure-playground                                # area z15- (also has icon z17-, caption(optional) z17-)
 # === 200
 
+# amenity-dive_centre                               # area z13- (also has icon z16-, caption(optional) z16-)
 # amenity-fountain                                  # area z16- (also has icon z16-, caption(optional) z16-)
 # leisure-fitness_centre-sport-yoga                 # area z16- (also has icon z16-, caption(optional) z17-)
 # leisure-sports_centre                             # area z13- (also has icon z16-, caption(optional) z16-)
@@ -74,7 +75,6 @@
 # leisure-sports_centre-sport-padel                 # area z13- (also has icon z16-, caption(optional) z16-)
 # leisure-sports_centre-sport-pelota                # area z13- (also has icon z16-, caption(optional) z16-)
 # leisure-sports_centre-sport-pickleball            # area z13- (also has icon z16-, caption(optional) z16-)
-# leisure-sports_centre-sport-scuba_diving          # area z13- (also has icon z16-, caption(optional) z16-)
 # leisure-sports_centre-sport-shooting              # area z13- (also has icon z16-, caption(optional) z16-)
 # leisure-sports_centre-sport-skateboard            # area z13- (also has icon z16-, caption(optional) z16-)
 # leisure-sports_centre-sport-skiing                # area z13- (also has icon z16-, caption(optional) z16-)

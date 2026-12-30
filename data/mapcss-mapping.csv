@@ -915,7 +915,7 @@ leisure|sports_centre|sport|cricket;[leisure=sports_centre][sport=cricket];;name
 leisure|sports_centre|sport|curling;[leisure=sports_centre][sport=curling];;name;int_name;780;
 leisure|sports_centre|sport|equestrian;[leisure=sports_centre][sport=equestrian];;name;int_name;781;
 leisure|sports_centre|sport|futsal;[leisure=sports_centre][sport=futsal];;name;int_name;782;
-leisure|sports_centre|sport|scuba_diving;[leisure=sports_centre][sport=scuba_diving];;name;int_name;783;
+amenity|dive_centre;[amenity=dive_centre],[leisure=sports_centre][sport=scuba_diving];;name;int_name;783;
 leisure|sports_centre|sport|shooting;[leisure=sports_centre][sport=shooting];;name;int_name;784;
 leisure|sports_centre|sport|multi;[leisure=sports_centre][sport=multi];;name;int_name;785;
 leisure|sports_centre|sport|soccer;[leisure=sports_centre][sport=soccer];;name;int_name;786;

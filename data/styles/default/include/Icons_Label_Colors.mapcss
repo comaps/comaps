@@ -124,7 +124,7 @@ node[landuse=plant_nursery],
 node[amenity=public_bath],
 node[leisure=beach_resort],
 node[leisure=marina],
-node[leisure=sports_centre][sport=scuba_diving],
+node[amenity=dive_centre],
 node[leisure=sports_centre][sport=swimming],
 node[leisure=water_park],
 {text-color: @water_light_label;text-halo-radius: 0.1;text-halo-opacity: 0.7;text-halo-color: @label_halo_light;}

@@ -826,7 +826,6 @@
     <string name="type.leisure.sports_centre.sport.padel">Sports Centre</string>
     <string name="type.leisure.sports_centre.sport.pelota">Sports Centre</string>
     <string name="type.leisure.sports_centre.sport.pickleball">Sports Centre</string>
-    <string name="type.leisure.sports_centre.sport.scuba_diving">Sports Centre</string>
     <string name="type.leisure.sports_centre.sport.shooting">Sports Centre</string>
     <string name="type.leisure.sports_centre.sport.skateboard">Sports Centre</string>
     <string name="type.leisure.sports_centre.sport.skiing">Sports Centre</string>
@@ -837,6 +836,7 @@
     <string name="type.leisure.sports_centre.sport.volleyball">Sports Centre</string>
     <string name="type.leisure.sports_centre.sport.yoga">Sports Centre</string>
     <string name="type.leisure.fitness_centre.sport.yoga">Yoga Studio</string>
+    <string name="type.amenity.dive_centre">Dive Centre</string>
     <string name="type.leisure.stadium">Stadium</string>
     <string name="type.leisure.swimming_pool">Swimming Pool</string>
     <string name="type.leisure.swimming_pool.private">Swimming Pool</string>

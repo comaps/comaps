@@ -521,6 +521,7 @@ area|z13-[leisure=stadium],
 {fill-color: @sport1; fill-opacity: 1;}
 
 area|z13-[leisure=sports_centre],
+area|z13-[amenity=dive_centre],
 {fill-color: @sport0; fill-opacity: 1;}
 
 area|z16-[leisure=fitness_centre][sport=yoga],
