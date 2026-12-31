@@ -739,8 +739,6 @@ m2::RectD FeatureType::GetLimitRect(int scale)
 
   if (m_triangles.empty() && m_points.empty() && (GetGeomType() != GeomType::Point))
   {
-    ASSERT(false, (m_id));
-
     // This function is called during indexing, when we need
     // to check visibility according to feature sizes.
     // So, if no geometry for this scale, assume that rect has zero dimensions.
