@@ -3528,8 +3528,7 @@ osm::Editor::SaveResult Framework::SaveEditedMapObject(osm::EditableMapObject em
 
   ms::LatLon issueLatLon;
 
-  auto shouldNotify = false;
-  // Notify if a poi address and it's hosting building address differ.
+  // Remove house number and street when they were derived from the surrounding building
   do
   {
     auto const isCreatedFeature = editor.IsCreatedFeature(emo.GetID());
@@ -3560,8 +3559,6 @@ osm::Editor::SaveResult Framework::SaveEditedMapObject(osm::EditableMapObject em
     if (!hostingBuildingFeature)
       break;
 
-    issueLatLon = mercator::ToLatLon(feature::GetCenter(*hostingBuildingFeature));
-
     search::ReverseGeocoder::Address hostingBuildingAddress;
     search::ReverseGeocoder const coder(m_featuresFetcher.GetDataSource());
     // The is no address to take from a hosting building. Fallback to simple saving.
@@ -3579,14 +3576,12 @@ osm::Editor::SaveResult Framework::SaveEditedMapObject(osm::EditableMapObject em
         emo.GetStreet().m_defaultName != hostingBuildingAddress.GetStreetName())
     {
       isStreetOverridden = true;
-      shouldNotify = true;
     }
     auto isHouseNumberOverridden = false;
     if (!hostingBuildingAddress.GetHouseNumber().empty() &&
         emo.GetHouseNumber() != hostingBuildingAddress.GetHouseNumber())
     {
       isHouseNumberOverridden = true;
-      shouldNotify = true;
     }
 
     // TODO(mgsergio): Consider this:
@@ -3612,35 +3607,10 @@ osm::Editor::SaveResult Framework::SaveEditedMapObject(osm::EditableMapObject em
     if (!isStreetOverridden && !isHouseNumberOverridden)
     {
       // Address was taken from the hosting building of a feature. Nothing to note.
-      shouldNotify = false;
       break;
-    }
-
-    if (shouldNotify)
-    {
-      auto editedFeature = editor.GetEditedFeature(emo.GetID());
-      string editedFeatureStreet;
-      // Such a notification have been already sent. I.e at least one of
-      // street of house number should differ in emo and editor.
-      shouldNotify =
-          !isCreatedFeature && ((editedFeature && !editedFeature->GetHouseNumber().empty() &&
-                                 editedFeature->GetHouseNumber() != emo.GetHouseNumber()) ||
-                                (editor.GetEditedFeatureStreet(emo.GetID(), editedFeatureStreet) &&
-                                 !editedFeatureStreet.empty() && editedFeatureStreet != emo.GetStreet().m_defaultName));
     }
   }
   while (0);
-
-  if (shouldNotify)
-  {
-    // TODO @mgsergio fill with correct NoteProblemType
-    editor.CreateNote(emo.GetLatLon(), emo.GetID(), emo.GetTypes(), emo.GetDefaultName(),
-                      osm::Editor::NoteProblemType::General,
-                      "The address on this POI is different from the building address."
-                      " It is either a user's mistake, or an issue in the data. Please"
-                      " check this and fix if needed. (This note was created automatically"
-                      " without a user's input. Feel free to close it if it's wrong).");
-  }
 
   emo.RemoveBlankNames();
 
