@@ -25,6 +25,17 @@ on:
       - tools/unix/run_tests.sh
       - '!iphone/**'
       - '!xcode/**'
+      # Trigger on scripts executed by ./configure.sh
+      - tools/unix/activate_venv.sh
+      - tools/unix/generate_*.sh
+      - tools/python/generate_desktop_ui_strings.py
+      - tools/python/categories/json_to_txt.py
+      - tools/python/stylesheet/drules_merge.py
+      - tools/python/stylesheet/drules_struct_pb2.py
+      - tools/python/transit/transit_colors_export.py
+      - tools/kothic
+      - tools/skin_generator/**
+      - tools/CMakeLists.txt
     branches:
       - main
   pull_request:
