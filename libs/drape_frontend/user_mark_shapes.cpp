@@ -258,6 +258,9 @@ void GenerateTextShapes(ref_ptr<dp::GraphicsContext> context, ref_ptr<dp::Textur
 
   auto const vs = static_cast<float>(df::VisualParams::Instance().GetVisualScale());
 
+  // Start at 1, because 0 is used by the symbol itself.
+  uint8_t subID = 1;
+
   for (auto const & titleDecl : *renderInfo.m_titleDecl)
   {
     if (titleDecl.m_primaryText.empty())
@@ -300,14 +303,14 @@ void GenerateTextShapes(ref_ptr<dp::GraphicsContext> context, ref_ptr<dp::Textur
     if (renderInfo.m_symbolSizes != nullptr)
     {
       TextShape(renderInfo.m_pivot, params, tileKey, *renderInfo.m_symbolSizes,
-                m2::PointF(0.0f, 0.0f) /* symbolOffset */, renderInfo.m_anchor, overlayIndex, 0 /* subID */,
-                1 /* secondarySubID */)
+                m2::PointF(0.0f, 0.0f) /* symbolOffset */, renderInfo.m_anchor, overlayIndex, subID++ /* subID */,
+                subID++ /* secondarySubID */)
           .Draw(context, &batcher, textures);
     }
     else
     {
       TextShape(renderInfo.m_pivot, params, tileKey, symbolSize, symbolOffset, renderInfo.m_anchor, overlayIndex,
-                0 /* subID */, 1 /* secondarySubID */)
+                subID++ /* subID */, subID++ /* secondarySubID */)
           .Draw(context, &batcher, textures);
     }
   }
