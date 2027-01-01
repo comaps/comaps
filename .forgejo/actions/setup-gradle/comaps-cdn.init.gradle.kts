@@ -35,10 +35,10 @@ if (!nexusPassword.isNullOrEmpty()) {
     afterEvaluate {
     tasks.withType(Test::class.java).configureEach {
       println("apply to task")
-      systemProperty("robolectric.dependency.repo.url", "https://maven.aliyun.com/repository")
-      systemProperty("robolectric.dependency.repo.id", "public")
-//      systemProperty("robolectric.dependency.repo.username", nexusUser)
-//      systemProperty("robolectric.dependency.repo.password", nexusPassword)
+      systemProperty("robolectric.dependency.repo.url", "${nexusUrl}/repository/maven-public/")
+      systemProperty("robolectric.dependency.repo.id", "nexus")
+      systemProperty("robolectric.dependency.repo.username", nexusUser)
+      systemProperty("robolectric.dependency.repo.password", nexusPassword)
     }
     }
   }
