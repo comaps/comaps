@@ -49,7 +49,7 @@ NSString *const kNavigationControlViewXibName = @"NavigationControlView";
   self = [super init];
   if (self) {
     _ownerView = view;
-    [MWMMapPanelArea installInView:view];
+    [MapPanelArea installInView:view];
   }
   return self;
 }

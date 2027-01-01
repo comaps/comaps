@@ -229,6 +229,7 @@
 		34D3B04F1E38A20C004100F9 /* Bundle+Init.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34D3B04D1E38A20C004100F9 /* Bundle+Init.swift */; };
 		34E776101F14B165003040B3 /* VisibleArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34E7760E1F14B165003040B3 /* VisibleArea.swift */; };
 		A7C31E5D9F2048B6E1D40A71 /* MapPanelArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C31E5D9F2048B6E1D40A72 /* MapPanelArea.swift */; };
+		C2A106D5BDE6B7C4DFFB7EAD /* MapPanelBars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54EA97AEFE256CB696DAA3FC /* MapPanelBars.swift */; };
 		34E776141F14B17F003040B3 /* AvailableArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34E776121F14B17F003040B3 /* AvailableArea.swift */; };
 		34E7761F1F14DB48003040B3 /* PlacePageArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34E7761D1F14DB48003040B3 /* PlacePageArea.swift */; };
 		34E776331F15FAC2003040B3 /* MWMPlacePageManagerHelper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 34E776311F15FAC2003040B3 /* MWMPlacePageManagerHelper.mm */; };
@@ -248,6 +249,7 @@
 		467F341B2BCA928B00CDC7DE /* MWMEditorSegmentedTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 467F34192BCA928B00CDC7DE /* MWMEditorSegmentedTableViewCell.xib */; };
 		4701A93D243A917900B87683 /* TouchTransparentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4701A93C243A917800B87683 /* TouchTransparentView.swift */; };
 		1D530CC3D869F4CBAB636084 /* PlacePageContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5BA66787E2A6C8E0F0F644 /* PlacePageContent.swift */; };
+		52C0BCCEEC4BCB0B378D5AA9 /* PlacePageObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AD9E488CB3E2F9B4A00C64 /* PlacePageObserver.swift */; };
 		721BF3C14FA6EAD786CA1325 /* PlacePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF034C477938A454238DD5A /* PlacePageView.swift */; };
 		94E7BAC570CB44BC2EB07E16 /* PlacePagePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 311D1D132A7A6155430596C3 /* PlacePagePreview.swift */; };
 		457434B53DEC05A61758E886 /* PlacePageDividedStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C1CB2D80AD33E6DD712AE4A /* PlacePageDividedStack.swift */; };
@@ -1058,6 +1060,7 @@
 		34D3B04D1E38A20C004100F9 /* Bundle+Init.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Bundle+Init.swift"; sourceTree = "<group>"; };
 		34E7760E1F14B165003040B3 /* VisibleArea.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VisibleArea.swift; sourceTree = "<group>"; };
 		A7C31E5D9F2048B6E1D40A72 /* MapPanelArea.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MapPanelArea.swift; sourceTree = "<group>"; };
+		54EA97AEFE256CB696DAA3FC /* MapPanelBars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPanelBars.swift; sourceTree = "<group>"; };
 		34E776121F14B17F003040B3 /* AvailableArea.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AvailableArea.swift; sourceTree = "<group>"; };
 		34E776161F14B6E2003040B3 /* MWMAvailableAreaAffectDirection.h */ = {isa = PBXFileReference; indentWidth = 2; lastKnownFileType = sourcecode.c.h; path = MWMAvailableAreaAffectDirection.h; sourceTree = "<group>"; tabWidth = 2; };
 		34E7761D1F14DB48003040B3 /* PlacePageArea.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlacePageArea.swift; sourceTree = "<group>"; };
@@ -1148,6 +1151,7 @@
 		46F8A2EB10EB63040045521A /* MapViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; indentWidth = 2; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = MapViewController.h; sourceTree = "<group>"; tabWidth = 2; };
 		4701A93C243A917800B87683 /* TouchTransparentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchTransparentView.swift; sourceTree = "<group>"; };
 		6C5BA66787E2A6C8E0F0F644 /* PlacePageContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePageContent.swift; sourceTree = "<group>"; };
+		E5AD9E488CB3E2F9B4A00C64 /* PlacePageObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePageObserver.swift; sourceTree = "<group>"; };
 		DFF034C477938A454238DD5A /* PlacePageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePageView.swift; sourceTree = "<group>"; };
 		311D1D132A7A6155430596C3 /* PlacePagePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePagePreview.swift; sourceTree = "<group>"; };
 		4C1CB2D80AD33E6DD712AE4A /* PlacePageDividedStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePageDividedStack.swift; sourceTree = "<group>"; };
@@ -2713,6 +2717,7 @@
 				34E776121F14B17F003040B3 /* AvailableArea.swift */,
 				34E7760E1F14B165003040B3 /* VisibleArea.swift */,
 				A7C31E5D9F2048B6E1D40A72 /* MapPanelArea.swift */,
+				54EA97AEFE256CB696DAA3FC /* MapPanelBars.swift */,
 				34E776161F14B6E2003040B3 /* MWMAvailableAreaAffectDirection.h */,
 				34E7761D1F14DB48003040B3 /* PlacePageArea.swift */,
 				3444DFCB1F1760B900E73099 /* WidgetsArea.swift */,
@@ -3640,6 +3645,7 @@
 				F6E2FC9B1E097B9F0083EBEC /* MWMPlacePageProtocol.h */,
 				D0607E2248EC04F5C26F19F0 /* PlacePagePresentation.swift */,
 				6C5BA66787E2A6C8E0F0F644 /* PlacePageContent.swift */,
+				E5AD9E488CB3E2F9B4A00C64 /* PlacePageObserver.swift */,
 				DFF034C477938A454238DD5A /* PlacePageView.swift */,
 				311D1D132A7A6155430596C3 /* PlacePagePreview.swift */,
 				4C1CB2D80AD33E6DD712AE4A /* PlacePageDividedStack.swift */,
@@ -4514,6 +4520,7 @@
 				CB527BA64220A37E7802AB22 /* CollapsedSearchField.swift in Sources */,
 				993DF10823F6BDB100AC231A /* IColors.swift in Sources */,
 				1D530CC3D869F4CBAB636084 /* PlacePageContent.swift in Sources */,
+				52C0BCCEEC4BCB0B378D5AA9 /* PlacePageObserver.swift in Sources */,
 				721BF3C14FA6EAD786CA1325 /* PlacePageView.swift in Sources */,
 				94E7BAC570CB44BC2EB07E16 /* PlacePagePreview.swift in Sources */,
 				457434B53DEC05A61758E886 /* PlacePageDividedStack.swift in Sources */,
@@ -4594,6 +4601,7 @@
 				340475651E081A4600C92850 /* MWMRouter.mm in Sources */,
 				34E776101F14B165003040B3 /* VisibleArea.swift in Sources */,
 				A7C31E5D9F2048B6E1D40A71 /* MapPanelArea.swift in Sources */,
+				C2A106D5BDE6B7C4DFFB7EAD /* MapPanelBars.swift in Sources */,
 				ED0C54992C6E6AF000253A5F /* TrackRecordingManager.swift in Sources */,
 				993DF10723F6BDB100AC231A /* UIColor+image.swift in Sources */,
 				3454D7D71E07F045004AF2AD /* UIKitCategories.m in Sources */,

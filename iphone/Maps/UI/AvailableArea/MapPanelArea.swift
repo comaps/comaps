@@ -1,16 +1,6 @@
 import SwiftUI
 
-@MainActor
-@Observable
-final class MapPanelBars {
-  static let shared = MapPanelBars()
-
-  var freeFrame: CGRect?
-
-  private init() {}
-}
-
-@objc(MWMMapPanelArea)
+@objc(MapPanelArea)
 final class MapPanelArea: AvailableArea {
   @objc(installInView:)
   static func install(in view: UIView) {

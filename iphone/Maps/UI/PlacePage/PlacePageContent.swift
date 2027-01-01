@@ -402,17 +402,17 @@ final class PlacePageContent {
     }
   }
 
-  fileprivate func didSelectCategory(_ groupId: MWMMarkGroupID) {
+  func didSelectCategory(_ groupId: MWMMarkGroupID) {
     updateBookmarkOrTrack(category: groupId)
   }
 
-  fileprivate func didDeleteCategory(_ groupId: MWMMarkGroupID) {
+  func didDeleteCategory(_ groupId: MWMMarkGroupID) {
     if bookmark?.bookmarkGroupId == groupId {
       close()
     }
   }
 
-  fileprivate func didUpdateLocation(_ location: CLLocation) {
+  func didUpdateLocation(_ location: CLLocation) {
     if data.isMyPosition {
       let altitude = "▲ \(AltitudeFormatter.altitudeString(fromMeters: location.altitude))"
       if location.speed > 0 && location.timestamp.timeIntervalSinceNow >= -2 {
@@ -428,7 +428,7 @@ final class PlacePageContent {
     }
   }
 
-  fileprivate func didUpdateHeading(_ heading: CLHeading) {
+  func didUpdateHeading(_ heading: CLHeading) {
     guard !data.isMyPosition, let lastLocation, heading.trueHeading > 0 else { return }
     let bearing = Double(GeoUtil.angle(atPoint: lastLocation.coordinate, toPoint: data.locationCoordinate))
     let target = .pi / 2 - bearing - heading.trueHeading * .pi / 180
@@ -443,46 +443,5 @@ final class PlacePageContent {
       delta += 2 * .pi
     }
     direction = .radians(current + delta)
-  }
-}
-
-private final class PlacePageObserver: NSObject, MWMLocationObserver, BookmarksObserver, SelectBookmarkGroupViewControllerDelegate {
-  private weak var content: PlacePageContent?
-
-  init(content: PlacePageContent) {
-    self.content = content
-  }
-
-  func onLocationUpdate(_ location: CLLocation) {
-    MainActor.assumeIsolated {
-      content?.didUpdateLocation(location)
-    }
-  }
-
-  func onHeadingUpdate(_ heading: CLHeading) {
-    MainActor.assumeIsolated {
-      content?.didUpdateHeading(heading)
-    }
-  }
-
-  func onBookmarksLoadFinished() {
-    MainActor.assumeIsolated {
-      content?.refresh()
-    }
-  }
-
-  func onBookmarksCategoryDeleted(_ groupId: MWMMarkGroupID) {
-    MainActor.assumeIsolated {
-      content?.didDeleteCategory(groupId)
-    }
-  }
-
-  func bookmarkGroupViewController(_ viewController: SelectBookmarkGroupViewController,
-                                   didSelect groupTitle: String,
-                                   groupId: MWMMarkGroupID) {
-    MainActor.assumeIsolated {
-      viewController.dismiss(animated: true)
-      content?.didSelectCategory(groupId)
-    }
   }
 }
