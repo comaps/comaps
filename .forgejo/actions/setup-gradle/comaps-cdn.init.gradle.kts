@@ -40,6 +40,9 @@ if (!nexusPassword.isNullOrEmpty()) {
       systemProperty("robolectric.dependency.repo.username", nexusUser)
       systemProperty("robolectric.dependency.repo.password", nexusPassword)
       systemProperty("robolectric.logging.enabled", "true")
+      testLogging {
+        exceptionFormat = TestExceptionFormat.FULL
+      }
     }
     }
   }
