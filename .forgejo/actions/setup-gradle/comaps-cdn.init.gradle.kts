@@ -1,5 +1,3 @@
-import com.android.build.gradle.tasks.factory.AndroidUnitTest
-
 // Maven Central rate limits our runners on large downloads, so CI fetches these from the CoMaps CDN.
 // Pinned to versions uploaded to the CDN, other versions keep coming from the regular repositories.
 beforeSettings(closureOf<Settings> {
@@ -34,12 +32,14 @@ if (!nexusPassword.isNullOrEmpty()) {
   val nexusUser = System.getenv("NEXUS_USER") ?: "ci"
   allprojects {
     println("apply to project")
-    tasks.withType(AndroidUnitTest).configureEach {
+    afterEvaluate {
+    tasks.withType(Test::class.java).configureEach {
       println("apply to task")
       systemProperty("robolectric.dependency.repo.url", "https://maven.aliyun.com/repository")
       systemProperty("robolectric.dependency.repo.id", "public")
 //      systemProperty("robolectric.dependency.repo.username", nexusUser)
 //      systemProperty("robolectric.dependency.repo.password", nexusPassword)
+    }
     }
   }
 }
