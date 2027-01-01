@@ -10,7 +10,7 @@ beforeSettings { settings ->
           name("CoMapsCdn")
           url("https://cdn-us-1.comaps.app/dependencies")
           patternLayout {
-            artifact "[artifact]-[revision].[ext]"
+            artifact("[artifact]-[revision].[ext]")
           }
           metadataSources {
             artifact()
