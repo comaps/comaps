@@ -25,6 +25,7 @@ struct MainView: View {
         MapView(isPresentingSettings: $isPresentingSettings, isPresentingInformation: $isPresentingInformation)
             .placePagePresentation()
             .searchPresentation()
+            .mapPanelLayout()
             .mapSheetCoordination(isSuspended: isPresentingSettings || isPresentingInformation)
             .sheet(isPresented: $isPresentingSettings) {
                 SettingsView()

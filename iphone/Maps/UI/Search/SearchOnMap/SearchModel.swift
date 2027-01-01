@@ -17,6 +17,7 @@ final class SearchModel {
   private(set) var text = ""
   private(set) var history: [String] = []
   private(set) var categories: [String] = []
+  var panelFrame: CGRect?
 
   var isCollapsed: Bool { isOpen && coordinator.placement == .sheet && step == .compact }
 

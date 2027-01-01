@@ -289,6 +289,7 @@
 		7A55AE8E07535B8C253C74D2 /* MapPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EB2619F290F92F11590248A /* MapPanel.swift */; };
 		40BD95A3D925F19D9EE08E3F /* MapPanelButtonLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FE5CC414CF1CECC30B75A6A /* MapPanelButtonLabel.swift */; };
 		BC2628913A5CA6CDCCC497B3 /* MapPanelCloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A3D0457694B7F0A97F748C4 /* MapPanelCloseButton.swift */; };
+		5A1E5C0127A000000000000B /* MapPanelLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E5C0127A000000000000C /* MapPanelLayout.swift */; };
 		7E522352FD1D0BE442C7B5F0 /* MapPanelOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F2A82CDDB5981901A2F1C76 /* MapPanelOverlay.swift */; };
 		28D809195FD0C79A2B4A8B97 /* PlacePagePresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0607E2248EC04F5C26F19F0 /* PlacePagePresentation.swift */; };
 		470E1674252AD7F2002D201A /* BookmarksListInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470E1672252AD7F2002D201A /* BookmarksListInfoViewController.swift */; };
@@ -1193,6 +1194,7 @@
 		0EB2619F290F92F11590248A /* MapPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPanel.swift; sourceTree = "<group>"; };
 		2FE5CC414CF1CECC30B75A6A /* MapPanelButtonLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPanelButtonLabel.swift; sourceTree = "<group>"; };
 		4A3D0457694B7F0A97F748C4 /* MapPanelCloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPanelCloseButton.swift; sourceTree = "<group>"; };
+		5A1E5C0127A000000000000C /* MapPanelLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPanelLayout.swift; sourceTree = "<group>"; };
 		6F2A82CDDB5981901A2F1C76 /* MapPanelOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPanelOverlay.swift; sourceTree = "<group>"; };
 		D0607E2248EC04F5C26F19F0 /* PlacePagePresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePagePresentation.swift; sourceTree = "<group>"; };
 		470E1672252AD7F2002D201A /* BookmarksListInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarksListInfoViewController.swift; sourceTree = "<group>"; };
@@ -1979,6 +1981,7 @@
 				0EB2619F290F92F11590248A /* MapPanel.swift */,
 				2FE5CC414CF1CECC30B75A6A /* MapPanelButtonLabel.swift */,
 				4A3D0457694B7F0A97F748C4 /* MapPanelCloseButton.swift */,
+				5A1E5C0127A000000000000C /* MapPanelLayout.swift */,
 				6F2A82CDDB5981901A2F1C76 /* MapPanelOverlay.swift */,
 				27362BE52F434C9200BCB1FB /* MapView.swift */,
 				27362BE72F434C9E00BCB1FB /* MapOverlayView.swift */,
@@ -4566,6 +4569,7 @@
 				7A55AE8E07535B8C253C74D2 /* MapPanel.swift in Sources */,
 				40BD95A3D925F19D9EE08E3F /* MapPanelButtonLabel.swift in Sources */,
 				BC2628913A5CA6CDCCC497B3 /* MapPanelCloseButton.swift in Sources */,
+				5A1E5C0127A000000000000B /* MapPanelLayout.swift in Sources */,
 				7E522352FD1D0BE442C7B5F0 /* MapPanelOverlay.swift in Sources */,
 				28D809195FD0C79A2B4A8B97 /* PlacePagePresentation.swift in Sources */,
 				34AB66441FC5AA330078E451 /* RouteManagerViewModelProtocol.swift in Sources */,
