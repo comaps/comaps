@@ -14,11 +14,6 @@ final class SearchQuery: NSObject {
 }
 
 enum SearchOnMap {
-  enum Layout {
-    case sheet
-    case panel
-  }
-
   struct ViewModel: Equatable {
     enum Content: Equatable {
       case historyAndCategory

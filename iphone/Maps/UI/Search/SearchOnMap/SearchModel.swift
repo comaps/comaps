@@ -17,25 +17,15 @@ final class SearchModel {
   private(set) var text = ""
   private(set) var history: [String] = []
   private(set) var categories: [String] = []
-  var isMapCovered = false
-  var isSuspended = false
 
-  var layout = SearchOnMap.Layout.sheet {
-    didSet {
-      guard layout != oldValue, let interactor else { return }
-      interactor.layout = layout
-      interactor.handle(.didUpdatePresentationStep(step))
-    }
-  }
-
-  var isCollapsed: Bool { isOpen && layout == .sheet && step == .compact }
+  var isCollapsed: Bool { isOpen && coordinator.placement == .sheet && step == .compact }
 
   var isPanelPresented: Bool {
-    layout == .panel && isOpen && step != .hidden
+    coordinator.placement == .panel && isOpen && step != .hidden
   }
 
   var isSheetPresented: Bool {
-    get { layout == .sheet && isOpen && step != .hidden && step != .compact && !isMapCovered && !isSuspended }
+    get { coordinator.canPresentSheet && isOpen && step != .hidden && step != .compact }
     set {
       if !newValue && isSheetPresented {
         if text.isEmpty {
@@ -53,6 +43,7 @@ final class SearchModel {
   }
 
   @ObservationIgnored private var interactor: SearchOnMapInteractor?
+  private let coordinator = MapSheetCoordinator.shared
   private let frameworkHelper = MWMSearchFrameworkHelper.self
 
   private init() {}
@@ -67,6 +58,12 @@ final class SearchModel {
     reloadHistory()
     isOpen = true
     interactor.handle(.openSearch)
+  }
+
+  func placementDidChange() {
+    guard let interactor else { return }
+    interactor.layout = coordinator.placement
+    interactor.handle(.didUpdatePresentationStep(step))
   }
 
   // MARK: - User actions

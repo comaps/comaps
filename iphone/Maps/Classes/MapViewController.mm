@@ -434,7 +434,7 @@ m2::PointD ToPixelPoint(UIView * view, CGPoint pt) {
 
 - (void)viewDidAppear:(BOOL)animated {
   [super viewDidAppear:animated];
-  [self.searchManager setMapCovered:NO];
+  [MapSheetCoordinator setMapCovered:NO];
   // Cold start deep links should be handled when the map is initialized.
   // Otherwise PP container view is nil, or there is no animation/selection of the point.
   if (DeepLinkHandler.shared.hasPendingDeepLink)
@@ -502,7 +502,7 @@ m2::PointD ToPixelPoint(UIView * view, CGPoint pt) {
 - (void)viewWillDisappear:(BOOL)animated {
   [super viewWillDisappear:animated];
   if (self.navigationController.topViewController != self)
-    [self.searchManager setMapCovered:YES];
+    [MapSheetCoordinator setMapCovered:YES];
 
   MapControls.areMapControlsHidden = true;
   

@@ -1,16 +1,11 @@
 import SwiftUI
 
 struct SearchView: View {
-  enum Placement {
-    case sheet
-    case panel
-  }
-
   static let horizontalMargin: CGFloat = 16
   static let rowInsets = EdgeInsets(top: 10, leading: horizontalMargin, bottom: 10, trailing: horizontalMargin)
 
   let model: SearchModel
-  let placement: Placement
+  let placement: MapPanelPlacement
 
   @FocusState private var isFieldFocused: Bool
 

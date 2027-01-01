@@ -5,7 +5,7 @@ struct SearchHeader: View {
   static let panelTopPadding: CGFloat = 12
 
   let model: SearchModel
-  let placement: SearchView.Placement
+  let placement: MapPanelPlacement
   let isFieldFocused: FocusState<Bool>.Binding
 
   @ScaledMetric(relativeTo: .body) private var controlHeight = SearchHeader.controlHeight

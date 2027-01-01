@@ -5,12 +5,12 @@ final class SearchOnMapInteractor: NSObject {
   private let routeManager: MWMRouter.Type
   private var isUpdatesDisabled = false
   var autoSelectFirstResult = false
-  var layout: SearchOnMap.Layout
+  var layout: MapPanelPlacement
 
   var routingTooltipSearch: SearchOnMapRoutingTooltipSearch = .none
 
   init(presenter: SearchOnMapPresenter,
-       layout: SearchOnMap.Layout = .sheet,
+       layout: MapPanelPlacement = .sheet,
        searchManager: SearchManager.Type = Search.self,
        routeManager: MWMRouter.Type = MWMRouter.self) {
     self.presenter = presenter

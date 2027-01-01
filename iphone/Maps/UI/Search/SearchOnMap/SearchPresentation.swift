@@ -6,8 +6,8 @@ extension EnvironmentValues {
 }
 
 extension View {
-  func searchPresentation(isSuspended: Bool) -> some View {
-    modifier(SearchPresentation(isSuspended: isSuspended))
+  func searchPresentation() -> some View {
+    modifier(SearchPresentation())
   }
 }
 
@@ -19,10 +19,6 @@ private struct SearchPresentation: ViewModifier {
     static let panelCornerRadius: CGFloat = 16
   }
 
-  let isSuspended: Bool
-
-  @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-  @Environment(\.verticalSizeClass) private var verticalSizeClass
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @ScaledMetric(relativeTo: .body) private var preferredPanelWidth = Constants.panelWidth
   @ScaledMetric(relativeTo: .body) private var fieldHeight = SearchHeader.controlHeight
@@ -30,10 +26,6 @@ private struct SearchPresentation: ViewModifier {
   @State private var panelArea = CGRect.zero
 
   private let model = SearchModel.shared
-
-  private var layout: SearchOnMap.Layout {
-    horizontalSizeClass == .compact && verticalSizeClass == .regular ? .sheet : .panel
-  }
 
   private var panelWidth: CGFloat {
     guard containerWidth > 0 else { return Constants.panelWidth }
@@ -86,12 +78,6 @@ private struct SearchPresentation: ViewModifier {
           .presentationDetents([.medium, .large], selection: $model.detent)
           .presentationBackgroundInteraction(.enabled(upThrough: .medium))
           .presentationDragIndicator(.visible)
-      }
-      .onChange(of: layout, initial: true) {
-        model.layout = layout
-      }
-      .onChange(of: isSuspended, initial: true) {
-        model.isSuspended = isSuspended
       }
       .onChange(of: panelInset, initial: true) {
         MapViewController.shared()?.setSearchPanelInset(panelInset)

@@ -40,7 +40,7 @@ final class SearchOnMapManager: NSObject {
     let presenter = SearchOnMapPresenter(isRouting: isRouting) { [weak self] state in
       self?.didChangeState(state)
     }
-    let interactor = SearchOnMapInteractor(presenter: presenter, layout: model.layout)
+    let interactor = SearchOnMapInteractor(presenter: presenter, layout: MapSheetCoordinator.shared.placement)
     presenter.view = model
     self.interactor = interactor
     model.open(with: interactor)
@@ -64,11 +64,6 @@ final class SearchOnMapManager: NSObject {
 
   func setMapIsDragging() {
     interactor?.handle(.didStartDraggingMap)
-  }
-
-  @MainActor
-  func setMapCovered(_ isCovered: Bool) {
-    SearchModel.shared.isMapCovered = isCovered
   }
 
   func searchText(_ searchText: SearchQuery) {
