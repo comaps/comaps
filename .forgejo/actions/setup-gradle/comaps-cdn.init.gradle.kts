@@ -28,11 +28,13 @@ if (!nexusPassword.isNullOrEmpty()) {
   val nexusUrl = System.getenv("NEXUS_URL") ?: "https://cdn-fi-1.comaps.app:8443"
   val nexusUser = System.getenv("NEXUS_USER") ?: "ci"
   allprojects {
-    tasks.withType(Test).configureEach {
-      systemProperty("robolectric.dependency.repo.url", "${nexusUrl}/repository/maven-public/")
-      systemProperty("robolectric.dependency.repo.id", "nexus")
-      systemProperty("robolectric.dependency.repo.username", nexusUser)
-      systemProperty("robolectric.dependency.repo.password", nexusPassword)
+    afterEvaluate {
+      tasks.withType(Test::class.java).configureEach {
+        systemProperty("robolectric.dependency.repo.url", "${nexusUrl}/repository/maven-public/")
+        systemProperty("robolectric.dependency.repo.id", "nexus")
+        systemProperty("robolectric.dependency.repo.username", nexusUser)
+        systemProperty("robolectric.dependency.repo.password", nexusPassword)
+      }
     }
   }
 }
