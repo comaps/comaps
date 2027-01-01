@@ -25,7 +25,10 @@ final class SearchModel {
   }
 
   var isSheetPresented: Bool {
-    get { coordinator.canPresent(.search) && isOpen && step != .hidden && step != .compact }
+    get {
+      coordinator.canPresent(.search) && isOpen && step != .hidden && step != .compact
+        && !PlacePageModel.shared.isOpen
+    }
     set {
       if !newValue && isSheetPresented {
         if text.isEmpty {
