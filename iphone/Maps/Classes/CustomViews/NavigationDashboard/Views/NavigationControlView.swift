@@ -336,6 +336,10 @@ final class NavigationControlView: SolidTouchView, MWMTextToSpeechObserver {
     onTTSStatusUpdated()
   }
 
+  override var mapPanelAreaAffectDirections: MWMAvailableAreaAffectDirections {
+    return .bottom
+  }
+
   override var sideButtonsAreaAffectDirections: MWMAvailableAreaAffectDirections {
     return .bottom
   }

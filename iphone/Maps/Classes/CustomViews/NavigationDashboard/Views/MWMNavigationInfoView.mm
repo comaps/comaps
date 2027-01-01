@@ -309,6 +309,13 @@ BOOL defaultOrientation(CGSize const &size) {
     [self updateToastView];
 }
 
+- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event {
+  UIView *view = [super hitTest:point withEvent:event];
+  if (view == self && (self.isCoveredByPanel || self.searchState != NavigationSearchState::Maximized))
+    return nil;
+  return view;
+}
+
 #pragma mark - SolidTouchView
 
 - (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
@@ -399,6 +406,25 @@ BOOL defaultOrientation(CGSize const &size) {
   [self refreshLayout];
 }
 
+- (void)setCoveredByPanel:(BOOL)coveredByPanel {
+  if (_coveredByPanel == coveredByPanel)
+    return;
+  _coveredByPanel = coveredByPanel;
+  [UIView animateWithDuration:kDefaultAnimationDuration
+    animations:^{
+      [self updateCoveredViews];
+    }];
+}
+
+- (void)updateCoveredViews {
+  CGFloat const alpha = self.isCoveredByPanel ? 0 : 1;
+  self.turnsView.alpha = alpha;
+  self.lanesView.alpha = alpha;
+  self.searchMainButton.alpha = alpha;
+  self.searchButtonsView.alpha = alpha;
+  self.bookmarksButton.alpha = alpha;
+}
+
 - (void)setSearchState:(NavigationSearchState)searchState animated:(BOOL)animated {
   self.searchState = searchState;
   auto block = ^{
@@ -476,6 +502,7 @@ BOOL defaultOrientation(CGSize const &size) {
     trailingOffset,
   ]];
   self.lanesView = lanesView;
+  lanesView.alpha = self.isCoveredByPanel ? 0 : 1;
   self.lanesViewTrailingOffsetConstraint = trailingOffset;
 }
 

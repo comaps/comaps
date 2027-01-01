@@ -7,6 +7,10 @@ final class NavigationStreetNameView: SolidTouchView {
     return alternative(iPhone: [], iPad: .top)
   }
 
+  override var mapPanelAreaAffectDirections: MWMAvailableAreaAffectDirections {
+    return .top
+  }
+
   override var sideButtonsAreaAffectDirections: MWMAvailableAreaAffectDirections {
     return .top
   }

@@ -207,6 +207,10 @@ final class BaseRoutePreviewStatus: SolidTouchView {
     arriveLabel?.text = String(format: L("routing_arrive"), arguments: [info.arrival])
   }
 
+  override var mapPanelAreaAffectDirections: MWMAvailableAreaAffectDirections {
+    return .bottom
+  }
+
   override var sideButtonsAreaAffectDirections: MWMAvailableAreaAffectDirections {
     return .bottom
   }

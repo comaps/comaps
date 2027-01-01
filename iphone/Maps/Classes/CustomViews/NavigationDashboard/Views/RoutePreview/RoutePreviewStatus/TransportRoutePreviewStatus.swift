@@ -83,6 +83,10 @@ final class TransportRoutePreviewStatus: SolidTouchView {
     updateHeight()
   }
 
+  override var mapPanelAreaAffectDirections: MWMAvailableAreaAffectDirections {
+    return .bottom
+  }
+
   override var sideButtonsAreaAffectDirections: MWMAvailableAreaAffectDirections {
     return .bottom
   }

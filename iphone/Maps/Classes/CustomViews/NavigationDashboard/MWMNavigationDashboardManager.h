@@ -12,6 +12,7 @@ typedef NS_ENUM(NSUInteger, MWMNavigationDashboardState) {
 + (nonnull MWMNavigationDashboardManager *)sharedManager;
 
 @property(nonatomic, readonly) MWMNavigationDashboardState state;
+@property(nonatomic, getter=isPanelPresented) BOOL panelPresented;
 
 - (instancetype _Nonnull)init __attribute__((unavailable("init is not available")));
 - (instancetype _Nonnull)initWithParentView:(UIView *_Nonnull)view;

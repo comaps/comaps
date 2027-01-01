@@ -20,7 +20,10 @@ private struct MapPanelOverlay<Panel: View>: ViewModifier {
   @ScaledMetric(relativeTo: .body) private var controlSize = MapPanelStyle.controlSize
   @State private var area = CGRect.zero
 
+  private let bars = MapPanelBars.shared
+
   func body(content: Content) -> some View {
+    let freeFrame = bars.freeFrame
     content
       .overlayPreferenceValue(MapControlsFramesKey.self, alignment: .topLeading) { controlsFrames in
         ZStack(alignment: .topLeading) {
@@ -35,8 +38,8 @@ private struct MapPanelOverlay<Panel: View>: ViewModifier {
                 onFrameChange(frame)
               }
               .padding(.horizontal, MapPanelStyle.padding)
-              .padding(.top, topInset(alignedWith: controlsFrames))
-              .padding(.bottom, bottomInset(alignedWith: controlsFrames))
+              .padding(.top, max(topInset(alignedWith: controlsFrames), topInset(below: freeFrame)))
+              .padding(.bottom, max(bottomInset(alignedWith: controlsFrames), bottomInset(above: freeFrame)))
               .opacity(isCovered ? 0 : 1)
               .allowsHitTesting(!isCovered)
               .disabled(isCovered)
@@ -53,6 +56,21 @@ private struct MapPanelOverlay<Panel: View>: ViewModifier {
       }
       .animation(reduceMotion ? .default : .spring, value: isPresented)
       .animation(reduceMotion ? .default : .spring, value: isCovered)
+      .animation(reduceMotion ? .default : .spring, value: freeFrame)
+  }
+
+  private func topInset(below freeFrame: CGRect?) -> CGFloat {
+    guard let freeFrame else { return 0 }
+    return inset(besideOverlap: freeFrame.minY - area.minY)
+  }
+
+  private func bottomInset(above freeFrame: CGRect?) -> CGFloat {
+    guard let freeFrame else { return 0 }
+    return inset(besideOverlap: area.maxY - freeFrame.maxY)
+  }
+
+  private func inset(besideOverlap overlap: CGFloat) -> CGFloat {
+    overlap.rounded() > 0 ? overlap + MapPanelStyle.padding : 0
   }
 
   private func topInset(alignedWith controlsFrames: MapControlsFrames) -> CGFloat {

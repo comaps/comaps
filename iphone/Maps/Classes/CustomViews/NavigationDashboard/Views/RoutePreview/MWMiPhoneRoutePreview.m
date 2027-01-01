@@ -54,6 +54,13 @@
   return MWMAvailableAreaAffectDirectionsTop;
 }
 
+#pragma mark - AvailableArea / MapPanelArea
+
+- (MWMAvailableAreaAffectDirections)mapPanelAreaAffectDirections
+{
+  return MWMAvailableAreaAffectDirectionsTop;
+}
+
 #pragma mark - AvailableArea / SideButtonsArea
 
 - (MWMAvailableAreaAffectDirections)sideButtonsAreaAffectDirections

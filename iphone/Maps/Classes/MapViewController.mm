@@ -737,6 +737,7 @@ m2::PointD ToPixelPoint(UIView * view, CGPoint pt) {
 
 - (void)setPanelLeadingBound:(CGFloat)bound {
   self.visibleAreaLeading.constant = bound;
+  [MWMNavigationDashboardManager sharedManager].panelPresented = bound > 0;
 }
 
 + (void)setViewport:(double)lat lon:(double)lon zoomLevel:(int)zoomLevel {

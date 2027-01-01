@@ -49,6 +49,7 @@ NSString *const kNavigationControlViewXibName = @"NavigationControlView";
   self = [super init];
   if (self) {
     _ownerView = view;
+    [MWMMapPanelArea installInView:view];
   }
   return self;
 }
@@ -300,6 +301,11 @@ NSString *const kNavigationControlViewXibName = @"NavigationControlView";
 }
 #pragma mark - Properties
 
+- (void)setPanelPresented:(BOOL)panelPresented {
+  _panelPresented = panelPresented;
+  _navigationInfoView.coveredByPanel = panelPresented;
+}
+
 - (void)setState:(MWMNavigationDashboardState)state {
   if (state == MWMNavigationDashboardStateHidden)
     [self.searchManager removeObserver:self];
@@ -364,6 +370,7 @@ NSString *const kNavigationControlViewXibName = @"NavigationControlView";
     [NSBundle.mainBundle loadNibNamed:kNavigationInfoViewXibName owner:self options:nil];
     _navigationInfoView.state = MWMNavigationInfoViewStateHidden;
     _navigationInfoView.ownerView = self.ownerView;
+    _navigationInfoView.coveredByPanel = self.isPanelPresented;
   }
   return _navigationInfoView;
 }

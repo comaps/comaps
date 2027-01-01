@@ -24,6 +24,7 @@ typedef NS_ENUM(NSUInteger, MWMNavigationInfoViewState) {
 @property(nonatomic) MWMNavigationInfoViewState state;
 @property(weak, nonatomic) UIView * ownerView;
 @property(nonatomic) CGRect availableArea;
+@property(nonatomic, getter=isCoveredByPanel) BOOL coveredByPanel;
 
 - (void)setSearchState:(NavigationSearchState)searchState animated:(BOOL)animated;
 
