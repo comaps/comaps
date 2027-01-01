@@ -1,3 +1,5 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+
 // Maven Central rate limits our runners on large downloads, so CI fetches these from the CoMaps CDN.
 // Pinned to versions uploaded to the CDN, other versions keep coming from the regular repositories.
 beforeSettings(closureOf<Settings> {
@@ -34,6 +36,9 @@ if (!nexusPassword.isNullOrEmpty()) {
         systemProperty("robolectric.dependency.repo.id", "nexus")
         systemProperty("robolectric.dependency.repo.username", nexusUser)
         systemProperty("robolectric.dependency.repo.password", nexusPassword)
+        testLogging {
+          exceptionFormat = TestExceptionFormat.FULL
+        }
       }
     }
   }
