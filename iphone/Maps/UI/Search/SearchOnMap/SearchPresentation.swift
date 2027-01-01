@@ -5,21 +5,6 @@ extension EnvironmentValues {
   @Entry var searchPanelInset: CGFloat = 0
 }
 
-struct MapControlsFrames: Equatable {
-  var top: CGRect?
-  var bottom: CGRect?
-}
-
-struct MapControlsFramesKey: PreferenceKey {
-  static let defaultValue = MapControlsFrames()
-
-  static func reduce(value: inout MapControlsFrames, nextValue: () -> MapControlsFrames) {
-    let next = nextValue()
-    value.top = next.top ?? value.top
-    value.bottom = next.bottom ?? value.bottom
-  }
-}
-
 extension View {
   func searchPresentation(isSuspended: Bool) -> some View {
     modifier(SearchPresentation(isSuspended: isSuspended))

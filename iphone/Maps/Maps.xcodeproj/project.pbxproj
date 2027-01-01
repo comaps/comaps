@@ -60,6 +60,8 @@
 		CB527BA64220A37E7802AB22 /* CollapsedSearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F6FA136FFEC9433ECD8E71 /* CollapsedSearchField.swift */; };
 		27362BE62F434C9900BCB1FB /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362BE52F434C9200BCB1FB /* MapView.swift */; };
 		27362BE82F434CA400BCB1FB /* MapOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27362BE72F434C9E00BCB1FB /* MapOverlayView.swift */; };
+		9FBA950B8CA49E9E963365CB /* MapControlsFrames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94F89C2595A94037F722D3EA /* MapControlsFrames.swift */; };
+		07136C562CB2553BBC52B08B /* MapControlsFramesKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977931B403F17040E218061E /* MapControlsFramesKey.swift */; };
 		2744A9912F23D86D00E7D02C /* AlternativeMapLanguageHandling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2744A98E2F23D86B00E7D02C /* AlternativeMapLanguageHandling.swift */; };
 		2752B6CA2E31197500887CC4 /* MapLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2752B6C92E31197000887CC4 /* MapLanguage.swift */; };
 		2752B6CE2E3121D900887CC4 /* Language.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2752B6CD2E3121D800887CC4 /* Language.swift */; };
@@ -489,6 +491,7 @@
 		53101E3A922230F3DBDBAE98 /* SearchCloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6735498BD51C09E5C0E78018 /* SearchCloseButton.swift */; };
 		F7FEE6E43DCA124DB2D6B969 /* SearchContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 364BD0EA48BE97E0258EB915 /* SearchContent.swift */; };
 		C48A94238A3F8EBFED66C45A /* SearchResultsList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B575A7E5FDC27491A24E98D /* SearchResultsList.swift */; };
+		FD1BF457452368B76B60E0D7 /* IdentifiedSearchResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12E14A9A6597AA3F391A15E4 /* IdentifiedSearchResult.swift */; };
 		89DF2FFF7A926EAD3619D67E /* SearchHistoryAndCategories.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41DD6F6746DA4F0635308BB /* SearchHistoryAndCategories.swift */; };
 		063E7A9E06C4F338C2BE342A /* SearchHistoryList.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6BA09C280243807D408A73F /* SearchHistoryList.swift */; };
 		665A5E41404B08BD4519F223 /* SearchCategoriesList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A02CC6D0FB82435C7BA1BA /* SearchCategoriesList.swift */; };
@@ -799,6 +802,8 @@
 		E8F6FA136FFEC9433ECD8E71 /* CollapsedSearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsedSearchField.swift; sourceTree = "<group>"; };
 		27362BE52F434C9200BCB1FB /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		27362BE72F434C9E00BCB1FB /* MapOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapOverlayView.swift; sourceTree = "<group>"; };
+		94F89C2595A94037F722D3EA /* MapControlsFrames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapControlsFrames.swift; sourceTree = "<group>"; };
+		977931B403F17040E218061E /* MapControlsFramesKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapControlsFramesKey.swift; sourceTree = "<group>"; };
 		2744A98E2F23D86B00E7D02C /* AlternativeMapLanguageHandling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlternativeMapLanguageHandling.swift; sourceTree = "<group>"; };
 		2752B6C92E31197000887CC4 /* MapLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapLanguage.swift; sourceTree = "<group>"; };
 		2752B6CD2E3121D800887CC4 /* Language.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Language.swift; sourceTree = "<group>"; };
@@ -1463,6 +1468,7 @@
 		6735498BD51C09E5C0E78018 /* SearchCloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCloseButton.swift; sourceTree = "<group>"; };
 		364BD0EA48BE97E0258EB915 /* SearchContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchContent.swift; sourceTree = "<group>"; };
 		4B575A7E5FDC27491A24E98D /* SearchResultsList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResultsList.swift; sourceTree = "<group>"; };
+		12E14A9A6597AA3F391A15E4 /* IdentifiedSearchResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentifiedSearchResult.swift; sourceTree = "<group>"; };
 		C41DD6F6746DA4F0635308BB /* SearchHistoryAndCategories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchHistoryAndCategories.swift; sourceTree = "<group>"; };
 		B6BA09C280243807D408A73F /* SearchHistoryList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchHistoryList.swift; sourceTree = "<group>"; };
 		48A02CC6D0FB82435C7BA1BA /* SearchCategoriesList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCategoriesList.swift; sourceTree = "<group>"; };
@@ -1968,6 +1974,8 @@
 			children = (
 				27362BE52F434C9200BCB1FB /* MapView.swift */,
 				27362BE72F434C9E00BCB1FB /* MapOverlayView.swift */,
+				94F89C2595A94037F722D3EA /* MapControlsFrames.swift */,
+				977931B403F17040E218061E /* MapControlsFramesKey.swift */,
 				272C75C62F4F6835009DC357 /* Controls */,
 			);
 			path = Map;
@@ -3275,6 +3283,7 @@
 				6735498BD51C09E5C0E78018 /* SearchCloseButton.swift */,
 				364BD0EA48BE97E0258EB915 /* SearchContent.swift */,
 				4B575A7E5FDC27491A24E98D /* SearchResultsList.swift */,
+				12E14A9A6597AA3F391A15E4 /* IdentifiedSearchResult.swift */,
 				C41DD6F6746DA4F0635308BB /* SearchHistoryAndCategories.swift */,
 				B6BA09C280243807D408A73F /* SearchHistoryList.swift */,
 				48A02CC6D0FB82435C7BA1BA /* SearchCategoriesList.swift */,
@@ -4516,6 +4525,7 @@
 				53101E3A922230F3DBDBAE98 /* SearchCloseButton.swift in Sources */,
 				F7FEE6E43DCA124DB2D6B969 /* SearchContent.swift in Sources */,
 				C48A94238A3F8EBFED66C45A /* SearchResultsList.swift in Sources */,
+				FD1BF457452368B76B60E0D7 /* IdentifiedSearchResult.swift in Sources */,
 				89DF2FFF7A926EAD3619D67E /* SearchHistoryAndCategories.swift in Sources */,
 				063E7A9E06C4F338C2BE342A /* SearchHistoryList.swift in Sources */,
 				665A5E41404B08BD4519F223 /* SearchCategoriesList.swift in Sources */,
@@ -4577,6 +4587,8 @@
 				4726254921C27D4B00C7BAAD /* PlacePageDescriptionViewController.swift in Sources */,
 				039371B62C5B68CD00708377 /* UIFont+monospaced.swift in Sources */,
 				27362BE82F434CA400BCB1FB /* MapOverlayView.swift in Sources */,
+				9FBA950B8CA49E9E963365CB /* MapControlsFrames.swift in Sources */,
+				07136C562CB2553BBC52B08B /* MapControlsFramesKey.swift in Sources */,
 				340475711E081A4600C92850 /* MWMSettings.mm in Sources */,
 				33046832219C57180041F3A8 /* CategorySettingsViewController.swift in Sources */,
 				3404756E1E081A4600C92850 /* MWMSearch.mm in Sources */,
