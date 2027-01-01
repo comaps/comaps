@@ -2,13 +2,13 @@ import com.android.build.gradle.tasks.factory.AndroidUnitTest
 
 // Maven Central rate limits our runners on large downloads, so CI fetches these from the CoMaps CDN.
 // Pinned to versions uploaded to the CDN, other versions keep coming from the regular repositories.
-beforeSettings { settings ->
-  settings.dependencyResolutionManagement.repositories {
+beforeSettings(closureOf<Settings> {
+  dependencyResolutionManagement.repositories {
     exclusiveContent {
       forRepository {
         ivy {
-          name("CoMapsCdn")
-          url("https://cdn-us-1.comaps.app/dependencies")
+          name = "CoMapsCdn"
+          url = uri("https://cdn-us-1.comaps.app/dependencies")
           patternLayout {
             artifact("[artifact]-[revision].[ext]")
           }
@@ -22,13 +22,13 @@ beforeSettings { settings ->
       }
     }
   }
-}
+})
 
 // Get Maven dependencies from the CoMaps Nexus cache
 println("========================================")
 println("magic nexus happening")
 val nexusPassword = System.getenv("NEXUS_PASSWORD")
-if (nexusPassword) {
+if (!nexusPassword.isNullOrEmpty()) {
   println("got password applying now")
   val nexusUrl = System.getenv("NEXUS_URL") ?: "https://cdn-fi-1.comaps.app:8443"
   val nexusUser = System.getenv("NEXUS_USER") ?: "ci"
