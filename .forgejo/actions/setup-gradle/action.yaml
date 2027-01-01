@@ -27,7 +27,7 @@ runs:
       run: |
         init_dir="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
         mkdir -p "$init_dir"
-        cp "${{ github.action_path }}/comaps-cdn.init.gradle" "$init_dir/"
+        cp "${{ github.action_path }}/comaps-cdn.init.gradle.kts" "$init_dir/"
         props=gradle/wrapper/gradle-wrapper.properties
         version=$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-bin\.zip$/\1/p' "$props")
         urls=(
