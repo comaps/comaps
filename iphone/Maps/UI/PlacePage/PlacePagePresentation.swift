@@ -43,9 +43,12 @@ private struct PlacePagePresentation: ViewModifier {
               model.sheetDidAppear()
             }
             .presentationDetents(model.detents, selection: $model.detent)
-            .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+            .presentationBackgroundInteraction(.enabled(upThrough: model.largestInteractiveDetent))
             .presentationDragIndicator(.visible)
         }
+      }
+      .onPreferenceChange(MapControlsFramesKey.self) { frames in
+        model.topControlsBound = frames.top?.maxY ?? 0
       }
       .onChange(of: placement, initial: true) {
         model.placement = placement

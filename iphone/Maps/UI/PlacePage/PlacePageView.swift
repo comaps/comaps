@@ -5,13 +5,13 @@ struct PlacePageView: View {
   let placement: PlacePageModel.Placement
 
   @State private var heights = Heights()
+  @ScaledMetric(relativeTo: .body) private var peekHeight: CGFloat = 56
 
   private struct Heights: Equatable {
     var header: CGFloat = 0
     var preview: CGFloat = 0
     var scrollContent: CGFloat = 0
     var actionBar: CGFloat = 0
-    var bottomInset: CGFloat = 0
   }
 
   var body: some View {
@@ -36,13 +36,17 @@ struct PlacePageView: View {
         .fixedSize(horizontal: false, vertical: true)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heights.actionBar = $0 }
     }
-    .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { heights.bottomInset = $0 }
     .onChange(of: heights, initial: true) {
-      let previewHeight = content.hasPreview && heights.preview > 0
-        ? heights.header + heights.preview + heights.actionBar + heights.bottomInset
-        : nil
       let contentHeight = heights.header + heights.scrollContent + heights.actionBar
       PlacePageModel.shared.update(previewHeight: previewHeight, contentHeight: contentHeight)
     }
+  }
+
+  private var previewHeight: CGFloat? {
+    guard content.hasPreview, heights.preview > 0, heights.scrollContent > 0 else { return nil }
+    let visibleContent = content.objectType == .track
+      ? heights.scrollContent
+      : min(heights.preview + peekHeight, heights.scrollContent)
+    return heights.header + visibleContent + heights.actionBar
   }
 }

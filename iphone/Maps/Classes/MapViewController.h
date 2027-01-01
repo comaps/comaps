@@ -36,6 +36,7 @@
 - (void)openDrivingOptions;
 - (void)showTrackRecordingPlacePage;
 - (void)setPlacePageTopBound:(CGFloat)bound;
+- (void)setTopControlsBound:(CGFloat)bound;
 - (void)setSearchSheetTopBound:(CGFloat)bound;
 - (void)setPanelLeadingBound:(CGFloat)bound;
 

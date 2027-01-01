@@ -92,6 +92,7 @@ m2::PointD ToPixelPoint(UIView * view, CGPoint pt) {
 
 @property(nonatomic) BOOL skipForceTouch;
 
+@property(strong, nonatomic) IBOutlet NSLayoutConstraint *visibleAreaTop;
 @property(strong, nonatomic) IBOutlet NSLayoutConstraint *visibleAreaBottom;
 @property(strong, nonatomic) IBOutlet NSLayoutConstraint *visibleAreaLeading;
 @property(strong, nonatomic) IBOutlet NSLayoutConstraint *visibleAreaKeyboard;
@@ -726,9 +727,13 @@ m2::PointD ToPixelPoint(UIView * view, CGPoint pt) {
 }
 
 - (void)setPlacePageTopBound:(CGFloat)bound {
-  self.visibleAreaBottom.constant = bound;
+  self.visibleAreaBottom.constant = MAX(0, bound - self.view.safeAreaInsets.bottom);
   self.sideButtonsAreaBottom.constant = bound;
   [self.mapView.widgetsManager updatePlacePageSheetBound:bound];
+}
+
+- (void)setTopControlsBound:(CGFloat)bound {
+  self.visibleAreaTop.constant = bound;
 }
 
 - (void)setSearchSheetTopBound:(CGFloat)bound {

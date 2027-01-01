@@ -33,11 +33,30 @@ final class PlacePageModel {
     }
   }
 
+  var topControlsBound: CGFloat = 0 {
+    didSet {
+      if oldValue != topControlsBound {
+        updateMapTopBound()
+      }
+    }
+  }
+
+  private var sheetTop: CGFloat?
+
   private init() {}
+
+  private var isSizedToContent: Bool {
+    content?.objectType == .track
+  }
 
   var detents: Set<PresentationDetent> {
     guard let previewHeight else { return [.medium, .large] }
-    return [.height(previewHeight), .medium, .large]
+    return isSizedToContent ? [.height(previewHeight)] : [.height(previewHeight), .medium, .large]
+  }
+
+  var largestInteractiveDetent: PresentationDetent {
+    guard isSizedToContent, let previewHeight else { return .medium }
+    return .height(previewHeight)
   }
 
   var detent: PresentationDetent {
@@ -83,7 +102,7 @@ final class PlacePageModel {
     content?.stop()
     content = PlacePageContent(data: data)
     isOpen = true
-    stop = data.isPreviewPlus ? .medium : .preview
+    stop = data.isPreviewPlus && !isSizedToContent ? .medium : .preview
   }
 
   func close() {
@@ -96,6 +115,7 @@ final class PlacePageModel {
   }
 
   func expand() {
+    guard !isSizedToContent else { return }
     switch stop {
     case .preview:
       stop = .medium
@@ -122,10 +142,12 @@ final class PlacePageModel {
 
   func sheetDidAppear() {
     isSheetOnScreen = true
+    updateMapTopBound()
   }
 
   func sheetDidDisappear() {
     isSheetOnScreen = false
+    sheetTop = nil
     setMapTopBound(0)
     if !isOpen {
       content = nil
@@ -133,11 +155,19 @@ final class PlacePageModel {
   }
 
   func sheetTopDidChange(_ top: CGFloat) {
-    guard isSheetOnScreen, let mapHeight = MapViewController.shared()?.view.bounds.height else { return }
-    setMapTopBound(max(0, mapHeight - top))
+    sheetTop = top
+    updateMapTopBound()
+  }
+
+  private func updateMapTopBound() {
+    guard isSheetOnScreen, let sheetTop,
+          let mapHeight = MapViewController.shared()?.view.bounds.height else { return }
+    setMapTopBound(max(0, mapHeight - sheetTop))
   }
 
   private func setMapTopBound(_ bound: CGFloat) {
-    MapViewController.shared()?.setPlacePageTopBound(bound)
+    let mapViewController = MapViewController.shared()
+    mapViewController?.setPlacePageTopBound(bound)
+    mapViewController?.setTopControlsBound(bound > 0 ? topControlsBound : 0)
   }
 }
