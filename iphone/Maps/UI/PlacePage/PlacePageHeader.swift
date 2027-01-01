@@ -2,7 +2,7 @@ import SwiftUI
 
 struct PlacePageHeader: View {
   let content: PlacePageContent
-  let placement: PlacePageModel.Placement
+  let placement: MapPanelPlacement
 
   @Environment(SearchModel.self) private var searchModel: SearchModel?
   @State private var shareAnchor: UIView?

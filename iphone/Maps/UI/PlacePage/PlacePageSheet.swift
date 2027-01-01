@@ -13,8 +13,4 @@ final class PlacePageSheet: NSObject {
   @MainActor @objc static func close() {
     PlacePageModel.shared.close()
   }
-
-  @MainActor @objc static func setMapCovered(_ isCovered: Bool) {
-    PlacePageModel.shared.isMapCovered = isCovered
-  }
 }

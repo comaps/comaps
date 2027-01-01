@@ -55,19 +55,9 @@ private struct SearchPresentation: ViewModifier {
         SearchView(model: model, placement: .panel)
           .frame(width: panelWidth)
       }
-      .sheet(isPresented: $model.isSheetPresented, onDismiss: { model.sheetDidDisappear() }) {
+      .mapSheet(.search, isPresented: $model.isSheetPresented, detents: [.medium, .large], selection: $model.detent,
+                onHeightChange: { MapViewController.shared()?.setSearchSheetTopBound($0) }) {
         SearchView(model: model, placement: .sheet)
-          .onGeometryChange(for: CGFloat.self) { proxy in
-            proxy.frame(in: .global).minY
-          } action: { top in
-            model.sheetTopDidChange(top)
-          }
-          .onAppear {
-            model.sheetDidAppear()
-          }
-          .presentationDetents([.medium, .large], selection: $model.detent)
-          .presentationBackgroundInteraction(.enabled(upThrough: .medium))
-          .presentationDragIndicator(.visible)
       }
       .onChange(of: panelInset, initial: true) {
         MapViewController.shared()?.setPanelLeadingBound(panelInset)

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct PlacePageView: View {
   let content: PlacePageContent
-  let placement: PlacePageModel.Placement
+  let placement: MapPanelPlacement
 
   @State private var heights = Heights()
   @ScaledMetric(relativeTo: .body) private var peekHeight: CGFloat = 56
@@ -38,7 +38,7 @@ struct PlacePageView: View {
     }
     .onChange(of: heights, initial: true) {
       let contentHeight = heights.header + heights.scrollContent + heights.actionBar
-      PlacePageModel.shared.update(previewHeight: previewHeight, contentHeight: contentHeight)
+      PlacePageModel.shared.detents.update(compactHeight: previewHeight, contentHeight: contentHeight)
     }
   }
 

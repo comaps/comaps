@@ -64,6 +64,8 @@
 		07136C562CB2553BBC52B08B /* MapControlsFramesKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977931B403F17040E218061E /* MapControlsFramesKey.swift */; };
 		5A1E5C0127A0000000000001 /* MapPanelPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E5C0127A0000000000002 /* MapPanelPlacement.swift */; };
 		5A1E5C0127A0000000000003 /* MapSheetCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E5C0127A0000000000004 /* MapSheetCoordinator.swift */; };
+		5A1E5C0127A0000000000007 /* MapSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E5C0127A0000000000008 /* MapSheet.swift */; };
+		5A1E5C0127A0000000000009 /* MapSheetDetents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E5C0127A000000000000A /* MapSheetDetents.swift */; };
 		5A1E5C0127A0000000000005 /* MapSheetCoordination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1E5C0127A0000000000006 /* MapSheetCoordination.swift */; };
 		2744A9912F23D86D00E7D02C /* AlternativeMapLanguageHandling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2744A98E2F23D86B00E7D02C /* AlternativeMapLanguageHandling.swift */; };
 		2752B6CA2E31197500887CC4 /* MapLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2752B6C92E31197000887CC4 /* MapLanguage.swift */; };
@@ -806,6 +808,8 @@
 		977931B403F17040E218061E /* MapControlsFramesKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapControlsFramesKey.swift; sourceTree = "<group>"; };
 		5A1E5C0127A0000000000002 /* MapPanelPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapPanelPlacement.swift; sourceTree = "<group>"; };
 		5A1E5C0127A0000000000004 /* MapSheetCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSheetCoordinator.swift; sourceTree = "<group>"; };
+		5A1E5C0127A0000000000008 /* MapSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSheet.swift; sourceTree = "<group>"; };
+		5A1E5C0127A000000000000A /* MapSheetDetents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSheetDetents.swift; sourceTree = "<group>"; };
 		5A1E5C0127A0000000000006 /* MapSheetCoordination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSheetCoordination.swift; sourceTree = "<group>"; };
 		2744A98E2F23D86B00E7D02C /* AlternativeMapLanguageHandling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlternativeMapLanguageHandling.swift; sourceTree = "<group>"; };
 		2752B6C92E31197000887CC4 /* MapLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapLanguage.swift; sourceTree = "<group>"; };
@@ -1982,6 +1986,8 @@
 				977931B403F17040E218061E /* MapControlsFramesKey.swift */,
 				5A1E5C0127A0000000000002 /* MapPanelPlacement.swift */,
 				5A1E5C0127A0000000000004 /* MapSheetCoordinator.swift */,
+				5A1E5C0127A0000000000008 /* MapSheet.swift */,
+				5A1E5C0127A000000000000A /* MapSheetDetents.swift */,
 				5A1E5C0127A0000000000006 /* MapSheetCoordination.swift */,
 				272C75C62F4F6835009DC357 /* Controls */,
 			);
@@ -4511,6 +4517,8 @@
 				07136C562CB2553BBC52B08B /* MapControlsFramesKey.swift in Sources */,
 				5A1E5C0127A0000000000001 /* MapPanelPlacement.swift in Sources */,
 				5A1E5C0127A0000000000003 /* MapSheetCoordinator.swift in Sources */,
+				5A1E5C0127A0000000000007 /* MapSheet.swift in Sources */,
+				5A1E5C0127A0000000000009 /* MapSheetDetents.swift in Sources */,
 				5A1E5C0127A0000000000005 /* MapSheetCoordination.swift in Sources */,
 				340475711E081A4600C92850 /* MWMSettings.mm in Sources */,
 				33046832219C57180041F3A8 /* CategorySettingsViewController.swift in Sources */,

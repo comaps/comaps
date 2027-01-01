@@ -17,7 +17,6 @@ final class SearchModel {
   private(set) var text = ""
   private(set) var history: [String] = []
   private(set) var categories: [String] = []
-  var isSheetOnScreen = false
 
   var isCollapsed: Bool { isOpen && coordinator.placement == .sheet && step == .compact }
 
@@ -26,10 +25,7 @@ final class SearchModel {
   }
 
   var isSheetPresented: Bool {
-    get {
-      coordinator.canPresentSheet && isOpen && step != .hidden && step != .compact
-        && !PlacePageModel.shared.isSheetOnScreen
-    }
+    get { coordinator.canPresent(.search) && isOpen && step != .hidden && step != .compact }
     set {
       if !newValue && isSheetPresented {
         if text.isEmpty {
@@ -120,20 +116,6 @@ final class SearchModel {
 
   func didTapClose() {
     interactor?.handle(.closeSearch)
-  }
-
-  func sheetDidAppear() {
-    isSheetOnScreen = true
-  }
-
-  func sheetDidDisappear() {
-    isSheetOnScreen = false
-    MapViewController.shared()?.setSearchSheetTopBound(0)
-  }
-
-  func sheetTopDidChange(_ top: CGFloat) {
-    guard isSheetOnScreen, let mapViewController = MapViewController.shared() else { return }
-    mapViewController.setSearchSheetTopBound(max(0, mapViewController.view.bounds.height - top))
   }
 
   // MARK: - Private methods

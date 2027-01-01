@@ -23,7 +23,7 @@ struct MainView: View {
     /// The actual view
     var body: some View {
         MapView(isPresentingSettings: $isPresentingSettings, isPresentingInformation: $isPresentingInformation)
-            .placePagePresentation(isSuspended: isPresentingSettings || isPresentingInformation)
+            .placePagePresentation()
             .searchPresentation()
             .mapSheetCoordination(isSuspended: isPresentingSettings || isPresentingInformation)
             .sheet(isPresented: $isPresentingSettings) {
