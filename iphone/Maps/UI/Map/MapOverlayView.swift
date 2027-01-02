@@ -96,6 +96,9 @@ struct MapOverlayView: View {
     @Environment(\.mapPanelBottomInset) private var bottomAdjustment
     
     
+    @Environment(\.mapPanelWidgetsInset) private var widgetsAdjustment
+    
+    
     /// If the keyboard is being presented externally
     @State private var isKeyboardPresented: Bool = false
     
@@ -262,6 +265,9 @@ struct MapOverlayView: View {
             .onChange(of: bottomAdjustment) {
                 updateControlVisbility(with: geometry)
             }
+            .onChange(of: widgetsAdjustment) {
+                updatePadding(with: geometry)
+            }
             .onReceive(keyboardWillShowNotificationPublisher) { _ in
                 isKeyboardPresented = true
             }
@@ -338,7 +344,7 @@ struct MapOverlayView: View {
         let top = windowControlsHeight + topControlsHeight + (geometry.safeAreaInsets.top == 0 ? 16 : geometry.safeAreaInsets.top) + 4
         let bottom = bottomControlsHeight + (geometry.safeAreaInsets.bottom == 0 ? 16 : geometry.safeAreaInsets.bottom)
         let leading = (geometry.safeAreaInsets.leading == 0 ? (16 + searchAdjustment) : (geometry.safeAreaInsets.leading + searchAdjustment))
-        let bottomLeading = (geometry.safeAreaInsets.leading == 0 ? (16 + bottomAdjustment) : (geometry.safeAreaInsets.leading + bottomAdjustment))
+        let bottomLeading = (geometry.safeAreaInsets.leading == 0 ? (16 + widgetsAdjustment) : (geometry.safeAreaInsets.leading + widgetsAdjustment))
         let trailing = (geometry.safeAreaInsets.trailing == 0 ? 16 : geometry.safeAreaInsets.trailing)
         
         let widgetBottomLeading = bottomLeading + (hasFloorPicker && hasBottomControls ? controlHeight + 8 : 0)

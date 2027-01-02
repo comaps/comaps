@@ -27,17 +27,18 @@ private struct MapPanelLayout: ViewModifier {
     isAnyPanelPresented ? panelWidth + 2 * MapPanelStyle.padding : 0
   }
 
-  private var bottomPanelInset: CGFloat {
+  private func panelInset(withClearance clearance: CGFloat) -> CGFloat {
     let panelFrame = placePage.isPanelPresented ? placePage.panelFrame : search.panelFrame
     guard let panelFrame, let bottomControlsFrame = controlsFrames.bottom else { return panelInset }
-    return panelFrame.maxY + MapPanelStyle.bottomControlsClearance > bottomControlsFrame.minY ? panelInset : 0
+    return panelFrame.maxY + clearance > bottomControlsFrame.minY ? panelInset : 0
   }
 
   func body(content: Content) -> some View {
     content
       .environment(\.mapPanelWidth, panelWidth)
       .environment(\.mapPanelInset, panelInset)
-      .environment(\.mapPanelBottomInset, bottomPanelInset)
+      .environment(\.mapPanelBottomInset, panelInset(withClearance: MapPanelStyle.padding))
+      .environment(\.mapPanelWidgetsInset, panelInset(withClearance: MapPanelStyle.widgetsClearance))
       .onGeometryChange(for: CGFloat.self) { proxy in
         proxy.size.width
       } action: { width in
