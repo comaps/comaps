@@ -566,7 +566,8 @@ void registerCellsForTableView(std::vector<MWMEditorCellID> const & cells, UITab
                            name:@(name.m_name.c_str())
                    errorMessage:L(@"error_enter_correct_name")
                         isValid:isValid
-                   keyboardType:UIKeyboardTypeDefault];
+                   keyboardType:UIKeyboardTypeDefault
+                 capitalization:UITextAutocapitalizationTypeWords];
     }
     else
     {
@@ -586,7 +587,8 @@ void registerCellsForTableView(std::vector<MWMEditorCellID> const & cells, UITab
                            name:@(name.c_str())
                    errorMessage:L(@"error_enter_correct_name")
                         isValid:isValid
-                   keyboardType:UIKeyboardTypeDefault];
+                   keyboardType:UIKeyboardTypeDefault
+                 capitalization:UITextAutocapitalizationTypeWords];
     }
     break;
   }

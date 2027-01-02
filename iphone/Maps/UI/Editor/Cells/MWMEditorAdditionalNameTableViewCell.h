@@ -11,6 +11,7 @@
                       name:(NSString *)name
               errorMessage:(NSString *)errorMessage
                    isValid:(BOOL)isValid
-              keyboardType:(UIKeyboardType)keyboardType;
+              keyboardType:(UIKeyboardType)keyboardType
+            capitalization:(UITextAutocapitalizationType)capitalization;
 
 @end

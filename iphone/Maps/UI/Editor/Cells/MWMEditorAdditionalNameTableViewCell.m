@@ -28,6 +28,7 @@ static CGFloat const kErrorLabelHeight = 16;
               errorMessage:(NSString *)errorMessage
                    isValid:(BOOL)isValid
               keyboardType:(UIKeyboardType)keyboardType
+            capitalization:(UITextAutocapitalizationType)capitalization;
 {
   self.delegate = delegate;
   self.code = langCode;
@@ -36,6 +37,7 @@ static CGFloat const kErrorLabelHeight = 16;
   self.isValid = isValid;
   self.textField.text = name;
   self.textField.keyboardType = keyboardType;
+  self.textField.autocapitalizationType = capitalization;
   self.textField.backgroundColor = [UIColor clearColor];
   [self processValidation];
 }
