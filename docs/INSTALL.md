@@ -560,62 +560,64 @@ Example of command line for running system tracing:
 
 Building CoMaps for iOS requires a Mac.
 
-Ensure that you have at least 20GB of free space.
+Ensure that you have at least 20 GB of free space.
 
-Perform the steps in [getting all sources](#getting-sources), including configuring the repository
+Perform the steps in [getting all sources](#getting-sources), including configuring the repository before you try to build and run in the Simulator
 
-To run in the Simulator, you can skip to [Building and running](#building-and-running)
 
-To run on a physical device, enroll in the [Apple Developer Program](https://developer.apple.com/programs/) (you can run CoMaps in the Simulator without this step).
-
-### Configuring Xcode for Running on a Physical Device
-
-Set up your developer account and add certificates:
-
-- Open Xcode.
-- Click "Xcode" → "Settings".
-- Open "Apple Accounts" tab.
-- Enter account credentials from the previous step.
-- Click on your account
-- Click on Personal Team
-- Click "Manage Certificates".
-- Click "+" and choose "Apple Development".
-- You may also need to register your Mac in your Apple Developer account.
-
-Reconfigure the project to use your developer signing keys:
-
-- Open `xcode/CoMaps.xcworkspace` in Xcode.
-- Click on the "Maps" project and select the "CoMaps" target.
-- Open "Signing & Capabilities" tab.
-- Choose a unique bundle identifier (not app.comaps.debug) and your team.
-- Select "Automatically manage signing".
-- Click on "CoMapsTests" target.
-- Choose a unique bundle identifier based on the one you chose previously (e.g. app.comapsdev.tests) and your team.
-- Click on "CoMapsWidgetExtension" target.
-- Choose a unique bundle identifier based on the one you chose previously (e.g. app.comapsdev.debug.widgetextension) and your team.
-
-If you want to run CoMaps on a real device, you have to remove the CarPlay entitlement. Open `iphone/Maps/CoMaps-Debug.entitlements`
-and remove the `com.apple.developer.carplay-maps` entry. Now you can sign your app again in the "Signing & Capabilities" tab. Testing CarPlay on a real device requires [requesting entitlements from Apple](https://developer.apple.com/documentation/carplay/requesting_carplay_entitlements).
-
-### Building and running
+### Building and running in the Simulator
 
 Open `xcode/CoMaps.xcworkspace` in Xcode.
 
 Select "CoMaps" product scheme.
 
-- Choose either "iPhone _" or "iPad _" to run in the Simulator.
-- Choose "Your Mac (Designed for iPad)" to run on Mac without using the Simulator.
+Choose either "iPhone _" or "iPad _" to run in the Simulator.
 
-Compile and run the project ("Product" → "Run").
+Compile and run the project with the Play button or command+R ("Product" → "Run").
 
 If prompted, install Metal.
 
-### CarPlay ###
+### Building and running on a physical device or Mac
+You need an Apple Developer account (free or paid) to build CoMaps for a physical device, or run the iPad app on your Mac
+
+Set up your developer account and add certificates:
+
+- Open Xcode and click "Xcode" → "Settings"
+- Open "Apple Accounts" tab
+- Add your account, click on it and select your team, e.g. "Personal Team"
+- Click "Manage Certificates", then "+" and choose "Apple Development".
+
+Find your Team ID, the 10 characters after `OU=`:
+
+```bash
+security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+```
+
+Create `xcode/local.xcconfig` with your Team ID and a unique bundle identifier:
+
+```
+COMAPS_TEAM[sdk=iphoneos*] = YOURTEAMID
+COMAPS_BUNDLE_ID[sdk=iphoneos*] = app.comaps.debug.yourname
+COMAPS_ENTITLEMENTS[sdk=iphoneos*] =
+```
+
+Git ignores this file, and it does not affect the Simulator builds. Don't adjust these items in the "Signing & Capabilities" tab, as that modifies the Xcode workspace tracked by git
+
+Open `xcode/CoMaps.xcworkspace`, select the "CoMaps" scheme and choose your device or "My Mac (Designed for iPad)". Run the project, and let Xcode register the device if it asks
+
+On an iPhone or iPad, you may also need to turn on Developer Mode in "Settings" → "Privacy & Security", and trust your certificate in "Settings" → "General" → "VPN & Device Management"
+
+Limitations:
+- The empty `COMAPS_ENTITLEMENTS` line turns off CarPlay, iCloud sync and other features that need special permissions you likely don't have on your Developer account
+- The app stops opening after about 7 days if you have a free account, build it again to renew
+- Testing CarPlay on a real device requires [requesting entitlements from Apple](https://developer.apple.com/documentation/carplay/requesting_carplay_entitlements)
+
+### CarPlay
 
 To test CarPlay:
 - Xcode 16: Simply select "I/O" → "External Displays" → "CarPlay" in the Simulator
 - Xcode 26: The latest Xcode 26 has the broken CarPlay display in the regular simulator, OM has made a [shim](https://github.com/organicmaps/organicmaps/pull/13507) that repairs it
-- Xcode 27: There is no longer an External Display option, the only option is the dedicated CarPlay Simulator part of "Additional Tools for Xcode" available at the [developer downloads](https://developer.apple.com/download/all/). However, that requires compiling and signing the app, which is only possible if you are part of the internal development team as your developer account need to be blessed with a CarPlay entitlement from Apple
+- Xcode 27: There is no longer an External Display option, the only option is the dedicated CarPlay Simulator part of "Additional Tools for Xcode" available at the [developer downloads](https://developer.apple.com/download/all/). However, that requires compiling and signing the app, which is only possible if you are part of the internal development team as your developer account needs to be blessed with a CarPlay entitlement from Apple
 
 ### Spoofing GPS
 It is handy to be able to simulate a different location in your simulator instance, or on your device

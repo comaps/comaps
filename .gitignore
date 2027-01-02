@@ -69,6 +69,7 @@ xcode/build/*
 xcode/metadata/review_information/*
 xcode/fastlane/report.xml
 xcode/fastlane/README.md
+xcode/local.xcconfig
 iphone/*/*.xcodeproj/*.pbxuser
 iphone/*/*.xcodeproj/*.perspectivev3
 iphone/*/*.xcodeproj/project.xcworkspace/*
