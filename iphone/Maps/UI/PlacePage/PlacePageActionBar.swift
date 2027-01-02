@@ -4,7 +4,6 @@ struct PlacePageActionBar: View {
   let content: PlacePageContent
 
   @State private var isConfirmingTrackDeletion = false
-  @AppStorage("kUDDidHighlightPoint2PointButton") private var didHighlightRouteTo = false
 
   var body: some View {
     let items = content.actionBarItems
@@ -90,9 +89,6 @@ struct PlacePageActionBar: View {
     switch action {
     case .deleteTrack:
       isConfirmingTrackDeletion = true
-    case .routeTo:
-      didHighlightRouteTo = true
-      content.perform(action)
     default:
       content.perform(action)
     }
@@ -148,8 +144,6 @@ struct PlacePageActionBar: View {
     switch action {
     case .deleteTrack, .discardTrackRecording:
       return .red
-    case .routeTo where !didHighlightRouteTo:
-      return .accentColor
     case .download:
       return .accentColor
     default:
