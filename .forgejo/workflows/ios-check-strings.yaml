@@ -1,0 +1,34 @@
+name: iOS Check translations
+on:
+  workflow_dispatch:
+  push:
+    paths: &paths
+      - .forgejo/workflows/ios-check-strings.yaml
+      - iphone/Maps/LocalizedStrings/**
+      - tools/python/ios_copy_english_translations.py
+    branches:
+      - main
+  pull_request:
+    paths: *paths
+
+jobs:
+  ios-check-strings:
+    name: Check iOS translations
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            iphone/Maps/LocalizedStrings
+            tools/python/ios_copy_english_translations.py
+
+      - name: Check translations
+        run: python3 tools/python/ios_copy_english_translations.py --check
+
+      - name: Fill in missing translations
+        run: python3 tools/python/ios_copy_english_translations.py
+
+      - name: Check filled translations
+        run: python3 tools/python/ios_copy_english_translations.py --check

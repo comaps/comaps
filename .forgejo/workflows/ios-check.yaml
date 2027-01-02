@@ -19,6 +19,7 @@ on:
       - '!libs/pyhelpers/**'
       - iphone/**
       - '!iphone/metadata/**'
+      - '!iphone/Maps/LocalizedStrings/**'
       - '!**/*_tests/**'
       - private.h
       - xcode/**
