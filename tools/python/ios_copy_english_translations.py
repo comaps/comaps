@@ -4,21 +4,36 @@ import os
 import plistlib
 import re
 
+STRINGS_TOKEN = re.compile(
+    r'\s+'
+    r'|//[^\n]*'
+    r'|/\*(?P<comment>.*?)\*/'
+    r'|(?:"(?P<quoted_key>(?:\\.|[^"\\])*)"|(?P<unquoted_key>[\w.$:/-]+))\s*=\s*"(?P<value>(?:\\.|[^"\\])*)"\s*;',
+    re.DOTALL)
+
+def parse_strings(filepath):
+    with open(filepath, 'r', encoding='utf-8-sig') as f:
+        content = f.read()
+    position = 0
+    line_number = 1
+    while position < len(content):
+        token = STRINGS_TOKEN.match(content, position)
+        if token is None:
+            raise ValueError(f'{filepath}:{line_number}: invalid syntax')
+        yield line_number, token
+        line_number += content.count('\n', position, token.end())
+        position = token.end()
+
 def read(filepath):
     translations = {}
-    with open(filepath, 'r') as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            elif '" = "' in line:
-                translation_parts = line.split('" = "')
-                translations[(translation_parts[0])[1:]] = (translation_parts[1])[:-2]
-            elif len(line) > 6 and line[:3] == '/* ' and line[-3:] == ' */':
-                comment_line = line
-                while comment_line in translations.keys():
-                    comment_line = comment_line[:2] + '*' + comment_line[2:]
-                translations[comment_line] = ''
+    for _, token in parse_strings(filepath):
+        if token['value'] is not None:
+            translations[token['quoted_key'] or token['unquoted_key']] = token['value']
+        elif token['comment'] is not None:
+            comment_line = f"/* {token['comment'].strip()} */"
+            while comment_line in translations.keys():
+                comment_line = comment_line[:2] + '*' + comment_line[2:]
+            translations[comment_line] = ''
     return translations
 
 def write(filepath, translations):
