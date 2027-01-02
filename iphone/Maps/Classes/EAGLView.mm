@@ -190,7 +190,7 @@ double getExactDPI(double contentScaleFactor)
 
 - (void)layoutSubviews
 {
-  if (!CGRectEqualToRect(m_lastViewSize, self.frame))
+  if (!IsFrameworkDestroyed() && !CGRectEqualToRect(m_lastViewSize, self.frame))
   {
     m_lastViewSize = self.frame;
     CGSize const objcSize = [self pixelSize];

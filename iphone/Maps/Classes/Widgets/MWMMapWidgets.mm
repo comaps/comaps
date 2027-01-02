@@ -50,7 +50,7 @@
 
 - (void)updateLayout
 {
-  if (m_skin == nullptr)
+  if (m_skin == nullptr || IsFrameworkDestroyed())
     return;
 
   auto const visualScale =  GetFramework().GetVisualScale();

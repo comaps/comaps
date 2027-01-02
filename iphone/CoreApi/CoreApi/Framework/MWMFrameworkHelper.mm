@@ -23,6 +23,8 @@
 }
 
 + (void)setVisibleViewport:(CGRect)rect scaleFactor:(CGFloat)scale {
+  if (IsFrameworkDestroyed())
+    return;
   if (!std::isfinite(scale) || scale <= 0)
     return;
   CGFloat const x0 = rect.origin.x * scale;
