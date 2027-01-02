@@ -9,7 +9,7 @@ struct ElevationChart: View {
 
   @State private var rawSelection: Double?
 
-  private let lineColor = Color.BaseColors.blue
+  private let lineColor = Color.elevationChart
   private let distanceLabel = L("placepage_distance")
 
   var body: some View {
@@ -40,7 +40,7 @@ struct ElevationChart: View {
                   y: .value("", myPosition.altitude))
           .symbol {
             Circle()
-              .fill(lineColor)
+              .fill(Color.BaseColors.blue)
               .stroke(.white, lineWidth: 2)
               .frame(width: 12, height: 12)
           }
