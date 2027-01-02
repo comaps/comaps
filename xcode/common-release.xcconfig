@@ -12,3 +12,8 @@ MTL_ENABLE_DEBUG_INFO = NO
 NS_BLOCK_ASSERTIONS = NO
 SWIFT_COMPILATION_MODE = wholemodule
 SWIFT_OPTIMIZATION_LEVEL = -Owholemodule
+
+COMAPS_TEAM = 534D2KJBUK
+COMAPS_BUNDLE_ID = app.comaps
+COMAPS_ENTITLEMENTS = CoMaps-Release.entitlements
+#include? "local.xcconfig"
