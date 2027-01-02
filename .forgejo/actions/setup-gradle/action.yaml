@@ -5,6 +5,8 @@ inputs:
   working-directory:
     description: Directory containing gradlew
     default: android
+  cache-password:
+    description: Without a password clients can only read what's cached, with a password it'll fetch and cache what's requested
 
 runs:
   using: composite
@@ -24,14 +26,21 @@ runs:
     - name: Download Gradle
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        CACHE_PASSWORD: ${{ inputs.cache-password }}
       run: |
         init_dir="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
         mkdir -p "$init_dir"
         cp "${{ github.action_path }}/comaps-cdn.init.gradle.kts" "$init_dir/"
         props=gradle/wrapper/gradle-wrapper.properties
         version=$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-bin\.zip$/\1/p' "$props")
+        cache_url="https://cdn-fi-1.comaps.app:8443/gradle-dist/gradle-$version-bin.zip"
+        # If we have a password, request the cache fetches our gradle zip
+        if [ -n "$CACHE_PASSWORD" ]; then
+          curl -sSfI -m 120 -o /dev/null -u "ci:$CACHE_PASSWORD" "$cache_url" || true
+        fi
         urls=(
-          "https://cdn-us-1.comaps.app/dependencies/gradle-$version-bin.zip"
+          "$cache_url"
           "$(sed -n 's/^distributionUrl=//p' "$props" | sed 's/\\:/:/')"
         )
         for round in 1 2 3; do

@@ -69,6 +69,8 @@ jobs:
 
       - name: Setup Gradle
         uses: ./.forgejo/actions/setup-gradle
+        with:
+          cache-password: ${{ secrets.NEXUS_PASSWORD }}
 
       - name: Lint
         shell: bash
@@ -112,6 +114,8 @@ jobs:
 
       - name: Setup Gradle
         uses: ./.forgejo/actions/setup-gradle
+        with:
+          cache-password: ${{ secrets.NEXUS_PASSWORD }}
 
       - name: Compile
         shell: bash
